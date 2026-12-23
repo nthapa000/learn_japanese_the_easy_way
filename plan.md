@@ -352,10 +352,9 @@ cp .env.example .env
 
 2. Open `.env` and put your key after `SARVAM_API_KEY=`. Git ignores this file.
 
-3. Install the Sarvam kit and make the first call. It prints one line in three languages and saves its sound:
+3. Make the first call. Nothing has to be installed, and any Python from 3.7 works. It prints one line in three languages and saves its sound:
 
 ```sh
-pip install -r tools/sarvam/requirements.txt
 python tools/sarvam/first_call.py
 ```
 
