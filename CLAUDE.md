@@ -12,3 +12,4 @@
 - Never open, print or commit `.env`. The Sarvam key is only for `tools/sarvam`, never for app code.
 - After changing content, run `python tools/content/check.py`.
 - The owner approved pushing, reviewing and merging green pull requests here (decision 11). Ask before force pushing, deleting data, adding a paid service or adding a package over 20 KB.
+- Run `/pre-push` before pushing. Before merging, run `/review-pr` with a fresh reviewer, post it on the PR and fix until a round is clean.

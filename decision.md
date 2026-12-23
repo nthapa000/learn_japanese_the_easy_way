@@ -82,6 +82,10 @@ Answers to the follow-up questions:
 
 > hey regarding decision.md i also want you to keep those decision summary which you made while making the project not only our conversation, even your  discusiion or conversation while deciding or working for feature, choosing somethign and everything in general why did you choose this approach etcetc
 
+**P10, 24 December 2026**
+
+> also check if you can have some pr review command after each pr something use in https://github.com/nthapa000/iitj_chatbot , and post it inside each pr and iterate yourself
+
 ## 2. Decisions
 
 | No. | Decision | Why | From |
@@ -112,6 +116,7 @@ Answers to the follow-up questions:
 
 | 24 | Each unit from 1 to 32 ends with a "Use it" task, using only what has been taught by then | Scenes show real talk, but the learner should also act on real things | P8 |
 | 25 | Every choice is written up in section 4: options, pick, reason and cost | Asked for | P9 |
+| 26 | Each PR gets a review by a reviewer that did not write it, posted on the PR, then fixes until clean | Asked for | P10 |
 
 ## 3. Discussion worth keeping
 
@@ -189,4 +194,9 @@ Each entry gives what was weighed, what was picked and why, and what it costs. E
 - Weighed: more scenes, or a new small task type.
 - Picked: a new task type, limited to taught words and kana, checked by the content tool.
 - Cost: more Japanese to write, and every line needs a source.
+
+**Review command.**
+- Found: `/review-pr` and `/pre-push` in the owner's `iitj_chatbot` repository.
+- Picked: the same shape (independent reviewer, two severity groups, five serious findings a round, re-check), with this project's rules instead of the chatbot's.
+- Changed: no wait for a confirmation before posting, because the owner asked for the loop to run by itself. Comments are typed on the GitHub page, not sent with `gh pr review`, to avoid the credit stamp. Three rounds at most, so a loop cannot run for ever.
 
