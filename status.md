@@ -26,3 +26,5 @@ Updated with every pull request. The task details are in `plan.md`, the reasons 
 | F-03 | Workspace skeleton | Done |
 | F-04 | App shell | Done |
 | F-05 | Tests, lint and one check command | Done |
+| F-06 | Checks on GitHub | Done |
+| F-07 | ECC skills and review agents (came with the starter files) | Done |
