@@ -1,0 +1,15 @@
+{
+  "name": "learn-japanese-the-easy-way",
+  "private": true,
+  "type": "module",
+  "packageManager": "pnpm@12.30.1",
+  "engines": { "node": ">=24" },
+  "scripts": {
+    "prepare": "git config core.hooksPath .githooks || true",
+    "types": "pnpm -r --parallel types"
+  },
+  "devDependencies": {
+    "@types/node": "26.6.12",
+    "typescript": "6.0.3"
+  }
+}
