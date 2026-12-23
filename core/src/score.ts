@@ -1,0 +1,102 @@
+import { addDays, gapDays, type Ev } from './events.ts'
+import type { CardS } from './sched.ts'
+
+export interface Streak {
+  days: number
+  today: boolean // has today been counted yet
+  frozen: string[] // missed days that a freeze covered
+}
+const WORK = new Set(['review', 'lesson', 'scene', 'exam'])
+
+// a day counts with any finished work. Two missed days in seven are forgiven, and a pause costs nothing
+export function streak(evs: readonly Ev[], today: string): Streak {
+  const on = new Set(evs.filter((e) => WORK.has(e.kind)).map((e) => e.day))
+  const paused = pauses(evs)
+  const frozen: string[] = []
+  let days = on.has(today) ? 1 : 0
+  let d = addDays(today, -1)
+  // freezes at the end of the run do not count as days, so they wait until a real day follows
+  let open: string[] = []
+  for (; ; d = addDays(d, -1)) {
+    if (on.has(d)) {
+      days++
+      frozen.push(...open)
+      open = []
+    } else if (!paused(d)) {
+      const week = [...frozen, ...open].filter((f) => gapDays(d, f) < 7).length
+      if (week >= 2) break
+      open.push(d)
+    }
+    if (gapDays(d, today) > 4000 || !later(on, d)) break
+  }
+  return { days, today: on.has(today), frozen: frozen.sort() }
+}
+const later = (on: Set<string>, d: string) => [...on].some((x) => x < d)
+
+// setting lines "pause" and "resume" mark a break, for exams or travel
+function pauses(evs: readonly Ev[]) {
+  const marks = evs
+    .filter((e) => e.kind === 'setting' && (e.data.pause === true || e.data.pause === false))
+    .sort((a, b) => (a.at < b.at ? -1 : 1))
+  return (day: string) => {
+    let off = false
+    for (const m of marks) if (m.day <= day) off = m.data.pause === true
+    return off
+  }
+}
+
+// points pay for remembering what was due, much less for repeating something easy
+export function points(evs: readonly Ev[]): number {
+  let n = 0
+  const seen = new Set<string>()
+  for (const e of evs) {
+    if (e.kind === 'review' && (e.grade ?? 0) > 1) n += e.data.due ? 10 : 4
+    if (e.kind === 'lesson' || e.kind === 'scene') {
+      const first = !seen.has(`${e.kind}${e.item}`)
+      seen.add(`${e.kind}${e.item}`)
+      n += first ? 20 : 5
+    }
+  }
+  return n
+}
+
+export interface Bar {
+  known: number // recalled at a gap of seven days or more
+  met: number
+  all: number
+}
+// known means it survived a week, not that it was seen once
+export function bars(
+  cards: Iterable<CardS>,
+  all: { signs: string[]; words: string[]; kanji: string[]; gram: string[] },
+): Record<'signs' | 'words' | 'kanji' | 'gram' | 'hear', Bar> {
+  const best = new Map<string, number>()
+  const ears = new Map<string, number>()
+  for (const c of cards) {
+    best.set(c.item, Math.max(best.get(c.item) ?? 0, c.gap))
+    if (c.skill === 'hear') ears.set(c.item, c.gap)
+  }
+  const bar = (ids: string[], m = best): Bar => ({
+    known: ids.filter((i) => (m.get(i) ?? 0) >= 7).length,
+    met: ids.filter((i) => m.has(i)).length,
+    all: ids.length,
+  })
+  return {
+    signs: bar(all.signs),
+    words: bar(all.words),
+    kanji: bar(all.kanji),
+    gram: bar(all.gram),
+    hear: bar([...all.signs, ...all.words], ears),
+  }
+}
+
+// which lessons are finished, and what comes next
+export function finished(evs: readonly Ev[]): Set<string> {
+  return new Set(evs.filter((e) => e.kind === 'lesson' && e.item && e.data.pass !== false).map((e) => e.item!))
+}
+export function nextLesson(order: readonly string[], done: ReadonlySet<string>): string | null {
+  // after a test-out the learner goes on from there, not back to the holes
+  let last = -1
+  order.forEach((id, i) => done.has(id) && (last = i))
+  return order.slice(last + 1).find((id) => !done.has(id)) ?? order.find((id) => !done.has(id)) ?? null
+}
