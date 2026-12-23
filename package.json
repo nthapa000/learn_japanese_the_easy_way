@@ -10,10 +10,25 @@
     "prepare": "git config core.hooksPath .githooks || true",
     "types": "pnpm -r --parallel types",
     "dev": "pnpm --filter @n5/app dev",
-    "build": "pnpm --filter @n5/app build"
+    "build": "pnpm --filter @n5/app build",
+    "lint": "eslint . && prettier --check .",
+    "fix": "eslint . --fix && prettier --write .",
+    "test": "vitest run",
+    "e2e": "pnpm --filter @n5/e2e e2e",
+    "content": "python3 tools/content/check.py",
+    "check": "pnpm types && pnpm lint && pnpm test && pnpm content && pnpm build"
   },
   "devDependencies": {
     "@types/node": "26.6.12",
-    "typescript": "6.0.3"
+    "typescript": "6.0.3",
+    "@eslint/js": "^10.0.0",
+    "eslint": "10.17.0",
+    "eslint-plugin-react-hooks": "^7.0.0",
+    "fast-check": "5.0.1",
+    "jsdom": "31.3.0",
+    "prettier": "^3.6.0",
+    "typescript-eslint": "8.77.0",
+    "vitest": "5.1.2",
+    "@testing-library/react": "16.3.3"
   }
 }
