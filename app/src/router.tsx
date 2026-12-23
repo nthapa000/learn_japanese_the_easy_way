@@ -1,0 +1,26 @@
+import { createBrowserRouter, Outlet } from 'react-router'
+import { Oops } from './routes/Oops.tsx'
+
+// each screen is its own file and loads only when it is opened
+export const router = createBrowserRouter([
+  {
+    element: <Outlet />,
+    errorElement: <Oops />,
+    hydrateFallbackElement: <p role="status">Loading</p>,
+    children: [
+      { path: '/', lazy: () => import('./routes/Home.tsx') },
+      { path: '/start', lazy: () => import('./routes/Start.tsx') },
+      { path: '/lesson/:id', lazy: () => import('./routes/Lesson.tsx') },
+      { path: '/review', lazy: () => import('./routes/Review.tsx') },
+      { path: '/scenes', lazy: () => import('./routes/Scenes.tsx') },
+      { path: '/scene/:id', lazy: () => import('./routes/Scene.tsx') },
+      { path: '/look/:kind/:id', lazy: () => import('./routes/Look.tsx') },
+      { path: '/search', lazy: () => import('./routes/Search.tsx') },
+      { path: '/me', lazy: () => import('./routes/Me.tsx') },
+      { path: '/settings', lazy: () => import('./routes/Settings.tsx') },
+      { path: '/exam/:id', lazy: () => import('./routes/Exam.tsx') },
+      { path: '/about', lazy: () => import('./routes/About.tsx') },
+      { path: '*', lazy: () => import('./routes/Lost.tsx') },
+    ],
+  },
+])
