@@ -96,6 +96,10 @@ Answers to the follow-up questions:
 | 17 | Cream page, sunny yellow, deep indigo, red only for the main action. Blue and orange plus an icon for right and wrong | Calm enough for daily study, and safe for colour-blind learners | F-08 |
 | 18 | Progress is a rope of paper lanterns that light up | It ties the mascot to the thing learners look at most | F-08 |
 | 19 | The Sarvam tool uses only what Python already has | The owner's Python is too old for Sarvam's kit | P7 |
+| 20 | Small tasks that belong together share one pull request. Each task still has its own commits | Every pull request is opened by hand in the browser | Phase 1 |
+| 21 | Scenes and lessons use plain step functions, not XState | The robot player tests them fully, and the app stays smaller | K-06 |
+| 22 | A second answer on the same day does not change a card | The first answer is the honest one, and the order of the log cannot matter | K-03 |
+| 23 | Two missed days in seven are forgiven, and a pause costs nothing | A streak should bring people back, not punish them | K-07 |
 
 ## 3. Discussion worth keeping
 
