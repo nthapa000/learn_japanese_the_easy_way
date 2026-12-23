@@ -1,0 +1,23 @@
+import { defineConfig } from '@playwright/test'
+
+export default defineConfig({
+  testDir: './src',
+  timeout: 60_000,
+  fullyParallel: true,
+  forbidOnly: !!process.env.CI,
+  retries: process.env.CI ? 1 : 0,
+  reporter: process.env.CI ? [['github'], ['list']] : 'list',
+  use: {
+    baseURL: 'http://localhost:4173',
+    viewport: { width: 360, height: 760 },
+    trace: 'retain-on-failure',
+    // a machine that already has Chromium can point at it
+    launchOptions: process.env.PW_CHROME ? { executablePath: process.env.PW_CHROME } : {},
+  },
+  webServer: {
+    command: 'pnpm --filter @n5/app preview',
+    url: 'http://localhost:4173',
+    reuseExistingServer: !process.env.CI,
+    cwd: '..',
+  },
+})
