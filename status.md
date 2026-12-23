@@ -8,12 +8,13 @@ Updated with every pull request. The task details are in `plan.md`, the reasons 
 |---|---|
 | Phase | 0, setup |
 | Live site | None yet. F-09 needs a Cloudflare account |
-| Hindi | Waiting for the Sarvam key in `.env` |
+| Hindi | Tool ready, waiting for the first run |
 | Japanese sound | Starter voice, 2,075 clips |
 
 ## Waiting for the owner
 
-- [ ] Put the Sarvam key in `.env` and run `python tools/sarvam/first_call.py` (C-12)
+- [x] Put the Sarvam key in `.env`
+- [ ] Run `python tools/sarvam/first_call.py`, then `python tools/sarvam/make_hindi.py` (C-12, C-13)
 - [ ] Cloudflare account and token, for a public preview (F-09)
 - [ ] Listen to a few clips and choose a better Japanese voice (C-04)
 
@@ -28,3 +29,4 @@ Updated with every pull request. The task details are in `plan.md`, the reasons 
 | F-05 | Tests, lint and one check command | Done |
 | F-06 | Checks on GitHub | Done |
 | F-07 | ECC skills and review agents (came with the starter files) | Done |
+| F-08 | Look and base parts | Done |
