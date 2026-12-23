@@ -221,6 +221,9 @@ importers:
 
   app:
     dependencies:
+      '@fontsource-variable/baloo-2':
+        specifier: 5.3.1
+        version: 5.3.1
       '@n5/core':
         specifier: workspace:*
         version: link:../core
@@ -403,6 +406,9 @@ packages:
     peerDependenciesMeta:
       '@noble/hashes':
         optional: true
+
+  '@fontsource-variable/baloo-2@5.3.1':
+    resolution: {integrity: sha512-Hb/tOhwssg0B8uYDTqnqHDcLrOukyTsCDQJMwroGfKg55OnelriNvXiokHxwuru9HELliwkSUPwLshjLY+EosQ==}
 
   '@humanfs/core@0.19.2':
     resolution: {integrity: sha512-UhXNm+CFMWcbChXywFwkmhqjs3PRCmcSa/hfBgLIb7oQ5HNb1wS0icWsGtSAUNgefHeI+eBrA8I1fxmbHsGdvA==}
@@ -1757,6 +1763,8 @@ snapshots:
       levn: 0.4.1
 
   '@exodus/bytes@1.16.0': {}
+
+  '@fontsource-variable/baloo-2@5.3.1': {}
 
   '@humanfs/core@0.19.2':
     dependencies:
