@@ -1,0 +1,6 @@
+@font-face{font-family:'Klee One';font-weight:400;font-display:swap;src:url('./klee-400.woff2') format('woff2')}
+@font-face{font-family:'Klee One';font-weight:600;font-display:swap;src:url('./klee-600.woff2') format('woff2')}
+@font-face{font-family:'Noto Sans JP';font-weight:400;font-display:swap;src:url('./noto-jp-400.woff2') format('woff2')}
+@font-face{font-family:'Noto Sans JP';font-weight:700;font-display:swap;src:url('./noto-jp-700.woff2') format('woff2')}
+@font-face{font-family:'Noto Sans Devanagari';font-weight:400;font-display:swap;src:url('./noto-hi-400.woff2') format('woff2')}
+@font-face{font-family:'Noto Sans Devanagari';font-weight:700;font-display:swap;src:url('./noto-hi-700.woff2') format('woff2')}

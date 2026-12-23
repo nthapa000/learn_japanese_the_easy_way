@@ -1,0 +1,11 @@
+{
+  "note": "Who is a man (m) or a woman (f). Used to pick voices, and for Hindi grammar, which changes with the speaker. Change a letter and run the sound tools again.",
+  "佐藤": "f", "アミット": "m", "鈴木": "f", "プリヤ": "f", "森": "m", "ゆき": "f",
+  "面接官": "f", "客": "m", "店員": "f", "女の人": "f", "男の人": "m",
+  "医者": "m", "患者": "f", "駅員": "m", "近所の人": "f", "運転手": "m",
+  "受付": "f", "中村": "m", "ホール": "f", "キッチン": "m", "フロント": "f",
+  "看護師": "f", "介護士": "m", "田中": "f", "リーダー": "m", "作業員": "m",
+  "先生": "f", "生徒": "m", "配達員": "m", "学生": "m",
+  "さき": "f", "あき": "m", "なつ": "f",
+  "A": "m", "B": "f", "man": "m", "woman": "f"
+}

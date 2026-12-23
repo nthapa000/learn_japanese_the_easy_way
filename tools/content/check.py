@@ -1,0 +1,69 @@
+"""Checks the content before it is used. Needs only Python.
+
+  python tools/content/check.py            course, exams, Japanese sound
+  python tools/content/check.py --hindi    also the Hindi text and sound
+"""
+import json, re, sys
+
+import clips
+from clips import ROOT, load
+
+sys.stdout.reconfigure(encoding="utf-8")
+bad = []
+
+
+def need(ok, *what):
+    if not ok:
+        bad.append(" ".join(map(str, what)))
+
+
+COUNT = {"units": 36, "lessons": 273, "kana": 225, "vocab": 744, "kanji": 103, "grammar": 102, "sentences": 190,
+         "dialogues": 24, "conversations": 43, "mini_scenes": 8, "conjugations": 194, "counters": 18, "exercise_types": 20}
+for n in COUNT:
+    need(len(load(n)) == COUNT[n], n, "has", len(load(n)), "rows, expected", COUNT[n])
+words, points = {v["id"] for v in load("vocab")}, {g["id"] for g in load("grammar")}
+for u in load("units"):
+    need(set(u["vocab_ids"]) <= words and set(u["grammar_ids"]) <= points, "unit", u["unit"], "points to a missing id")
+for c in load("mini_scenes") + load("conversations"):
+    need(c["learner_role"] in [l["who"] for l in c["lines"]], c["id"], "learner has no line")
+    need(len(c["question"]["options"]) == 3, c["id"], "needs three options")
+    need(all(l["who"] in clips.CAST for l in c["lines"]), c["id"], "speaker missing in cast.json")
+    need(all(not re.search("[一-龥]", l["kana"]) for l in c["lines"]), c["id"], "kanji in a kana field")
+# exam sets must match the blueprint, part by part
+parts = {p[0]: p[1] for x in load("mock_exam_blueprint")["papers"] for p in x["parts"]}
+for s in load("mock_exams")["sets"]:
+    for p in parts:
+        got = sum(q["part"] == p for q in s["questions"])
+        need(got == parts[p], s["id"], p, "has", got, "expected", parts[p])
+    for q in s["questions"]:
+        o = [x["text"] for x in q.get("options", q.get("chunks", []))]
+        need(len(set(o)) == len(o) and len(o) in (3, 4), q["id"], "options repeat or are missing")
+        need(q["why"], q["id"], "has no reason")
+for x in json.loads((ROOT / "content" / "hindi_bridge.json").read_text("utf-8"))["items"]:
+    need(x["grammar_id"] in points, "hindi_bridge", x["grammar_id"])
+
+
+def sound(folder, want):
+    # every line has a clip, and the clip is not empty
+    d = ROOT / "content" / "audio" / folder
+    for i in want:
+        f = d / f"{i}.mp3"
+        need(f.exists() and f.stat().st_size > 500, folder, "clip missing or empty:", i)
+
+
+todo = clips.course() + clips.extra()
+need(len({c["id"] for c in todo}) == len(todo), "two clips share an id")
+book = json.loads((ROOT / "content" / "audio" / "ja.json").read_text("utf-8"))
+sound("ja", [c["id"] for c in todo])
+for c in todo:
+    need(book.get(c["id"], {}).get("text") == c["ja"], "clip is older than its text:", c["id"])
+if "--hindi" in sys.argv:
+    f = ROOT / "content" / "hindi.json"
+    hi = json.loads(f.read_text("utf-8")) if f.exists() else {}
+    for c in clips.course():
+        need(re.search("[\u0900-\u097f]", hi.get(c["id"], {}).get("hi", "")), "no Hindi text:", c["id"])
+    sound("hi", [c["id"] for c in clips.course()])
+print(len(bad), "problems")
+for b in bad[:20]:
+    print("  ", b)
+sys.exit(1 if bad else 0)

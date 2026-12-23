@@ -1,0 +1,226 @@
+﻿id,char,romaji,script,kind,unit,strokes,hint,look_alikes
+h_あ,あ,a,hiragana,basic,1,3,A crossed stick with a loop at the foot. Say AH: A as in father,お
+h_い,い,i,hiragana,basic,1,2,Two eels standing side by side: I sounds like the ee in eel,り
+h_う,う,u,hiragana,basic,1,2,"Someone bent double going ""oo"", with a dot for a hat",
+h_え,え,e,hiragana,basic,1,2,"An exercising runner, head on top and legs mid stride: E as in exercise",
+h_お,お,o,hiragana,basic,1,3,"A rower with one drop of water flying off: O as in oar, kept short",あ
+h_か,か,ka,hiragana,basic,1,3,A KArate kick snaps a stick and one chip flies off: KA as in karate,
+h_き,き,ki,hiragana,basic,1,4,"An old iron key: two teeth across, a curved grip below",さ; ち
+h_く,く,ku,hiragana,basic,1,1,"A boomerang. It comes back, and ""kuru"" means to come",へ
+h_け,け,ke,hiragana,basic,1,3,A keg on its stand with the tap on the right: KE,
+h_こ,こ,ko,hiragana,basic,1,2,"Two koi fish, one swimming above the other",
+h_さ,さ,sa,hiragana,basic,1,3,"A samurai bowing, sword across the waist",き; ち
+h_し,し,shi,hiragana,basic,1,1,A fish hook: SHE is fishing,つ
+h_す,す,su,hiragana,basic,1,2,A rope swing with one loop: SUwing,
+h_せ,せ,se,hiragana,basic,1,3,A sensei leaning over a desk: SE,
+h_そ,そ,so,hiragana,basic,1,1,One zigzag sewing stitch: SO as in sew,
+h_た,た,ta,hiragana,basic,2,4,The letters t and a squeezed together,
+h_ち,ち,chi,hiragana,basic,2,2,Looks like a 5: five cheeses on a board,き; さ
+h_つ,つ,tsu,hiragana,basic,2,1,One tsunami wave curling over,し
+h_て,て,te,hiragana,basic,2,1,"An outstretched hand, and ""te"" means hand",
+h_と,と,to,hiragana,basic,2,2,A toad's tongue catching a fly: TO,
+h_な,な,na,hiragana,basic,2,4,"A cross, a dash and a twist at the foot, like dough for NAan: NA as in naan",
+h_に,に,ni,hiragana,basic,2,3,A knee (the tall stroke) next to two bandages,
+h_ぬ,ぬ,nu,hiragana,basic,2,2,Tangled noodles with a loop at the end,め
+h_ね,ね,ne,hiragana,basic,2,2,A neko (cat) with its tail curled into a loop,れ; わ
+h_の,の,no,hiragana,basic,2,1,A round NO sign with its slash,
+h_は,は,ha,hiragana,basic,2,3,"The pole and bar make an H, the loop makes an a: HA",ほ; ま
+h_ひ,ひ,hi,hiragana,basic,2,1,A wide grin: hee hee,
+h_ふ,ふ,fu,hiragana,basic,2,4,Mount Fuji with a cloud on each side,
+h_へ,へ,he,hiragana,basic,2,1,One small hill aHEad: HE as in head,く
+h_ほ,ほ,ho,hiragana,basic,2,4,は with one more beam on top: a HOme needs a roof,は; ま
+h_ま,ま,ma,hiragana,basic,3,3,MAma with two hair bands and a looped scarf: MA as in mama,は; ほ
+h_み,み,mi,hiragana,basic,3,2,"A music note: do, re, MI",
+h_む,む,mu,hiragana,basic,3,3,"A cow saying moo, one ear flicking on the right",
+h_め,め,me,hiragana,basic,3,2,"An eye with a long lash, and ""me"" means eye",ぬ
+h_も,も,mo,hiragana,basic,3,3,"A fish hook with two bars: add MOre worms, MO as in more",
+h_や,や,ya,hiragana,basic,3,3,A sailing boat leaning over with a small flag: YA as in yard,
+h_ゆ,ゆ,yu,hiragana,basic,3,2,"The sign on every bathhouse curtain, and ""yu"" means hot water",
+h_よ,よ,yo,hiragana,basic,3,2,A yo-yo hanging from one finger,
+h_ら,ら,ra,hiragana,basic,3,2,A RAja with a plume on his turban: RA as in raja,
+h_り,り,ri,hiragana,basic,3,2,Two reeds at the edge of a river,い
+h_る,る,ru,hiragana,basic,3,1,A route that ends in a loop,ろ
+h_れ,れ,re,hiragana,basic,3,2,"Someone kneeling to REst, one leg out to the right: RE as in rest",ね; わ
+h_ろ,ろ,ro,hiragana,basic,3,1,A road that bends but never loops (compare る),る
+h_わ,わ,wa,hiragana,basic,3,2,"A round-backed person bent over in WOnder (no loop, no kick): WA as in wonder",ね; れ
+h_を,を,wo,hiragana,basic,3,3,"Typed wo, said o. Someone steps off a ledge into water: OH",
+h_ん,ん,n,hiragana,basic,3,1,A handwritten n leaning over,
+k_ア,ア,a,katakana,basic,5,2,The bent ARm of a crane: A as in arm,マ
+k_イ,イ,i,katakana,basic,5,2,An easel propped on one leg: I as in easel,
+k_ウ,ウ,u,katakana,basic,5,3,"う after a visit to the carpenter: same curve, flat roof",フ; ワ; ヲ
+k_エ,エ,e,katakana,basic,5,3,An engineer's steel beam seen from the end: E,
+k_オ,オ,o,katakana,basic,5,3,A rower holding an oar across the body: O as in oar,
+k_カ,カ,ka,katakana,basic,5,2,か with the chip already gone,
+k_キ,キ,ki,katakana,basic,5,3,き with the grip snapped off,
+k_ク,ク,ku,katakana,basic,5,2,A cook's hat tipped to one side: KU as in cook,ケ; タ; ワ
+k_ケ,ケ,ke,katakana,basic,5,3,A letter K that slipped and fell sideways: KE as in keg,ク; タ; ワ
+k_コ,コ,ko,katakana,basic,5,2,Two corners of one box: KO as in corner,ユ; ヨ; ロ
+k_サ,サ,sa,katakana,basic,5,3,Two people holding up a SAri: SA as in sari,
+k_シ,シ,shi,katakana,basic,5,3,"Two dashes stacked on the left, then a stroke that sweeps UP: she looks up",ソ; ツ; ン
+k_ス,ス,su,katakana,basic,5,2,A suit hanger with one trouser leg hanging off,
+k_セ,セ,se,katakana,basic,5,2,せ with one stroke missing,
+k_ソ,ソ,so,katakana,basic,5,2,One needle dash and a long thread pulled DOWN: sew,シ; ツ; ン
+k_タ,タ,ta,katakana,basic,5,3,A cook's hat (ク) with an arrow in the TArget: TA as in target,ク; ケ; ワ
+k_チ,チ,chi,katakana,basic,5,3,A cheerleader with both arms out,テ; 千
+k_ツ,ツ,tsu,katakana,basic,5,3,"Two drops side by side, then a wave that falls DOWN: tsunami",シ; ソ; ン
+k_テ,テ,te,katakana,basic,5,3,A telephone pole with two wires,チ; 千
+k_ト,ト,to,katakana,basic,5,2,A totem pole with one wing,
+k_ナ,ナ,na,katakana,basic,5,2,A knife cutting NAan: NA as in naan,ヌ; メ
+k_ニ,ニ,ni,katakana,basic,5,2,"The kanji for two, 二, which is also read NI",
+k_ヌ,ヌ,nu,katakana,basic,5,2,New chopsticks crossing to lift a noodle,ナ; メ
+k_ネ,ネ,ne,katakana,basic,5,4,A necktie with a pin at the collar,
+k_ノ,ノ,no,katakana,basic,5,1,Just the slash from a NO sign,
+k_ハ,ハ,ha,katakana,basic,6,2,The two sides of a harbour mouth,
+k_ヒ,ヒ,hi,katakana,basic,6,2,The heel of a shoe seen from the side,
+k_フ,フ,fu,katakana,basic,6,1,The corner of a futon folded back,ウ; ラ; ワ; ヲ
+k_ヘ,ヘ,he,katakana,basic,6,1,The same hill as hiragana へ,
+k_ホ,ホ,ho,katakana,basic,6,4,A holy cross with light falling on both sides,
+k_マ,マ,ma,katakana,basic,6,2,MAma's arm curled round a baby: MA as in mama,ア
+k_ミ,ミ,mi,katakana,basic,6,3,Three cat whiskers: meow,
+k_ム,ム,mu,katakana,basic,6,2,A cow's muzzle lifted to moo,
+k_メ,メ,me,katakana,basic,6,2,X marks the spot where we MEt: ME as in met,ナ; ヌ
+k_モ,モ,mo,katakana,basic,6,3,も with the top cut flat,
+k_ヤ,ヤ,ya,katakana,basic,6,2,や without the flag,
+k_ユ,ユ,yu,katakana,basic,6,2,"A U-boat: long deck, short tower",コ; ヨ; ロ
+k_ヨ,ヨ,yo,katakana,basic,6,3,"A backwards E: yo, wrong way round",コ; ユ; ロ
+k_ラ,ラ,ra,katakana,basic,6,2,A ramen bowl with a chopstick on top,フ; ヲ
+k_リ,リ,ri,katakana,basic,6,2,り with straight edges,
+k_ル,ル,ru,katakana,basic,6,2,Two roots spreading under a tree,レ
+k_レ,レ,re,katakana,basic,6,1,One tick mark: ready,ル
+k_ロ,ロ,ro,katakana,basic,6,3,A square ROad block: RO as in road,コ; ユ; ヨ
+k_ワ,ワ,wa,katakana,basic,6,2,"A wine glass, and ワイン is wine",ウ; ク; ケ; タ; フ; ヲ
+k_ヲ,ヲ,wo,katakana,basic,6,3,"ワ with a bar inside. Typed wo, said o. Very rare in real text",ウ; フ; ラ; ワ
+k_ン,ン,n,katakana,basic,6,2,One dash and a stroke that sweeps UP: the end of a smile,シ; ソ; ツ
+h_が,が,ga,hiragana,dakuten,4,5,か with two dots,
+k_ガ,ガ,ga,katakana,dakuten,5,4,カ with two dots,
+h_ぎ,ぎ,gi,hiragana,dakuten,4,6,き with two dots,
+k_ギ,ギ,gi,katakana,dakuten,5,5,キ with two dots,
+h_ぐ,ぐ,gu,hiragana,dakuten,4,3,く with two dots,
+k_グ,グ,gu,katakana,dakuten,5,4,ク with two dots,
+h_げ,げ,ge,hiragana,dakuten,4,5,け with two dots,
+k_ゲ,ゲ,ge,katakana,dakuten,5,5,ケ with two dots,
+h_ご,ご,go,hiragana,dakuten,4,4,こ with two dots,
+k_ゴ,ゴ,go,katakana,dakuten,5,4,コ with two dots,
+h_ざ,ざ,za,hiragana,dakuten,4,5,さ with two dots,
+k_ザ,ザ,za,katakana,dakuten,5,5,サ with two dots,
+h_じ,じ,ji,hiragana,dakuten,4,3,し with two dots,
+k_ジ,ジ,ji,katakana,dakuten,5,5,シ with two dots,
+h_ず,ず,zu,hiragana,dakuten,4,4,す with two dots,
+k_ズ,ズ,zu,katakana,dakuten,5,4,ス with two dots,
+h_ぜ,ぜ,ze,hiragana,dakuten,4,5,せ with two dots,
+k_ゼ,ゼ,ze,katakana,dakuten,5,4,セ with two dots,
+h_ぞ,ぞ,zo,hiragana,dakuten,4,3,そ with two dots,
+k_ゾ,ゾ,zo,katakana,dakuten,5,4,ソ with two dots,
+h_だ,だ,da,hiragana,dakuten,4,6,た with two dots,
+k_ダ,ダ,da,katakana,dakuten,5,5,タ with two dots,
+h_ぢ,ぢ,ji,hiragana,dakuten,4,4,ち with two dots,
+k_ヂ,ヂ,ji,katakana,dakuten,5,5,チ with two dots,
+h_づ,づ,zu,hiragana,dakuten,4,3,つ with two dots,
+k_ヅ,ヅ,zu,katakana,dakuten,5,5,ツ with two dots,
+h_で,で,de,hiragana,dakuten,4,3,て with two dots,
+k_デ,デ,de,katakana,dakuten,5,5,テ with two dots,
+h_ど,ど,do,hiragana,dakuten,4,4,と with two dots,
+k_ド,ド,do,katakana,dakuten,5,4,ト with two dots,
+h_ば,ば,ba,hiragana,dakuten,4,5,は with two dots,
+k_バ,バ,ba,katakana,dakuten,6,4,ハ with two dots,
+h_び,び,bi,hiragana,dakuten,4,3,ひ with two dots,
+k_ビ,ビ,bi,katakana,dakuten,6,4,ヒ with two dots,
+h_ぶ,ぶ,bu,hiragana,dakuten,4,6,ふ with two dots,
+k_ブ,ブ,bu,katakana,dakuten,6,3,フ with two dots,
+h_べ,べ,be,hiragana,dakuten,4,3,へ with two dots,
+k_ベ,ベ,be,katakana,dakuten,6,3,ヘ with two dots,
+h_ぼ,ぼ,bo,hiragana,dakuten,4,6,ほ with two dots,
+k_ボ,ボ,bo,katakana,dakuten,6,6,ホ with two dots,
+h_ぱ,ぱ,pa,hiragana,handakuten,4,4,は with a circle,
+k_パ,パ,pa,katakana,handakuten,6,3,ハ with a circle,
+h_ぴ,ぴ,pi,hiragana,handakuten,4,2,ひ with a circle,
+k_ピ,ピ,pi,katakana,handakuten,6,3,ヒ with a circle,
+h_ぷ,ぷ,pu,hiragana,handakuten,4,5,ふ with a circle,
+k_プ,プ,pu,katakana,handakuten,6,2,フ with a circle,
+h_ぺ,ぺ,pe,hiragana,handakuten,4,2,へ with a circle,
+k_ペ,ペ,pe,katakana,handakuten,6,2,ヘ with a circle,
+h_ぽ,ぽ,po,hiragana,handakuten,4,5,ほ with a circle,
+k_ポ,ポ,po,katakana,handakuten,6,5,ホ with a circle,
+h_きゃ,きゃ,kya,hiragana,digraph,8,7,き and small ゃ in one beat,
+k_キャ,キャ,kya,katakana,digraph,8,5,キ and small ャ in one beat,
+h_きゅ,きゅ,kyu,hiragana,digraph,8,6,き and small ゅ in one beat,
+k_キュ,キュ,kyu,katakana,digraph,8,5,キ and small ュ in one beat,
+h_きょ,きょ,kyo,hiragana,digraph,8,6,き and small ょ in one beat,
+k_キョ,キョ,kyo,katakana,digraph,8,6,キ and small ョ in one beat,
+h_ぎゃ,ぎゃ,gya,hiragana,digraph,8,9,ぎ and small ゃ in one beat,
+k_ギャ,ギャ,gya,katakana,digraph,8,7,ギ and small ャ in one beat,
+h_ぎゅ,ぎゅ,gyu,hiragana,digraph,8,8,ぎ and small ゅ in one beat,
+k_ギュ,ギュ,gyu,katakana,digraph,8,7,ギ and small ュ in one beat,
+h_ぎょ,ぎょ,gyo,hiragana,digraph,8,8,ぎ and small ょ in one beat,
+k_ギョ,ギョ,gyo,katakana,digraph,8,8,ギ and small ョ in one beat,
+h_しゃ,しゃ,sha,hiragana,digraph,8,4,し and small ゃ in one beat,
+k_シャ,シャ,sha,katakana,digraph,8,5,シ and small ャ in one beat,
+h_しゅ,しゅ,shu,hiragana,digraph,8,3,し and small ゅ in one beat,
+k_シュ,シュ,shu,katakana,digraph,8,5,シ and small ュ in one beat,
+h_しょ,しょ,sho,hiragana,digraph,8,3,し and small ょ in one beat,
+k_ショ,ショ,sho,katakana,digraph,8,6,シ and small ョ in one beat,
+h_じゃ,じゃ,ja,hiragana,digraph,8,6,じ and small ゃ in one beat,
+k_ジャ,ジャ,ja,katakana,digraph,8,7,ジ and small ャ in one beat,
+h_じゅ,じゅ,ju,hiragana,digraph,8,5,じ and small ゅ in one beat,
+k_ジュ,ジュ,ju,katakana,digraph,8,7,ジ and small ュ in one beat,
+h_じょ,じょ,jo,hiragana,digraph,8,5,じ and small ょ in one beat,
+k_ジョ,ジョ,jo,katakana,digraph,8,8,ジ and small ョ in one beat,
+h_ちゃ,ちゃ,cha,hiragana,digraph,8,5,ち and small ゃ in one beat,
+k_チャ,チャ,cha,katakana,digraph,8,5,チ and small ャ in one beat,
+h_ちゅ,ちゅ,chu,hiragana,digraph,8,4,ち and small ゅ in one beat,
+k_チュ,チュ,chu,katakana,digraph,8,5,チ and small ュ in one beat,
+h_ちょ,ちょ,cho,hiragana,digraph,8,4,ち and small ょ in one beat,
+k_チョ,チョ,cho,katakana,digraph,8,6,チ and small ョ in one beat,
+h_にゃ,にゃ,nya,hiragana,digraph,8,6,に and small ゃ in one beat,
+k_ニャ,ニャ,nya,katakana,digraph,8,4,ニ and small ャ in one beat,
+h_にゅ,にゅ,nyu,hiragana,digraph,8,5,に and small ゅ in one beat,
+k_ニュ,ニュ,nyu,katakana,digraph,8,4,ニ and small ュ in one beat,
+h_にょ,にょ,nyo,hiragana,digraph,8,5,に and small ょ in one beat,
+k_ニョ,ニョ,nyo,katakana,digraph,8,5,ニ and small ョ in one beat,
+h_ひゃ,ひゃ,hya,hiragana,digraph,8,4,ひ and small ゃ in one beat,
+k_ヒャ,ヒャ,hya,katakana,digraph,8,4,ヒ and small ャ in one beat,
+h_ひゅ,ひゅ,hyu,hiragana,digraph,8,3,ひ and small ゅ in one beat,
+k_ヒュ,ヒュ,hyu,katakana,digraph,8,4,ヒ and small ュ in one beat,
+h_ひょ,ひょ,hyo,hiragana,digraph,8,3,ひ and small ょ in one beat,
+k_ヒョ,ヒョ,hyo,katakana,digraph,8,5,ヒ and small ョ in one beat,
+h_びゃ,びゃ,bya,hiragana,digraph,8,6,び and small ゃ in one beat,
+k_ビャ,ビャ,bya,katakana,digraph,8,6,ビ and small ャ in one beat,
+h_びゅ,びゅ,byu,hiragana,digraph,8,5,び and small ゅ in one beat,
+k_ビュ,ビュ,byu,katakana,digraph,8,6,ビ and small ュ in one beat,
+h_びょ,びょ,byo,hiragana,digraph,8,5,び and small ょ in one beat,
+k_ビョ,ビョ,byo,katakana,digraph,8,7,ビ and small ョ in one beat,
+h_ぴゃ,ぴゃ,pya,hiragana,digraph,8,5,ぴ and small ゃ in one beat,
+k_ピャ,ピャ,pya,katakana,digraph,8,5,ピ and small ャ in one beat,
+h_ぴゅ,ぴゅ,pyu,hiragana,digraph,8,4,ぴ and small ゅ in one beat,
+k_ピュ,ピュ,pyu,katakana,digraph,8,5,ピ and small ュ in one beat,
+h_ぴょ,ぴょ,pyo,hiragana,digraph,8,4,ぴ and small ょ in one beat,
+k_ピョ,ピョ,pyo,katakana,digraph,8,6,ピ and small ョ in one beat,
+h_みゃ,みゃ,mya,hiragana,digraph,8,5,み and small ゃ in one beat,
+k_ミャ,ミャ,mya,katakana,digraph,8,5,ミ and small ャ in one beat,
+h_みゅ,みゅ,myu,hiragana,digraph,8,4,み and small ゅ in one beat,
+k_ミュ,ミュ,myu,katakana,digraph,8,5,ミ and small ュ in one beat,
+h_みょ,みょ,myo,hiragana,digraph,8,4,み and small ょ in one beat,
+k_ミョ,ミョ,myo,katakana,digraph,8,6,ミ and small ョ in one beat,
+h_りゃ,りゃ,rya,hiragana,digraph,8,5,り and small ゃ in one beat,
+k_リャ,リャ,rya,katakana,digraph,8,4,リ and small ャ in one beat,
+h_りゅ,りゅ,ryu,hiragana,digraph,8,4,り and small ゅ in one beat,
+k_リュ,リュ,ryu,katakana,digraph,8,4,リ and small ュ in one beat,
+h_りょ,りょ,ryo,hiragana,digraph,8,4,り and small ょ in one beat,
+k_リョ,リョ,ryo,katakana,digraph,8,5,リ and small ョ in one beat,
+k_ファ,ファ,fa,katakana,loanword,7,3,As in ソファ (sofa),
+k_フィ,フィ,fi,katakana,loanword,7,3,As in フィリピン (Philippines),
+k_フェ,フェ,fe,katakana,loanword,7,4,As in カフェ (cafe),
+k_フォ,フォ,fo,katakana,loanword,7,4,As in フォーク (fork),
+k_ティ,ティ,ti,katakana,loanword,7,5,As in パーティー (party),
+k_ディ,ディ,di,katakana,loanword,7,7,As in ディズニー (Disney),
+k_ウィ,ウィ,wi,katakana,loanword,7,5,As in ハロウィン (Halloween),
+k_ウェ,ウェ,we,katakana,loanword,7,6,As in ウェブ (web),
+k_ウォ,ウォ,wo,katakana,loanword,7,6,As in ウォーキング (walking),
+k_シェ,シェ,she,katakana,loanword,7,6,As in シェフ (chef),
+k_チェ,チェ,che,katakana,loanword,7,6,As in チェック (check),
+k_ジェ,ジェ,je,katakana,loanword,7,8,As in ジェット (jet),
+k_デュ,デュ,du,katakana,loanword,7,7,As in デュエット (duet),
+k_ヴィ,ヴィ,vi,katakana,loanword,7,7,As in ヴィーガン (vegan),
+h_っ,っ,small tsu,hiragana,mark,8,1,Hold the next consonant one beat,
+k_ッ,ッ,small tsu,katakana,mark,8,3,Hold the next consonant one beat,
+k_ー,ー,long vowel mark,katakana,mark,5,1,Hold the vowel one beat,

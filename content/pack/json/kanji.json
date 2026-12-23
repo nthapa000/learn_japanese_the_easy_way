@@ -1,0 +1,2964 @@
+[
+ {
+  "id": "k_人",
+  "char": "人",
+  "unit": 9,
+  "strokes": 2,
+  "meanings": [
+   "person"
+  ],
+  "on": [
+   "ジン",
+   "ニン"
+  ],
+  "kun": [
+   "ひと",
+   "-り",
+   "-と"
+  ],
+  "hint": "Two legs walking: a person",
+  "list": "core",
+  "example_ids": [
+   "v0127",
+   "v0147",
+   "v0136",
+   "v0142",
+   "v0469",
+   "v0470"
+  ],
+  "examples": [
+   "人 (ひと) person",
+   "あの人 (あのひと) that person",
+   "日本人 (にほんじん) Japanese person",
+   "外国人 (がいこくじん) foreigner"
+  ]
+ },
+ {
+  "id": "k_日",
+  "char": "日",
+  "unit": 9,
+  "strokes": 4,
+  "meanings": [
+   "day",
+   "sun"
+  ],
+  "on": [
+   "ニチ",
+   "ジツ"
+  ],
+  "kun": [
+   "ひ",
+   "-び",
+   "-か"
+  ],
+  "hint": "A window with the sun in the middle bar",
+  "list": "core",
+  "example_ids": [
+   "v0135",
+   "v0137",
+   "v0136",
+   "v0211",
+   "v0215",
+   "v0210"
+  ],
+  "examples": [
+   "日本 (にほん) Japan",
+   "日本語 (にほんご) Japanese language",
+   "日本人 (にほんじん) Japanese person",
+   "火曜日 (かようび) Tuesday"
+  ]
+ },
+ {
+  "id": "k_本",
+  "char": "本",
+  "unit": 9,
+  "strokes": 5,
+  "meanings": [
+   "book",
+   "origin"
+  ],
+  "on": [
+   "ホン"
+  ],
+  "kun": [
+   "もと"
+  ],
+  "hint": "A tree 木 with a mark at its root: the origin, and books are made from it",
+  "list": "core",
+  "example_ids": [
+   "v0135",
+   "v0137",
+   "v0136",
+   "v0174",
+   "v0313",
+   "v0722"
+  ],
+  "examples": [
+   "日本 (にほん) Japan",
+   "日本語 (にほんご) Japanese language",
+   "日本人 (にほんじん) Japanese person",
+   "本 (ほん) book"
+  ]
+ },
+ {
+  "id": "k_学",
+  "char": "学",
+  "unit": 9,
+  "strokes": 8,
+  "meanings": [
+   "study"
+  ],
+  "on": [
+   "ガク"
+  ],
+  "kun": [
+   "まな.ぶ"
+  ],
+  "hint": "A child 子 under a school roof with three sparks of ideas",
+  "list": "core",
+  "example_ids": [
+   "v0129",
+   "v0143",
+   "v0144",
+   "v0131"
+  ],
+  "examples": [
+   "学生 (がくせい) student",
+   "大学 (だいがく) university",
+   "学校 (がっこう) school",
+   "留学生 (りゅうがくせい) overseas student"
+  ]
+ },
+ {
+  "id": "k_生",
+  "char": "生",
+  "unit": 9,
+  "strokes": 5,
+  "meanings": [
+   "life",
+   "birth"
+  ],
+  "on": [
+   "セイ",
+   "ショウ"
+  ],
+  "kun": [
+   "い.きる",
+   "い.かす",
+   "い.ける",
+   "う.まれる",
+   "うま.れる",
+   "う.まれ"
+  ],
+  "hint": "A plant pushing up out of the soil: life, birth",
+  "list": "core",
+  "example_ids": [
+   "v0130",
+   "v0129",
+   "v0132",
+   "v0131",
+   "v0420",
+   "v0611"
+  ],
+  "examples": [
+   "生徒 (せいと) pupil",
+   "学生 (がくせい) student",
+   "先生 (せんせい) teacher; doctor (as a title)",
+   "留学生 (りゅうがくせい) overseas student"
+  ]
+ },
+ {
+  "id": "k_一",
+  "char": "一",
+  "unit": 10,
+  "strokes": 1,
+  "meanings": [
+   "one"
+  ],
+  "on": [
+   "イチ",
+   "イツ"
+  ],
+  "kun": [
+   "ひと-",
+   "ひと.つ"
+  ],
+  "hint": "One line: one",
+  "list": "core",
+  "example_ids": [
+   "v0020",
+   "v0413",
+   "v0458",
+   "v0469",
+   "v0645",
+   "v0647"
+  ],
+  "examples": [
+   "一 (いち) one",
+   "一緒 (いっしょ) together (used as 一緒に)",
+   "一つ (ひとつ) one (thing)",
+   "一人 (ひとり) one person"
+  ]
+ },
+ {
+  "id": "k_二",
+  "char": "二",
+  "unit": 10,
+  "strokes": 2,
+  "meanings": [
+   "two"
+  ],
+  "on": [
+   "ニ",
+   "ジ"
+  ],
+  "kun": [
+   "ふた",
+   "ふた.つ",
+   "ふたたび"
+  ],
+  "hint": "Two lines: two",
+  "list": "core",
+  "example_ids": [
+   "v0021",
+   "v0459",
+   "v0470",
+   "v0644",
+   "v0687",
+   "v0696"
+  ],
+  "examples": [
+   "二 (に) two",
+   "二つ (ふたつ) two (things)",
+   "二人 (ふたり) two people",
+   "二十歳 (はたち) 20 years old"
+  ]
+ },
+ {
+  "id": "k_三",
+  "char": "三",
+  "unit": 10,
+  "strokes": 3,
+  "meanings": [
+   "three"
+  ],
+  "on": [
+   "サン",
+   "ゾウ"
+  ],
+  "kun": [
+   "み",
+   "み.つ",
+   "みっ.つ"
+  ],
+  "hint": "Three lines: three",
+  "list": "core",
+  "example_ids": [
+   "v0022",
+   "v0460",
+   "v0688"
+  ],
+  "examples": [
+   "三 (さん) three",
+   "三つ (みっつ) three (things)",
+   "三日 (みっか) 3rd; three days"
+  ]
+ },
+ {
+  "id": "k_四",
+  "char": "四",
+  "unit": 10,
+  "strokes": 5,
+  "meanings": [
+   "four"
+  ],
+  "on": [
+   "シ"
+  ],
+  "kun": [
+   "よ",
+   "よ.つ",
+   "よっ.つ",
+   "よん"
+  ],
+  "hint": "A box with two legs inside: four corners",
+  "list": "core",
+  "example_ids": [
+   "v0023",
+   "v0024",
+   "v0461",
+   "v0689"
+  ],
+  "examples": [
+   "四 (し) four",
+   "四 (よん) four",
+   "四つ (よっつ) four (things)",
+   "四日 (よっか) 4th; four days"
+  ]
+ },
+ {
+  "id": "k_五",
+  "char": "五",
+  "unit": 10,
+  "strokes": 4,
+  "meanings": [
+   "five"
+  ],
+  "on": [
+   "ゴ"
+  ],
+  "kun": [
+   "いつ",
+   "いつ.つ"
+  ],
+  "hint": "A crooked 5 with a lid and a floor",
+  "list": "core",
+  "example_ids": [
+   "v0025",
+   "v0462",
+   "v0690"
+  ],
+  "examples": [
+   "五 (ご) five",
+   "五つ (いつつ) five (things)",
+   "五日 (いつか) 5th; five days"
+  ]
+ },
+ {
+  "id": "k_名",
+  "char": "名",
+  "unit": 10,
+  "strokes": 6,
+  "meanings": [
+   "name"
+  ],
+  "on": [
+   "メイ",
+   "ミョウ"
+  ],
+  "kun": [
+   "な",
+   "-な"
+  ],
+  "hint": "Evening 夕 plus mouth 口: in the dark you call out your name",
+  "list": "core",
+  "example_ids": [
+   "v0128",
+   "v0343"
+  ],
+  "examples": [
+   "名前 (なまえ) name",
+   "有名 (ゆうめい) famous"
+  ]
+ },
+ {
+  "id": "k_六",
+  "char": "六",
+  "unit": 11,
+  "strokes": 4,
+  "meanings": [
+   "six"
+  ],
+  "on": [
+   "ロク",
+   "リク"
+  ],
+  "kun": [
+   "む",
+   "む.つ",
+   "むっ.つ",
+   "むい"
+  ],
+  "hint": "A hat on two spread legs: six",
+  "list": "core",
+  "example_ids": [
+   "v0026",
+   "v0463",
+   "v0691"
+  ],
+  "examples": [
+   "六 (ろく) six",
+   "六つ (むっつ) six (things)",
+   "六日 (むいか) 6th; six days"
+  ]
+ },
+ {
+  "id": "k_七",
+  "char": "七",
+  "unit": 11,
+  "strokes": 2,
+  "meanings": [
+   "seven"
+  ],
+  "on": [
+   "シチ"
+  ],
+  "kun": [
+   "なな",
+   "なな.つ",
+   "なの"
+  ],
+  "hint": "A 7 turned upside down",
+  "list": "core",
+  "example_ids": [
+   "v0027",
+   "v0028",
+   "v0464",
+   "v0692"
+  ],
+  "examples": [
+   "七 (しち) seven",
+   "七 (なな) seven",
+   "七つ (ななつ) seven (things)",
+   "七日 (なのか) 7th; seven days"
+  ]
+ },
+ {
+  "id": "k_八",
+  "char": "八",
+  "unit": 11,
+  "strokes": 2,
+  "meanings": [
+   "eight"
+  ],
+  "on": [
+   "ハチ"
+  ],
+  "kun": [
+   "や",
+   "や.つ",
+   "やっ.つ",
+   "よう"
+  ],
+  "hint": "A line split in two: eight halves easily",
+  "list": "core",
+  "example_ids": [
+   "v0029",
+   "v0443",
+   "v0465",
+   "v0693"
+  ],
+  "examples": [
+   "八 (はち) eight",
+   "八百屋 (やおや) greengrocer",
+   "八つ (やっつ) eight (things)",
+   "八日 (ようか) 8th; eight days"
+  ]
+ },
+ {
+  "id": "k_九",
+  "char": "九",
+  "unit": 11,
+  "strokes": 2,
+  "meanings": [
+   "nine"
+  ],
+  "on": [
+   "キュウ",
+   "ク"
+  ],
+  "kun": [
+   "ここの",
+   "ここの.つ"
+  ],
+  "hint": "A bent arm, one short of ten",
+  "list": "core",
+  "example_ids": [
+   "v0031",
+   "v0030",
+   "v0466",
+   "v0694"
+  ],
+  "examples": [
+   "九 (く) nine",
+   "九 (きゅう) nine",
+   "九つ (ここのつ) nine (things)",
+   "九日 (ここのか) 9th; nine days"
+  ]
+ },
+ {
+  "id": "k_十",
+  "char": "十",
+  "unit": 11,
+  "strokes": 2,
+  "meanings": [
+   "ten"
+  ],
+  "on": [
+   "ジュウ",
+   "ジッ",
+   "ジュッ"
+  ],
+  "kun": [
+   "とお",
+   "と",
+   "そ"
+  ],
+  "hint": "A cross, like the plus on a full score of ten",
+  "list": "core",
+  "example_ids": [
+   "v0032",
+   "v0467",
+   "v0644",
+   "v0695",
+   "v0696"
+  ],
+  "examples": [
+   "十 (じゅう) ten",
+   "十 (とお) ten (things)",
+   "二十歳 (はたち) 20 years old",
+   "十日 (とおか) 10th; ten days"
+  ]
+ },
+ {
+  "id": "k_時",
+  "char": "時",
+  "unit": 11,
+  "strokes": 10,
+  "meanings": [
+   "time",
+   "hour"
+  ],
+  "on": [
+   "ジ"
+  ],
+  "kun": [
+   "とき",
+   "-どき"
+  ],
+  "hint": "Sun 日 next to a temple 寺: the temple bell tells the time",
+  "list": "core",
+  "example_ids": [
+   "v0184",
+   "v0206",
+   "v0191",
+   "v0244",
+   "v0697"
+  ],
+  "examples": [
+   "時計 (とけい) clock, watch",
+   "時 (じ) o'clock",
+   "時間 (じかん) time; hour",
+   "時々 (ときどき) sometimes"
+  ]
+ },
+ {
+  "id": "k_百",
+  "char": "百",
+  "unit": 12,
+  "strokes": 6,
+  "meanings": [
+   "hundred"
+  ],
+  "on": [
+   "ヒャク",
+   "ビャク"
+  ],
+  "kun": [
+   "もも"
+  ],
+  "hint": "One 一 over white 白: a clean one hundred",
+  "list": "core",
+  "example_ids": [
+   "v0200",
+   "v0443"
+  ],
+  "examples": [
+   "百 (ひゃく) hundred",
+   "八百屋 (やおや) greengrocer"
+  ]
+ },
+ {
+  "id": "k_千",
+  "char": "千",
+  "unit": 12,
+  "strokes": 3,
+  "meanings": [
+   "thousand"
+  ],
+  "on": [
+   "セン"
+  ],
+  "kun": [
+   "ち"
+  ],
+  "hint": "Ten 十 with a flag on top: a thousand",
+  "list": "core",
+  "example_ids": [
+   "v0201"
+  ],
+  "examples": [
+   "千 (せん) thousand"
+  ]
+ },
+ {
+  "id": "k_万",
+  "char": "万",
+  "unit": 12,
+  "strokes": 3,
+  "meanings": [
+   "ten thousand"
+  ],
+  "on": [
+   "マン",
+   "バン"
+  ],
+  "kun": [
+   "よろず"
+  ],
+  "hint": "A figure running off with ten thousand yen",
+  "list": "core",
+  "example_ids": [
+   "v0180",
+   "v0202"
+  ],
+  "examples": [
+   "万年筆 (まんねんひつ) fountain pen",
+   "万 (まん) ten thousand"
+  ]
+ },
+ {
+  "id": "k_円",
+  "char": "円",
+  "unit": 12,
+  "strokes": 4,
+  "meanings": [
+   "yen",
+   "circle"
+  ],
+  "on": [
+   "エン"
+  ],
+  "kun": [
+   "まる.い",
+   "まる",
+   "まど",
+   "まど.か",
+   "まろ.やか"
+  ],
+  "hint": "A bank window with two bars: yen",
+  "list": "core",
+  "example_ids": [
+   "v0204",
+   "v0339"
+  ],
+  "examples": [
+   "円 (えん) yen",
+   "円い (まるい) circular"
+  ]
+ },
+ {
+  "id": "k_食",
+  "char": "食",
+  "unit": 12,
+  "strokes": 9,
+  "meanings": [
+   "eat",
+   "food"
+  ],
+  "on": [
+   "ショク",
+   "ジキ"
+  ],
+  "kun": [
+   "く.う",
+   "く.らう",
+   "た.べる",
+   "は.む"
+  ],
+  "hint": "A roof over good 良 things: eat",
+  "list": "core",
+  "example_ids": [
+   "v0220",
+   "v0421",
+   "v0559"
+  ],
+  "examples": [
+   "食べる (たべる) to eat",
+   "食べ物 (たべもの) food",
+   "食堂 (しょくどう) dining hall"
+  ]
+ },
+ {
+  "id": "k_飲",
+  "char": "飲",
+  "unit": 12,
+  "strokes": 12,
+  "meanings": [
+   "drink"
+  ],
+  "on": [
+   "イン",
+   "オン"
+  ],
+  "kun": [
+   "の.む",
+   "-の.み"
+  ],
+  "hint": "Food 食 plus a yawning mouth 欠: drink",
+  "list": "extended",
+  "example_ids": [
+   "v0221",
+   "v0422"
+  ],
+  "examples": [
+   "飲む (のむ) to drink",
+   "飲み物 (のみもの) drink"
+  ]
+ },
+ {
+  "id": "k_行",
+  "char": "行",
+  "unit": 13,
+  "strokes": 6,
+  "meanings": [
+   "go"
+  ],
+  "on": [
+   "コウ",
+   "ギョウ",
+   "アン"
+  ],
+  "kun": [
+   "い.く",
+   "ゆ.く",
+   "-ゆ.き",
+   "-ゆき",
+   "-い.き",
+   "-いき"
+  ],
+  "hint": "A crossroads seen from above: go",
+  "list": "core",
+  "example_ids": [
+   "v0251",
+   "v0252",
+   "v0261",
+   "v0265",
+   "v0557"
+  ],
+  "examples": [
+   "行く (いく) to go",
+   "行く (ゆく) to go (formal reading)",
+   "飛行機 (ひこうき) aeroplane",
+   "旅行 (りょこう) trip, travel"
+  ]
+ },
+ {
+  "id": "k_来",
+  "char": "来",
+  "unit": 13,
+  "strokes": 7,
+  "meanings": [
+   "come"
+  ],
+  "on": [
+   "ライ",
+   "タイ"
+  ],
+  "kun": [
+   "く.る",
+   "きた.る",
+   "きた.す",
+   "き.たす",
+   "き.たる",
+   "き"
+  ],
+  "hint": "A tree 木 with rice grains on its branches: harvest has come",
+  "list": "core",
+  "example_ids": [
+   "v0253",
+   "v0277",
+   "v0282",
+   "v0273",
+   "v0283"
+  ],
+  "examples": [
+   "来る (くる) to come",
+   "来月 (らいげつ) next month",
+   "来年 (らいねん) next year",
+   "来週 (らいしゅう) next week"
+  ]
+ },
+ {
+  "id": "k_車",
+  "char": "車",
+  "unit": 13,
+  "strokes": 7,
+  "meanings": [
+   "car"
+  ],
+  "on": [
+   "シャ"
+  ],
+  "kun": [
+   "くるま"
+  ],
+  "hint": "A cart from above, axle and two wheels",
+  "list": "core",
+  "example_ids": [
+   "v0258",
+   "v0256",
+   "v0259",
+   "v0260"
+  ],
+  "examples": [
+   "車 (くるま) car",
+   "電車 (でんしゃ) train",
+   "自動車 (じどうしゃ) automobile",
+   "自転車 (じてんしゃ) bicycle"
+  ]
+ },
+ {
+  "id": "k_電",
+  "char": "電",
+  "unit": 13,
+  "strokes": 13,
+  "meanings": [
+   "electricity"
+  ],
+  "on": [
+   "デン"
+  ],
+  "kun": [],
+  "hint": "Rain 雨 over a kite with a tail: lightning, electricity",
+  "list": "core",
+  "example_ids": [
+   "v0209",
+   "v0256",
+   "v0317"
+  ],
+  "examples": [
+   "電話 (でんわ) telephone",
+   "電車 (でんしゃ) train",
+   "電気 (でんき) electricity; electric light"
+  ]
+ },
+ {
+  "id": "k_駅",
+  "char": "駅",
+  "unit": 13,
+  "strokes": 14,
+  "meanings": [
+   "station"
+  ],
+  "on": [
+   "エキ"
+  ],
+  "kun": [],
+  "hint": "Horse 馬 on the left: where horses were changed, now a station",
+  "list": "extended",
+  "example_ids": [
+   "v0262"
+  ],
+  "examples": [
+   "駅 (えき) station"
+  ]
+ },
+ {
+  "id": "k_上",
+  "char": "上",
+  "unit": 14,
+  "strokes": 3,
+  "meanings": [
+   "up",
+   "above"
+  ],
+  "on": [
+   "ジョウ",
+   "ショウ",
+   "シャン"
+  ],
+  "kun": [
+   "うえ",
+   "-うえ",
+   "うわ-",
+   "かみ",
+   "あ.げる",
+   "-あ.げる"
+  ],
+  "hint": "A mark above the line: up",
+  "list": "core",
+  "example_ids": [
+   "v0289",
+   "v0384",
+   "v0446"
+  ],
+  "examples": [
+   "上 (うえ) on, above",
+   "上手 (じょうず) good at",
+   "上着 (うわぎ) jacket"
+  ]
+ },
+ {
+  "id": "k_下",
+  "char": "下",
+  "unit": 14,
+  "strokes": 3,
+  "meanings": [
+   "down",
+   "below"
+  ],
+  "on": [
+   "カ",
+   "ゲ"
+  ],
+  "kun": [
+   "した",
+   "しも",
+   "もと",
+   "さ.げる",
+   "さ.がる",
+   "くだ.る"
+  ],
+  "hint": "A mark below the line: down",
+  "list": "core",
+  "example_ids": [
+   "v0257",
+   "v0290",
+   "v0312",
+   "v0385",
+   "v0449"
+  ],
+  "examples": [
+   "地下鉄 (ちかてつ) subway",
+   "下 (した) under, below",
+   "廊下 (ろうか) corridor",
+   "下手 (へた) bad at"
+  ]
+ },
+ {
+  "id": "k_中",
+  "char": "中",
+  "unit": 14,
+  "strokes": 4,
+  "meanings": [
+   "middle",
+   "inside"
+  ],
+  "on": [
+   "チュウ"
+  ],
+  "kun": [
+   "なか",
+   "うち",
+   "あた.る"
+  ],
+  "hint": "A line straight through the middle of a box",
+  "list": "core",
+  "example_ids": [
+   "v0291"
+  ],
+  "examples": [
+   "中 (なか) inside"
+  ]
+ },
+ {
+  "id": "k_外",
+  "char": "外",
+  "unit": 14,
+  "strokes": 5,
+  "meanings": [
+   "outside"
+  ],
+  "on": [
+   "ガイ",
+   "ゲ"
+  ],
+  "kun": [
+   "そと",
+   "ほか",
+   "はず.す",
+   "はず.れる",
+   "と-"
+  ],
+  "hint": "Evening 夕 and a stick: standing outside in the dark",
+  "list": "core",
+  "example_ids": [
+   "v0141",
+   "v0142",
+   "v0292"
+  ],
+  "examples": [
+   "外国 (がいこく) foreign country",
+   "外国人 (がいこくじん) foreigner",
+   "外 (そと) outside"
+  ]
+ },
+ {
+  "id": "k_左",
+  "char": "左",
+  "unit": 14,
+  "strokes": 5,
+  "meanings": [
+   "left"
+  ],
+  "on": [
+   "サ",
+   "シャ"
+  ],
+  "kun": [
+   "ひだり"
+  ],
+  "hint": "A hand holding a ruler 工: left",
+  "list": "core",
+  "example_ids": [
+   "v0296"
+  ],
+  "examples": [
+   "左 (ひだり) left"
+  ]
+ },
+ {
+  "id": "k_右",
+  "char": "右",
+  "unit": 14,
+  "strokes": 5,
+  "meanings": [
+   "right"
+  ],
+  "on": [
+   "ウ",
+   "ユウ"
+  ],
+  "kun": [
+   "みぎ"
+  ],
+  "hint": "A hand going to the mouth 口: most people eat with the right",
+  "list": "core",
+  "example_ids": [
+   "v0295"
+  ],
+  "examples": [
+   "右 (みぎ) right"
+  ]
+ },
+ {
+  "id": "k_大",
+  "char": "大",
+  "unit": 15,
+  "strokes": 3,
+  "meanings": [
+   "big"
+  ],
+  "on": [
+   "ダイ",
+   "タイ"
+  ],
+  "kun": [
+   "おお-",
+   "おお.きい",
+   "-おお.いに"
+  ],
+  "hint": "A person with arms stretched wide: big",
+  "list": "core",
+  "example_ids": [
+   "v0143",
+   "v0320",
+   "v0321",
+   "v0376",
+   "v0381",
+   "v0434"
+  ],
+  "examples": [
+   "大学 (だいがく) university",
+   "大きい (おおきい) big",
+   "大きな (おおきな) big (before a noun)",
+   "大変 (たいへん) tough, hard going"
+  ]
+ },
+ {
+  "id": "k_小",
+  "char": "小",
+  "unit": 15,
+  "strokes": 3,
+  "meanings": [
+   "small"
+  ],
+  "on": [
+   "ショウ"
+  ],
+  "kun": [
+   "ちい.さい",
+   "こ-",
+   "お-",
+   "さ-"
+  ],
+  "hint": "A hook with two tiny drops: small",
+  "list": "core",
+  "example_ids": [
+   "v0322",
+   "v0323"
+  ],
+  "examples": [
+   "小さい (ちいさい) small",
+   "小さな (ちいさな) small (before a noun)"
+  ]
+ },
+ {
+  "id": "k_高",
+  "char": "高",
+  "unit": 15,
+  "strokes": 10,
+  "meanings": [
+   "high",
+   "expensive"
+  ],
+  "on": [
+   "コウ"
+  ],
+  "kun": [
+   "たか.い",
+   "たか",
+   "-だか",
+   "たか.まる",
+   "たか.める"
+  ],
+  "hint": "A tower with a window and a gate: tall, expensive",
+  "list": "core",
+  "example_ids": [
+   "v0326"
+  ],
+  "examples": [
+   "高い (たかい) high; expensive"
+  ]
+ },
+ {
+  "id": "k_安",
+  "char": "安",
+  "unit": 15,
+  "strokes": 6,
+  "meanings": [
+   "cheap",
+   "safe"
+  ],
+  "on": [
+   "アン"
+  ],
+  "kun": [
+   "やす.い",
+   "やす.まる",
+   "やす",
+   "やす.らか"
+  ],
+  "hint": "A woman 女 under a roof 宀: at ease, and easy on the wallet",
+  "list": "extended",
+  "example_ids": [
+   "v0327"
+  ],
+  "examples": [
+   "安い (やすい) cheap"
+  ]
+ },
+ {
+  "id": "k_新",
+  "char": "新",
+  "unit": 15,
+  "strokes": 13,
+  "meanings": [
+   "new"
+  ],
+  "on": [
+   "シン"
+  ],
+  "kun": [
+   "あたら.しい",
+   "あら.た",
+   "あら-",
+   "にい-"
+  ],
+  "hint": "Stand 立, tree 木 and axe 斤: freshly cut wood is new",
+  "list": "extended",
+  "example_ids": [
+   "v0178",
+   "v0324"
+  ],
+  "examples": [
+   "新聞 (しんぶん) newspaper",
+   "新しい (あたらしい) new"
+  ]
+ },
+ {
+  "id": "k_古",
+  "char": "古",
+  "unit": 15,
+  "strokes": 5,
+  "meanings": [
+   "old"
+  ],
+  "on": [
+   "コ"
+  ],
+  "kun": [
+   "ふる.い",
+   "ふる-",
+   "-ふる.す"
+  ],
+  "hint": "Ten 十 mouths 口 have told this story: old",
+  "list": "extended",
+  "example_ids": [
+   "v0325"
+  ],
+  "examples": [
+   "古い (ふるい) old (things)"
+  ]
+ },
+ {
+  "id": "k_白",
+  "char": "白",
+  "unit": 15,
+  "strokes": 5,
+  "meanings": [
+   "white"
+  ],
+  "on": [
+   "ハク",
+   "ビャク"
+  ],
+  "kun": [
+   "しろ",
+   "しら-",
+   "しろ.い"
+  ],
+  "hint": "The sun 日 with one ray: white",
+  "list": "core",
+  "example_ids": [
+   "v0370",
+   "v0674",
+   "v0675"
+  ],
+  "examples": [
+   "面白い (おもしろい) interesting, funny",
+   "白 (しろ) white (noun)",
+   "白い (しろい) white"
+  ]
+ },
+ {
+  "id": "k_天",
+  "char": "天",
+  "unit": 16,
+  "strokes": 4,
+  "meanings": [
+   "sky",
+   "heaven"
+  ],
+  "on": [
+   "テン"
+  ],
+  "kun": [
+   "あまつ",
+   "あめ",
+   "あま-"
+  ],
+  "hint": "One line above a big 大 person: the sky, heaven",
+  "list": "core",
+  "example_ids": [
+   "v0351"
+  ],
+  "examples": [
+   "天気 (てんき) weather"
+  ]
+ },
+ {
+  "id": "k_気",
+  "char": "気",
+  "unit": 16,
+  "strokes": 6,
+  "meanings": [
+   "spirit",
+   "mood"
+  ],
+  "on": [
+   "キ",
+   "ケ"
+  ],
+  "kun": [
+   "き"
+  ],
+  "hint": "Steam rising over a pot: spirit, air, mood",
+  "list": "core",
+  "example_ids": [
+   "v0317",
+   "v0351",
+   "v0600",
+   "v0596"
+  ],
+  "examples": [
+   "電気 (でんき) electricity; electric light",
+   "天気 (てんき) weather",
+   "元気 (げんき) healthy, lively",
+   "病気 (びょうき) illness"
+  ]
+ },
+ {
+  "id": "k_雨",
+  "char": "雨",
+  "unit": 16,
+  "strokes": 8,
+  "meanings": [
+   "rain"
+  ],
+  "on": [
+   "ウ"
+  ],
+  "kun": [
+   "あめ",
+   "あま-",
+   "-さめ"
+  ],
+  "hint": "A cloud with four drops under it: rain",
+  "list": "core",
+  "example_ids": [
+   "v0352"
+  ],
+  "examples": [
+   "雨 (あめ) rain"
+  ]
+ },
+ {
+  "id": "k_山",
+  "char": "山",
+  "unit": 16,
+  "strokes": 3,
+  "meanings": [
+   "mountain"
+  ],
+  "on": [
+   "サン",
+   "セン"
+  ],
+  "kun": [
+   "やま"
+  ],
+  "hint": "Three peaks: mountain",
+  "list": "core",
+  "example_ids": [
+   "v0039",
+   "v0642"
+  ],
+  "examples": [
+   "山 (やま) mountain",
+   "富士山 (ふじさん) Mount Fuji"
+  ]
+ },
+ {
+  "id": "k_川",
+  "char": "川",
+  "unit": 16,
+  "strokes": 3,
+  "meanings": [
+   "river"
+  ],
+  "on": [
+   "セン"
+  ],
+  "kun": [
+   "かわ"
+  ],
+  "hint": "Three streams of water: river",
+  "list": "core",
+  "example_ids": [
+   "v0040"
+  ],
+  "examples": [
+   "川 (かわ) river"
+  ]
+ },
+ {
+  "id": "k_男",
+  "char": "男",
+  "unit": 17,
+  "strokes": 7,
+  "meanings": [
+   "man"
+  ],
+  "on": [
+   "ダン",
+   "ナン"
+  ],
+  "kun": [
+   "おとこ",
+   "お"
+  ],
+  "hint": "Rice field 田 and strength 力: the man working the field",
+  "list": "core",
+  "example_ids": [
+   "v0701",
+   "v0703"
+  ],
+  "examples": [
+   "男 (おとこ) man",
+   "男の子 (おとこのこ) boy"
+  ]
+ },
+ {
+  "id": "k_女",
+  "char": "女",
+  "unit": 17,
+  "strokes": 3,
+  "meanings": [
+   "woman"
+  ],
+  "on": [
+   "ジョ",
+   "ニョ",
+   "ニョウ"
+  ],
+  "kun": [
+   "おんな",
+   "め"
+  ],
+  "hint": "A person kneeling with crossed arms: woman",
+  "list": "core",
+  "example_ids": [
+   "v0702",
+   "v0704"
+  ],
+  "examples": [
+   "女 (おんな) woman",
+   "女の子 (おんなのこ) girl"
+  ]
+ },
+ {
+  "id": "k_子",
+  "char": "子",
+  "unit": 17,
+  "strokes": 3,
+  "meanings": [
+   "child"
+  ],
+  "on": [
+   "シ",
+   "ス",
+   "ツ"
+  ],
+  "kun": [
+   "こ",
+   "-こ",
+   "ね"
+  ],
+  "hint": "A baby in a wrap with arms out: child",
+  "list": "core",
+  "example_ids": [
+   "v0428",
+   "v0450",
+   "v0540",
+   "v0703",
+   "v0704"
+  ],
+  "examples": [
+   "お菓子 (おかし) sweets, snacks",
+   "帽子 (ぼうし) hat",
+   "子供 (こども) child",
+   "男の子 (おとこのこ) boy"
+  ]
+ },
+ {
+  "id": "k_花",
+  "char": "花",
+  "unit": 17,
+  "strokes": 7,
+  "meanings": [
+   "flower"
+  ],
+  "on": [
+   "カ",
+   "ケ"
+  ],
+  "kun": [
+   "はな"
+  ],
+  "hint": "Grass 艹 that changes 化: flower",
+  "list": "extended",
+  "example_ids": [
+   "v0042",
+   "v0483"
+  ],
+  "examples": [
+   "花 (はな) flower",
+   "花瓶 (かびん) vase"
+  ]
+ },
+ {
+  "id": "k_魚",
+  "char": "魚",
+  "unit": 17,
+  "strokes": 11,
+  "meanings": [
+   "fish"
+  ],
+  "on": [
+   "ギョ"
+  ],
+  "kun": [
+   "うお",
+   "さかな",
+   "-ざかな"
+  ],
+  "hint": "Head, scaly body 田 and four tail drops: fish",
+  "list": "extended",
+  "example_ids": [
+   "v0400"
+  ],
+  "examples": [
+   "魚 (さかな) fish"
+  ]
+ },
+ {
+  "id": "k_月",
+  "char": "月",
+  "unit": 18,
+  "strokes": 4,
+  "meanings": [
+   "moon",
+   "month"
+  ],
+  "on": [
+   "ゲツ",
+   "ガツ"
+  ],
+  "kun": [
+   "つき"
+  ],
+  "hint": "A crescent moon with two clouds: moon, month",
+  "list": "core",
+  "example_ids": [
+   "v0210",
+   "v0275",
+   "v0276",
+   "v0277",
+   "v0278",
+   "v0279"
+  ],
+  "examples": [
+   "月曜日 (げつようび) Monday",
+   "今月 (こんげつ) this month",
+   "先月 (せんげつ) last month",
+   "来月 (らいげつ) next month"
+  ]
+ },
+ {
+  "id": "k_火",
+  "char": "火",
+  "unit": 18,
+  "strokes": 4,
+  "meanings": [
+   "fire"
+  ],
+  "on": [
+   "カ"
+  ],
+  "kun": [
+   "ひ",
+   "-び",
+   "ほ-"
+  ],
+  "hint": "A campfire with two sparks: fire",
+  "list": "core",
+  "example_ids": [
+   "v0211"
+  ],
+  "examples": [
+   "火曜日 (かようび) Tuesday"
+  ]
+ },
+ {
+  "id": "k_水",
+  "char": "水",
+  "unit": 18,
+  "strokes": 4,
+  "meanings": [
+   "water"
+  ],
+  "on": [
+   "スイ"
+  ],
+  "kun": [
+   "みず",
+   "みず-"
+  ],
+  "hint": "A stream splashing to both sides: water",
+  "list": "core",
+  "example_ids": [
+   "v0212",
+   "v0423"
+  ],
+  "examples": [
+   "水曜日 (すいようび) Wednesday",
+   "水 (みず) water"
+  ]
+ },
+ {
+  "id": "k_木",
+  "char": "木",
+  "unit": 18,
+  "strokes": 4,
+  "meanings": [
+   "tree",
+   "wood"
+  ],
+  "on": [
+   "ボク",
+   "モク"
+  ],
+  "kun": [
+   "き",
+   "こ-"
+  ],
+  "hint": "Trunk, branches and roots: tree",
+  "list": "core",
+  "example_ids": [
+   "v0045",
+   "v0213"
+  ],
+  "examples": [
+   "木 (き) tree, wood",
+   "木曜日 (もくようび) Thursday"
+  ]
+ },
+ {
+  "id": "k_金",
+  "char": "金",
+  "unit": 18,
+  "strokes": 8,
+  "meanings": [
+   "gold",
+   "money"
+  ],
+  "on": [
+   "キン",
+   "コン",
+   "ゴン"
+  ],
+  "kun": [
+   "かね",
+   "かな-",
+   "-がね"
+  ],
+  "hint": "A roof over a king with two nuggets: gold, money",
+  "list": "core",
+  "example_ids": [
+   "v0203",
+   "v0214"
+  ],
+  "examples": [
+   "お金 (おかね) money",
+   "金曜日 (きんようび) Friday"
+  ]
+ },
+ {
+  "id": "k_土",
+  "char": "土",
+  "unit": 18,
+  "strokes": 3,
+  "meanings": [
+   "earth",
+   "soil"
+  ],
+  "on": [
+   "ド",
+   "ト"
+  ],
+  "kun": [
+   "つち"
+  ],
+  "hint": "A plant standing on the ground: earth",
+  "list": "core",
+  "example_ids": [
+   "v0215"
+  ],
+  "examples": [
+   "土曜日 (どようび) Saturday"
+  ]
+ },
+ {
+  "id": "k_会",
+  "char": "会",
+  "unit": 18,
+  "strokes": 6,
+  "meanings": [
+   "meet"
+  ],
+  "on": [
+   "カイ",
+   "エ"
+  ],
+  "kun": [
+   "あ.う",
+   "あ.わせる",
+   "あつ.まる"
+  ],
+  "hint": "People 人 under one roof saying two 二 things: meet",
+  "list": "extended",
+  "example_ids": [
+   "v0145",
+   "v0134",
+   "v0414"
+  ],
+  "examples": [
+   "会社 (かいしゃ) company",
+   "会社員 (かいしゃいん) company employee",
+   "会う (あう) to meet"
+  ]
+ },
+ {
+  "id": "k_買",
+  "char": "買",
+  "unit": 19,
+  "strokes": 12,
+  "meanings": [
+   "buy"
+  ],
+  "on": [
+   "バイ"
+  ],
+  "kun": [
+   "か.う"
+  ],
+  "hint": "A net 罒 over a shell 貝: shells were money, so buy",
+  "list": "extended",
+  "example_ids": [
+   "v0439",
+   "v0440"
+  ],
+  "examples": [
+   "買う (かう) to buy",
+   "買い物 (かいもの) shopping"
+  ]
+ },
+ {
+  "id": "k_店",
+  "char": "店",
+  "unit": 19,
+  "strokes": 8,
+  "meanings": [
+   "shop"
+  ],
+  "on": [
+   "テン"
+  ],
+  "kun": [
+   "みせ",
+   "たな"
+  ],
+  "hint": "A shop awning 广 over a fortune teller 占: shop",
+  "list": "extended",
+  "example_ids": [
+   "v0418",
+   "v0442"
+  ],
+  "examples": [
+   "喫茶店 (きっさてん) cafe",
+   "店 (みせ) shop"
+  ]
+ },
+ {
+  "id": "k_長",
+  "char": "長",
+  "unit": 19,
+  "strokes": 8,
+  "meanings": [
+   "long",
+   "leader"
+  ],
+  "on": [
+   "チョウ"
+  ],
+  "kun": [
+   "なが.い",
+   "おさ"
+  ],
+  "hint": "Long hair blowing back from a figure: long",
+  "list": "core",
+  "example_ids": [
+   "v0332"
+  ],
+  "examples": [
+   "長い (ながい) long"
+  ]
+ },
+ {
+  "id": "k_校",
+  "char": "校",
+  "unit": 19,
+  "strokes": 10,
+  "meanings": [
+   "school"
+  ],
+  "on": [
+   "コウ",
+   "キョウ"
+  ],
+  "kun": [],
+  "hint": "Tree 木 beside a father in a hat 交: wooden school building",
+  "list": "core",
+  "example_ids": [
+   "v0144"
+  ],
+  "examples": [
+   "学校 (がっこう) school"
+  ]
+ },
+ {
+  "id": "k_友",
+  "char": "友",
+  "unit": 20,
+  "strokes": 4,
+  "meanings": [
+   "friend"
+  ],
+  "on": [
+   "ユウ"
+  ],
+  "kun": [
+   "とも"
+  ],
+  "hint": "Two hands reaching for each other: friend",
+  "list": "core",
+  "example_ids": [
+   "v0146"
+  ],
+  "examples": [
+   "友達 (ともだち) friend"
+  ]
+ },
+ {
+  "id": "k_父",
+  "char": "父",
+  "unit": 20,
+  "strokes": 4,
+  "meanings": [
+   "father"
+  ],
+  "on": [
+   "フ"
+  ],
+  "kun": [
+   "ちち"
+  ],
+  "hint": "Two raised brows over crossed arms: father",
+  "list": "core",
+  "example_ids": [
+   "v0524",
+   "v0526"
+  ],
+  "examples": [
+   "父 (ちち) (my) father",
+   "お父さん (おとうさん) father"
+  ]
+ },
+ {
+  "id": "k_母",
+  "char": "母",
+  "unit": 20,
+  "strokes": 5,
+  "meanings": [
+   "mother"
+  ],
+  "on": [
+   "ボ"
+  ],
+  "kun": [
+   "はは",
+   "も"
+  ],
+  "hint": "A mother holding two children to her chest",
+  "list": "core",
+  "example_ids": [
+   "v0525",
+   "v0527"
+  ],
+  "examples": [
+   "母 (はは) (my) mother",
+   "お母さん (おかあさん) mother"
+  ]
+ },
+ {
+  "id": "k_見",
+  "char": "見",
+  "unit": 21,
+  "strokes": 7,
+  "meanings": [
+   "see",
+   "look"
+  ],
+  "on": [
+   "ケン"
+  ],
+  "kun": [
+   "み.る",
+   "み.える",
+   "み.せる"
+  ],
+  "hint": "An eye 目 on two legs: look",
+  "list": "core",
+  "example_ids": [
+   "v0222",
+   "v0506"
+  ],
+  "examples": [
+   "見る (みる) to see, to watch",
+   "見せる (みせる) to show"
+  ]
+ },
+ {
+  "id": "k_聞",
+  "char": "聞",
+  "unit": 21,
+  "strokes": 14,
+  "meanings": [
+   "hear",
+   "ask"
+  ],
+  "on": [
+   "ブン",
+   "モン"
+  ],
+  "kun": [
+   "き.く",
+   "き.こえる"
+  ],
+  "hint": "An ear 耳 at the gate 門: listen",
+  "list": "core",
+  "example_ids": [
+   "v0178",
+   "v0224"
+  ],
+  "examples": [
+   "新聞 (しんぶん) newspaper",
+   "聞く (きく) to hear, to listen; to ask"
+  ]
+ },
+ {
+  "id": "k_話",
+  "char": "話",
+  "unit": 21,
+  "strokes": 13,
+  "meanings": [
+   "talk",
+   "story"
+  ],
+  "on": [
+   "ワ"
+  ],
+  "kun": [
+   "はな.す",
+   "はなし"
+  ],
+  "hint": "Words 言 and a tongue 舌: talk",
+  "list": "core",
+  "example_ids": [
+   "v0209",
+   "v0502",
+   "v0503"
+  ],
+  "examples": [
+   "電話 (でんわ) telephone",
+   "話す (はなす) to speak",
+   "話 (はなし) talk, story"
+  ]
+ },
+ {
+  "id": "k_読",
+  "char": "読",
+  "unit": 21,
+  "strokes": 14,
+  "meanings": [
+   "read"
+  ],
+  "on": [
+   "ドク",
+   "トク",
+   "トウ"
+  ],
+  "kun": [
+   "よ.む",
+   "-よ.み"
+  ],
+  "hint": "Words 言 you can sell 売: read",
+  "list": "core",
+  "example_ids": [
+   "v0225",
+   "v0734"
+  ],
+  "examples": [
+   "読む (よむ) to read",
+   "読み方 (よみかた) how to read"
+  ]
+ },
+ {
+  "id": "k_書",
+  "char": "書",
+  "unit": 21,
+  "strokes": 10,
+  "meanings": [
+   "write"
+  ],
+  "on": [
+   "ショ"
+  ],
+  "kun": [
+   "か.く",
+   "-が.き",
+   "-がき"
+  ],
+  "hint": "A hand holding a brush over paper 日: write",
+  "list": "core",
+  "example_ids": [
+   "v0175",
+   "v0226",
+   "v0555"
+  ],
+  "examples": [
+   "辞書 (じしょ) dictionary",
+   "書く (かく) to write",
+   "図書館 (としょかん) library"
+  ]
+ },
+ {
+  "id": "k_言",
+  "char": "言",
+  "unit": 21,
+  "strokes": 7,
+  "meanings": [
+   "say"
+  ],
+  "on": [
+   "ゲン",
+   "ゴン"
+  ],
+  "kun": [
+   "い.う",
+   "こと"
+  ],
+  "hint": "Lines of sound rising out of a mouth 口: say",
+  "list": "extended",
+  "example_ids": [
+   "v0394",
+   "v0501"
+  ],
+  "examples": [
+   "言葉 (ことば) word, language",
+   "言う (いう) to say"
+  ]
+ },
+ {
+  "id": "k_国",
+  "char": "国",
+  "unit": 22,
+  "strokes": 8,
+  "meanings": [
+   "country"
+  ],
+  "on": [
+   "コク"
+  ],
+  "kun": [
+   "くに"
+  ],
+  "hint": "A jewel 玉 inside a border 囗: country",
+  "list": "core",
+  "example_ids": [
+   "v0140",
+   "v0141",
+   "v0142"
+  ],
+  "examples": [
+   "国 (くに) country",
+   "外国 (がいこく) foreign country",
+   "外国人 (がいこくじん) foreigner"
+  ]
+ },
+ {
+  "id": "k_語",
+  "char": "語",
+  "unit": 22,
+  "strokes": 14,
+  "meanings": [
+   "language",
+   "word"
+  ],
+  "on": [
+   "ゴ"
+  ],
+  "kun": [
+   "かた.る",
+   "かた.らう"
+  ],
+  "hint": "Words 言, five 五, mouth 口: five mouths, one language",
+  "list": "core",
+  "example_ids": [
+   "v0151",
+   "v0137"
+  ],
+  "examples": [
+   "英語 (えいご) English language",
+   "日本語 (にほんご) Japanese language"
+  ]
+ },
+ {
+  "id": "k_先",
+  "char": "先",
+  "unit": 22,
+  "strokes": 6,
+  "meanings": [
+   "previous",
+   "ahead"
+  ],
+  "on": [
+   "セン"
+  ],
+  "kun": [
+   "さき",
+   "ま.ず"
+  ],
+  "hint": "A cow running ahead on two legs: previous, ahead",
+  "list": "core",
+  "example_ids": [
+   "v0132",
+   "v0276",
+   "v0272",
+   "v0633"
+  ],
+  "examples": [
+   "先生 (せんせい) teacher; doctor (as a title)",
+   "先月 (せんげつ) last month",
+   "先週 (せんしゅう) last week",
+   "先 (さき) ahead; first"
+  ]
+ },
+ {
+  "id": "k_社",
+  "char": "社",
+  "unit": 22,
+  "strokes": 7,
+  "meanings": [
+   "company",
+   "shrine"
+  ],
+  "on": [
+   "シャ"
+  ],
+  "kun": [
+   "やしろ"
+  ],
+  "hint": "An altar 礻 and earth 土: a shrine, then a company",
+  "list": "extended",
+  "example_ids": [
+   "v0145",
+   "v0134",
+   "v0638"
+  ],
+  "examples": [
+   "会社 (かいしゃ) company",
+   "会社員 (かいしゃいん) company employee",
+   "神社 (じんじゃ) shrine"
+  ]
+ },
+ {
+  "id": "k_出",
+  "char": "出",
+  "unit": 23,
+  "strokes": 5,
+  "meanings": [
+   "go out",
+   "put out"
+  ],
+  "on": [
+   "シュツ",
+   "スイ"
+  ],
+  "kun": [
+   "で.る",
+   "-で",
+   "だ.す",
+   "-だ.す",
+   "い.でる",
+   "い.だす"
+  ],
+  "hint": "A plant pushing out of two pots: exit",
+  "list": "core",
+  "example_ids": [
+   "v0513",
+   "v0574",
+   "v0572",
+   "v0255"
+  ],
+  "examples": [
+   "出す (だす) to take out; to hand in",
+   "出る (でる) to go out, to leave",
+   "出口 (でぐち) exit",
+   "出かける (でかける) to go out"
+  ]
+ },
+ {
+  "id": "k_入",
+  "char": "入",
+  "unit": 23,
+  "strokes": 2,
+  "meanings": [
+   "enter",
+   "put in"
+  ],
+  "on": [
+   "ニュウ",
+   "ジュ"
+  ],
+  "kun": [
+   "い.る",
+   "-い.る",
+   "-い.り",
+   "い.れる",
+   "-い.れ",
+   "はい.る"
+  ],
+  "hint": "A person leaning in through a doorway: enter",
+  "list": "core",
+  "example_ids": [
+   "v0512",
+   "v0573",
+   "v0571"
+  ],
+  "examples": [
+   "入れる (いれる) to put in",
+   "入る (はいる) to enter",
+   "入口 (いりぐち) entrance"
+  ]
+ },
+ {
+  "id": "k_立",
+  "char": "立",
+  "unit": 23,
+  "strokes": 5,
+  "meanings": [
+   "stand"
+  ],
+  "on": [
+   "リツ",
+   "リュウ",
+   "リットル"
+  ],
+  "kun": [
+   "た.つ",
+   "-た.つ",
+   "た.ち-",
+   "た.てる",
+   "-た.てる",
+   "た.て-"
+  ],
+  "hint": "A figure standing on the ground with a hat: stand",
+  "list": "extended",
+  "example_ids": [
+   "v0346",
+   "v0508"
+  ],
+  "examples": [
+   "立派 (りっぱ) splendid",
+   "立つ (たつ) to stand"
+  ]
+ },
+ {
+  "id": "k_休",
+  "char": "休",
+  "unit": 23,
+  "strokes": 6,
+  "meanings": [
+   "rest"
+  ],
+  "on": [
+   "キュウ"
+  ],
+  "kun": [
+   "やす.む",
+   "やす.まる",
+   "やす.める"
+  ],
+  "hint": "A person 亻 leaning on a tree 木: rest",
+  "list": "core",
+  "example_ids": [
+   "v0369",
+   "v0602",
+   "v0603"
+  ],
+  "examples": [
+   "夏休み (なつやすみ) summer holiday",
+   "休む (やすむ) to rest; to be absent",
+   "休み (やすみ) rest, holiday"
+  ]
+ },
+ {
+  "id": "k_目",
+  "char": "目",
+  "unit": 24,
+  "strokes": 5,
+  "meanings": [
+   "eye"
+  ],
+  "on": [
+   "モク",
+   "ボク"
+  ],
+  "kun": [
+   "め",
+   "-め",
+   "ま-"
+  ],
+  "hint": "An eye turned on its side: eye",
+  "list": "extended",
+  "example_ids": [
+   "v0587"
+  ],
+  "examples": [
+   "目 (め) eye"
+  ]
+ },
+ {
+  "id": "k_口",
+  "char": "口",
+  "unit": 24,
+  "strokes": 3,
+  "meanings": [
+   "mouth"
+  ],
+  "on": [
+   "コウ",
+   "ク"
+  ],
+  "kun": [
+   "くち"
+  ],
+  "hint": "An open mouth",
+  "list": "extended",
+  "example_ids": [
+   "v0572",
+   "v0571",
+   "v0590"
+  ],
+  "examples": [
+   "出口 (でぐち) exit",
+   "入口 (いりぐち) entrance",
+   "口 (くち) mouth"
+  ]
+ },
+ {
+  "id": "k_耳",
+  "char": "耳",
+  "unit": 24,
+  "strokes": 6,
+  "meanings": [
+   "ear"
+  ],
+  "on": [
+   "ジ"
+  ],
+  "kun": [
+   "みみ"
+  ],
+  "hint": "The outline of an ear with its folds",
+  "list": "extended",
+  "example_ids": [
+   "v0588"
+  ],
+  "examples": [
+   "耳 (みみ) ear"
+  ]
+ },
+ {
+  "id": "k_手",
+  "char": "手",
+  "unit": 24,
+  "strokes": 4,
+  "meanings": [
+   "hand"
+  ],
+  "on": [
+   "シュ",
+   "ズ"
+  ],
+  "kun": [
+   "て",
+   "て-",
+   "-て",
+   "た-"
+  ],
+  "hint": "A palm with lines and fingers: hand",
+  "list": "extended",
+  "example_ids": [
+   "v0385",
+   "v0384",
+   "v0477",
+   "v0479",
+   "v0591",
+   "v0305"
+  ],
+  "examples": [
+   "下手 (へた) bad at",
+   "上手 (じょうず) good at",
+   "切手 (きって) postage stamp",
+   "手紙 (てがみ) letter"
+  ]
+ },
+ {
+  "id": "k_足",
+  "char": "足",
+  "unit": 24,
+  "strokes": 7,
+  "meanings": [
+   "foot",
+   "leg"
+  ],
+  "on": [
+   "ソク"
+  ],
+  "kun": [
+   "あし",
+   "た.りる",
+   "た.る",
+   "た.す"
+  ],
+  "hint": "A knee 口 above a foot in mid step: foot, leg",
+  "list": "extended",
+  "example_ids": [
+   "v0592"
+  ],
+  "examples": [
+   "足 (あし) foot, leg"
+  ]
+ },
+ {
+  "id": "k_年",
+  "char": "年",
+  "unit": 25,
+  "strokes": 6,
+  "meanings": [
+   "year"
+  ],
+  "on": [
+   "ネン"
+  ],
+  "kun": [
+   "とし"
+  ],
+  "hint": "A farmer bent under one year's harvest",
+  "list": "core",
+  "example_ids": [
+   "v0180",
+   "v0280",
+   "v0281",
+   "v0282",
+   "v0285",
+   "v0286"
+  ],
+  "examples": [
+   "万年筆 (まんねんひつ) fountain pen",
+   "今年 (ことし) this year",
+   "去年 (きょねん) last year",
+   "来年 (らいねん) next year"
+  ]
+ },
+ {
+  "id": "k_週",
+  "char": "週",
+  "unit": 25,
+  "strokes": 11,
+  "meanings": [
+   "week"
+  ],
+  "on": [
+   "シュウ"
+  ],
+  "kun": [],
+  "hint": "A road 辶 going once around: week",
+  "list": "extended",
+  "example_ids": [
+   "v0271",
+   "v0272",
+   "v0273",
+   "v0274"
+  ],
+  "examples": [
+   "今週 (こんしゅう) this week",
+   "先週 (せんしゅう) last week",
+   "来週 (らいしゅう) next week",
+   "毎週 (まいしゅう) every week"
+  ]
+ },
+ {
+  "id": "k_毎",
+  "char": "毎",
+  "unit": 25,
+  "strokes": 6,
+  "meanings": [
+   "every"
+  ],
+  "on": [
+   "マイ"
+  ],
+  "kun": [
+   "ごと",
+   "-ごと.に"
+  ],
+  "hint": "Mother 母 with a hat, there every day",
+  "list": "core",
+  "example_ids": [
+   "v0239",
+   "v0240",
+   "v0241",
+   "v0278",
+   "v0279",
+   "v0285"
+  ],
+  "examples": [
+   "毎日 (まいにち) every day",
+   "毎朝 (まいあさ) every morning",
+   "毎晩 (まいばん) every evening",
+   "毎月 (まいつき) every month"
+  ]
+ },
+ {
+  "id": "k_今",
+  "char": "今",
+  "unit": 25,
+  "strokes": 4,
+  "meanings": [
+   "now"
+  ],
+  "on": [
+   "コン",
+   "キン"
+  ],
+  "kun": [
+   "いま"
+  ],
+  "hint": "A roof with something tucked under it right now",
+  "list": "core",
+  "example_ids": [
+   "v0190",
+   "v0266",
+   "v0280",
+   "v0275",
+   "v0271",
+   "v0706"
+  ],
+  "examples": [
+   "今 (いま) now",
+   "今日 (きょう) today",
+   "今年 (ことし) this year",
+   "今月 (こんげつ) this month"
+  ]
+ },
+ {
+  "id": "k_何",
+  "char": "何",
+  "unit": 25,
+  "strokes": 7,
+  "meanings": [
+   "what"
+  ],
+  "on": [
+   "カ"
+  ],
+  "kun": [
+   "なに",
+   "なん",
+   "なに-",
+   "なん-"
+  ],
+  "hint": "A person 亻 asking which can 可: what",
+  "list": "core",
+  "example_ids": [
+   "v0172",
+   "v0173",
+   "v0217",
+   "v0743"
+  ],
+  "examples": [
+   "何 (なに) what",
+   "何 (なん) what (before です, の and counters)",
+   "何曜日 (なんようび) what day of the week",
+   "何か (なにか) something"
+  ]
+ },
+ {
+  "id": "k_前",
+  "char": "前",
+  "unit": 26,
+  "strokes": 9,
+  "meanings": [
+   "before",
+   "in front"
+  ],
+  "on": [
+   "ゼン"
+  ],
+  "kun": [
+   "まえ",
+   "-まえ"
+  ],
+  "hint": "Grass, a moon 月 and a blade: cut the grass in front",
+  "list": "core",
+  "example_ids": [
+   "v0128",
+   "v0192",
+   "v0293"
+  ],
+  "examples": [
+   "名前 (なまえ) name",
+   "午前 (ごぜん) morning, a.m.",
+   "前 (まえ) in front; before"
+  ]
+ },
+ {
+  "id": "k_後",
+  "char": "後",
+  "unit": 26,
+  "strokes": 9,
+  "meanings": [
+   "after",
+   "behind"
+  ],
+  "on": [
+   "ゴ",
+   "コウ"
+  ],
+  "kun": [
+   "のち",
+   "うし.ろ",
+   "うしろ",
+   "あと",
+   "おく.れる"
+  ],
+  "hint": "A road, a thread and slow feet: behind",
+  "list": "core",
+  "example_ids": [
+   "v0193",
+   "v0294",
+   "v0628"
+  ],
+  "examples": [
+   "午後 (ごご) afternoon, p.m.",
+   "後ろ (うしろ) behind",
+   "後 (あと) after, later"
+  ]
+ },
+ {
+  "id": "k_午",
+  "char": "午",
+  "unit": 26,
+  "strokes": 4,
+  "meanings": [
+   "noon"
+  ],
+  "on": [
+   "ゴ"
+  ],
+  "kun": [
+   "うま"
+  ],
+  "hint": "A cow 牛 with its horn hidden: noon",
+  "list": "core",
+  "example_ids": [
+   "v0193",
+   "v0192"
+  ],
+  "examples": [
+   "午後 (ごご) afternoon, p.m.",
+   "午前 (ごぜん) morning, a.m."
+  ]
+ },
+ {
+  "id": "k_間",
+  "char": "間",
+  "unit": 26,
+  "strokes": 12,
+  "meanings": [
+   "interval",
+   "between"
+  ],
+  "on": [
+   "カン",
+   "ケン"
+  ],
+  "kun": [
+   "あいだ",
+   "ま",
+   "あい"
+  ],
+  "hint": "The sun 日 seen between the gates 門",
+  "list": "core",
+  "example_ids": [
+   "v0191"
+  ],
+  "examples": [
+   "時間 (じかん) time; hour"
+  ]
+ },
+ {
+  "id": "k_分",
+  "char": "分",
+  "unit": 26,
+  "strokes": 4,
+  "meanings": [
+   "minute",
+   "part",
+   "understand"
+  ],
+  "on": [
+   "ブン",
+   "フン",
+   "ブ"
+  ],
+  "kun": [
+   "わ.ける",
+   "わ.け",
+   "わ.かれる",
+   "わ.かる",
+   "わ.かつ"
+  ],
+  "hint": "Eight 八 over a sword 刀: cut into parts, a minute",
+  "list": "extended",
+  "example_ids": [
+   "v0207",
+   "v0386",
+   "v0473",
+   "v0705",
+   "v0721"
+  ],
+  "examples": [
+   "分 (ふん) minute",
+   "分かる (わかる) to understand",
+   "半分 (はんぶん) half",
+   "自分 (じぶん) oneself"
+  ]
+ },
+ {
+  "id": "k_半",
+  "char": "半",
+  "unit": 26,
+  "strokes": 5,
+  "meanings": [
+   "half"
+  ],
+  "on": [
+   "ハン"
+  ],
+  "kun": [
+   "なか.ば"
+  ],
+  "hint": "A line cutting a cow in two equal halves",
+  "list": "core",
+  "example_ids": [
+   "v0194",
+   "v0473"
+  ],
+  "examples": [
+   "半 (はん) half; half past",
+   "半分 (はんぶん) half"
+  ]
+ },
+ {
+  "id": "k_東",
+  "char": "東",
+  "unit": 27,
+  "strokes": 8,
+  "meanings": [
+   "east"
+  ],
+  "on": [
+   "トウ"
+  ],
+  "kun": [
+   "ひがし"
+  ],
+  "hint": "The sun 日 rising behind a tree 木: east",
+  "list": "core",
+  "example_ids": [
+   "v0640",
+   "v0682"
+  ],
+  "examples": [
+   "東京 (とうきょう) Tokyo",
+   "東 (ひがし) east"
+  ]
+ },
+ {
+  "id": "k_西",
+  "char": "西",
+  "unit": 27,
+  "strokes": 6,
+  "meanings": [
+   "west"
+  ],
+  "on": [
+   "セイ",
+   "サイ",
+   "ス"
+  ],
+  "kun": [
+   "にし"
+  ],
+  "hint": "A bird settling in its nest as the sun goes west",
+  "list": "core",
+  "example_ids": [
+   "v0683"
+  ],
+  "examples": [
+   "西 (にし) west"
+  ]
+ },
+ {
+  "id": "k_南",
+  "char": "南",
+  "unit": 27,
+  "strokes": 9,
+  "meanings": [
+   "south"
+  ],
+  "on": [
+   "ナン",
+   "ナ"
+  ],
+  "kun": [
+   "みなみ"
+  ],
+  "hint": "A tent open to the warm south",
+  "list": "core",
+  "example_ids": [
+   "v0684"
+  ],
+  "examples": [
+   "南 (みなみ) south"
+  ]
+ },
+ {
+  "id": "k_北",
+  "char": "北",
+  "unit": 27,
+  "strokes": 5,
+  "meanings": [
+   "north"
+  ],
+  "on": [
+   "ホク"
+  ],
+  "kun": [
+   "きた"
+  ],
+  "hint": "Two people back to back against the north wind",
+  "list": "core",
+  "example_ids": [
+   "v0685"
+  ],
+  "examples": [
+   "北 (きた) north"
+  ]
+ },
+ {
+  "id": "k_多",
+  "char": "多",
+  "unit": 27,
+  "strokes": 6,
+  "meanings": [
+   "many"
+  ],
+  "on": [
+   "タ"
+  ],
+  "kun": [
+   "おお.い",
+   "まさ.に",
+   "まさ.る"
+  ],
+  "hint": "Two evenings 夕 stacked: many",
+  "list": "extended",
+  "example_ids": [
+   "v0650",
+   "v0721"
+  ],
+  "examples": [
+   "多い (おおい) many",
+   "多分 (たぶん) probably"
+  ]
+ },
+ {
+  "id": "k_少",
+  "char": "少",
+  "unit": 27,
+  "strokes": 4,
+  "meanings": [
+   "few",
+   "a little"
+  ],
+  "on": [
+   "ショウ"
+  ],
+  "kun": [
+   "すく.ない",
+   "すこ.し"
+  ],
+  "hint": "Small 小 with one more slice taken: few",
+  "list": "extended",
+  "example_ids": [
+   "v0475",
+   "v0651"
+  ],
+  "examples": [
+   "少し (すこし) a little",
+   "少ない (すくない) few"
+  ]
+ },
+ {
+  "id": "k_道",
+  "char": "道",
+  "unit": 28,
+  "strokes": 12,
+  "meanings": [
+   "road",
+   "way"
+  ],
+  "on": [
+   "ドウ",
+   "トウ"
+  ],
+  "kun": [
+   "みち",
+   "いう"
+  ],
+  "hint": "A neck 首 travelling on a road 辶: way",
+  "list": "extended",
+  "example_ids": [
+   "v0565"
+  ],
+  "examples": [
+   "道 (みち) road, way"
+  ]
+ },
+ {
+  "id": "k_空",
+  "char": "空",
+  "unit": 28,
+  "strokes": 8,
+  "meanings": [
+   "sky",
+   "empty"
+  ],
+  "on": [
+   "クウ"
+  ],
+  "kun": [
+   "そら",
+   "あ.く",
+   "あ.き",
+   "あ.ける",
+   "から",
+   "す.く"
+  ],
+  "hint": "A hole 穴 crafted 工 above us: sky, empty",
+  "list": "extended",
+  "example_ids": [
+   "v0043"
+  ],
+  "examples": [
+   "空 (そら) sky"
+  ]
+ }
+]

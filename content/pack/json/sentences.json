@@ -1,0 +1,3159 @@
+[
+ {
+  "id": "s0001",
+  "unit": 9,
+  "ja": "私は学生です。",
+  "kana": "わたしはがくせいです。",
+  "spaced_kana": "わたしは がくせいです。",
+  "markup": "{私|わたし}は {学生|がくせい}です。",
+  "en": "I am a student.",
+  "vocab_ids": [
+   "v0124",
+   "v0129"
+  ],
+  "gloss_ids": [],
+  "grammar_id": "desu"
+ },
+ {
+  "id": "s0002",
+  "unit": 9,
+  "ja": "父は医者です。",
+  "kana": "ちちはいしゃです。",
+  "spaced_kana": "ちちは いしゃです。",
+  "markup": "{父|ちち}は {医者|いしゃ}です。",
+  "en": "My father is a doctor.",
+  "vocab_ids": [
+   "v0133",
+   "v0524"
+  ],
+  "gloss_ids": [
+   "v0524"
+  ],
+  "grammar_id": "desu"
+ },
+ {
+  "id": "s0003",
+  "unit": 9,
+  "ja": "はじめまして。リナです。",
+  "kana": "はじめまして。リナです。",
+  "spaced_kana": "はじめまして。リナです。",
+  "markup": "はじめまして。リナです。",
+  "en": "Nice to meet you. I'm Rina.",
+  "vocab_ids": [
+   "v0123"
+  ],
+  "gloss_ids": [],
+  "grammar_id": "desu"
+ },
+ {
+  "id": "s0004",
+  "unit": 9,
+  "ja": "私は先生じゃありません。",
+  "kana": "わたしはせんせいじゃありません。",
+  "spaced_kana": "わたしは せんせいじゃありません。",
+  "markup": "{私|わたし}は {先生|せんせい}じゃありません。",
+  "en": "I am not a teacher.",
+  "vocab_ids": [
+   "v0124",
+   "v0132"
+  ],
+  "gloss_ids": [],
+  "grammar_id": "dewa_arimasen"
+ },
+ {
+  "id": "s0005",
+  "unit": 9,
+  "ja": "今日は日曜日ではありません。",
+  "kana": "きょうはにちようびではありません。",
+  "spaced_kana": "きょうは にちようびではありません。",
+  "markup": "{今日|きょう}は {日曜日|にちようび}ではありません。",
+  "en": "Today is not Sunday.",
+  "vocab_ids": [
+   "v0216",
+   "v0266"
+  ],
+  "gloss_ids": [
+   "v0216",
+   "v0266"
+  ],
+  "grammar_id": "dewa_arimasen"
+ },
+ {
+  "id": "s0006",
+  "unit": 9,
+  "ja": "学生ですか。",
+  "kana": "がくせいですか。",
+  "spaced_kana": "がくせいですか。",
+  "markup": "{学生|がくせい}ですか。",
+  "en": "Are you a student?",
+  "vocab_ids": [
+   "v0129"
+  ],
+  "gloss_ids": [],
+  "grammar_id": "ka"
+ },
+ {
+  "id": "s0007",
+  "unit": 9,
+  "ja": "あの人は誰ですか。",
+  "kana": "あのひとはだれですか。",
+  "spaced_kana": "あのひとは だれですか。",
+  "markup": "あの{人|ひと}は {誰|だれ}ですか。",
+  "en": "Who is that person?",
+  "vocab_ids": [
+   "v0147",
+   "v0149"
+  ],
+  "gloss_ids": [],
+  "grammar_id": "ka"
+ },
+ {
+  "id": "s0008",
+  "unit": 9,
+  "ja": "私もインド人です。",
+  "kana": "わたしもインドじんです。",
+  "spaced_kana": "わたしも インドじんです。",
+  "markup": "{私|わたし}も インド{人|じん}です。",
+  "en": "I am Indian too.",
+  "vocab_ids": [
+   "v0124",
+   "v0139"
+  ],
+  "gloss_ids": [],
+  "grammar_id": "mo"
+ },
+ {
+  "id": "s0009",
+  "unit": 9,
+  "ja": "明日も休みです。",
+  "kana": "あしたもやすみです。",
+  "spaced_kana": "あしたも やすみです。",
+  "markup": "{明日|あした}も {休|やす}みです。",
+  "en": "Tomorrow is a holiday too.",
+  "vocab_ids": [
+   "v0268",
+   "v0603"
+  ],
+  "gloss_ids": [
+   "v0268",
+   "v0603"
+  ],
+  "grammar_id": "mo"
+ },
+ {
+  "id": "s0010",
+  "unit": 9,
+  "ja": "私の名前はアミットです。",
+  "kana": "わたしのなまえはアミットです。",
+  "spaced_kana": "わたしの なまえは アミットです。",
+  "markup": "{私|わたし}の {名前|なまえ}は アミットです。",
+  "en": "My name is Amit.",
+  "vocab_ids": [
+   "v0124",
+   "v0128"
+  ],
+  "gloss_ids": [],
+  "grammar_id": "no"
+ },
+ {
+  "id": "s0011",
+  "unit": 9,
+  "ja": "日本語の先生です。",
+  "kana": "にほんごのせんせいです。",
+  "spaced_kana": "にほんごの せんせいです。",
+  "markup": "{日本語|にほんご}の {先生|せんせい}です。",
+  "en": "This is a teacher of Japanese.",
+  "vocab_ids": [
+   "v0132",
+   "v0137"
+  ],
+  "gloss_ids": [],
+  "grammar_id": "no"
+ },
+ {
+  "id": "s0012",
+  "unit": 10,
+  "ja": "これは何ですか。",
+  "kana": "これはなんですか。",
+  "spaced_kana": "これは なんですか。",
+  "markup": "これは {何|なん}ですか。",
+  "en": "What is this?",
+  "vocab_ids": [
+   "v0152",
+   "v0173"
+  ],
+  "gloss_ids": [],
+  "grammar_id": "kore_sore_are"
+ },
+ {
+  "id": "s0013",
+  "unit": 10,
+  "ja": "それは私の鍵です。",
+  "kana": "それはわたしのかぎです。",
+  "spaced_kana": "それは わたしの かぎです。",
+  "markup": "それは {私|わたし}の {鍵|かぎ}です。",
+  "en": "That (near you) is my key.",
+  "vocab_ids": [
+   "v0124",
+   "v0153",
+   "v0183"
+  ],
+  "gloss_ids": [],
+  "grammar_id": "kore_sore_are"
+ },
+ {
+  "id": "s0014",
+  "unit": 10,
+  "ja": "あれは学校です。",
+  "kana": "あれはがっこうです。",
+  "spaced_kana": "あれは がっこうです。",
+  "markup": "あれは {学校|がっこう}です。",
+  "en": "That over there is a school.",
+  "vocab_ids": [
+   "v0144",
+   "v0154"
+  ],
+  "gloss_ids": [],
+  "grammar_id": "kore_sore_are"
+ },
+ {
+  "id": "s0015",
+  "unit": 10,
+  "ja": "この傘は誰のですか。",
+  "kana": "このかさはだれのですか。",
+  "spaced_kana": "このかさは だれのですか。",
+  "markup": "この{傘|かさ}は {誰|だれ}のですか。",
+  "en": "Whose is this umbrella?",
+  "vocab_ids": [
+   "v0149",
+   "v0156",
+   "v0182"
+  ],
+  "gloss_ids": [],
+  "grammar_id": "kono_sono_ano"
+ },
+ {
+  "id": "s0016",
+  "unit": 10,
+  "ja": "あの人は先生です。",
+  "kana": "あのひとはせんせいです。",
+  "spaced_kana": "あのひとは せんせいです。",
+  "markup": "あの{人|ひと}は {先生|せんせい}です。",
+  "en": "That person over there is a teacher.",
+  "vocab_ids": [
+   "v0132",
+   "v0147"
+  ],
+  "gloss_ids": [],
+  "grammar_id": "kono_sono_ano"
+ },
+ {
+  "id": "s0017",
+  "unit": 10,
+  "ja": "トイレはどこですか。",
+  "kana": "トイレはどこですか。",
+  "spaced_kana": "トイレは どこですか。",
+  "markup": "トイレは どこですか。",
+  "en": "Where is the toilet?",
+  "vocab_ids": [
+   "v0096",
+   "v0163"
+  ],
+  "gloss_ids": [],
+  "grammar_id": "koko_soko_asoko"
+ },
+ {
+  "id": "s0018",
+  "unit": 10,
+  "ja": "駅はあそこです。",
+  "kana": "えきはあそこです。",
+  "spaced_kana": "えきは あそこです。",
+  "markup": "{駅|えき}は あそこです。",
+  "en": "The station is over there.",
+  "vocab_ids": [
+   "v0162",
+   "v0262"
+  ],
+  "gloss_ids": [
+   "v0262"
+  ],
+  "grammar_id": "koko_soko_asoko"
+ },
+ {
+  "id": "s0019",
+  "unit": 10,
+  "ja": "どれが先生の本ですか。",
+  "kana": "どれがせんせいのほんですか。",
+  "spaced_kana": "どれが せんせいの ほんですか。",
+  "markup": "どれが {先生|せんせい}の {本|ほん}ですか。",
+  "en": "Which one is the teacher's book?",
+  "vocab_ids": [
+   "v0132",
+   "v0155",
+   "v0174"
+  ],
+  "gloss_ids": [],
+  "grammar_id": "question_words"
+ },
+ {
+  "id": "s0020",
+  "unit": 10,
+  "ja": "どのかばんですか。",
+  "kana": "どのかばんですか。",
+  "spaced_kana": "どのかばんですか。",
+  "markup": "どのかばんですか。",
+  "en": "Which bag is it?",
+  "vocab_ids": [
+   "v0159",
+   "v0181"
+  ],
+  "gloss_ids": [],
+  "grammar_id": "question_words"
+ },
+ {
+  "id": "s0021",
+  "unit": 10,
+  "ja": "いい天気ですね。",
+  "kana": "いいてんきですね。",
+  "spaced_kana": "いい てんきですね。",
+  "markup": "いい {天気|てんき}ですね。",
+  "en": "Nice weather, isn't it?",
+  "vocab_ids": [
+   "v0329",
+   "v0351"
+  ],
+  "gloss_ids": [
+   "v0329",
+   "v0351"
+  ],
+  "grammar_id": "ne"
+ },
+ {
+  "id": "s0022",
+  "unit": 10,
+  "ja": "鍵はここですよ。",
+  "kana": "かぎはここですよ。",
+  "spaced_kana": "かぎは ここですよ。",
+  "markup": "{鍵|かぎ}は ここですよ。",
+  "en": "The key is here, you know.",
+  "vocab_ids": [
+   "v0160",
+   "v0183"
+  ],
+  "gloss_ids": [],
+  "grammar_id": "yo"
+ },
+ {
+  "id": "s0023",
+  "unit": 11,
+  "ja": "今、四時半です。",
+  "kana": "いま、よじはんです。",
+  "spaced_kana": "いま、よじはんです。",
+  "markup": "{今|いま}、{四時|よじ}{半|はん}です。",
+  "en": "It is half past four now.",
+  "vocab_ids": [
+   "v0024",
+   "v0190",
+   "v0194",
+   "v0206"
+  ],
+  "gloss_ids": [],
+  "grammar_id": "time_ji_fun"
+ },
+ {
+  "id": "s0024",
+  "unit": 11,
+  "ja": "授業は九時十分からです。",
+  "kana": "じゅぎょうはくじじゅっぷんからです。",
+  "spaced_kana": "じゅぎょうは くじじゅっぷんからです。",
+  "markup": "{授業|じゅぎょう}は {九時|くじ}{十分|じゅっぷん}からです。",
+  "en": "Class is from 9:10.",
+  "vocab_ids": [
+   "v0031",
+   "v0032",
+   "v0206",
+   "v0207",
+   "v0493"
+  ],
+  "gloss_ids": [
+   "v0493"
+  ],
+  "grammar_id": "time_ji_fun"
+ },
+ {
+  "id": "s0025",
+  "unit": 11,
+  "ja": "銀行は九時から三時までです。",
+  "kana": "ぎんこうはくじからさんじまでです。",
+  "spaced_kana": "ぎんこうは くじから さんじまでです。",
+  "markup": "{銀行|ぎんこう}は {九時|くじ}から {三時|さんじ}までです。",
+  "en": "The bank is open from nine to three.",
+  "vocab_ids": [
+   "v0022",
+   "v0031",
+   "v0206",
+   "v0557"
+  ],
+  "gloss_ids": [
+   "v0557"
+  ],
+  "grammar_id": "kara_made"
+ },
+ {
+  "id": "s0026",
+  "unit": 11,
+  "ja": "月曜日から金曜日まで働きます。",
+  "kana": "げつようびからきんようびまではたらきます。",
+  "spaced_kana": "げつようびから きんようびまで はたらきます。",
+  "markup": "{月曜日|げつようび}から {金曜日|きんようび}まで {働|はたら}きます。",
+  "en": "I work from Monday to Friday.",
+  "vocab_ids": [
+   "v0210",
+   "v0214",
+   "v0227"
+  ],
+  "gloss_ids": [
+   "v0227"
+  ],
+  "grammar_id": "kara_made"
+ },
+ {
+  "id": "s0027",
+  "unit": 11,
+  "ja": "この本はいくらですか。",
+  "kana": "このほんはいくらですか。",
+  "spaced_kana": "このほんは いくらですか。",
+  "markup": "この{本|ほん}は いくらですか。",
+  "en": "How much is this book?",
+  "vocab_ids": [
+   "v0156",
+   "v0174",
+   "v0205"
+  ],
+  "gloss_ids": [],
+  "grammar_id": "ikura"
+ },
+ {
+  "id": "s0028",
+  "unit": 11,
+  "ja": "全部で八百円です。",
+  "kana": "ぜんぶではっぴゃくえんです。",
+  "spaced_kana": "ぜんぶで はっぴゃくえんです。",
+  "markup": "{全部|ぜんぶ}で {八百円|はっぴゃくえん}です。",
+  "en": "It is 800 yen altogether.",
+  "vocab_ids": [
+   "v0204",
+   "v0472"
+  ],
+  "gloss_ids": [
+   "v0472"
+  ],
+  "grammar_id": "ikura"
+ },
+ {
+  "id": "s0029",
+  "unit": 11,
+  "ja": "コーヒーとケーキをください。",
+  "kana": "コーヒーとケーキをください。",
+  "spaced_kana": "コーヒーと ケーキを ください。",
+  "markup": "コーヒーと ケーキを ください。",
+  "en": "Coffee and cake, please.",
+  "vocab_ids": [
+   "v0054",
+   "v0055",
+   "v0517"
+  ],
+  "gloss_ids": [
+   "v0517"
+  ],
+  "grammar_id": "to_noun"
+ },
+ {
+  "id": "s0030",
+  "unit": 11,
+  "ja": "休みは土曜日と日曜日です。",
+  "kana": "やすみはどようびとにちようびです。",
+  "spaced_kana": "やすみは どようびと にちようびです。",
+  "markup": "{休|やす}みは {土曜日|どようび}と {日曜日|にちようび}です。",
+  "en": "The days off are Saturday and Sunday.",
+  "vocab_ids": [
+   "v0215",
+   "v0216",
+   "v0603"
+  ],
+  "gloss_ids": [
+   "v0603"
+  ],
+  "grammar_id": "to_noun"
+ },
+ {
+  "id": "s0031",
+  "unit": 11,
+  "ja": "コーヒーを一つください。",
+  "kana": "コーヒーをひとつください。",
+  "spaced_kana": "コーヒーを ひとつ ください。",
+  "markup": "コーヒーを {一|ひと}つ ください。",
+  "en": "One coffee, please.",
+  "vocab_ids": [
+   "v0054",
+   "v0458",
+   "v0517"
+  ],
+  "gloss_ids": [
+   "v0458",
+   "v0517"
+  ],
+  "grammar_id": "wo_kudasai"
+ },
+ {
+  "id": "s0032",
+  "unit": 12,
+  "ja": "毎朝六時に起きます。",
+  "kana": "まいあさろくじにおきます。",
+  "spaced_kana": "まいあさ ろくじに おきます。",
+  "markup": "{毎朝|まいあさ} {六時|ろくじ}に {起|お}きます。",
+  "en": "I get up at six every morning.",
+  "vocab_ids": [
+   "v0026",
+   "v0206",
+   "v0218",
+   "v0240"
+  ],
+  "gloss_ids": [],
+  "grammar_id": "masu"
+ },
+ {
+  "id": "s0033",
+  "unit": 12,
+  "ja": "肉を食べません。",
+  "kana": "にくをたべません。",
+  "spaced_kana": "にくを たべません。",
+  "markup": "{肉|にく}を {食|た}べません。",
+  "en": "I do not eat meat.",
+  "vocab_ids": [
+   "v0220",
+   "v0396"
+  ],
+  "gloss_ids": [
+   "v0396"
+  ],
+  "grammar_id": "masu"
+ },
+ {
+  "id": "s0034",
+  "unit": 12,
+  "ja": "水を飲みます。",
+  "kana": "みずをのみます。",
+  "spaced_kana": "みずを のみます。",
+  "markup": "{水|みず}を {飲|の}みます。",
+  "en": "I drink water.",
+  "vocab_ids": [
+   "v0221",
+   "v0423"
+  ],
+  "gloss_ids": [
+   "v0423"
+  ],
+  "grammar_id": "wo"
+ },
+ {
+  "id": "s0035",
+  "unit": 12,
+  "ja": "音楽を聞きます。",
+  "kana": "おんがくをききます。",
+  "spaced_kana": "おんがくを ききます。",
+  "markup": "{音楽|おんがく}を {聞|き}きます。",
+  "en": "I listen to music.",
+  "vocab_ids": [
+   "v0224",
+   "v0247"
+  ],
+  "gloss_ids": [],
+  "grammar_id": "wo"
+ },
+ {
+  "id": "s0036",
+  "unit": 12,
+  "ja": "七時に朝ご飯を食べます。",
+  "kana": "しちじにあさごはんをたべます。",
+  "spaced_kana": "しちじに あさごはんを たべます。",
+  "markup": "{七時|しちじ}に {朝|あさ}ご{飯|はん}を {食|た}べます。",
+  "en": "I eat breakfast at seven.",
+  "vocab_ids": [
+   "v0027",
+   "v0206",
+   "v0220",
+   "v0235"
+  ],
+  "gloss_ids": [],
+  "grammar_id": "ni_time"
+ },
+ {
+  "id": "s0037",
+  "unit": 12,
+  "ja": "日曜日に映画を見ます。",
+  "kana": "にちようびにえいがをみます。",
+  "spaced_kana": "にちようびに えいがを みます。",
+  "markup": "{日曜日|にちようび}に {映画|えいが}を {見|み}ます。",
+  "en": "I watch a film on Sunday.",
+  "vocab_ids": [
+   "v0216",
+   "v0222",
+   "v0390"
+  ],
+  "gloss_ids": [
+   "v0390"
+  ],
+  "grammar_id": "ni_time"
+ },
+ {
+  "id": "s0038",
+  "unit": 12,
+  "ja": "時々本を読みます。",
+  "kana": "ときどきほんをよみます。",
+  "spaced_kana": "ときどき ほんを よみます。",
+  "markup": "{時々|ときどき} {本|ほん}を {読|よ}みます。",
+  "en": "I sometimes read books.",
+  "vocab_ids": [
+   "v0174",
+   "v0225",
+   "v0244"
+  ],
+  "gloss_ids": [],
+  "grammar_id": "frequency"
+ },
+ {
+  "id": "s0039",
+  "unit": 12,
+  "ja": "テレビはあまり見ません。",
+  "kana": "テレビはあまりみません。",
+  "spaced_kana": "テレビは あまり みません。",
+  "markup": "テレビは あまり {見|み}ません。",
+  "en": "I do not watch much television.",
+  "vocab_ids": [
+   "v0098",
+   "v0222",
+   "v0245"
+  ],
+  "gloss_ids": [],
+  "grammar_id": "frequency"
+ },
+ {
+  "id": "s0040",
+  "unit": 13,
+  "ja": "明日東京へ行きます。",
+  "kana": "あしたとうきょうへいきます。",
+  "spaced_kana": "あした とうきょうへ いきます。",
+  "markup": "{明日|あした} {東京|とうきょう}へ {行|い}きます。",
+  "en": "I am going to Tokyo tomorrow.",
+  "vocab_ids": [
+   "v0251",
+   "v0268",
+   "v0640"
+  ],
+  "gloss_ids": [
+   "v0640"
+  ],
+  "grammar_id": "ni_e_iku"
+ },
+ {
+  "id": "s0041",
+  "unit": 13,
+  "ja": "八時に家に帰ります。",
+  "kana": "はちじにいえにかえります。",
+  "spaced_kana": "はちじに いえに かえります。",
+  "markup": "{八時|はちじ}に {家|いえ}に {帰|かえ}ります。",
+  "en": "I go home at eight.",
+  "vocab_ids": [
+   "v0029",
+   "v0037",
+   "v0206",
+   "v0254"
+  ],
+  "gloss_ids": [],
+  "grammar_id": "ni_e_iku"
+ },
+ {
+  "id": "s0042",
+  "unit": 13,
+  "ja": "バスで学校へ行きます。",
+  "kana": "バスでがっこうへいきます。",
+  "spaced_kana": "バスで がっこうへ いきます。",
+  "markup": "バスで {学校|がっこう}へ {行|い}きます。",
+  "en": "I go to school by bus.",
+  "vocab_ids": [
+   "v0087",
+   "v0144",
+   "v0251"
+  ],
+  "gloss_ids": [],
+  "grammar_id": "de_means"
+ },
+ {
+  "id": "s0043",
+  "unit": 13,
+  "ja": "箸で食べます。",
+  "kana": "はしでたべます。",
+  "spaced_kana": "はしで たべます。",
+  "markup": "{箸|はし}で {食|た}べます。",
+  "en": "I eat with chopsticks.",
+  "vocab_ids": [
+   "v0220",
+   "v0486"
+  ],
+  "gloss_ids": [
+   "v0486"
+  ],
+  "grammar_id": "de_means"
+ },
+ {
+  "id": "s0044",
+  "unit": 13,
+  "ja": "日本語で話します。",
+  "kana": "にほんごではなします。",
+  "spaced_kana": "にほんごで はなします。",
+  "markup": "{日本語|にほんご}で {話|はな}します。",
+  "en": "I speak in Japanese.",
+  "vocab_ids": [
+   "v0137",
+   "v0502"
+  ],
+  "gloss_ids": [
+   "v0502"
+  ],
+  "grammar_id": "de_means"
+ },
+ {
+  "id": "s0045",
+  "unit": 13,
+  "ja": "友達と駅へ行きます。",
+  "kana": "ともだちとえきへいきます。",
+  "spaced_kana": "ともだちと えきへ いきます。",
+  "markup": "{友達|ともだち}と {駅|えき}へ {行|い}きます。",
+  "en": "I go to the station with a friend.",
+  "vocab_ids": [
+   "v0146",
+   "v0251",
+   "v0262"
+  ],
+  "gloss_ids": [],
+  "grammar_id": "to_with"
+ },
+ {
+  "id": "s0046",
+  "unit": 13,
+  "ja": "母と一緒に料理を作ります。",
+  "kana": "ははといっしょにりょうりをつくります。",
+  "spaced_kana": "ははと いっしょに りょうりを つくります。",
+  "markup": "{母|はは}と {一緒|いっしょ}に {料理|りょうり}を {作|つく}ります。",
+  "en": "I cook together with my mother.",
+  "vocab_ids": [
+   "v0392",
+   "v0413",
+   "v0525",
+   "v0547"
+  ],
+  "gloss_ids": [
+   "v0392",
+   "v0413",
+   "v0525",
+   "v0547"
+  ],
+  "grammar_id": "to_with"
+ },
+ {
+  "id": "s0047",
+  "unit": 13,
+  "ja": "昨日友達に会いました。",
+  "kana": "きのうともだちにあいました。",
+  "spaced_kana": "きのう ともだちに あいました。",
+  "markup": "{昨日|きのう} {友達|ともだち}に {会|あ}いました。",
+  "en": "I met a friend yesterday.",
+  "vocab_ids": [
+   "v0146",
+   "v0267",
+   "v0414"
+  ],
+  "gloss_ids": [
+   "v0414"
+  ],
+  "grammar_id": "mashita"
+ },
+ {
+  "id": "s0048",
+  "unit": 13,
+  "ja": "昨日は勉強しませんでした。",
+  "kana": "きのうはべんきょうしませんでした。",
+  "spaced_kana": "きのうは べんきょうしませんでした。",
+  "markup": "{昨日|きのう}は {勉強|べんきょう}しませんでした。",
+  "en": "I did not study yesterday.",
+  "vocab_ids": [
+   "v0228",
+   "v0267",
+   "v0613"
+  ],
+  "gloss_ids": [
+   "v0613"
+  ],
+  "grammar_id": "mashita"
+ },
+ {
+  "id": "s0049",
+  "unit": 13,
+  "ja": "バスか電車で行きます。",
+  "kana": "バスかでんしゃでいきます。",
+  "spaced_kana": "バスか でんしゃで いきます。",
+  "markup": "バスか {電車|でんしゃ}で {行|い}きます。",
+  "en": "I will go by bus or train.",
+  "vocab_ids": [
+   "v0087",
+   "v0251",
+   "v0256"
+  ],
+  "gloss_ids": [],
+  "grammar_id": "ka_or"
+ },
+ {
+  "id": "s0050",
+  "unit": 14,
+  "ja": "机の上に本があります。",
+  "kana": "つくえのうえにほんがあります。",
+  "spaced_kana": "つくえの うえに ほんが あります。",
+  "markup": "{机|つくえ}の {上|うえ}に {本|ほん}が あります。",
+  "en": "There is a book on the desk.",
+  "vocab_ids": [
+   "v0174",
+   "v0187",
+   "v0287",
+   "v0289"
+  ],
+  "gloss_ids": [],
+  "grammar_id": "arimasu_imasu"
+ },
+ {
+  "id": "s0051",
+  "unit": 14,
+  "ja": "庭に猫がいます。",
+  "kana": "にわにねこがいます。",
+  "spaced_kana": "にわに ねこが います。",
+  "markup": "{庭|にわ}に {猫|ねこ}が います。",
+  "en": "There is a cat in the garden.",
+  "vocab_ids": [
+   "v0036",
+   "v0288",
+   "v0307"
+  ],
+  "gloss_ids": [],
+  "grammar_id": "arimasu_imasu"
+ },
+ {
+  "id": "s0052",
+  "unit": 14,
+  "ja": "弟が二人います。",
+  "kana": "おとうとがふたりいます。",
+  "spaced_kana": "おとうとが ふたり います。",
+  "markup": "{弟|おとうと}が {二人|ふたり} います。",
+  "en": "I have two younger brothers.",
+  "vocab_ids": [
+   "v0288",
+   "v0470",
+   "v0531"
+  ],
+  "gloss_ids": [
+   "v0470",
+   "v0531"
+  ],
+  "grammar_id": "arimasu_imasu"
+ },
+ {
+  "id": "s0053",
+  "unit": 14,
+  "ja": "先生は教室にいます。",
+  "kana": "せんせいはきょうしつにいます。",
+  "spaced_kana": "せんせいは きょうしつに います。",
+  "markup": "{先生|せんせい}は {教室|きょうしつ}に います。",
+  "en": "The teacher is in the classroom.",
+  "vocab_ids": [
+   "v0132",
+   "v0288",
+   "v0492"
+  ],
+  "gloss_ids": [
+   "v0492"
+  ],
+  "grammar_id": "ni_location"
+ },
+ {
+  "id": "s0054",
+  "unit": 14,
+  "ja": "冷蔵庫に牛乳があります。",
+  "kana": "れいぞうこにぎゅうにゅうがあります。",
+  "spaced_kana": "れいぞうこに ぎゅうにゅうが あります。",
+  "markup": "{冷蔵庫|れいぞうこ}に {牛乳|ぎゅうにゅう}が あります。",
+  "en": "There is milk in the fridge.",
+  "vocab_ids": [
+   "v0287",
+   "v0314",
+   "v0426"
+  ],
+  "gloss_ids": [
+   "v0426"
+  ],
+  "grammar_id": "ni_location"
+ },
+ {
+  "id": "s0055",
+  "unit": 14,
+  "ja": "図書館で勉強します。",
+  "kana": "としょかんでべんきょうします。",
+  "spaced_kana": "としょかんで べんきょうします。",
+  "markup": "{図書館|としょかん}で {勉強|べんきょう}します。",
+  "en": "I study at the library.",
+  "vocab_ids": [
+   "v0228",
+   "v0555",
+   "v0613"
+  ],
+  "gloss_ids": [
+   "v0555",
+   "v0613"
+  ],
+  "grammar_id": "de_place"
+ },
+ {
+  "id": "s0056",
+  "unit": 14,
+  "ja": "台所でご飯を作ります。",
+  "kana": "だいどころでごはんをつくります。",
+  "spaced_kana": "だいどころで ごはんを つくります。",
+  "markup": "{台所|だいどころ}で ご{飯|はん}を {作|つく}ります。",
+  "en": "I cook in the kitchen.",
+  "vocab_ids": [
+   "v0234",
+   "v0304",
+   "v0547"
+  ],
+  "gloss_ids": [
+   "v0547"
+  ],
+  "grammar_id": "de_place"
+ },
+ {
+  "id": "s0057",
+  "unit": 14,
+  "ja": "銀行は駅の前です。",
+  "kana": "ぎんこうはえきのまえです。",
+  "spaced_kana": "ぎんこうは えきの まえです。",
+  "markup": "{銀行|ぎんこう}は {駅|えき}の {前|まえ}です。",
+  "en": "The bank is in front of the station.",
+  "vocab_ids": [
+   "v0262",
+   "v0293",
+   "v0557"
+  ],
+  "gloss_ids": [
+   "v0557"
+  ],
+  "grammar_id": "position"
+ },
+ {
+  "id": "s0058",
+  "unit": 14,
+  "ja": "かばんの中に財布があります。",
+  "kana": "かばんのなかにさいふがあります。",
+  "spaced_kana": "かばんの なかに さいふが あります。",
+  "markup": "かばんの {中|なか}に {財布|さいふ}が あります。",
+  "en": "There is a wallet in the bag.",
+  "vocab_ids": [
+   "v0181",
+   "v0186",
+   "v0287",
+   "v0291"
+  ],
+  "gloss_ids": [],
+  "grammar_id": "position"
+ },
+ {
+  "id": "s0059",
+  "unit": 15,
+  "ja": "この部屋は広いです。",
+  "kana": "このへやはひろいです。",
+  "spaced_kana": "このへやは ひろいです。",
+  "markup": "この{部屋|へや}は {広|ひろ}いです。",
+  "en": "This room is spacious.",
+  "vocab_ids": [
+   "v0156",
+   "v0303",
+   "v0334"
+  ],
+  "gloss_ids": [],
+  "grammar_id": "i_adj"
+ },
+ {
+  "id": "s0060",
+  "unit": 15,
+  "ja": "その靴は高くないです。",
+  "kana": "そのくつはたかくないです。",
+  "spaced_kana": "そのくつは たかくないです。",
+  "markup": "その{靴|くつ}は {高|たか}くないです。",
+  "en": "Those shoes are not expensive.",
+  "vocab_ids": [
+   "v0157",
+   "v0326",
+   "v0448"
+  ],
+  "gloss_ids": [
+   "v0448"
+  ],
+  "grammar_id": "i_adj"
+ },
+ {
+  "id": "s0061",
+  "unit": 15,
+  "ja": "天気がよくないです。",
+  "kana": "てんきがよくないです。",
+  "spaced_kana": "てんきが よくないです。",
+  "markup": "{天気|てんき}が よくないです。",
+  "en": "The weather is not good.",
+  "vocab_ids": [
+   "v0329",
+   "v0351"
+  ],
+  "gloss_ids": [
+   "v0351"
+  ],
+  "grammar_id": "i_adj"
+ },
+ {
+  "id": "s0062",
+  "unit": 15,
+  "ja": "この町は静かです。",
+  "kana": "このまちはしずかです。",
+  "spaced_kana": "このまちは しずかです。",
+  "markup": "この{町|まち}は {静|しず}かです。",
+  "en": "This town is quiet.",
+  "vocab_ids": [
+   "v0049",
+   "v0156",
+   "v0341"
+  ],
+  "gloss_ids": [],
+  "grammar_id": "na_adj"
+ },
+ {
+  "id": "s0063",
+  "unit": 15,
+  "ja": "この店は有名じゃありません。",
+  "kana": "このみせはゆうめいじゃありません。",
+  "spaced_kana": "このみせは ゆうめいじゃありません。",
+  "markup": "この{店|みせ}は {有名|ゆうめい}じゃありません。",
+  "en": "This shop is not famous.",
+  "vocab_ids": [
+   "v0156",
+   "v0343",
+   "v0442"
+  ],
+  "gloss_ids": [
+   "v0442"
+  ],
+  "grammar_id": "na_adj"
+ },
+ {
+  "id": "s0064",
+  "unit": 15,
+  "ja": "新しい車を買いました。",
+  "kana": "あたらしいくるまをかいました。",
+  "spaced_kana": "あたらしい くるまを かいました。",
+  "markup": "{新|あたら}しい {車|くるま}を {買|か}いました。",
+  "en": "I bought a new car.",
+  "vocab_ids": [
+   "v0258",
+   "v0324",
+   "v0439"
+  ],
+  "gloss_ids": [
+   "v0439"
+  ],
+  "grammar_id": "adj_noun"
+ },
+ {
+  "id": "s0065",
+  "unit": 15,
+  "ja": "静かな部屋が好きです。",
+  "kana": "しずかなへやがすきです。",
+  "spaced_kana": "しずかな へやが すきです。",
+  "markup": "{静|しず}かな {部屋|へや}が {好|す}きです。",
+  "en": "I like quiet rooms.",
+  "vocab_ids": [
+   "v0303",
+   "v0341",
+   "v0380"
+  ],
+  "gloss_ids": [
+   "v0380"
+  ],
+  "grammar_id": "adj_noun"
+ },
+ {
+  "id": "s0066",
+  "unit": 15,
+  "ja": "日本語はとても面白いです。",
+  "kana": "にほんごはとてもおもしろいです。",
+  "spaced_kana": "にほんごは とても おもしろいです。",
+  "markup": "{日本語|にほんご}は とても {面白|おもしろ}いです。",
+  "en": "Japanese is very interesting.",
+  "vocab_ids": [
+   "v0137",
+   "v0348",
+   "v0370"
+  ],
+  "gloss_ids": [
+   "v0370"
+  ],
+  "grammar_id": "totemo_amari"
+ },
+ {
+  "id": "s0067",
+  "unit": 15,
+  "ja": "この本はあまり難しくないです。",
+  "kana": "このほんはあまりむずかしくないです。",
+  "spaced_kana": "このほんは あまり むずかしくないです。",
+  "markup": "この{本|ほん}は あまり {難|むずか}しくないです。",
+  "en": "This book is not very difficult.",
+  "vocab_ids": [
+   "v0156",
+   "v0174",
+   "v0245",
+   "v0374"
+  ],
+  "gloss_ids": [
+   "v0374"
+  ],
+  "grammar_id": "totemo_amari"
+ },
+ {
+  "id": "s0068",
+  "unit": 16,
+  "ja": "昨日は暑かったです。",
+  "kana": "きのうはあつかったです。",
+  "spaced_kana": "きのうは あつかったです。",
+  "markup": "{昨日|きのう}は {暑|あつ}かったです。",
+  "en": "It was hot yesterday.",
+  "vocab_ids": [
+   "v0267",
+   "v0361"
+  ],
+  "gloss_ids": [],
+  "grammar_id": "i_adj_past"
+ },
+ {
+  "id": "s0069",
+  "unit": 16,
+  "ja": "映画は面白くなかったです。",
+  "kana": "えいがはおもしろくなかったです。",
+  "spaced_kana": "えいがは おもしろくなかったです。",
+  "markup": "{映画|えいが}は {面白|おもしろ}くなかったです。",
+  "en": "The film was not interesting.",
+  "vocab_ids": [
+   "v0370",
+   "v0390"
+  ],
+  "gloss_ids": [
+   "v0390"
+  ],
+  "grammar_id": "i_adj_past"
+ },
+ {
+  "id": "s0070",
+  "unit": 16,
+  "ja": "昨日は雨でした。",
+  "kana": "きのうはあめでした。",
+  "spaced_kana": "きのうは あめでした。",
+  "markup": "{昨日|きのう}は {雨|あめ}でした。",
+  "en": "It was rainy yesterday.",
+  "vocab_ids": [
+   "v0267",
+   "v0352"
+  ],
+  "gloss_ids": [],
+  "grammar_id": "na_adj_past"
+ },
+ {
+  "id": "s0071",
+  "unit": 16,
+  "ja": "去年、私は学生でした。",
+  "kana": "きょねん、わたしはがくせいでした。",
+  "spaced_kana": "きょねん、わたしは がくせいでした。",
+  "markup": "{去年|きょねん}、{私|わたし}は {学生|がくせい}でした。",
+  "en": "Last year I was a student.",
+  "vocab_ids": [
+   "v0124",
+   "v0129",
+   "v0281"
+  ],
+  "gloss_ids": [],
+  "grammar_id": "na_adj_past"
+ },
+ {
+  "id": "s0072",
+  "unit": 16,
+  "ja": "日本語は難しいですが、面白いです。",
+  "kana": "にほんごはむずかしいですが、おもしろいです。",
+  "spaced_kana": "にほんごは むずかしいですが、おもしろいです。",
+  "markup": "{日本語|にほんご}は {難|むずか}しいですが、{面白|おもしろ}いです。",
+  "en": "Japanese is difficult, but interesting.",
+  "vocab_ids": [
+   "v0137",
+   "v0370",
+   "v0374"
+  ],
+  "gloss_ids": [],
+  "grammar_id": "ga_but"
+ },
+ {
+  "id": "s0073",
+  "unit": 16,
+  "ja": "安いですが、丈夫です。",
+  "kana": "やすいですが、じょうぶです。",
+  "spaced_kana": "やすいですが、じょうぶです。",
+  "markup": "{安|やす}いですが、{丈夫|じょうぶ}です。",
+  "en": "It is cheap but sturdy.",
+  "vocab_ids": [
+   "v0327",
+   "v0345"
+  ],
+  "gloss_ids": [],
+  "grammar_id": "ga_but"
+ },
+ {
+  "id": "s0074",
+  "unit": 16,
+  "ja": "旅行はどうでしたか。",
+  "kana": "りょこうはどうでしたか。",
+  "spaced_kana": "りょこうは どうでしたか。",
+  "markup": "{旅行|りょこう}は どうでしたか。",
+  "en": "How was the trip?",
+  "vocab_ids": [
+   "v0265",
+   "v0377"
+  ],
+  "gloss_ids": [],
+  "grammar_id": "dou_donna"
+ },
+ {
+  "id": "s0075",
+  "unit": 16,
+  "ja": "インドはどんな国ですか。",
+  "kana": "インドはどんなくにですか。",
+  "spaced_kana": "インドは どんな くにですか。",
+  "markup": "インドは どんな {国|くに}ですか。",
+  "en": "What kind of country is India?",
+  "vocab_ids": [
+   "v0138",
+   "v0140",
+   "v0378"
+  ],
+  "gloss_ids": [],
+  "grammar_id": "dou_donna"
+ },
+ {
+  "id": "s0076",
+  "unit": 16,
+  "ja": "少し高いけど、おいしいです。",
+  "kana": "すこしたかいけど、おいしいです。",
+  "spaced_kana": "すこし たかいけど、おいしいです。",
+  "markup": "{少|すこ}し {高|たか}いけど、おいしいです。",
+  "en": "It is a little expensive, but tasty.",
+  "vocab_ids": [
+   "v0326",
+   "v0404",
+   "v0475"
+  ],
+  "gloss_ids": [
+   "v0404",
+   "v0475"
+  ],
+  "grammar_id": "kedo"
+ },
+ {
+  "id": "s0077",
+  "unit": 17,
+  "ja": "私は魚が好きです。",
+  "kana": "わたしはさかながすきです。",
+  "spaced_kana": "わたしは さかなが すきです。",
+  "markup": "{私|わたし}は {魚|さかな}が {好|す}きです。",
+  "en": "I like fish.",
+  "vocab_ids": [
+   "v0124",
+   "v0380",
+   "v0400"
+  ],
+  "gloss_ids": [],
+  "grammar_id": "suki_kirai"
+ },
+ {
+  "id": "s0078",
+  "unit": 17,
+  "ja": "妹は野菜が嫌いです。",
+  "kana": "いもうとはやさいがきらいです。",
+  "spaced_kana": "いもうとは やさいが きらいです。",
+  "markup": "{妹|いもうと}は {野菜|やさい}が {嫌|きら}いです。",
+  "en": "My younger sister dislikes vegetables.",
+  "vocab_ids": [
+   "v0382",
+   "v0401",
+   "v0532"
+  ],
+  "gloss_ids": [
+   "v0532"
+  ],
+  "grammar_id": "suki_kirai"
+ },
+ {
+  "id": "s0079",
+  "unit": 17,
+  "ja": "姉は歌が上手です。",
+  "kana": "あねはうたがじょうずです。",
+  "spaced_kana": "あねは うたが じょうずです。",
+  "markup": "{姉|あね}は {歌|うた}が {上手|じょうず}です。",
+  "en": "My older sister is good at singing.",
+  "vocab_ids": [
+   "v0384",
+   "v0387",
+   "v0530"
+  ],
+  "gloss_ids": [
+   "v0530"
+  ],
+  "grammar_id": "jouzu_heta"
+ },
+ {
+  "id": "s0080",
+  "unit": 17,
+  "ja": "私は料理が下手です。",
+  "kana": "わたしはりょうりがへたです。",
+  "spaced_kana": "わたしは りょうりが へたです。",
+  "markup": "{私|わたし}は {料理|りょうり}が {下手|へた}です。",
+  "en": "I am bad at cooking.",
+  "vocab_ids": [
+   "v0124",
+   "v0385",
+   "v0392"
+  ],
+  "gloss_ids": [],
+  "grammar_id": "jouzu_heta"
+ },
+ {
+  "id": "s0081",
+  "unit": 17,
+  "ja": "漢字が少し分かります。",
+  "kana": "かんじがすこしわかります。",
+  "spaced_kana": "かんじが すこし わかります。",
+  "markup": "{漢字|かんじ}が {少|すこ}し {分|わ}かります。",
+  "en": "I understand a little kanji.",
+  "vocab_ids": [
+   "v0386",
+   "v0393",
+   "v0475"
+  ],
+  "gloss_ids": [
+   "v0475"
+  ],
+  "grammar_id": "wakaru"
+ },
+ {
+  "id": "s0082",
+  "unit": 17,
+  "ja": "意味が分かりません。",
+  "kana": "いみがわかりません。",
+  "spaced_kana": "いみが わかりません。",
+  "markup": "{意味|いみ}が {分|わ}かりません。",
+  "en": "I do not understand the meaning.",
+  "vocab_ids": [
+   "v0386",
+   "v0395"
+  ],
+  "gloss_ids": [],
+  "grammar_id": "wakaru"
+ },
+ {
+  "id": "s0083",
+  "unit": 17,
+  "ja": "忙しいですから、行きません。",
+  "kana": "いそがしいですから、いきません。",
+  "spaced_kana": "いそがしいですから、いきません。",
+  "markup": "{忙|いそが}しいですから、{行|い}きません。",
+  "en": "I am busy, so I will not go.",
+  "vocab_ids": [
+   "v0251",
+   "v0373"
+  ],
+  "gloss_ids": [],
+  "grammar_id": "kara_reason"
+ },
+ {
+  "id": "s0084",
+  "unit": 17,
+  "ja": "どうして食べませんか。嫌いだからです。",
+  "kana": "どうしてたべませんか。きらいだからです。",
+  "spaced_kana": "どうして たべませんか。きらいだからです。",
+  "markup": "どうして {食|た}べませんか。{嫌|きら}いだからです。",
+  "en": "Why do you not eat it? Because I dislike it.",
+  "vocab_ids": [
+   "v0220",
+   "v0382",
+   "v0411"
+  ],
+  "gloss_ids": [],
+  "grammar_id": "kara_reason"
+ },
+ {
+  "id": "s0085",
+  "unit": 17,
+  "ja": "誰が来ましたか。",
+  "kana": "だれがきましたか。",
+  "spaced_kana": "だれが きましたか。",
+  "markup": "{誰|だれ}が {来|き}ましたか。",
+  "en": "Who came?",
+  "vocab_ids": [
+   "v0149",
+   "v0253"
+  ],
+  "gloss_ids": [],
+  "grammar_id": "ga_subject"
+ },
+ {
+  "id": "s0086",
+  "unit": 17,
+  "ja": "雨が降ります。",
+  "kana": "あめがふります。",
+  "spaced_kana": "あめが ふります。",
+  "markup": "{雨|あめ}が {降|ふ}ります。",
+  "en": "It will rain.",
+  "vocab_ids": [
+   "v0352",
+   "v0359"
+  ],
+  "gloss_ids": [],
+  "grammar_id": "ga_subject"
+ },
+ {
+  "id": "s0087",
+  "unit": 18,
+  "ja": "一緒に映画を見ませんか。",
+  "kana": "いっしょにえいがをみませんか。",
+  "spaced_kana": "いっしょに えいがを みませんか。",
+  "markup": "{一緒|いっしょ}に {映画|えいが}を {見|み}ませんか。",
+  "en": "Would you like to watch a film together?",
+  "vocab_ids": [
+   "v0222",
+   "v0390",
+   "v0413"
+  ],
+  "gloss_ids": [],
+  "grammar_id": "masenka"
+ },
+ {
+  "id": "s0088",
+  "unit": 18,
+  "ja": "お茶を飲みませんか。",
+  "kana": "おちゃをのみませんか。",
+  "spaced_kana": "おちゃを のみませんか。",
+  "markup": "お{茶|ちゃ}を {飲|の}みませんか。",
+  "en": "Would you like some tea?",
+  "vocab_ids": [
+   "v0221",
+   "v0424"
+  ],
+  "gloss_ids": [],
+  "grammar_id": "masenka"
+ },
+ {
+  "id": "s0089",
+  "unit": 18,
+  "ja": "公園で会いましょう。",
+  "kana": "こうえんであいましょう。",
+  "spaced_kana": "こうえんで あいましょう。",
+  "markup": "{公園|こうえん}で {会|あ}いましょう。",
+  "en": "Let's meet at the park.",
+  "vocab_ids": [
+   "v0414",
+   "v0417"
+  ],
+  "gloss_ids": [],
+  "grammar_id": "mashou"
+ },
+ {
+  "id": "s0090",
+  "unit": 18,
+  "ja": "少し休みましょう。",
+  "kana": "すこしやすみましょう。",
+  "spaced_kana": "すこし やすみましょう。",
+  "markup": "{少|すこ}し {休|やす}みましょう。",
+  "en": "Let's rest a little.",
+  "vocab_ids": [
+   "v0475",
+   "v0602"
+  ],
+  "gloss_ids": [
+   "v0475",
+   "v0602"
+  ],
+  "grammar_id": "mashou"
+ },
+ {
+  "id": "s0091",
+  "unit": 18,
+  "ja": "窓を開けましょうか。",
+  "kana": "まどをあけましょうか。",
+  "spaced_kana": "まどを あけましょうか。",
+  "markup": "{窓|まど}を {開|あ}けましょうか。",
+  "en": "Shall I open the window?",
+  "vocab_ids": [
+   "v0308",
+   "v0510"
+  ],
+  "gloss_ids": [
+   "v0510"
+  ],
+  "grammar_id": "mashouka"
+ },
+ {
+  "id": "s0092",
+  "unit": 18,
+  "ja": "何時に会いましょうか。",
+  "kana": "なんじにあいましょうか。",
+  "spaced_kana": "なんじに あいましょうか。",
+  "markup": "{何時|なんじ}に {会|あ}いましょうか。",
+  "en": "What time shall we meet?",
+  "vocab_ids": [
+   "v0173",
+   "v0206",
+   "v0414"
+  ],
+  "gloss_ids": [],
+  "grammar_id": "mashouka"
+ },
+ {
+  "id": "s0093",
+  "unit": 18,
+  "ja": "私はカレーにします。",
+  "kana": "わたしはカレーにします。",
+  "spaced_kana": "わたしは カレーに します。",
+  "markup": "{私|わたし}は カレーに します。",
+  "en": "I will have the curry.",
+  "vocab_ids": [
+   "v0053",
+   "v0124",
+   "v0613"
+  ],
+  "gloss_ids": [
+   "v0613"
+  ],
+  "grammar_id": "ni_suru"
+ },
+ {
+  "id": "s0094",
+  "unit": 19,
+  "ja": "新しい靴がほしいです。",
+  "kana": "あたらしいくつがほしいです。",
+  "spaced_kana": "あたらしい くつが ほしいです。",
+  "markup": "{新|あたら}しい {靴|くつ}が ほしいです。",
+  "en": "I want new shoes.",
+  "vocab_ids": [
+   "v0324",
+   "v0438",
+   "v0448"
+  ],
+  "gloss_ids": [],
+  "grammar_id": "ga_hoshii"
+ },
+ {
+  "id": "s0095",
+  "unit": 19,
+  "ja": "今何がほしいですか。",
+  "kana": "いまなにがほしいですか。",
+  "spaced_kana": "いま なにが ほしいですか。",
+  "markup": "{今|いま} {何|なに}が ほしいですか。",
+  "en": "What do you want now?",
+  "vocab_ids": [
+   "v0172",
+   "v0190",
+   "v0438"
+  ],
+  "gloss_ids": [],
+  "grammar_id": "ga_hoshii"
+ },
+ {
+  "id": "s0096",
+  "unit": 19,
+  "ja": "日本へ行きたいです。",
+  "kana": "にほんへいきたいです。",
+  "spaced_kana": "にほんへ いきたいです。",
+  "markup": "{日本|にほん}へ {行|い}きたいです。",
+  "en": "I want to go to Japan.",
+  "vocab_ids": [
+   "v0135",
+   "v0251"
+  ],
+  "gloss_ids": [],
+  "grammar_id": "tai"
+ },
+ {
+  "id": "s0097",
+  "unit": 19,
+  "ja": "今日は何も食べたくないです。",
+  "kana": "きょうはなにもたべたくないです。",
+  "spaced_kana": "きょうは なにも たべたくないです。",
+  "markup": "{今日|きょう}は {何|なに}も {食|た}べたくないです。",
+  "en": "I do not want to eat anything today.",
+  "vocab_ids": [
+   "v0172",
+   "v0220",
+   "v0266"
+  ],
+  "gloss_ids": [],
+  "grammar_id": "tai"
+ },
+ {
+  "id": "s0098",
+  "unit": 19,
+  "ja": "服を買いに行きます。",
+  "kana": "ふくをかいにいきます。",
+  "spaced_kana": "ふくを かいに いきます。",
+  "markup": "{服|ふく}を {買|か}いに {行|い}きます。",
+  "en": "I am going to buy clothes.",
+  "vocab_ids": [
+   "v0251",
+   "v0439",
+   "v0444"
+  ],
+  "gloss_ids": [],
+  "grammar_id": "ni_iku_purpose"
+ },
+ {
+  "id": "s0099",
+  "unit": 19,
+  "ja": "友達が遊びに来ました。",
+  "kana": "ともだちがあそびにきました。",
+  "spaced_kana": "ともだちが あそびに きました。",
+  "markup": "{友達|ともだち}が {遊|あそ}びに {来|き}ました。",
+  "en": "A friend came over to hang out.",
+  "vocab_ids": [
+   "v0146",
+   "v0253",
+   "v0415"
+  ],
+  "gloss_ids": [],
+  "grammar_id": "ni_iku_purpose"
+ },
+ {
+  "id": "s0100",
+  "unit": 19,
+  "ja": "赤いのをください。",
+  "kana": "あかいのをください。",
+  "spaced_kana": "あかいのを ください。",
+  "markup": "{赤|あか}いのを ください。",
+  "en": "The red one, please.",
+  "vocab_ids": [
+   "v0517",
+   "v0671"
+  ],
+  "gloss_ids": [
+   "v0517",
+   "v0671"
+  ],
+  "grammar_id": "no_pronoun"
+ },
+ {
+  "id": "s0101",
+  "unit": 20,
+  "ja": "切手を三枚ください。",
+  "kana": "きってをさんまいください。",
+  "spaced_kana": "きってを さんまい ください。",
+  "markup": "{切手|きって}を {三枚|さんまい} ください。",
+  "en": "Three stamps, please.",
+  "vocab_ids": [
+   "v0022",
+   "v0477",
+   "v0517"
+  ],
+  "gloss_ids": [
+   "v0517"
+  ],
+  "grammar_id": "counters"
+ },
+ {
+  "id": "s0102",
+  "unit": 20,
+  "ja": "りんごを五つ買いました。",
+  "kana": "りんごをいつつかいました。",
+  "spaced_kana": "りんごを いつつ かいました。",
+  "markup": "りんごを {五|いつ}つ {買|か}いました。",
+  "en": "I bought five apples.",
+  "vocab_ids": [
+   "v0439",
+   "v0462"
+  ],
+  "gloss_ids": [],
+  "grammar_id": "counters"
+ },
+ {
+  "id": "s0103",
+  "unit": 20,
+  "ja": "猫が二匹います。",
+  "kana": "ねこがにひきいます。",
+  "spaced_kana": "ねこが にひき います。",
+  "markup": "{猫|ねこ}が {二匹|にひき} います。",
+  "en": "There are two cats.",
+  "vocab_ids": [
+   "v0021",
+   "v0036",
+   "v0288"
+  ],
+  "gloss_ids": [],
+  "grammar_id": "counters"
+ },
+ {
+  "id": "s0104",
+  "unit": 20,
+  "ja": "一つだけください。",
+  "kana": "ひとつだけください。",
+  "spaced_kana": "ひとつだけ ください。",
+  "markup": "{一|ひと}つだけ ください。",
+  "en": "Just one, please.",
+  "vocab_ids": [
+   "v0458",
+   "v0517"
+  ],
+  "gloss_ids": [
+   "v0517"
+  ],
+  "grammar_id": "dake"
+ },
+ {
+  "id": "s0105",
+  "unit": 20,
+  "ja": "日曜日だけ休みます。",
+  "kana": "にちようびだけやすみます。",
+  "spaced_kana": "にちようびだけ やすみます。",
+  "markup": "{日曜日|にちようび}だけ {休|やす}みます。",
+  "en": "I rest only on Sundays.",
+  "vocab_ids": [
+   "v0216",
+   "v0602"
+  ],
+  "gloss_ids": [
+   "v0602"
+  ],
+  "grammar_id": "dake"
+ },
+ {
+  "id": "s0106",
+  "unit": 20,
+  "ja": "駅まで十分ぐらいです。",
+  "kana": "えきまでじゅっぷんぐらいです。",
+  "spaced_kana": "えきまで じゅっぷんぐらいです。",
+  "markup": "{駅|えき}まで {十分|じゅっぷん}ぐらいです。",
+  "en": "It is about ten minutes to the station.",
+  "vocab_ids": [
+   "v0032",
+   "v0207",
+   "v0262"
+  ],
+  "gloss_ids": [],
+  "grammar_id": "gurai"
+ },
+ {
+  "id": "s0107",
+  "unit": 20,
+  "ja": "二時間ぐらい勉強しました。",
+  "kana": "にじかんぐらいべんきょうしました。",
+  "spaced_kana": "にじかんぐらい べんきょうしました。",
+  "markup": "{二時間|にじかん}ぐらい {勉強|べんきょう}しました。",
+  "en": "I studied for about two hours.",
+  "vocab_ids": [
+   "v0021",
+   "v0191",
+   "v0228",
+   "v0613"
+  ],
+  "gloss_ids": [
+   "v0613"
+  ],
+  "grammar_id": "gurai"
+ },
+ {
+  "id": "s0108",
+  "unit": 20,
+  "ja": "母に花をあげました。",
+  "kana": "ははにはなをあげました。",
+  "spaced_kana": "ははに はなを あげました。",
+  "markup": "{母|はは}に {花|はな}を あげました。",
+  "en": "I gave my mother flowers.",
+  "vocab_ids": [
+   "v0042",
+   "v0487",
+   "v0525"
+  ],
+  "gloss_ids": [
+   "v0525"
+  ],
+  "grammar_id": "ageru_morau"
+ },
+ {
+  "id": "s0109",
+  "unit": 20,
+  "ja": "友達に本をもらいました。",
+  "kana": "ともだちにほんをもらいました。",
+  "spaced_kana": "ともだちに ほんを もらいました。",
+  "markup": "{友達|ともだち}に {本|ほん}を もらいました。",
+  "en": "I got a book from a friend.",
+  "vocab_ids": [
+   "v0146",
+   "v0174",
+   "v0488"
+  ],
+  "gloss_ids": [],
+  "grammar_id": "ageru_morau"
+ },
+ {
+  "id": "s0110",
+  "unit": 20,
+  "ja": "友達が私に本をくれました。",
+  "kana": "ともだちがわたしにほんをくれました。",
+  "spaced_kana": "ともだちが わたしに ほんを くれました。",
+  "markup": "{友達|ともだち}が {私|わたし}に {本|ほん}を くれました。",
+  "en": "A friend gave me a book.",
+  "vocab_ids": [
+   "v0124",
+   "v0146",
+   "v0174",
+   "v0489"
+  ],
+  "gloss_ids": [],
+  "grammar_id": "ageru_morau"
+ },
+ {
+  "id": "s0111",
+  "unit": 20,
+  "ja": "百円しかありません。",
+  "kana": "ひゃくえんしかありません。",
+  "spaced_kana": "ひゃくえんしか ありません。",
+  "markup": "{百円|ひゃくえん}しか ありません。",
+  "en": "I only have 100 yen.",
+  "vocab_ids": [
+   "v0200",
+   "v0204",
+   "v0287"
+  ],
+  "gloss_ids": [],
+  "grammar_id": "shika"
+ },
+ {
+  "id": "s0112",
+  "unit": 21,
+  "ja": "ゆっくり話してください。",
+  "kana": "ゆっくりはなしてください。",
+  "spaced_kana": "ゆっくり はなして ください。",
+  "markup": "ゆっくり {話|はな}して ください。",
+  "en": "Please speak slowly.",
+  "vocab_ids": [
+   "v0502",
+   "v0517",
+   "v0518"
+  ],
+  "gloss_ids": [],
+  "grammar_id": "te_kudasai"
+ },
+ {
+  "id": "s0113",
+  "unit": 21,
+  "ja": "もう一度言ってください。",
+  "kana": "もういちどいってください。",
+  "spaced_kana": "もういちど いって ください。",
+  "markup": "もう{一度|いちど} {言|い}って ください。",
+  "en": "Please say it once more.",
+  "vocab_ids": [
+   "v0501",
+   "v0517",
+   "v0519"
+  ],
+  "gloss_ids": [],
+  "grammar_id": "te_kudasai"
+ },
+ {
+  "id": "s0114",
+  "unit": 21,
+  "ja": "写真を撮ってくださいませんか。",
+  "kana": "しゃしんをとってくださいませんか。",
+  "spaced_kana": "しゃしんを とって くださいませんか。",
+  "markup": "{写真|しゃしん}を {撮|と}って くださいませんか。",
+  "en": "Could you please take a photo?",
+  "vocab_ids": [
+   "v0517",
+   "v0578",
+   "v0579"
+  ],
+  "gloss_ids": [
+   "v0578",
+   "v0579"
+  ],
+  "grammar_id": "te_kudasaimasenka"
+ },
+ {
+  "id": "s0115",
+  "unit": 21,
+  "ja": "朝起きて、シャワーを浴びます。",
+  "kana": "あさおきて、シャワーをあびます。",
+  "spaced_kana": "あさ おきて、シャワーを あびます。",
+  "markup": "{朝|あさ} {起|お}きて、シャワーを {浴|あ}びます。",
+  "en": "In the morning I get up and take a shower.",
+  "vocab_ids": [
+   "v0078",
+   "v0195",
+   "v0218",
+   "v0231"
+  ],
+  "gloss_ids": [],
+  "grammar_id": "te_sequence"
+ },
+ {
+  "id": "s0116",
+  "unit": 21,
+  "ja": "家に帰って、ご飯を食べて、寝ました。",
+  "kana": "いえにかえって、ごはんをたべて、ねました。",
+  "spaced_kana": "いえに かえって、ごはんを たべて、ねました。",
+  "markup": "{家|いえ}に {帰|かえ}って、ご{飯|はん}を {食|た}べて、{寝|ね}ました。",
+  "en": "I went home, ate and went to bed.",
+  "vocab_ids": [
+   "v0037",
+   "v0219",
+   "v0220",
+   "v0234",
+   "v0254"
+  ],
+  "gloss_ids": [],
+  "grammar_id": "te_sequence"
+ },
+ {
+  "id": "s0117",
+  "unit": 21,
+  "ja": "手を洗ってから、食べます。",
+  "kana": "てをあらってから、たべます。",
+  "spaced_kana": "てを あらってから、たべます。",
+  "markup": "{手|て}を {洗|あら}ってから、{食|た}べます。",
+  "en": "I eat after washing my hands.",
+  "vocab_ids": [
+   "v0220",
+   "v0232",
+   "v0591"
+  ],
+  "gloss_ids": [
+   "v0591"
+  ],
+  "grammar_id": "te_kara"
+ },
+ {
+  "id": "s0118",
+  "unit": 22,
+  "ja": "今ご飯を食べています。",
+  "kana": "いまごはんをたべています。",
+  "spaced_kana": "いま ごはんを たべて います。",
+  "markup": "{今|いま} ご{飯|はん}を {食|た}べて います。",
+  "en": "I am eating now.",
+  "vocab_ids": [
+   "v0190",
+   "v0220",
+   "v0234",
+   "v0288"
+  ],
+  "gloss_ids": [],
+  "grammar_id": "te_iru_now"
+ },
+ {
+  "id": "s0119",
+  "unit": 22,
+  "ja": "父は新聞を読んでいます。",
+  "kana": "ちちはしんぶんをよんでいます。",
+  "spaced_kana": "ちちは しんぶんを よんで います。",
+  "markup": "{父|ちち}は {新聞|しんぶん}を {読|よ}んで います。",
+  "en": "My father is reading the newspaper.",
+  "vocab_ids": [
+   "v0178",
+   "v0225",
+   "v0288",
+   "v0524"
+  ],
+  "gloss_ids": [],
+  "grammar_id": "te_iru_now"
+ },
+ {
+  "id": "s0120",
+  "unit": 22,
+  "ja": "兄は東京に住んでいます。",
+  "kana": "あにはとうきょうにすんでいます。",
+  "spaced_kana": "あには とうきょうに すんで います。",
+  "markup": "{兄|あに}は {東京|とうきょう}に {住|す}んで います。",
+  "en": "My older brother lives in Tokyo.",
+  "vocab_ids": [
+   "v0288",
+   "v0529",
+   "v0543",
+   "v0640"
+  ],
+  "gloss_ids": [
+   "v0640"
+  ],
+  "grammar_id": "te_iru_state"
+ },
+ {
+  "id": "s0121",
+  "unit": 22,
+  "ja": "姉は結婚しています。",
+  "kana": "あねはけっこんしています。",
+  "spaced_kana": "あねは けっこんして います。",
+  "markup": "{姉|あね}は {結婚|けっこん}して います。",
+  "en": "My older sister is married.",
+  "vocab_ids": [
+   "v0288",
+   "v0530",
+   "v0541",
+   "v0613"
+  ],
+  "gloss_ids": [
+   "v0613"
+  ],
+  "grammar_id": "te_iru_state"
+ },
+ {
+  "id": "s0122",
+  "unit": 23,
+  "ja": "写真を撮ってもいいですか。",
+  "kana": "しゃしんをとってもいいですか。",
+  "spaced_kana": "しゃしんを とっても いいですか。",
+  "markup": "{写真|しゃしん}を {撮|と}っても いいですか。",
+  "en": "May I take a photo?",
+  "vocab_ids": [
+   "v0329",
+   "v0578",
+   "v0579"
+  ],
+  "gloss_ids": [],
+  "grammar_id": "te_mo_ii"
+ },
+ {
+  "id": "s0123",
+  "unit": 23,
+  "ja": "ここに座ってもいいです。",
+  "kana": "ここにすわってもいいです。",
+  "spaced_kana": "ここに すわっても いいです。",
+  "markup": "ここに {座|すわ}っても いいです。",
+  "en": "You may sit here.",
+  "vocab_ids": [
+   "v0160",
+   "v0329",
+   "v0509"
+  ],
+  "gloss_ids": [],
+  "grammar_id": "te_mo_ii"
+ },
+ {
+  "id": "s0124",
+  "unit": 23,
+  "ja": "ここでたばこを吸ってはいけません。",
+  "kana": "ここでたばこをすってはいけません。",
+  "spaced_kana": "ここで たばこを すっては いけません。",
+  "markup": "ここで たばこを {吸|す}っては いけません。",
+  "en": "You must not smoke here.",
+  "vocab_ids": [
+   "v0160",
+   "v0580",
+   "v0581"
+  ],
+  "gloss_ids": [],
+  "grammar_id": "te_wa_ikemasen"
+ },
+ {
+  "id": "s0125",
+  "unit": 23,
+  "ja": "図書館で食べてはいけません。",
+  "kana": "としょかんでたべてはいけません。",
+  "spaced_kana": "としょかんで たべては いけません。",
+  "markup": "{図書館|としょかん}で {食|た}べては いけません。",
+  "en": "You must not eat in the library.",
+  "vocab_ids": [
+   "v0220",
+   "v0555"
+  ],
+  "gloss_ids": [],
+  "grammar_id": "te_wa_ikemasen"
+ },
+ {
+  "id": "s0126",
+  "unit": 24,
+  "ja": "窓を開けないでください。",
+  "kana": "まどをあけないでください。",
+  "spaced_kana": "まどを あけないで ください。",
+  "markup": "{窓|まど}を {開|あ}けないで ください。",
+  "en": "Please do not open the window.",
+  "vocab_ids": [
+   "v0308",
+   "v0510",
+   "v0517"
+  ],
+  "gloss_ids": [],
+  "grammar_id": "nai_de_kudasai"
+ },
+ {
+  "id": "s0127",
+  "unit": 24,
+  "ja": "忘れないでください。",
+  "kana": "わすれないでください。",
+  "spaced_kana": "わすれないで ください。",
+  "markup": "{忘|わす}れないで ください。",
+  "en": "Please do not forget.",
+  "vocab_ids": [
+   "v0517",
+   "v0605"
+  ],
+  "gloss_ids": [],
+  "grammar_id": "nai_de_kudasai"
+ },
+ {
+  "id": "s0128",
+  "unit": 24,
+  "ja": "薬を飲まなければなりません。",
+  "kana": "くすりをのまなければなりません。",
+  "spaced_kana": "くすりを のまなければ なりません。",
+  "markup": "{薬|くすり}を {飲|の}まなければ なりません。",
+  "en": "I have to take medicine.",
+  "vocab_ids": [
+   "v0221",
+   "v0598"
+  ],
+  "gloss_ids": [],
+  "grammar_id": "nakereba"
+ },
+ {
+  "id": "s0129",
+  "unit": 24,
+  "ja": "明日早く起きなくてはいけません。",
+  "kana": "あしたはやくおきなくてはいけません。",
+  "spaced_kana": "あした はやく おきなくては いけません。",
+  "markup": "{明日|あした} {早|はや}く {起|お}きなくては いけません。",
+  "en": "I have to get up early tomorrow.",
+  "vocab_ids": [
+   "v0218",
+   "v0268",
+   "v0653"
+  ],
+  "gloss_ids": [
+   "v0653"
+  ],
+  "grammar_id": "nakereba"
+ },
+ {
+  "id": "s0130",
+  "unit": 24,
+  "ja": "今日は学校へ行かなくてもいいです。",
+  "kana": "きょうはがっこうへいかなくてもいいです。",
+  "spaced_kana": "きょうは がっこうへ いかなくても いいです。",
+  "markup": "{今日|きょう}は {学校|がっこう}へ {行|い}かなくても いいです。",
+  "en": "You do not have to go to school today.",
+  "vocab_ids": [
+   "v0144",
+   "v0251",
+   "v0266",
+   "v0329"
+  ],
+  "gloss_ids": [],
+  "grammar_id": "nakute_mo_ii"
+ },
+ {
+  "id": "s0131",
+  "unit": 24,
+  "ja": "母は目が大きいです。",
+  "kana": "はははめがおおきいです。",
+  "spaced_kana": "ははは めが おおきいです。",
+  "markup": "{母|はは}は {目|め}が {大|おお}きいです。",
+  "en": "My mother has big eyes.",
+  "vocab_ids": [
+   "v0320",
+   "v0525",
+   "v0587"
+  ],
+  "gloss_ids": [],
+  "grammar_id": "wa_ga_adj"
+ },
+ {
+  "id": "s0132",
+  "unit": 24,
+  "ja": "私は歯が痛いです。",
+  "kana": "わたしははがいたいです。",
+  "spaced_kana": "わたしは はが いたいです。",
+  "markup": "{私|わたし}は {歯|は}が {痛|いた}いです。",
+  "en": "I have a toothache.",
+  "vocab_ids": [
+   "v0124",
+   "v0248",
+   "v0599"
+  ],
+  "gloss_ids": [],
+  "grammar_id": "wa_ga_adj"
+ },
+ {
+  "id": "s0133",
+  "unit": 24,
+  "ja": "朝ご飯を食べないで学校へ行きました。",
+  "kana": "あさごはんをたべないでがっこうへいきました。",
+  "spaced_kana": "あさごはんを たべないで がっこうへ いきました。",
+  "markup": "{朝|あさ}ご{飯|はん}を {食|た}べないで {学校|がっこう}へ {行|い}きました。",
+  "en": "I went to school without eating breakfast.",
+  "vocab_ids": [
+   "v0144",
+   "v0220",
+   "v0235",
+   "v0251"
+  ],
+  "gloss_ids": [],
+  "grammar_id": "naide"
+ },
+ {
+  "id": "s0134",
+  "unit": 25,
+  "ja": "毎日日本語を勉強する。",
+  "kana": "まいにちにほんごをべんきょうする。",
+  "spaced_kana": "まいにち にほんごを べんきょうする。",
+  "markup": "{毎日|まいにち} {日本語|にほんご}を {勉強|べんきょう}する。",
+  "en": "I study Japanese every day. (diary style)",
+  "vocab_ids": [
+   "v0137",
+   "v0228",
+   "v0239",
+   "v0613"
+  ],
+  "gloss_ids": [],
+  "grammar_id": "dictionary_form"
+ },
+ {
+  "id": "s0135",
+  "unit": 25,
+  "ja": "妹は泳ぐことができます。",
+  "kana": "いもうとはおよぐことができます。",
+  "spaced_kana": "いもうとは およぐ ことが できます。",
+  "markup": "{妹|いもうと}は {泳|およ}ぐ ことが できます。",
+  "en": "My younger sister can swim.",
+  "vocab_ids": [
+   "v0532",
+   "v0582",
+   "v0612"
+  ],
+  "gloss_ids": [],
+  "grammar_id": "koto_ga_dekiru"
+ },
+ {
+  "id": "s0136",
+  "unit": 25,
+  "ja": "日本語ができますか。",
+  "kana": "にほんごができますか。",
+  "spaced_kana": "にほんごが できますか。",
+  "markup": "{日本語|にほんご}が できますか。",
+  "en": "Can you speak Japanese?",
+  "vocab_ids": [
+   "v0137",
+   "v0612"
+  ],
+  "gloss_ids": [],
+  "grammar_id": "koto_ga_dekiru"
+ },
+ {
+  "id": "s0137",
+  "unit": 25,
+  "ja": "歌を歌うのが好きです。",
+  "kana": "うたをうたうのがすきです。",
+  "spaced_kana": "うたを うたうのが すきです。",
+  "markup": "{歌|うた}を {歌|うた}うのが {好|す}きです。",
+  "en": "I like singing songs.",
+  "vocab_ids": [
+   "v0380",
+   "v0387",
+   "v0388"
+  ],
+  "gloss_ids": [],
+  "grammar_id": "no_ga_suki"
+ },
+ {
+  "id": "s0138",
+  "unit": 25,
+  "ja": "兄は絵を描くのが上手です。",
+  "kana": "あにはえをかくのがじょうずです。",
+  "spaced_kana": "あには えを かくのが じょうずです。",
+  "markup": "{兄|あに}は {絵|え}を {描|か}くのが {上手|じょうず}です。",
+  "en": "My older brother is good at drawing.",
+  "vocab_ids": [
+   "v0384",
+   "v0391",
+   "v0529"
+  ],
+  "gloss_ids": [],
+  "grammar_id": "no_ga_suki"
+ },
+ {
+  "id": "s0139",
+  "unit": 25,
+  "ja": "寝る前に歯を磨きます。",
+  "kana": "ねるまえにはをみがきます。",
+  "spaced_kana": "ねる まえに はを みがきます。",
+  "markup": "{寝|ね}る {前|まえ}に {歯|は}を {磨|みが}きます。",
+  "en": "I brush my teeth before going to bed.",
+  "vocab_ids": [
+   "v0219",
+   "v0233",
+   "v0248",
+   "v0293"
+  ],
+  "gloss_ids": [],
+  "grammar_id": "mae_ni"
+ },
+ {
+  "id": "s0140",
+  "unit": 25,
+  "ja": "仕事の前にコーヒーを飲みます。",
+  "kana": "しごとのまえにコーヒーをのみます。",
+  "spaced_kana": "しごとの まえに コーヒーを のみます。",
+  "markup": "{仕事|しごと}の {前|まえ}に コーヒーを {飲|の}みます。",
+  "en": "I drink coffee before work.",
+  "vocab_ids": [
+   "v0054",
+   "v0221",
+   "v0246",
+   "v0293"
+  ],
+  "gloss_ids": [],
+  "grammar_id": "mae_ni"
+ },
+ {
+  "id": "s0141",
+  "unit": 25,
+  "ja": "来年日本へ行くつもりです。",
+  "kana": "らいねんにほんへいくつもりです。",
+  "spaced_kana": "らいねん にほんへ いく つもりです。",
+  "markup": "{来年|らいねん} {日本|にほん}へ {行|い}く つもりです。",
+  "en": "I plan to go to Japan next year.",
+  "vocab_ids": [
+   "v0135",
+   "v0251",
+   "v0282"
+  ],
+  "gloss_ids": [],
+  "grammar_id": "tsumori"
+ },
+ {
+  "id": "s0142",
+  "unit": 26,
+  "ja": "昨日友達と映画を見た。",
+  "kana": "きのうともだちとえいがをみた。",
+  "spaced_kana": "きのう ともだちと えいがを みた。",
+  "markup": "{昨日|きのう} {友達|ともだち}と {映画|えいが}を {見|み}た。",
+  "en": "I watched a film with a friend yesterday. (diary style)",
+  "vocab_ids": [
+   "v0146",
+   "v0222",
+   "v0267",
+   "v0390"
+  ],
+  "gloss_ids": [],
+  "grammar_id": "ta_form"
+ },
+ {
+  "id": "s0143",
+  "unit": 26,
+  "ja": "日本へ行ったことがあります。",
+  "kana": "にほんへいったことがあります。",
+  "spaced_kana": "にほんへ いった ことが あります。",
+  "markup": "{日本|にほん}へ {行|い}った ことが あります。",
+  "en": "I have been to Japan.",
+  "vocab_ids": [
+   "v0135",
+   "v0251",
+   "v0287"
+  ],
+  "gloss_ids": [],
+  "grammar_id": "ta_koto_ga_aru"
+ },
+ {
+  "id": "s0144",
+  "unit": 26,
+  "ja": "馬に乗ったことがありません。",
+  "kana": "うまにのったことがありません。",
+  "spaced_kana": "うまに のった ことが ありません。",
+  "markup": "{馬|うま}に {乗|の}った ことが ありません。",
+  "en": "I have never ridden a horse.",
+  "vocab_ids": [
+   "v0287",
+   "v0576"
+  ],
+  "gloss_ids": [],
+  "grammar_id": "ta_koto_ga_aru"
+ },
+ {
+  "id": "s0145",
+  "unit": 26,
+  "ja": "日曜日は本を読んだり、散歩したりします。",
+  "kana": "にちようびはほんをよんだり、さんぽしたりします。",
+  "spaced_kana": "にちようびは ほんを よんだり、さんぽしたり します。",
+  "markup": "{日曜日|にちようび}は {本|ほん}を {読|よ}んだり、{散歩|さんぽ}したり します。",
+  "en": "On Sundays I read, take walks and so on.",
+  "vocab_ids": [
+   "v0174",
+   "v0216",
+   "v0225",
+   "v0416",
+   "v0613"
+  ],
+  "gloss_ids": [],
+  "grammar_id": "tari"
+ },
+ {
+  "id": "s0146",
+  "unit": 26,
+  "ja": "授業の後で友達に会います。",
+  "kana": "じゅぎょうのあとでともだちにあいます。",
+  "spaced_kana": "じゅぎょうの あとで ともだちに あいます。",
+  "markup": "{授業|じゅぎょう}の {後|あと}で {友達|ともだち}に {会|あ}います。",
+  "en": "I will meet a friend after class.",
+  "vocab_ids": [
+   "v0146",
+   "v0414",
+   "v0493",
+   "v0628"
+  ],
+  "gloss_ids": [],
+  "grammar_id": "ato_de"
+ },
+ {
+  "id": "s0147",
+  "unit": 26,
+  "ja": "ご飯を食べた後で、薬を飲みます。",
+  "kana": "ごはんをたべたあとで、くすりをのみます。",
+  "spaced_kana": "ごはんを たべた あとで、くすりを のみます。",
+  "markup": "ご{飯|はん}を {食|た}べた {後|あと}で、{薬|くすり}を {飲|の}みます。",
+  "en": "I take medicine after eating.",
+  "vocab_ids": [
+   "v0220",
+   "v0221",
+   "v0234",
+   "v0598",
+   "v0628"
+  ],
+  "gloss_ids": [],
+  "grammar_id": "ato_de"
+ },
+ {
+  "id": "s0148",
+  "unit": 26,
+  "ja": "早く寝た方がいいです。",
+  "kana": "はやくねたほうがいいです。",
+  "spaced_kana": "はやく ねた ほうが いいです。",
+  "markup": "{早|はや}く {寝|ね}た {方|ほう}が いいです。",
+  "en": "You should go to bed early.",
+  "vocab_ids": [
+   "v0219",
+   "v0329",
+   "v0649",
+   "v0653"
+  ],
+  "gloss_ids": [
+   "v0649",
+   "v0653"
+  ],
+  "grammar_id": "hou_ga_ii"
+ },
+ {
+  "id": "s0149",
+  "unit": 26,
+  "ja": "今日は出かけない方がいいです。",
+  "kana": "きょうはでかけないほうがいいです。",
+  "spaced_kana": "きょうは でかけない ほうが いいです。",
+  "markup": "{今日|きょう}は {出|で}かけない {方|ほう}が いいです。",
+  "en": "It would be better not to go out today.",
+  "vocab_ids": [
+   "v0255",
+   "v0266",
+   "v0329",
+   "v0649"
+  ],
+  "gloss_ids": [
+   "v0649"
+  ],
+  "grammar_id": "hou_ga_ii"
+ },
+ {
+  "id": "s0150",
+  "unit": 27,
+  "ja": "電車はバスより速いです。",
+  "kana": "でんしゃはバスよりはやいです。",
+  "spaced_kana": "でんしゃは バスより はやいです。",
+  "markup": "{電車|でんしゃ}は バスより {速|はや}いです。",
+  "en": "The train is faster than the bus.",
+  "vocab_ids": [
+   "v0087",
+   "v0256",
+   "v0652"
+  ],
+  "gloss_ids": [],
+  "grammar_id": "yori"
+ },
+ {
+  "id": "s0151",
+  "unit": 27,
+  "ja": "今日は昨日より寒いです。",
+  "kana": "きょうはきのうよりさむいです。",
+  "spaced_kana": "きょうは きのうより さむいです。",
+  "markup": "{今日|きょう}は {昨日|きのう}より {寒|さむ}いです。",
+  "en": "Today is colder than yesterday.",
+  "vocab_ids": [
+   "v0266",
+   "v0267",
+   "v0362"
+  ],
+  "gloss_ids": [],
+  "grammar_id": "yori"
+ },
+ {
+  "id": "s0152",
+  "unit": 27,
+  "ja": "犬と猫とどちらが好きですか。",
+  "kana": "いぬとねことどちらがすきですか。",
+  "spaced_kana": "いぬと ねこと どちらが すきですか。",
+  "markup": "{犬|いぬ}と {猫|ねこ}と どちらが {好|す}きですか。",
+  "en": "Which do you like more, dogs or cats?",
+  "vocab_ids": [
+   "v0035",
+   "v0036",
+   "v0167",
+   "v0380"
+  ],
+  "gloss_ids": [],
+  "grammar_id": "dochira"
+ },
+ {
+  "id": "s0153",
+  "unit": 27,
+  "ja": "猫の方が好きです。",
+  "kana": "ねこのほうがすきです。",
+  "spaced_kana": "ねこの ほうが すきです。",
+  "markup": "{猫|ねこ}の {方|ほう}が {好|す}きです。",
+  "en": "I like cats more.",
+  "vocab_ids": [
+   "v0036",
+   "v0380",
+   "v0649"
+  ],
+  "gloss_ids": [],
+  "grammar_id": "dochira"
+ },
+ {
+  "id": "s0154",
+  "unit": 27,
+  "ja": "季節の中で春が一番好きです。",
+  "kana": "きせつのなかではるがいちばんすきです。",
+  "spaced_kana": "きせつの なかで はるが いちばん すきです。",
+  "markup": "{季節|きせつ}の {中|なか}で {春|はる}が {一番|いちばん} {好|す}きです。",
+  "en": "Of the seasons, I like spring the most.",
+  "vocab_ids": [
+   "v0291",
+   "v0365",
+   "v0380",
+   "v0647"
+  ],
+  "gloss_ids": [],
+  "grammar_id": "ichiban"
+ },
+ {
+  "id": "s0155",
+  "unit": 27,
+  "ja": "クラスで誰が一番背が高いですか。",
+  "kana": "クラスでだれがいちばんせがたかいですか。",
+  "spaced_kana": "クラスで だれが いちばん せが たかいですか。",
+  "markup": "クラスで {誰|だれ}が {一番|いちばん} {背|せ}が {高|たか}いですか。",
+  "en": "Who is the tallest in the class?",
+  "vocab_ids": [
+   "v0084",
+   "v0149",
+   "v0326",
+   "v0594",
+   "v0647"
+  ],
+  "gloss_ids": [],
+  "grammar_id": "ichiban"
+ },
+ {
+  "id": "s0156",
+  "unit": 28,
+  "ja": "明日は休みだ。",
+  "kana": "あしたはやすみだ。",
+  "spaced_kana": "あしたは やすみだ。",
+  "markup": "{明日|あした}は {休|やす}みだ。",
+  "en": "Tomorrow is a holiday.",
+  "vocab_ids": [
+   "v0268",
+   "v0603"
+  ],
+  "gloss_ids": [],
+  "grammar_id": "plain_form"
+ },
+ {
+  "id": "s0157",
+  "unit": 28,
+  "ja": "昨日はどこへも行かなかった。",
+  "kana": "きのうはどこへもいかなかった。",
+  "spaced_kana": "きのうは どこへも いかなかった。",
+  "markup": "{昨日|きのう}は どこへも {行|い}かなかった。",
+  "en": "I did not go anywhere yesterday.",
+  "vocab_ids": [
+   "v0163",
+   "v0251",
+   "v0267"
+  ],
+  "gloss_ids": [],
+  "grammar_id": "plain_form"
+ },
+ {
+  "id": "s0158",
+  "unit": 28,
+  "ja": "子供の時、この町に住んでいました。",
+  "kana": "こどものとき、このまちにすんでいました。",
+  "spaced_kana": "こどもの とき、このまちに すんで いました。",
+  "markup": "{子供|こども}の {時|とき}、この{町|まち}に {住|す}んで いました。",
+  "en": "I lived in this town when I was a child.",
+  "vocab_ids": [
+   "v0049",
+   "v0156",
+   "v0288",
+   "v0540",
+   "v0543",
+   "v0697"
+  ],
+  "gloss_ids": [],
+  "grammar_id": "toki"
+ },
+ {
+  "id": "s0159",
+  "unit": 28,
+  "ja": "暇な時、音楽を聞きます。",
+  "kana": "ひまなとき、おんがくをききます。",
+  "spaced_kana": "ひまな とき、おんがくを ききます。",
+  "markup": "{暇|ひま}な {時|とき}、{音楽|おんがく}を {聞|き}きます。",
+  "en": "I listen to music when I am free.",
+  "vocab_ids": [
+   "v0224",
+   "v0247",
+   "v0431",
+   "v0697"
+  ],
+  "gloss_ids": [],
+  "grammar_id": "toki"
+ },
+ {
+  "id": "s0160",
+  "unit": 28,
+  "ja": "誕生日は七月五日です。",
+  "kana": "たんじょうびはしちがついつかです。",
+  "spaced_kana": "たんじょうびは しちがつ いつかです。",
+  "markup": "{誕生日|たんじょうび}は {七月|しちがつ} {五日|いつか}です。",
+  "en": "My birthday is July 5th.",
+  "vocab_ids": [
+   "v0027",
+   "v0420",
+   "v0690"
+  ],
+  "gloss_ids": [],
+  "grammar_id": "dates"
+ },
+ {
+  "id": "s0161",
+  "unit": 28,
+  "ja": "試験は十二月六日です。",
+  "kana": "しけんはじゅうにがつむいかです。",
+  "spaced_kana": "しけんは じゅうにがつ むいかです。",
+  "markup": "{試験|しけん}は {十二月|じゅうにがつ} {六日|むいか}です。",
+  "en": "The exam is on December 6th.",
+  "vocab_ids": [
+   "v0021",
+   "v0032",
+   "v0691"
+  ],
+  "gloss_ids": [],
+  "grammar_id": "dates"
+ },
+ {
+  "id": "s0162",
+  "unit": 29,
+  "ja": "寒くなりました。",
+  "kana": "さむくなりました。",
+  "spaced_kana": "さむく なりました。",
+  "markup": "{寒|さむ}く なりました。",
+  "en": "It has got cold.",
+  "vocab_ids": [
+   "v0362",
+   "v0709"
+  ],
+  "gloss_ids": [],
+  "grammar_id": "naru"
+ },
+ {
+  "id": "s0163",
+  "unit": 29,
+  "ja": "医者になりたいです。",
+  "kana": "いしゃになりたいです。",
+  "spaced_kana": "いしゃに なりたいです。",
+  "markup": "{医者|いしゃ}に なりたいです。",
+  "en": "I want to become a doctor.",
+  "vocab_ids": [
+   "v0133",
+   "v0709"
+  ],
+  "gloss_ids": [],
+  "grammar_id": "naru"
+ },
+ {
+  "id": "s0164",
+  "unit": 29,
+  "ja": "もう宿題をしましたか。",
+  "kana": "もうしゅくだいをしましたか。",
+  "spaced_kana": "もう しゅくだいを しましたか。",
+  "markup": "もう {宿題|しゅくだい}を しましたか。",
+  "en": "Have you done the homework already?",
+  "vocab_ids": [
+   "v0494",
+   "v0613",
+   "v0711"
+  ],
+  "gloss_ids": [],
+  "grammar_id": "mou_mada"
+ },
+ {
+  "id": "s0165",
+  "unit": 29,
+  "ja": "いいえ、まだしていません。",
+  "kana": "いいえ、まだしていません。",
+  "spaced_kana": "いいえ、まだ して いません。",
+  "markup": "いいえ、まだ して いません。",
+  "en": "No, I have not done it yet.",
+  "vocab_ids": [
+   "v0010",
+   "v0288",
+   "v0613",
+   "v0712"
+  ],
+  "gloss_ids": [],
+  "grammar_id": "mou_mada"
+ },
+ {
+  "id": "s0166",
+  "unit": 29,
+  "ja": "窓が開けてあります。",
+  "kana": "まどがあけてあります。",
+  "spaced_kana": "まどが あけて あります。",
+  "markup": "{窓|まど}が {開|あ}けて あります。",
+  "en": "The window has been opened (on purpose).",
+  "vocab_ids": [
+   "v0287",
+   "v0308",
+   "v0510"
+  ],
+  "gloss_ids": [],
+  "grammar_id": "te_aru"
+ },
+ {
+  "id": "s0167",
+  "unit": 29,
+  "ja": "名前が書いてあります。",
+  "kana": "なまえがかいてあります。",
+  "spaced_kana": "なまえが かいて あります。",
+  "markup": "{名前|なまえ}が {書|か}いて あります。",
+  "en": "There is a name written on it.",
+  "vocab_ids": [
+   "v0128",
+   "v0226",
+   "v0287"
+  ],
+  "gloss_ids": [],
+  "grammar_id": "te_aru"
+ },
+ {
+  "id": "s0168",
+  "unit": 30,
+  "ja": "頭が痛いので、帰ります。",
+  "kana": "あたまがいたいので、かえります。",
+  "spaced_kana": "あたまが いたいので、かえります。",
+  "markup": "{頭|あたま}が {痛|いた}いので、{帰|かえ}ります。",
+  "en": "I have a headache, so I am going home.",
+  "vocab_ids": [
+   "v0254",
+   "v0584",
+   "v0599"
+  ],
+  "gloss_ids": [],
+  "grammar_id": "node"
+ },
+ {
+  "id": "s0169",
+  "unit": 30,
+  "ja": "明日は休みなので、出かけます。",
+  "kana": "あしたはやすみなので、でかけます。",
+  "spaced_kana": "あしたは やすみなので、でかけます。",
+  "markup": "{明日|あした}は {休|やす}みなので、{出|で}かけます。",
+  "en": "Tomorrow is a holiday, so I am going out.",
+  "vocab_ids": [
+   "v0255",
+   "v0268",
+   "v0603"
+  ],
+  "gloss_ids": [],
+  "grammar_id": "node"
+ },
+ {
+  "id": "s0170",
+  "unit": 30,
+  "ja": "明日は雨でしょう。",
+  "kana": "あしたはあめでしょう。",
+  "spaced_kana": "あしたは あめでしょう。",
+  "markup": "{明日|あした}は {雨|あめ}でしょう。",
+  "en": "It will probably rain tomorrow.",
+  "vocab_ids": [
+   "v0268",
+   "v0352"
+  ],
+  "gloss_ids": [],
+  "grammar_id": "deshou"
+ },
+ {
+  "id": "s0171",
+  "unit": 30,
+  "ja": "多分来るでしょう。",
+  "kana": "たぶんくるでしょう。",
+  "spaced_kana": "たぶん くるでしょう。",
+  "markup": "{多分|たぶん} {来|く}るでしょう。",
+  "en": "They will probably come.",
+  "vocab_ids": [
+   "v0253",
+   "v0721"
+  ],
+  "gloss_ids": [],
+  "grammar_id": "deshou"
+ },
+ {
+  "id": "s0172",
+  "unit": 30,
+  "ja": "どうしたんですか。",
+  "kana": "どうしたんですか。",
+  "spaced_kana": "どうしたんですか。",
+  "markup": "どうしたんですか。",
+  "en": "What happened?",
+  "vocab_ids": [
+   "v0377",
+   "v0613"
+  ],
+  "gloss_ids": [],
+  "grammar_id": "n_desu"
+ },
+ {
+  "id": "s0173",
+  "unit": 30,
+  "ja": "おなかが痛いんです。",
+  "kana": "おなかがいたいんです。",
+  "spaced_kana": "おなかが いたいんです。",
+  "markup": "おなかが {痛|いた}いんです。",
+  "en": "The thing is, my stomach hurts.",
+  "vocab_ids": [
+   "v0593",
+   "v0599"
+  ],
+  "gloss_ids": [],
+  "grammar_id": "n_desu"
+ },
+ {
+  "id": "s0174",
+  "unit": 30,
+  "ja": "明日は晴れると思います。",
+  "kana": "あしたははれるとおもいます。",
+  "spaced_kana": "あしたは はれると おもいます。",
+  "markup": "{明日|あした}は {晴|は}れると {思|おも}います。",
+  "en": "I think it will be sunny tomorrow.",
+  "vocab_ids": [
+   "v0268",
+   "v0356"
+  ],
+  "gloss_ids": [],
+  "grammar_id": "to_omoimasu"
+ },
+ {
+  "id": "s0175",
+  "unit": 31,
+  "ja": "この部屋は広くて明るいです。",
+  "kana": "このへやはひろくてあかるいです。",
+  "spaced_kana": "このへやは ひろくて あかるいです。",
+  "markup": "この{部屋|へや}は {広|ひろ}くて {明|あか}るいです。",
+  "en": "This room is spacious and bright.",
+  "vocab_ids": [
+   "v0156",
+   "v0303",
+   "v0334",
+   "v0336"
+  ],
+  "gloss_ids": [],
+  "grammar_id": "kute_de"
+ },
+ {
+  "id": "s0176",
+  "unit": 31,
+  "ja": "町は静かで、きれいです。",
+  "kana": "まちはしずかで、きれいです。",
+  "spaced_kana": "まちは しずかで、きれいです。",
+  "markup": "{町|まち}は {静|しず}かで、きれいです。",
+  "en": "The town is quiet and pretty.",
+  "vocab_ids": [
+   "v0049",
+   "v0340",
+   "v0341"
+  ],
+  "gloss_ids": [],
+  "grammar_id": "kute_de"
+ },
+ {
+  "id": "s0177",
+  "unit": 31,
+  "ja": "早く起きます。",
+  "kana": "はやくおきます。",
+  "spaced_kana": "はやく おきます。",
+  "markup": "{早|はや}く {起|お}きます。",
+  "en": "I get up early.",
+  "vocab_ids": [
+   "v0218",
+   "v0653"
+  ],
+  "gloss_ids": [],
+  "grammar_id": "adverb_ku_ni"
+ },
+ {
+  "id": "s0178",
+  "unit": 31,
+  "ja": "静かにしてください。",
+  "kana": "しずかにしてください。",
+  "spaced_kana": "しずかに して ください。",
+  "markup": "{静|しず}かに して ください。",
+  "en": "Please be quiet.",
+  "vocab_ids": [
+   "v0341",
+   "v0517",
+   "v0613"
+  ],
+  "gloss_ids": [],
+  "grammar_id": "adverb_ku_ni"
+ },
+ {
+  "id": "s0179",
+  "unit": 31,
+  "ja": "この漢字の読み方を教えてください。",
+  "kana": "このかんじのよみかたをおしえてください。",
+  "spaced_kana": "このかんじの よみかたを おしえて ください。",
+  "markup": "この{漢字|かんじ}の {読|よ}み{方|かた}を {教|おし}えて ください。",
+  "en": "Please tell me how to read this kanji.",
+  "vocab_ids": [
+   "v0156",
+   "v0393",
+   "v0504",
+   "v0517",
+   "v0734"
+  ],
+  "gloss_ids": [],
+  "grammar_id": "kata"
+ },
+ {
+  "id": "s0180",
+  "unit": 31,
+  "ja": "昨日食べすぎました。",
+  "kana": "きのうたべすぎました。",
+  "spaced_kana": "きのう たべすぎました。",
+  "markup": "{昨日|きのう} {食|た}べすぎました。",
+  "en": "I ate too much yesterday.",
+  "vocab_ids": [
+   "v0220",
+   "v0267"
+  ],
+  "gloss_ids": [],
+  "grammar_id": "sugiru"
+ },
+ {
+  "id": "s0181",
+  "unit": 31,
+  "ja": "このかばんは高すぎます。",
+  "kana": "このかばんはたかすぎます。",
+  "spaced_kana": "このかばんは たかすぎます。",
+  "markup": "このかばんは {高|たか}すぎます。",
+  "en": "This bag is too expensive.",
+  "vocab_ids": [
+   "v0156",
+   "v0181",
+   "v0326"
+  ],
+  "gloss_ids": [],
+  "grammar_id": "sugiru"
+ },
+ {
+  "id": "s0182",
+  "unit": 31,
+  "ja": "駅までどうやって行きますか。",
+  "kana": "えきまでどうやっていきますか。",
+  "spaced_kana": "えきまで どうやって いきますか。",
+  "markup": "{駅|えき}まで どうやって {行|い}きますか。",
+  "en": "How do I get to the station?",
+  "vocab_ids": [
+   "v0251",
+   "v0262",
+   "v0377",
+   "v0614"
+  ],
+  "gloss_ids": [],
+  "grammar_id": "douyatte"
+ },
+ {
+  "id": "s0183",
+  "unit": 32,
+  "ja": "これは昨日買った本です。",
+  "kana": "これはきのうかったほんです。",
+  "spaced_kana": "これは きのう かった ほんです。",
+  "markup": "これは {昨日|きのう} {買|か}った {本|ほん}です。",
+  "en": "This is the book I bought yesterday.",
+  "vocab_ids": [
+   "v0152",
+   "v0174",
+   "v0267",
+   "v0439"
+  ],
+  "gloss_ids": [],
+  "grammar_id": "relative_clause"
+ },
+ {
+  "id": "s0184",
+  "unit": 32,
+  "ja": "眼鏡をかけている人は誰ですか。",
+  "kana": "めがねをかけているひとはだれですか。",
+  "spaced_kana": "めがねを かけて いる ひとは だれですか。",
+  "markup": "{眼鏡|めがね}を かけて いる {人|ひと}は {誰|だれ}ですか。",
+  "en": "Who is the person wearing glasses?",
+  "vocab_ids": [
+   "v0127",
+   "v0149",
+   "v0185",
+   "v0288",
+   "v0454"
+  ],
+  "gloss_ids": [],
+  "grammar_id": "relative_clause"
+ },
+ {
+  "id": "s0185",
+  "unit": 32,
+  "ja": "かばんの中に本やペンなどがあります。",
+  "kana": "かばんのなかにほんやペンなどがあります。",
+  "spaced_kana": "かばんの なかに ほんや ペンなどが あります。",
+  "markup": "かばんの {中|なか}に {本|ほん}や ペンなどが あります。",
+  "en": "In the bag there are books, pens and so on.",
+  "vocab_ids": [
+   "v0081",
+   "v0174",
+   "v0181",
+   "v0287",
+   "v0291"
+  ],
+  "gloss_ids": [],
+  "grammar_id": "ya_nado"
+ },
+ {
+  "id": "s0186",
+  "unit": 32,
+  "ja": "映画を見ました。それから、ご飯を食べました。",
+  "kana": "えいがをみました。それから、ごはんをたべました。",
+  "spaced_kana": "えいがを みました。それから、ごはんを たべました。",
+  "markup": "{映画|えいが}を {見|み}ました。それから、ご{飯|はん}を {食|た}べました。",
+  "en": "I watched a film. After that I ate.",
+  "vocab_ids": [
+   "v0220",
+   "v0222",
+   "v0234",
+   "v0390",
+   "v0738"
+  ],
+  "gloss_ids": [],
+  "grammar_id": "connectors"
+ },
+ {
+  "id": "s0187",
+  "unit": 32,
+  "ja": "日本の夏は暑いです。でも、楽しいです。",
+  "kana": "にほんのなつはあついです。でも、たのしいです。",
+  "spaced_kana": "にほんの なつは あついです。でも、たのしいです。",
+  "markup": "{日本|にほん}の {夏|なつ}は {暑|あつ}いです。でも、{楽|たの}しいです。",
+  "en": "Summer in Japan is hot. But it is fun.",
+  "vocab_ids": [
+   "v0135",
+   "v0361",
+   "v0366",
+   "v0371",
+   "v0725"
+  ],
+  "gloss_ids": [],
+  "grammar_id": "connectors"
+ },
+ {
+  "id": "s0188",
+  "unit": 32,
+  "ja": "何か飲みませんか。",
+  "kana": "なにかのみませんか。",
+  "spaced_kana": "なにか のみませんか。",
+  "markup": "{何|なに}か {飲|の}みませんか。",
+  "en": "Would you like something to drink?",
+  "vocab_ids": [
+   "v0221",
+   "v0743"
+  ],
+  "gloss_ids": [],
+  "grammar_id": "nani_ka_mo"
+ },
+ {
+  "id": "s0189",
+  "unit": 32,
+  "ja": "部屋に誰もいません。",
+  "kana": "へやにだれもいません。",
+  "spaced_kana": "へやに だれも いません。",
+  "markup": "{部屋|へや}に {誰|だれ}も いません。",
+  "en": "There is nobody in the room.",
+  "vocab_ids": [
+   "v0149",
+   "v0288",
+   "v0303"
+  ],
+  "gloss_ids": [],
+  "grammar_id": "nani_ka_mo"
+ },
+ {
+  "id": "s0190",
+  "unit": 32,
+  "ja": "田中さんは来ないと言っていました。",
+  "kana": "たなかさんはこないといっていました。",
+  "spaced_kana": "たなかさんは こないと いって いました。",
+  "markup": "{田中|たなか}さんは {来|こ}ないと {言|い}って いました。",
+  "en": "Tanaka said they would not come.",
+  "vocab_ids": [
+   "v0253",
+   "v0288",
+   "v0501"
+  ],
+  "gloss_ids": [],
+  "grammar_id": "to_itte_imashita"
+ }
+]

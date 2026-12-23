@@ -1,0 +1,37 @@
+﻿unit,world,title,can_do,game,vocab,kanji,grammar,kana
+1,Kana Harbour,"First sounds: a, k, s",Read 15 hiragana and greet people,Lantern Match: tap the lantern whose sound you hear,11,,0,あいうえおかきくけこさしすせそ
+2,Kana Harbour,"Second wave: t, n, h",Read 30 hiragana and be polite in a shop,Shop Curtain: read the word on the curtain to enter,8,,0,たちつてとなにぬねのはひふへほ
+3,Kana Harbour,All 46 hiragana,Read any basic hiragana and count to ten,Fishing Trip: catch the fish that spells the word,15,,0,まみむめもやゆよらりるれろわをん
+4,Kana Harbour,"Dots, circles and nature words",Read voiced sounds such as が and ぱ,Dot Drop: drop dots on kana to change the word,16,,0,がぎぐげござじずぜぞだぢづでどばびぶべぼぱぴぷぺぽ
+5,Katakana Market,"Katakana 1: a, k, s, t, n",Read a cafe menu,"Cafe Order: read the ticket, build the tray",14,,0,アイウエオカキクケコサシスセソタチツテトナニヌネノガギグゲゴザジズゼゾダヂヅデドー
+6,Katakana Market,"Katakana 2: h, m, y, r, w, n",Read clothes and home words,Shelf Sort: file items under the right label,22,,0,ハヒフヘホマミムメモヤユヨラリルレロワヲンバビブベボパピプペポ
+7,Katakana Market,Long sounds and loanword sounds,Read signs around town,Neon Street: light up shop signs by reading them,36,,0,
+8,Katakana Market,Small letters and beat,Hear the difference between きて and きって,Taiko Beats: tap the drum once per beat,0,,0,きゃキャきゅキュきょキョぎゃギャぎゅギュぎょギョしゃシャしゅシュしょショじゃジャじゅジュじょジョちゃチャちゅチュちょチョにゃニャにゅニュにょニョひゃヒャひゅヒュひょヒョびゃビャびゅビュびょビョぴゃピャぴゅピュぴょピョみゃミャみゅミュみょミョりゃリャりゅリュりょリョっッ
+9,Neighbourhood,Meeting people,Introduce yourself and ask who someone is,Name Badge: fill in badges at a party,29,人日本学生,5,
+10,Neighbourhood,"This, that and where",Ask what and where things are,Lost and Found: return each item to its owner,38,一二三四五名,6,
+11,Neighbourhood,"Time, money and days","Tell the time, ask a price, name the days",Till Rush: ring up prices before the queue grows,28,六七八九十時,5,
+12,Neighbourhood,A normal day,Describe your daily routine,Day Planner: drag actions onto the clock,33,百千万円食飲,4,
+13,Station Town,Getting around,"Say where you go, how and with whom","Train Line: pick line, time and partner to reach the goal",36,行来車電駅,5,
+14,Station Town,Where things are,Say where people and things are,Tidy Room: place objects by listening,33,上下中外左右,4,
+15,Station Town,Describing things,Describe places and objects,Spot the House: pick the one that fits the description,31,大小高安新古白,4,
+16,Station Town,Weather and how it was,Talk about weather and past impressions,Weather Desk: present the forecast,29,天気雨山川,5,
+17,Food Street,"Likes, skills and reasons",Say what you like and why,Taste Map: seat guests by what they like,33,男女子花魚,5,
+18,Food Street,Invitations,"Invite, accept and refuse kindly",Weekend Plans: match friends' free time,25,月火水木金土会,4,
+19,Food Street,Shopping and wishes,Say what you want and go to buy it,Dress Up: fetch the outfit the customer describes,20,買店長校,4,
+20,Food Street,Counting and giving,Order the right number of things,"Konbini Counter: pack 三本, 二枚, 一つ against the clock",34,友父母,5,
+21,School Hill,The て-form,Ask someone to do something,Te-form Forge: hammer verbs into て-form,30,見聞話読書言,4,
+22,School Hill,Right now,Say what is happening and describe your family,Family Photo: say who is doing what,33,国語先社,2,
+23,School Hill,Rules,Ask permission and read signs,Sign Patrol: match signs with rules,29,出入立休,2,
+24,School Hill,Health and duties,Say what hurts and what you must do,"Clinic Night: listen to symptoms, hand out advice",28,目口耳手足,5,
+25,Festival Road,Abilities and plans,Say what you can do and plan to do,Talent Show: cast the right performer,17,年週毎今何,5,
+26,Festival Road,Experiences,Talk about what you have done and give advice,Stamp Book: collect prefecture stamps by telling stories,18,前後午間分半,5,
+27,Festival Road,Comparing,Compare things and pick a favourite,Sumo Scale: put the stronger side on the scale,39,東西南北多少,3,
+28,Festival Road,Casual style and dates,Write a short diary entry,Diary Lock: read the diary to open the lock,23,道空,3,
+29,Lighthouse,Changes,Say what changed and what is not done yet,Season Garden: grow plants by describing changes,12,,3,
+30,Lighthouse,Reasons and guesses,Explain yourself and guess,Detective Desk: work out why from clues,10,,4,
+31,Lighthouse,How to do it,Explain how to do something,Recipe Relay: put the cooking steps in order,5,,5,
+32,Lighthouse,Longer sentences,Describe people and things with whole sentences,Who Is It: find the person from the description,9,,5,
+33,Exam Summit,Vocabulary and kanji review,Answer the vocabulary section in time,Boss: Kanji Dragon,0,,0,
+34,Exam Summit,Grammar and reading review,Answer the grammar and reading section in time,Boss: Particle Fox,0,,0,
+35,Exam Summit,Listening review,"Answer the listening section, one play only",Boss: Echo Owl,0,,0,
+36,Exam Summit,Full mock exam,Sit a full N5 mock and read your report,Final climb,0,,0,

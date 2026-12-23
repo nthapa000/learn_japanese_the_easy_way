@@ -1,0 +1,274 @@
+﻿scene,field,title,line,who,ja,kana,en
+c_s01,software,First day on the team,1,佐藤,皆さん、新しいメンバーのアミットさんです。,みなさん、あたらしいメンバーのアミットさんです。,"Everyone, this is Amit, our new member."
+c_s01,software,First day on the team,2,アミット,おはようございます。アミットです。インドから来ました。バックエンドのエンジニアです。,おはようございます。アミットです。インドからきました。バックエンドのエンジニアです。,Good morning. I'm Amit. I come from India. I'm a backend engineer.
+c_s01,software,First day on the team,3,佐藤,アミットさんはPythonとGoができます。,アミットさんはPythonとGoができます。,Amit knows Python and Go.
+c_s01,software,First day on the team,4,アミット,日本語はまだまだですが、頑張ります。よろしくお願いします。,にほんごはまだまだですが、がんばります。よろしくおねがいします。,"My Japanese still has a long way to go, but I'll do my best. I look forward to working with you."
+c_s01,software,First day on the team,5,鈴木,フロントエンドの鈴木です。よろしくお願いします。,フロントエンドのすずきです。よろしくおねがいします。,"I'm Suzuki, frontend. Nice to meet you."
+c_s01,software,First day on the team,6,鈴木,分からないことは、何でも聞いてください。,わからないことは、なんでもきいてください。,"If there is anything you don't understand, just ask."
+c_s02,software,The morning stand-up,1,佐藤,おはようございます。朝会を始めます。アミットさん、お願いします。,おはようございます。あさかいをはじめます。アミットさん、おねがいします。,"Good morning. Let's start the stand-up. Amit, please go ahead."
+c_s02,software,The morning stand-up,2,アミット,はい。昨日はログイン画面のバグを直しました。,はい。きのうはログインがめんのバグをなおしました。,Yes. Yesterday I fixed the bug on the login screen.
+c_s02,software,The morning stand-up,3,アミット,今日はテストを書きます。,きょうはテストをかきます。,Today I will write tests.
+c_s02,software,The morning stand-up,4,佐藤,困っていることはありますか。,こまっていることはありますか。,Is anything giving you trouble?
+c_s02,software,The morning stand-up,5,アミット,はい。テスト環境が動きません。,はい。テストかんきょうがうごきません。,Yes. The test environment is not working.
+c_s02,software,The morning stand-up,6,佐藤,分かりました。後で一緒に見ましょう。,わかりました。あとでいっしょにみましょう。,Got it. Let's look at it together later.
+c_s02,software,The morning stand-up,7,アミット,ありがとうございます。以上です。,ありがとうございます。いじょうです。,Thank you. That's all from me.
+c_s03,software,Reporting a bug,1,鈴木,アミットさん、ちょっといいですか。,アミットさん、ちょっといいですか。,"Amit, do you have a moment?"
+c_s03,software,Reporting a bug,2,アミット,はい、どうしましたか。,はい、どうしましたか。,"Yes, what's the matter?"
+c_s03,software,Reporting a bug,3,鈴木,ログインができません。エラーが出ています。,ログインができません。エラーがでています。,I can't log in. There is an error showing.
+c_s03,software,Reporting a bug,4,アミット,いつからですか。,いつからですか。,Since when?
+c_s03,software,Reporting a bug,5,鈴木,今朝からです。昨日は大丈夫でした。,けさからです。きのうはだいじょうぶでした。,Since this morning. It was fine yesterday.
+c_s03,software,Reporting a bug,6,アミット,ログを見ます。少し待ってください。,ログをみます。すこしまってください。,I'll look at the logs. Please wait a little.
+c_s03,software,Reporting a bug,7,鈴木,ありがとうございます。助かります。,ありがとうございます。たすかります。,Thank you. That helps a lot.
+c_s04,software,Code review,1,佐藤,プルリクエストを見ました。一つお願いがあります。,プルリクエストをみました。ひとつおねがいがあります。,I looked at your pull request. I have one request.
+c_s04,software,Code review,2,アミット,はい、何ですか。,はい、なんですか。,"Yes, what is it?"
+c_s04,software,Code review,3,佐藤,この関数は少し長いですね。二つに分けてください。,このかんすうはすこしながいですね。ふたつにわけてください。,This function is a bit long. Please split it in two.
+c_s04,software,Code review,4,アミット,分かりました。名前はこれでいいですか。,わかりました。なまえはこれでいいですか。,Understood. Is the name all right like this?
+c_s04,software,Code review,5,佐藤,名前はそれでいいです。でも、コメントがありませんね。,なまえはそれでいいです。でも、コメントがありませんね。,"The name is fine like that. But there are no comments, are there?"
+c_s04,software,Code review,6,アミット,すみません。今日直します。,すみません。きょうなおします。,Sorry. I'll fix it today.
+c_s04,software,Code review,7,佐藤,お願いします。ほかはとてもいいです。,おねがいします。ほかはとてもいいです。,Please do. The rest is very good.
+c_s05,software,Can I merge this?,1,アミット,佐藤さん、直しました。マージしてもいいですか。,さとうさん、なおしました。マージしてもいいですか。,"Sato-san, I've fixed it. May I merge?"
+c_s05,software,Can I merge this?,2,佐藤,テストは通りましたか。,テストはとおりましたか。,Did the tests pass?
+c_s05,software,Can I merge this?,3,アミット,はい、全部通りました。,はい、ぜんぶとおりました。,"Yes, they all passed."
+c_s05,software,Can I merge this?,4,佐藤,じゃあ、マージしてください。でも、今日はデプロイしないでください。,じゃあ、マージしてください。でも、きょうはデプロイしないでください。,Then please merge. But please don't deploy today.
+c_s05,software,Can I merge this?,5,アミット,金曜日だからですか。,きんようびだからですか。,Because it's Friday?
+c_s05,software,Can I merge this?,6,佐藤,はい。デプロイは月曜日にしましょう。,はい。デプロイはげつようびにしましょう。,Yes. Let's deploy on Monday.
+c_s06,software,Production is down,1,佐藤,本番のサーバーが止まっています。,ほんばんのサーバーがとまっています。,The production server is down.
+c_s06,software,Production is down,2,アミット,えっ、いつからですか。,えっ、いつからですか。,What? Since when?
+c_s06,software,Production is down,3,佐藤,十分前からです。新しいリリースの後です。,じゅっぷんまえからです。あたらしいリリースのあとです。,For ten minutes. Since the new release.
+c_s06,software,Production is down,4,アミット,じゃあ、前のバージョンに戻しましょうか。,じゃあ、まえのバージョンにもどしましょうか。,Then shall I roll back to the previous version?
+c_s06,software,Production is down,5,佐藤,はい、お願いします。,はい、おねがいします。,"Yes, please."
+c_s06,software,Production is down,6,アミット,戻しました。今、動いています。,もどしました。いま、うごいています。,I've rolled it back. It's running now.
+c_s06,software,Production is down,7,佐藤,よかった。ありがとうございます。原因は後で調べましょう。,よかった。ありがとうございます。げんいんはあとでしらべましょう。,Good. Thank you. Let's look into the cause later.
+c_s07,software,Can you hear me?,1,佐藤,皆さん、聞こえますか。,みなさん、きこえますか。,Can everyone hear me?
+c_s07,software,Can you hear me?,2,アミット,はい、聞こえます。でも、画面が見えません。,はい、きこえます。でも、がめんがみえません。,"Yes, I can hear you. But I can't see the screen."
+c_s07,software,Can you hear me?,3,佐藤,すみません。今、共有します。どうですか。,すみません。いま、きょうゆうします。どうですか。,Sorry. I'll share it now. How is it?
+c_s07,software,Can you hear me?,4,アミット,あ、見えました。ありがとうございます。,あ、みえました。ありがとうございます。,"Ah, I can see it. Thank you."
+c_s07,software,Can you hear me?,5,佐藤,鈴木さん、ミュートになっていますよ。,すずきさん、ミュートになっていますよ。,"Suzuki-san, you're on mute."
+c_s07,software,Can you hear me?,6,鈴木,すみません。聞こえますか。,すみません。きこえますか。,Sorry. Can you hear me?
+c_s07,software,Can you hear me?,7,佐藤,はい、大丈夫です。じゃあ、始めましょう。,はい、だいじょうぶです。じゃあ、はじめましょう。,"Yes, it's fine. Then let's start."
+c_s08,software,Asking a teammate for help,1,アミット,鈴木さん、今ちょっといいですか。,すずきさん、いまちょっといいですか。,"Suzuki-san, do you have a moment now?"
+c_s08,software,Asking a teammate for help,2,鈴木,はい、いいですよ。,はい、いいですよ。,"Yes, sure."
+c_s08,software,Asking a teammate for help,3,アミット,このAPIの使い方が分かりません。教えてもらえますか。,このAPIのつかいかたがわかりません。おしえてもらえますか。,I don't understand how to use this API. Could you show me?
+c_s08,software,Asking a teammate for help,4,鈴木,画面を見せてください。ああ、ここですね。トークンがありません。,がめんをみせてください。ああ、ここですね。トークンがありません。,"Show me the screen, please. Ah, it's here. There's no token."
+c_s08,software,Asking a teammate for help,5,アミット,あ、本当だ。すみません。,あ、ほんとうだ。すみません。,"Oh, you're right. Sorry."
+c_s08,software,Asking a teammate for help,6,鈴木,いいえ。一緒に直しましょう。,いいえ。いっしょになおしましょう。,No problem. Let's fix it together.
+c_s09,software,How long will it take?,1,佐藤,この機能は何日ぐらいかかりますか。,このきのうはなんにちぐらいかかりますか。,About how many days will this feature take?
+c_s09,software,How long will it take?,2,アミット,三日ぐらいです。,みっかぐらいです。,About three days.
+c_s09,software,How long will it take?,3,佐藤,金曜日までにできますか。,きんようびまでにできますか。,Can you do it by Friday?
+c_s09,software,How long will it take?,4,アミット,テストも書きますから、月曜日でもいいですか。,テストもかきますから、げつようびでもいいですか。,"I'll write tests too, so is Monday all right?"
+c_s09,software,How long will it take?,5,佐藤,月曜日ですね。いいですよ。,げつようびですね。いいですよ。,"Monday, then. That's fine."
+c_s09,software,How long will it take?,6,アミット,ありがとうございます。頑張ります。,ありがとうございます。がんばります。,Thank you. I'll do my best.
+c_s10,software,What comes first?,1,佐藤,今週のタスクは三つです。どれが一番大切ですか。,こんしゅうのタスクはみっつです。どれがいちばんたいせつですか。,There are three tasks this week. Which is the most important?
+c_s10,software,What comes first?,2,鈴木,ログインのバグです。ユーザーが困っています。,ログインのバグです。ユーザーがこまっています。,The login bug. Users are having trouble.
+c_s10,software,What comes first?,3,アミット,私もそう思います。,わたしもそうおもいます。,I think so too.
+c_s10,software,What comes first?,4,佐藤,じゃあ、バグが先ですね。誰がやりますか。,じゃあ、バグがさきですね。だれがやりますか。,Then the bug comes first. Who will do it?
+c_s10,software,What comes first?,5,アミット,私がやります。,わたしがやります。,I'll do it.
+c_s10,software,What comes first?,6,佐藤,お願いします。デザインは来週にしましょう。,おねがいします。デザインはらいしゅうにしましょう。,Thank you. Let's leave the design for next week.
+c_s11,software,I need a day off,1,アミット,おはようございます。頭が痛いので、今日は休んでもいいですか。,おはようございます。あたまがいたいので、きょうはやすんでもいいですか。,"Good morning. I have a headache, so may I take today off?"
+c_s11,software,I need a day off,2,佐藤,分かりました。大丈夫ですか。,わかりました。だいじょうぶですか。,Understood. Are you all right?
+c_s11,software,I need a day off,3,アミット,はい、薬を飲みました。,はい、くすりをのみました。,"Yes, I've taken medicine."
+c_s11,software,I need a day off,4,佐藤,急ぎの仕事はありますか。,いそぎのしごとはありますか。,Is there any urgent work?
+c_s11,software,I need a day off,5,アミット,プルリクエストが一つあります。鈴木さんにお願いしました。,プルリクエストがひとつあります。すずきさんにおねがいしました。,There is one pull request. I asked Suzuki-san to handle it.
+c_s11,software,I need a day off,6,佐藤,分かりました。ゆっくり休んでください。お大事に。,わかりました。ゆっくりやすんでください。おだいじに。,Got it. Please rest well. Get well soon.
+c_s12,software,Leaving for the day,1,アミット,お先に失礼します。,おさきにしつれいします。,I'm heading out before you.
+c_s12,software,Leaving for the day,2,鈴木,お疲れ様でした。,おつかれさまでした。,Thanks for your work today.
+c_s12,software,Leaving for the day,3,アミット,鈴木さんはまだ仕事ですか。,すずきさんはまだしごとですか。,"Are you still working, Suzuki-san?"
+c_s12,software,Leaving for the day,4,鈴木,もう少しやります。レビューが二つありますから。,もうすこしやります。レビューがふたつありますから。,I'll do a bit more. I have two reviews.
+c_s12,software,Leaving for the day,5,アミット,そうですか。無理しないでくださいね。,そうですか。むりしないでくださいね。,I see. Please don't overdo it.
+c_s12,software,Leaving for the day,6,鈴木,ありがとう。また明日。,ありがとう。またあした。,Thanks. See you tomorrow.
+c_s13,software,Team lunch,1,鈴木,アミットさん、お昼、一緒にどうですか。,アミットさん、おひる、いっしょにどうですか。,"Amit, how about lunch together?"
+c_s13,software,Team lunch,2,アミット,いいですね。行きましょう。,いいですね。いきましょう。,Sounds good. Let's go.
+c_s13,software,Team lunch,3,鈴木,食べられないものはありますか。,たべられないものはありますか。,Is there anything you can't eat?
+c_s13,software,Team lunch,4,アミット,肉と魚は食べません。ベジタリアンです。,にくとさかなはたべません。ベジタリアンです。,I don't eat meat or fish. I'm vegetarian.
+c_s13,software,Team lunch,5,鈴木,じゃあ、カレー屋はどうですか。野菜カレーがありますよ。,じゃあ、カレーやはどうですか。やさいカレーがありますよ。,Then how about a curry place? They have vegetable curry.
+c_s13,software,Team lunch,6,アミット,いいですね。辛いのが好きです。,いいですね。からいのがすきです。,Great. I like it spicy.
+c_s14,software,The job interview,1,面接官,自己紹介をお願いします。,じこしょうかいをおねがいします。,Please introduce yourself.
+c_s14,software,The job interview,2,アミット,アミット・シャルマと申します。大学で情報工学を勉強しました。,アミット・シャルマともうします。だいがくでじょうほうこうがくをべんきょうしました。,My name is Amit Sharma. I studied computer science at university.
+c_s14,software,The job interview,3,面接官,今までどんな仕事をしましたか。,いままでどんなしごとをしましたか。,What kind of work have you done so far?
+c_s14,software,The job interview,4,アミット,三年間、ウェブアプリを作っていました。ReactとPythonを使っていました。,さんねんかん、ウェブアプリをつくっていました。ReactとPythonをつかっていました。,I built web apps for three years. I used React and Python.
+c_s14,software,The job interview,5,面接官,チームで働いたことはありますか。,チームではたらいたことはありますか。,Have you worked in a team?
+c_s14,software,The job interview,6,アミット,はい、あります。五人のチームでした。,はい、あります。ごにんのチームでした。,"Yes, I have. It was a team of five."
+c_s14,software,The job interview,7,面接官,どうして日本で働きたいんですか。,どうしてにほんではたらきたいんですか。,Why do you want to work in Japan?
+c_s14,software,The job interview,8,アミット,日本の技術が好きだからです。,にほんのぎじゅつがすきだからです。,Because I like Japanese technology.
+c_s15,software,Showing the demo,1,アミット,新しい画面をお見せします。,あたらしいがめんをおみせします。,Let me show you the new screen.
+c_s15,software,Showing the demo,2,客,お願いします。,おねがいします。,Please do.
+c_s15,software,Showing the demo,3,アミット,ここに名前を入れて、このボタンを押します。,ここになまえをいれて、このボタンをおします。,You enter a name here and press this button.
+c_s15,software,Showing the demo,4,客,簡単ですね。スマホでもできますか。,かんたんですね。スマホでもできますか。,That's simple. Does it work on a phone too?
+c_s15,software,Showing the demo,5,アミット,はい、できます。,はい、できます。,"Yes, it does."
+c_s15,software,Showing the demo,6,客,色を変えることはできますか。,いろをかえることはできますか。,Is it possible to change the colour?
+c_s15,software,Showing the demo,7,アミット,はい、できます。何色がよろしいですか。,はい、できます。なにいろがよろしいですか。,"Yes, it is. What colour would you like?"
+c_d01,daily,Meeting a new neighbour,1,森,はじめまして。森です。よろしくお願いします。,はじめまして。もりです。よろしくおねがいします。,Nice to meet you. I'm Mori.
+c_d01,daily,Meeting a new neighbour,2,プリヤ,はじめまして。プリヤです。こちらこそ、よろしくお願いします。,はじめまして。プリヤです。こちらこそ、よろしくおねがいします。,Nice to meet you. I'm Priya. The pleasure is mine.
+c_d01,daily,Meeting a new neighbour,3,森,プリヤさん、お国はどちらですか。,プリヤさん、おくにはどちらですか。,"Priya, which country are you from?"
+c_d01,daily,Meeting a new neighbour,4,プリヤ,インドです。ムンバイから来ました。,インドです。ムンバイからきました。,India. I come from Mumbai.
+c_d01,daily,Meeting a new neighbour,5,森,そうですか。学生さんですか。,そうですか。がくせいさんですか。,I see. Are you a student?
+c_d01,daily,Meeting a new neighbour,6,プリヤ,いいえ、会社員です。,いいえ、かいしゃいんです。,"No, I work at a company."
+c_d02,daily,Which way to the station?,1,プリヤ,すみません、駅はどこですか。,すみません、えきはどこですか。,"Excuse me, where is the station?"
+c_d02,daily,Which way to the station?,2,女の人,あの信号を右に曲がって、まっすぐ行ってください。,あのしんごうをみぎにまがって、まっすぐいってください。,Turn right at that traffic light and go straight.
+c_d02,daily,Which way to the station?,3,プリヤ,すみません、もう一度ゆっくりお願いします。,すみません、もういちどゆっくりおねがいします。,"Sorry, once more slowly, please."
+c_d02,daily,Which way to the station?,4,女の人,あ、はい。あの信号を右に曲がってください。,あ、はい。あのしんごうをみぎにまがってください。,"Oh, sure. Please turn right at that traffic light."
+c_d02,daily,Which way to the station?,5,プリヤ,右ですね。ありがとうございます。,みぎですね。ありがとうございます。,To the right. Thank you.
+c_d02,daily,Which way to the station?,6,女の人,いいえ。気をつけて。,いいえ。きをつけて。,You're welcome. Take care.
+c_d03,daily,At the convenience store,1,店員,いらっしゃいませ。お弁当は温めますか。,いらっしゃいませ。おべんとうはあたためますか。,Welcome. Shall I heat up the lunch box?
+c_d03,daily,At the convenience store,2,客,はい、お願いします。,はい、おねがいします。,"Yes, please."
+c_d03,daily,At the convenience store,3,店員,袋は要りますか。,ふくろはいりますか。,Do you need a bag?
+c_d03,daily,At the convenience store,4,客,いいえ、大丈夫です。,いいえ、だいじょうぶです。,"No, I'm fine."
+c_d03,daily,At the convenience store,5,店員,お箸は要りますか。,おはしはいりますか。,Do you need chopsticks?
+c_d03,daily,At the convenience store,6,客,はい、お願いします。,はい、おねがいします。,"Yes, please."
+c_d03,daily,At the convenience store,7,店員,六百二十円です。,ろっぴゃくにじゅうえんです。,That's 620 yen.
+c_d03,daily,At the convenience store,8,客,カードでお願いします。,カードでおねがいします。,"By card, please."
+c_d04,daily,Ordering dinner,1,店員,いらっしゃいませ。何名様ですか。,いらっしゃいませ。なんめいさまですか。,Welcome. How many people?
+c_d04,daily,Ordering dinner,2,客,二人です。,ふたりです。,Two.
+c_d04,daily,Ordering dinner,3,店員,こちらへどうぞ。,こちらへどうぞ。,"This way, please."
+c_d04,daily,Ordering dinner,4,客,すみません、これは何ですか。,すみません、これはなんですか。,"Excuse me, what is this?"
+c_d04,daily,Ordering dinner,5,店員,野菜のカレーです。肉は入っていません。,やさいのカレーです。にくははいっていません。,Vegetable curry. There is no meat in it.
+c_d04,daily,Ordering dinner,6,客,じゃあ、それを二つお願いします。,じゃあ、それをふたつおねがいします。,"Then two of those, please."
+c_d04,daily,Ordering dinner,7,店員,はい、少々お待ちください。,はい、しょうしょうおまちください。,"Certainly, one moment please."
+c_d05,daily,Is this the right train?,1,プリヤ,すみません、この電車は渋谷に行きますか。,すみません、このでんしゃはしぶやにいきますか。,"Excuse me, does this train go to Shibuya?"
+c_d05,daily,Is this the right train?,2,男の人,いいえ、行きません。三番線ですよ。,いいえ、いきません。さんばんせんですよ。,"No, it doesn't. It's platform three."
+c_d05,daily,Is this the right train?,3,プリヤ,三番線ですね。何分ぐらいかかりますか。,さんばんせんですね。なんぷんぐらいかかりますか。,Platform three. About how many minutes does it take?
+c_d05,daily,Is this the right train?,4,男の人,十五分ぐらいです。,じゅうごふんぐらいです。,About fifteen minutes.
+c_d05,daily,Is this the right train?,5,プリヤ,ありがとうございます。助かりました。,ありがとうございます。たすかりました。,Thank you. That helped a lot.
+c_d06,daily,At the clinic,1,医者,どうしましたか。,どうしましたか。,What seems to be the matter?
+c_d06,daily,At the clinic,2,患者,昨日からおなかが痛いです。,きのうからおなかがいたいです。,My stomach has hurt since yesterday.
+c_d06,daily,At the clinic,3,医者,熱はありますか。,ねつはありますか。,Do you have a fever?
+c_d06,daily,At the clinic,4,患者,はい、三十八度です。,はい、さんじゅうはちどです。,"Yes, 38 degrees."
+c_d06,daily,At the clinic,5,医者,薬を出します。一日に三回飲んでください。,くすりをだします。いちにちにさんかいのんでください。,I'll give you some medicine. Please take it three times a day.
+c_d06,daily,At the clinic,6,患者,食べる前ですか、食べた後ですか。,たべるまえですか、たべたあとですか。,Is that before eating or after eating?
+c_d06,daily,At the clinic,7,医者,食べた後です。お大事に。,たべたあとです。おだいじに。,After eating. Take care.
+c_d07,daily,How was your weekend?,1,ゆき,週末、何した?,しゅうまつ、なにした?,What did you do at the weekend?
+c_d07,daily,How was your weekend?,2,アミット,家でゲームした。ゆきは?,いえでゲームした。ゆきは?,I played games at home. You?
+c_d07,daily,How was your weekend?,3,ゆき,友達と映画見た。,ともだちとえいがみた。,I watched a film with a friend.
+c_d07,daily,How was your weekend?,4,アミット,いいね。どうだった?,いいね。どうだった?,Nice. How was it?
+c_d07,daily,How was your weekend?,5,ゆき,すごく面白かった。今度一緒に行かない?,すごくおもしろかった。こんどいっしょにいかない?,It was really good. Want to go together next time?
+c_d07,daily,How was your weekend?,6,アミット,うん、行きたい!,うん、いきたい!,"Yeah, I'd like to!"
+c_d08,daily,Making plans,1,アミット,土曜日、時間がありますか。,どようび、じかんがありますか。,Do you have time on Saturday?
+c_d08,daily,Making plans,2,森,午前は仕事ですが、午後は大丈夫です。,ごぜんはしごとですが、ごごはだいじょうぶです。,"I work in the morning, but the afternoon is fine."
+c_d08,daily,Making plans,3,アミット,じゃあ、二時に駅の前で会いませんか。,じゃあ、にじにえきのまえであいませんか。,Then shall we meet at two in front of the station?
+c_d08,daily,Making plans,4,森,いいですね。北口ですか。,いいですね。きたぐちですか。,Good. The north exit?
+c_d08,daily,Making plans,5,アミット,はい、北口です。じゃあ、また土曜日に。,はい、きたぐちです。じゃあ、またどようびに。,"Yes, the north exit. See you on Saturday, then."
+c_d09,daily,Which day is rubbish day?,1,プリヤ,すみません、ごみの日は何曜日ですか。,すみません、ごみのひはなんようびですか。,"Excuse me, what day is rubbish day?"
+c_d09,daily,Which day is rubbish day?,2,森,燃えるごみは火曜日と金曜日です。,もえるごみはかようびときんようびです。,Burnable rubbish is Tuesday and Friday.
+c_d09,daily,Which day is rubbish day?,3,プリヤ,朝何時までですか。,あさなんじまでですか。,Until what time in the morning?
+c_d09,daily,Which day is rubbish day?,4,森,八時までです。夜は出さないでくださいね。,はちじまでです。よるはださないでくださいね。,Until eight. Please don't put it out at night.
+c_d09,daily,Which day is rubbish day?,5,プリヤ,火曜日と金曜日ですね。分かりました。,かようびときんようびですね。わかりました。,Tuesday and Friday. Understood.
+c_d10,daily,Trying on a shirt,1,客,すみません、このシャツの青いのはありますか。,すみません、このシャツのあおいのはありますか。,"Excuse me, do you have this shirt in blue?"
+c_d10,daily,Trying on a shirt,2,店員,はい、ございます。サイズは何がよろしいですか。,はい、ございます。サイズはなにがよろしいですか。,"Yes, we do. What size would you like?"
+c_d10,daily,Trying on a shirt,3,客,Mをお願いします。試着してもいいですか。,Mをおねがいします。しちゃくしてもいいですか。,"M, please. May I try it on?"
+c_d10,daily,Trying on a shirt,4,店員,はい、どうぞ。こちらです。,はい、どうぞ。こちらです。,"Yes, of course. This way."
+c_d10,daily,Trying on a shirt,5,客,ちょっと大きいです。Sはありますか。,ちょっとおおきいです。Sはありますか。,It's a bit big. Do you have S?
+c_d10,daily,Trying on a shirt,6,店員,少々お待ちください。,しょうしょうおまちください。,"One moment, please."
+c_d11,daily,I left my bag on the train,1,プリヤ,すみません、電車にかばんを忘れました。,すみません、でんしゃにかばんをわすれました。,"Excuse me, I left my bag on the train."
+c_d11,daily,I left my bag on the train,2,駅員,どんなかばんですか。,どんなかばんですか。,What kind of bag is it?
+c_d11,daily,I left my bag on the train,3,プリヤ,黒くて小さいかばんです。,くろくてちいさいかばんです。,A small black bag.
+c_d11,daily,I left my bag on the train,4,駅員,中に何が入っていますか。,なかになにがはいっていますか。,What is inside?
+c_d11,daily,I left my bag on the train,5,プリヤ,財布と鍵が入っています。,さいふとかぎがはいっています。,A wallet and keys.
+c_d11,daily,I left my bag on the train,6,駅員,こちらですか。,こちらですか。,Is this it?
+c_d11,daily,I left my bag on the train,7,プリヤ,はい、それです。ありがとうございます。,はい、それです。ありがとうございます。,"Yes, that's it. Thank you."
+c_d12,daily,Visiting a friend's home,1,ゆき,どうぞ、上がってください。,どうぞ、あがってください。,Please come in.
+c_d12,daily,Visiting a friend's home,2,プリヤ,お邪魔します。,おじゃまします。,Thank you for having me.
+c_d12,daily,Visiting a friend's home,3,ゆき,お茶とコーヒーと、どちらがいいですか。,おちゃとコーヒーと、どちらがいいですか。,"Which would you like, tea or coffee?"
+c_d12,daily,Visiting a friend's home,4,プリヤ,お茶をお願いします。これ、インドのお菓子です。どうぞ。,おちゃをおねがいします。これ、インドのおかしです。どうぞ。,"Tea, please. These are sweets from India. For you."
+c_d12,daily,Visiting a friend's home,5,ゆき,わあ、ありがとうございます。食べてもいいですか。,わあ、ありがとうございます。たべてもいいですか。,"Oh, thank you. May I eat one?"
+c_d12,daily,Visiting a friend's home,6,プリヤ,もちろんです。,もちろんです。,Of course.
+c_d13,daily,"Cold today, isn't it?",1,近所の人,おはようございます。今日は寒いですね。,おはようございます。きょうはさむいですね。,"Good morning. It's cold today, isn't it?"
+c_d13,daily,"Cold today, isn't it?",2,アミット,おはようございます。本当に寒いですね。,おはようございます。ほんとうにさむいですね。,Good morning. It really is cold.
+c_d13,daily,"Cold today, isn't it?",3,近所の人,昨日は暖かかったですけどね。,きのうはあたたかかったですけどね。,"It was warm yesterday, though."
+c_d13,daily,"Cold today, isn't it?",4,アミット,そうですね。明日も寒いですか。,そうですね。あしたもさむいですか。,It was. Will it be cold tomorrow too?
+c_d13,daily,"Cold today, isn't it?",5,近所の人,明日は雪ですよ。,あしたはゆきですよ。,Tomorrow it will snow.
+c_d13,daily,"Cold today, isn't it?",6,アミット,えっ、雪ですか。初めてです。,えっ、ゆきですか。はじめてです。,Snow? It will be my first time.
+c_d14,daily,What do you do for fun?,1,森,趣味は何ですか。,しゅみはなんですか。,What are your hobbies?
+c_d14,daily,What do you do for fun?,2,プリヤ,アニメを見ることです。森さんは?,アニメをみることです。もりさんは?,Watching anime. And you?
+c_d14,daily,What do you do for fun?,3,森,私は歌うのが好きです。一番好きなアニメは何ですか。,わたしはうたうのがすきです。いちばんすきなアニメはなんですか。,I like singing. What is your favourite anime?
+c_d14,daily,What do you do for fun?,4,プリヤ,難しいですね。たくさんあります。,むずかしいですね。たくさんあります。,That's hard. There are so many.
+c_d14,daily,What do you do for fun?,5,森,今度、カラオケに行きませんか。,こんど、カラオケにいきませんか。,Shall we go to karaoke some time?
+c_d14,daily,What do you do for fun?,6,プリヤ,行きたいです。でも、歌は下手ですよ。,いきたいです。でも、うたはへたですよ。,I'd like to. But I'm bad at singing.
+c_d15,daily,When you do not understand,1,プリヤ,すみません、日本語はまだ上手じゃありません。,すみません、にほんごはまだじょうずじゃありません。,"Sorry, my Japanese is not good yet."
+c_d15,daily,When you do not understand,2,森,大丈夫ですよ。ゆっくり話しますね。,だいじょうぶですよ。ゆっくりはなしますね。,That's fine. I'll speak slowly.
+c_d15,daily,When you do not understand,3,プリヤ,ありがとうございます。「改札」は英語で何ですか。,ありがとうございます。「かいさつ」はえいごでなんですか。,"Thank you. What is ""kaisatsu"" in English?"
+c_d15,daily,When you do not understand,4,森,「ticketgate」です。,「ticketgate」です。,"It's ""ticket gate""."
+c_d15,daily,When you do not understand,5,プリヤ,ああ、分かりました。これは日本語で何と言いますか。,ああ、わかりました。これはにほんごでなんといいますか。,"Ah, I see. What do you call this in Japanese?"
+c_d15,daily,When you do not understand,6,森,「切符」と言います。,「きっぷ」といいます。,"We call it ""kippu""."
+c_d16,daily,Taking a taxi,1,運転手,どちらまでですか。,どちらまでですか。,Where to?
+c_d16,daily,Taking a taxi,2,客,東京駅までお願いします。,とうきょうえきまでおねがいします。,"To Tokyo Station, please."
+c_d16,daily,Taking a taxi,3,運転手,はい。今、道が混んでいますね。,はい。いま、みちがこんでいますね。,Sure. The roads are busy now.
+c_d16,daily,Taking a taxi,4,客,何分ぐらいかかりますか。,なんぷんぐらいかかりますか。,About how many minutes will it take?
+c_d16,daily,Taking a taxi,5,運転手,三十分ぐらいです。,さんじゅっぷんぐらいです。,About thirty minutes.
+c_d16,daily,Taking a taxi,6,客,分かりました。お願いします。,わかりました。おねがいします。,All right. Please go ahead.
+c_w01,office,Calling a client,1,受付,はい、さくら商事です。,はい、さくらしょうじです。,"Hello, Sakura Trading."
+c_w01,office,Calling a client,2,アミット,インドテックのアミットです。いつもお世話になっております。田中さんをお願いします。,インドテックのアミットです。いつもおせわになっております。たなかさんをおねがいします。,This is Amit from IndoTech. Thank you for your continued support. May I speak to Tanaka-san?
+c_w01,office,Calling a client,3,受付,お世話になっております。申し訳ありません。田中は今会議中です。,おせわになっております。もうしわけありません。たなかはいまかいぎちゅうです。,"Thank you for calling. I'm very sorry, Tanaka is in a meeting now."
+c_w01,office,Calling a client,4,アミット,何時に終わりますか。,なんじにおわりますか。,What time does it finish?
+c_w01,office,Calling a client,5,受付,三時に終わります。,さんじにおわります。,It finishes at three.
+c_w01,office,Calling a client,6,アミット,では、三時にまたお電話します。,では、さんじにまたおでんわします。,Then I'll call again at three.
+c_w01,office,Calling a client,7,受付,はい、お願いします。,はい、おねがいします。,"Yes, thank you."
+c_w02,office,Exchanging business cards,1,中村,はじめまして。ABCの中村と申します。,はじめまして。ABCのなかむらともうします。,Nice to meet you. I'm Nakamura from ABC.
+c_w02,office,Exchanging business cards,2,プリヤ,テックインドのプリヤと申します。よろしくお願いします。,テックインドのプリヤともうします。よろしくおねがいします。,I'm Priya from TechIndo. Pleased to meet you.
+c_w02,office,Exchanging business cards,3,中村,日本は初めてですか。,にほんははじめてですか。,Is this your first time in Japan?
+c_w02,office,Exchanging business cards,4,プリヤ,いいえ、二回目です。,いいえ、にかいめです。,"No, it's my second time."
+c_w02,office,Exchanging business cards,5,中村,そうですか。日本語がお上手ですね。,そうですか。にほんごがおじょうずですね。,I see. Your Japanese is very good.
+c_w02,office,Exchanging business cards,6,プリヤ,いいえ、まだまだです。,いいえ、まだまだです。,"No, I still have a long way to go."
+c_w03,restaurant,Seating guests,1,店員,いらっしゃいませ。何名様ですか。,いらっしゃいませ。なんめいさまですか。,Welcome. How many people?
+c_w03,restaurant,Seating guests,2,客,四人です。,よにんです。,Four.
+c_w03,restaurant,Seating guests,3,店員,申し訳ありません。今、満席です。十分ぐらいお待ちください。,もうしわけありません。いま、まんせきです。じゅっぷんぐらいおまちください。,I'm very sorry. We're full now. Please wait about ten minutes.
+c_w03,restaurant,Seating guests,4,客,分かりました。,わかりました。,All right.
+c_w03,restaurant,Seating guests,5,店員,お待たせしました。こちらへどうぞ。,おまたせしました。こちらへどうぞ。,"Thank you for waiting. This way, please."
+c_w03,restaurant,Seating guests,6,客,すみません、子供のいすはありますか。,すみません、こどものいすはありますか。,"Excuse me, do you have a chair for a child?"
+c_w03,restaurant,Seating guests,7,店員,はい、すぐお持ちします。,はい、すぐおもちします。,"Yes, I'll bring one right away."
+c_w04,restaurant,Calling orders to the kitchen,1,ホール,オーダーです。ラーメン二つ、カレー一つお願いします。,オーダーです。ラーメンふたつ、カレーひとつおねがいします。,"Order in. Two ramen and one curry, please."
+c_w04,restaurant,Calling orders to the kitchen,2,キッチン,はい。カレーは辛いのと甘いのと、どちらですか。,はい。カレーはからいのとあまいのと、どちらですか。,"OK. Which curry, the spicy one or the mild one?"
+c_w04,restaurant,Calling orders to the kitchen,3,ホール,お子さんが食べますから、甘いのをお願いします。,おこさんがたべますから、あまいのをおねがいします。,"A child is eating it, so the mild one, please."
+c_w04,restaurant,Calling orders to the kitchen,4,キッチン,はい。ラーメン、できました。三番テーブルです。,はい。ラーメン、できました。さんばんテーブルです。,OK. Ramen's ready. Table three.
+c_w04,restaurant,Calling orders to the kitchen,5,ホール,三番ですね。,さんばんですね。,Table three.
+c_w04,restaurant,Calling orders to the kitchen,6,キッチン,熱いですよ。気をつけて。,あついですよ。きをつけて。,It's hot. Be careful.
+c_w05,retail,Helping a customer,1,客,すみません、この黒い靴の二十六センチはありますか。,すみません、このくろいくつのにじゅうろくセンチはありますか。,"Excuse me, do you have these black shoes in 26 cm?"
+c_w05,retail,Helping a customer,2,店員,少々お待ちください。,しょうしょうおまちください。,"One moment, please."
+c_w05,retail,Helping a customer,3,店員,申し訳ありません。黒は二十六センチがございません。茶色はございます。,もうしわけありません。くろはにじゅうろくセンチがございません。ちゃいろはございます。,I'm very sorry. We don't have 26 cm in black. We do have it in brown.
+c_w05,retail,Helping a customer,4,客,茶色を見せてください。,ちゃいろをみせてください。,Please show me the brown ones.
+c_w05,retail,Helping a customer,5,店員,はい、どうぞ。いかがですか。,はい、どうぞ。いかがですか。,Here you are. How are they?
+c_w05,retail,Helping a customer,6,客,いいですね。これをください。,いいですね。これをください。,They're nice. I'll take these.
+c_w06,hotel,Checking a guest in,1,客,すみません、チェックインをお願いします。,すみません、チェックインをおねがいします。,"Excuse me, I'd like to check in."
+c_w06,hotel,Checking a guest in,2,フロント,いらっしゃいませ。お名前をお願いします。,いらっしゃいませ。おなまえをおねがいします。,Welcome. May I have your name?
+c_w06,hotel,Checking a guest in,3,客,山本です。,やまもとです。,Yamamoto.
+c_w06,hotel,Checking a guest in,4,フロント,山本様ですね。お部屋は五階です。,やまもとさまですね。おへやはごかいです。,Yamamoto-sama. Your room is on the fifth floor.
+c_w06,hotel,Checking a guest in,5,客,朝ご飯は何時からですか。,あさごはんはなんじからですか。,What time does breakfast start?
+c_w06,hotel,Checking a guest in,6,フロント,七時から十時までです。一階のレストランです。,しちじからじゅうじまでです。いっかいのレストランです。,From seven to ten. It's in the restaurant on the first floor.
+c_w06,hotel,Checking a guest in,7,客,ありがとうございます。,ありがとうございます。,Thank you.
+c_w06,hotel,Checking a guest in,8,フロント,ごゆっくりどうぞ。,ごゆっくりどうぞ。,Please enjoy your stay.
+c_w07,nursing,Morning round,1,看護師,おはようございます。ご気分はいかがですか。,おはようございます。ごきぶんはいかがですか。,Good morning. How are you feeling?
+c_w07,nursing,Morning round,2,患者,昨日よりいいです。でも、まだ足が痛いです。,きのうよりいいです。でも、まだあしがいたいです。,Better than yesterday. But my foot still hurts.
+c_w07,nursing,Morning round,3,看護師,足のどこが痛いですか。,あしのどこがいたいですか。,Where on your foot does it hurt?
+c_w07,nursing,Morning round,4,患者,ここです。,ここです。,Here.
+c_w07,nursing,Morning round,5,看護師,分かりました。先生に伝えますね。お薬はもう飲みましたか。,わかりました。せんせいにつたえますね。おくすりはもうのみましたか。,I see. I'll let the doctor know. Have you taken your medicine yet?
+c_w07,nursing,Morning round,6,患者,いいえ、まだです。,いいえ、まだです。,"No, not yet."
+c_w07,nursing,Morning round,7,看護師,ご飯の後で飲んでくださいね。,ごはんのあとでのんでくださいね。,Please take it after your meal.
+c_w08,care,Bath time at the care home,1,介護士,田中さん、お風呂の時間ですよ。,たなかさん、おふろのじかんですよ。,"Tanaka-san, it's bath time."
+c_w08,care,Bath time at the care home,2,田中,今日はちょっと寒いね。,きょうはちょっとさむいね。,It's a bit cold today.
+c_w08,care,Bath time at the care home,3,介護士,お風呂は温かいですよ。ゆっくり立ちましょう。,おふろはあたたかいですよ。ゆっくりたちましょう。,The bath is nice and warm. Let's stand up slowly.
+c_w08,care,Bath time at the care home,4,田中,はい。ありがとう。,はい。ありがとう。,All right. Thank you.
+c_w08,care,Bath time at the care home,5,介護士,足は痛くないですか。,あしはいたくないですか。,Your legs don't hurt?
+c_w08,care,Bath time at the care home,6,田中,大丈夫。今日は元気だよ。,だいじょうぶ。きょうはげんきだよ。,I'm fine. I feel good today.
+c_w09,factory,Safety first,1,リーダー,おはようございます。今日の仕事は三階です。,おはようございます。きょうのしごとはさんがいです。,Good morning. Today's work is on the third floor.
+c_w09,factory,Safety first,2,作業員,はい。ヘルメットはどこですか。,はい。ヘルメットはどこですか。,OK. Where are the helmets?
+c_w09,factory,Safety first,3,リーダー,あそこにあります。必ずかぶってください。,あそこにあります。かならずかぶってください。,Over there. Always wear one.
+c_w09,factory,Safety first,4,作業員,分かりました。この機械を使ってもいいですか。,わかりました。このきかいをつかってもいいですか。,Understood. May I use this machine?
+c_w09,factory,Safety first,5,リーダー,だめです。危ないですから、触らないでください。,だめです。あぶないですから、さわらないでください。,"No. It's dangerous, so please don't touch it."
+c_w09,factory,Safety first,6,作業員,はい、分かりました。,はい、わかりました。,"Yes, understood."
+c_w10,teaching,Running a class,1,先生,皆さん、二十ページを見てください。,みなさん、にじゅっページをみてください。,"Everyone, please look at page twenty."
+c_w10,teaching,Running a class,2,生徒,先生、本を忘れました。,せんせい、ほんをわすれました。,"Teacher, I forgot my book."
+c_w10,teaching,Running a class,3,先生,隣の人と一緒に見てください。,となりのひとといっしょにみてください。,Please share with the person next to you.
+c_w10,teaching,Running a class,4,生徒,はい。先生、この言葉の意味は何ですか。,はい。せんせい、このことばのいみはなんですか。,"OK. Teacher, what does this word mean?"
+c_w10,teaching,Running a class,5,先生,いい質問ですね。誰か分かりますか。,いいしつもんですね。だれかわかりますか。,Good question. Does anyone know?
+c_w10,teaching,Running a class,6,生徒,はい。,はい。,Yes.
+c_w11,delivery,Dropping off a parcel,1,配達員,こんにちは。宅配便です。,こんにちは。たくはいびんです。,"Hello, parcel delivery."
+c_w11,delivery,Dropping off a parcel,2,客,はい、ちょっと待ってください。,はい、ちょっとまってください。,"Yes, one moment please."
+c_w11,delivery,Dropping off a parcel,3,配達員,山下様ですか。ここにサインをお願いします。,やましたさまですか。ここにサインをおねがいします。,Are you Yamashita-sama? Please sign here.
+c_w11,delivery,Dropping off a parcel,4,客,はい。これでいいですか。,はい。これでいいですか。,OK. Is this all right?
+c_w11,delivery,Dropping off a parcel,5,配達員,はい、ありがとうございます。重いので、気をつけてください。,はい、ありがとうございます。おもいので、きをつけてください。,"Yes, thank you. It's heavy, so please be careful."
+c_w11,delivery,Dropping off a parcel,6,客,どうも。,どうも。,Thanks.
+c_w12,research,Talking about results,1,先生,実験はどうですか。,じっけんはどうですか。,How is the experiment going?
+c_w12,research,Talking about results,2,学生,昨日、二回しました。でも、結果が違います。,きのう、にかいしました。でも、けっかがちがいます。,I did it twice yesterday. But the results are different.
+c_w12,research,Talking about results,3,先生,データを見せてください。,データをみせてください。,Please show me the data.
+c_w12,research,Talking about results,4,学生,これです。一回目の方が高いです。,これです。いっかいめのほうがたかいです。,Here it is. The first one is higher.
+c_w12,research,Talking about results,5,先生,温度は同じでしたか。,おんどはおなじでしたか。,Was the temperature the same?
+c_w12,research,Talking about results,6,学生,いいえ、違いました。明日もう一度します。,いいえ、ちがいました。あしたもういちどします。,"No, it was different. I'll do it again tomorrow."

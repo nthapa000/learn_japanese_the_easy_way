@@ -1,0 +1,745 @@
+﻿id,word,display,kana,meaning,pos,verb_group,unit,theme,pitch,source
+v0001,おはようございます,おはようございます,おはようございます,good morning,expression,,1,Greetings and polite phrases,,added
+v0002,こんにちは,こんにちは,こんにちは,"hello, good afternoon",expression,,1,Greetings and polite phrases,,added
+v0003,こんばんは,こんばんは,こんばんは,good evening,expression,,1,Greetings and polite phrases,,added
+v0004,おやすみなさい,おやすみなさい,おやすみなさい,good night,expression,,1,Greetings and polite phrases,,added
+v0005,さようなら,さようなら,さようなら,goodbye,expression,,1,Greetings and polite phrases,,added
+v0006,ありがとうございます,ありがとうございます,ありがとうございます,thank you,expression,,1,Greetings and polite phrases,,added
+v0007,すみません,すみません,すみません,"excuse me, sorry",expression,,1,Greetings and polite phrases,,added
+v0008,ごめんなさい,ごめんなさい,ごめんなさい,I am sorry,expression,,1,Greetings and polite phrases,,added
+v0009,はい,はい,はい,yes,expression,,1,Greetings and polite phrases,1,waller_n5
+v0010,いいえ,いいえ,いいえ,no,expression,,1,Greetings and polite phrases,,waller_n5
+v0011,ええ,ええ,ええ,yes (softer),expression,,1,Greetings and polite phrases,"1,2,0",waller_n5
+v0012,いらっしゃいませ,いらっしゃいませ,いらっしゃいませ,welcome (said by shop staff),expression,,2,Polite phrases for shops and visits,6,added
+v0013,お願いします,お願いします,おねがいします,please (asking for something),expression,,2,Polite phrases for shops and visits,,added
+v0014,いただきます,いただきます,いただきます,said before eating,expression,,2,Polite phrases for shops and visits,,added
+v0015,ごちそうさまでした,ごちそうさまでした,ごちそうさまでした,said after eating,expression,,2,Polite phrases for shops and visits,,added
+v0016,失礼します,失礼します,しつれいします,excuse me (entering or leaving),expression,,2,Polite phrases for shops and visits,,added
+v0017,どういたしまして,どういたしまして,どういたしまして,you are welcome,expression,,2,Polite phrases for shops and visits,,added
+v0018,どうぞ,どうぞ,どうぞ,"please, go ahead",expression,,2,Polite phrases for shops and visits,1,waller_n5
+v0019,どうも,どうも,どうも,thanks (casual),expression,,2,Polite phrases for shops and visits,1,waller_n5
+v0020,一,一,いち,one,number,,3,Numbers 1 to 10,2,waller_n5
+v0021,二,二,に,two,number,,3,Numbers 1 to 10,1,waller_n5
+v0022,三,三,さん,three,number,,3,Numbers 1 to 10,,waller_n5
+v0023,四,四,し,four,number,,3,Numbers 1 to 10,1,waller_n5
+v0024,四,四,よん,four,number,,3,Numbers 1 to 10,1,waller_n5
+v0025,五,五,ご,five,number,,3,Numbers 1 to 10,1,waller_n5
+v0026,六,六,ろく,six,number,,3,Numbers 1 to 10,2,waller_n5
+v0027,七,七,しち,seven,number,,3,Numbers 1 to 10,2,waller_n5
+v0028,七,七,なな,seven,number,,3,Numbers 1 to 10,1,waller_n5
+v0029,八,八,はち,eight,number,,3,Numbers 1 to 10,2,waller_n5
+v0030,九,九,きゅう,nine,number,,3,Numbers 1 to 10,1,waller_n5
+v0031,九,九,く,nine,number,,3,Numbers 1 to 10,1,waller_n5
+v0032,十,十,じゅう,ten,number,,3,Numbers 1 to 10,1,waller_n5
+v0033,零,零,れい,zero,number,,3,Numbers 1 to 10,1,waller_n5
+v0034,ゼロ,ゼロ,ゼロ,zero,number,,3,Numbers 1 to 10,1,waller_n5
+v0035,犬,犬,いぬ,dog,noun,,4,First nouns in hiragana,2,waller_n5
+v0036,猫,猫,ねこ,cat,noun,,4,First nouns in hiragana,1,waller_n5
+v0037,家,家,いえ,"house, home",noun,,4,First nouns in hiragana,2,waller_n5
+v0038,海,海,うみ,sea,noun,,4,First nouns in hiragana,1,waller_n5
+v0039,山,山,やま,mountain,noun,,4,First nouns in hiragana,2,waller_n5
+v0040,川,川,かわ,river,noun,,4,First nouns in hiragana,2,waller_n5
+v0041,河,河,かわ,river (large),noun,,4,First nouns in hiragana,2,waller_n5
+v0042,花,花,はな,flower,noun,,4,First nouns in hiragana,2,waller_n5
+v0043,空,空,そら,sky,noun,,4,First nouns in hiragana,1,waller_n5
+v0044,池,池,いけ,pond,noun,,4,First nouns in hiragana,2,waller_n5
+v0045,木,木,き,"tree, wood",noun,,4,First nouns in hiragana,1,waller_n5
+v0046,鳥,鳥,とり,bird,noun,,4,First nouns in hiragana,0,waller_n5
+v0047,動物,動物,どうぶつ,animal,noun,,4,First nouns in hiragana,0,waller_n5
+v0048,村,村,むら,village,noun,,4,First nouns in hiragana,2,waller_n5
+v0049,町,町,まち,town,noun,,4,First nouns in hiragana,2,waller_n5
+v0050,橋,橋,はし,bridge,noun,,4,First nouns in hiragana,2,waller_n5
+v0051,パン,パン,パン,bread,noun,,5,Loanwords: food and table,1,waller_n5
+v0052,バター,バター,バター,butter,noun,,5,Loanwords: food and table,1,waller_n5
+v0053,カレー,カレー,カレー,curry,noun,,5,Loanwords: food and table,0,waller_n5
+v0054,コーヒー,コーヒー,コーヒー,coffee,noun,,5,Loanwords: food and table,3,waller_n5
+v0055,ケーキ,ケーキ,ケーキ,cake,noun,,5,Loanwords: food and table,1,added
+v0056,ジュース,ジュース,ジュース,juice,noun,,5,Loanwords: food and table,1,added
+v0057,ビール,ビール,ビール,beer,noun,,5,Loanwords: food and table,1,added
+v0058,レストラン,レストラン,レストラン,restaurant,noun,,5,Loanwords: food and table,1,waller_n5
+v0059,ナイフ,ナイフ,ナイフ,knife,noun,,5,Loanwords: food and table,1,waller_n5
+v0060,フォーク,フォーク,フォーク,fork,noun,,5,Loanwords: food and table,1,waller_n5
+v0061,スプーン,スプーン,スプーン,spoon,noun,,5,Loanwords: food and table,2,waller_n5
+v0062,カップ,カップ,カップ,cup,noun,,5,Loanwords: food and table,1,waller_n5
+v0063,コップ,コップ,コップ,drinking glass,noun,,5,Loanwords: food and table,0,waller_n5
+v0064,テーブル,テーブル,テーブル,table,noun,,5,Loanwords: food and table,0,waller_n5
+v0065,シャツ,シャツ,シャツ,shirt,noun,,6,"Loanwords: home, clothes and school",1,waller_n5
+v0066,ワイシャツ,ワイシャツ,ワイシャツ,dress shirt,noun,,6,"Loanwords: home, clothes and school",,waller_n5
+v0067,セーター,セーター,セーター,sweater,noun,,6,"Loanwords: home, clothes and school",1,waller_n5
+v0068,スカート,スカート,スカート,skirt,noun,,6,"Loanwords: home, clothes and school",2,waller_n5
+v0069,ズボン,ズボン,ズボン,trousers,noun,,6,"Loanwords: home, clothes and school","2,1",waller_n5
+v0070,コート,コート,コート,coat,noun,,6,"Loanwords: home, clothes and school",1,waller_n5
+v0071,ネクタイ,ネクタイ,ネクタイ,tie,noun,,6,"Loanwords: home, clothes and school",1,waller_n5
+v0072,ハンカチ,ハンカチ,ハンカチ,handkerchief,noun,,6,"Loanwords: home, clothes and school","3,0",waller_n5
+v0073,ボタン,ボタン,ボタン,button,noun,,6,"Loanwords: home, clothes and school",0,waller_n5
+v0074,ポケット,ポケット,ポケット,pocket,noun,,6,"Loanwords: home, clothes and school","2,1",waller_n5
+v0075,スリッパ,スリッパ,スリッパ,slippers,noun,,6,"Loanwords: home, clothes and school","1,2",waller_n5
+v0076,ドア,ドア,ドア,door (western style),noun,,6,"Loanwords: home, clothes and school",1,waller_n5
+v0077,ベッド,ベッド,ベッド,bed,noun,,6,"Loanwords: home, clothes and school",1,waller_n5
+v0078,シャワー,シャワー,シャワー,shower,noun,,6,"Loanwords: home, clothes and school",1,waller_n5
+v0079,ストーブ,ストーブ,ストーブ,heater,noun,,6,"Loanwords: home, clothes and school",2,waller_n5
+v0080,ノート,ノート,ノート,notebook,noun,,6,"Loanwords: home, clothes and school",1,waller_n5
+v0081,ペン,ペン,ペン,pen,noun,,6,"Loanwords: home, clothes and school",1,waller_n5
+v0082,ボールペン,ボールペン,ボールペン,ballpoint pen,noun,,6,"Loanwords: home, clothes and school",0,waller_n5
+v0083,テスト,テスト,テスト,test,noun,,6,"Loanwords: home, clothes and school",1,waller_n5
+v0084,クラス,クラス,クラス,class,noun,,6,"Loanwords: home, clothes and school",1,waller_n5
+v0085,ページ,ページ,ページ,page,noun,,6,"Loanwords: home, clothes and school",,waller_n5
+v0086,マッチ,マッチ,マッチ,match (for lighting),noun,,6,"Loanwords: home, clothes and school",1,waller_n5
+v0087,バス,バス,バス,bus,noun,,7,"Loanwords: town, media and measures",1,waller_n5
+v0088,タクシー,タクシー,タクシー,taxi,noun,,7,"Loanwords: town, media and measures",1,waller_n5
+v0089,ホテル,ホテル,ホテル,hotel,noun,,7,"Loanwords: town, media and measures",1,waller_n5
+v0090,デパート,デパート,デパート,department store,noun,,7,"Loanwords: town, media and measures",2,waller_n5
+v0091,スーパー,スーパー,スーパー,supermarket,noun,,7,"Loanwords: town, media and measures",1,added
+v0092,コンビニ,コンビニ,コンビニ,convenience store,noun,,7,"Loanwords: town, media and measures",0,added
+v0093,アパート,アパート,アパート,apartment,noun,,7,"Loanwords: town, media and measures",2,waller_n5
+v0094,エレベーター,エレベーター,エレベーター,elevator,noun,,7,"Loanwords: town, media and measures",3,waller_n5
+v0095,プール,プール,プール,swimming pool,noun,,7,"Loanwords: town, media and measures",1,waller_n5
+v0096,トイレ,トイレ,トイレ,toilet,noun,,7,"Loanwords: town, media and measures",1,waller_n5
+v0097,ポスト,ポスト,ポスト,postbox,noun,,7,"Loanwords: town, media and measures",1,waller_n5
+v0098,テレビ,テレビ,テレビ,television,noun,,7,"Loanwords: town, media and measures",1,waller_n5
+v0099,ラジオ,ラジオ,ラジオ,radio,noun,,7,"Loanwords: town, media and measures",1,waller_n5
+v0100,ニュース,ニュース,ニュース,news,noun,,7,"Loanwords: town, media and measures",1,waller_n5
+v0101,カメラ,カメラ,カメラ,camera,noun,,7,"Loanwords: town, media and measures",1,waller_n5
+v0102,フィルム,フィルム,フィルム,film (for a camera),noun,,7,"Loanwords: town, media and measures",1,waller_n5
+v0103,テープ,テープ,テープ,tape,noun,,7,"Loanwords: town, media and measures",1,waller_n5
+v0104,テープレコーダー,テープレコーダー,テープレコーダー,tape recorder,noun,,7,"Loanwords: town, media and measures",5,waller_n5
+v0105,ラジカセ,ラジカセ,ラジカセ,radio cassette player,noun,,7,"Loanwords: town, media and measures",0,waller_n5
+v0106,ラジオカセット,ラジオカセット,ラジオカセット,radio cassette player,noun,,7,"Loanwords: town, media and measures","5,4",waller_n5
+v0107,レコード,レコード,レコード,record (music),noun,,7,"Loanwords: town, media and measures",2,waller_n5
+v0108,パソコン,パソコン,パソコン,computer,noun,,7,"Loanwords: town, media and measures",0,added
+v0109,スマホ,スマホ,スマホ,smartphone,noun,,7,"Loanwords: town, media and measures",,added
+v0110,メール,メール,メール,"email, message",noun,,7,"Loanwords: town, media and measures",1,added
+v0111,インターネット,インターネット,インターネット,internet,noun,,7,"Loanwords: town, media and measures",5,added
+v0112,コピー,コピー,コピー,copy (with する: to copy),noun,,7,"Loanwords: town, media and measures",1,waller_n5
+v0113,カレンダー,カレンダー,カレンダー,calendar,noun,,7,"Loanwords: town, media and measures",2,waller_n5
+v0114,スポーツ,スポーツ,スポーツ,sport,noun,,7,"Loanwords: town, media and measures",2,waller_n5
+v0115,ギター,ギター,ギター,guitar,noun,,7,"Loanwords: town, media and measures",1,waller_n5
+v0116,パーティー,パーティー,パーティー,party,noun,,7,"Loanwords: town, media and measures",1,waller_n5
+v0117,ペット,ペット,ペット,pet,noun,,7,"Loanwords: town, media and measures",1,waller_n5
+v0118,キロ,キロ,キロ,kilogram or kilometre,noun,,7,"Loanwords: town, media and measures",1,waller_n5
+v0119,キログラム,キログラム,キログラム,kilogram,noun,,7,"Loanwords: town, media and measures",,waller_n5
+v0120,キロメートル,キロメートル,キロメートル,kilometre,noun,,7,"Loanwords: town, media and measures",,waller_n5
+v0121,グラム,グラム,グラム,gram,noun,,7,"Loanwords: town, media and measures",,waller_n5
+v0122,メートル,メートル,メートル,metre,noun,,7,"Loanwords: town, media and measures",,waller_n5
+v0123,はじめまして,はじめまして,はじめまして,nice to meet you,expression,,9,People and introductions,,added
+v0124,私,私,わたし,"I, me",pronoun,,9,People and introductions,0,waller_n5
+v0125,私,私,わたくし,"I, me (very formal)",pronoun,,9,People and introductions,0,waller_n5
+v0126,あなた,あなた,あなた,you (use the person's name when you can),pronoun,,9,People and introductions,,waller_n5
+v0127,人,人,ひと,person,noun,,9,People and introductions,0,waller_n5
+v0128,名前,名前,なまえ,name,noun,,9,People and introductions,0,waller_n5
+v0129,学生,学生,がくせい,student,noun,,9,People and introductions,0,waller_n5
+v0130,生徒,生徒,せいと,pupil,noun,,9,People and introductions,1,waller_n5
+v0131,留学生,留学生,りゅうがくせい,overseas student,noun,,9,People and introductions,"3,4",waller_n5
+v0132,先生,先生,せんせい,teacher; doctor (as a title),noun,,9,People and introductions,3,waller_n5
+v0133,医者,医者,いしゃ,doctor,noun,,9,People and introductions,0,waller_n5
+v0134,会社員,会社員,かいしゃいん,company employee,noun,,9,People and introductions,3,added
+v0135,日本,日本,にほん,Japan,noun,,9,People and introductions,2,added
+v0136,日本人,日本人,にほんじん,Japanese person,noun,,9,People and introductions,4,added
+v0137,日本語,日本語,にほんご,Japanese language,noun,,9,People and introductions,0,added
+v0138,インド,インド,インド,India,noun,,9,People and introductions,,added
+v0139,インド人,インド人,インドじん,Indian person,noun,,9,People and introductions,3,added
+v0140,国,国,くに,country,noun,,9,People and introductions,0,waller_n5
+v0141,外国,外国,がいこく,foreign country,noun,,9,People and introductions,0,waller_n5
+v0142,外国人,外国人,がいこくじん,foreigner,noun,,9,People and introductions,4,waller_n5
+v0143,大学,大学,だいがく,university,noun,,9,People and introductions,0,waller_n5
+v0144,学校,学校,がっこう,school,noun,,9,People and introductions,0,waller_n5
+v0145,会社,会社,かいしゃ,company,noun,,9,People and introductions,0,waller_n5
+v0146,友達,友達,ともだち,friend,noun,,9,People and introductions,0,waller_n5
+v0147,あの人,あの人,あのひと,that person,noun,,9,People and introductions,"2,4",added
+v0148,方,方,かた,person (polite),noun,,9,People and introductions,2,waller_n5
+v0149,誰,誰,だれ,who,pronoun,,9,People and introductions,1,waller_n5
+v0150,どなた,どなた,どなた,who (polite),pronoun,,9,People and introductions,,waller_n5
+v0151,英語,英語,えいご,English language,noun,,9,People and introductions,0,waller_n5
+v0152,これ,これ,これ,this (near me),pronoun,,10,Pointing at things,1,waller_n5
+v0153,それ,それ,それ,that (near you),pronoun,,10,Pointing at things,1,waller_n5
+v0154,あれ,あれ,あれ,that (over there),pronoun,,10,Pointing at things,,waller_n5
+v0155,どれ,どれ,どれ,which one (of three or more),pronoun,,10,Pointing at things,,waller_n5
+v0156,この,この,この,this ... (before a noun),pre_noun,,10,Pointing at things,,waller_n5
+v0157,その,その,その,that ... (before a noun),pre_noun,,10,Pointing at things,,waller_n5
+v0158,あの,あの,あの,that ... over there (before a noun),pre_noun,,10,Pointing at things,0,waller_n5
+v0159,どの,どの,どの,which ... (before a noun),pre_noun,,10,Pointing at things,,waller_n5
+v0160,ここ,ここ,ここ,here,pronoun,,10,Pointing at things,,waller_n5
+v0161,そこ,そこ,そこ,there (near you),pronoun,,10,Pointing at things,,waller_n5
+v0162,あそこ,あそこ,あそこ,over there,pronoun,,10,Pointing at things,,waller_n5
+v0163,どこ,どこ,どこ,where,pronoun,,10,Pointing at things,,waller_n5
+v0164,こちら,こちら,こちら,this way; this person (polite),pronoun,,10,Pointing at things,,waller_n5
+v0165,そちら,そちら,そちら,that way (polite),pronoun,,10,Pointing at things,,waller_n5
+v0166,あちら,あちら,あちら,over that way (polite),pronoun,,10,Pointing at things,,waller_n5
+v0167,どちら,どちら,どちら,which way; which of two,pronoun,,10,Pointing at things,,waller_n5
+v0168,こっち,こっち,こっち,this way (casual),pronoun,,10,Pointing at things,,waller_n5
+v0169,そっち,そっち,そっち,that way (casual),pronoun,,10,Pointing at things,,waller_n5
+v0170,あっち,あっち,あっち,over that way (casual),pronoun,,10,Pointing at things,,waller_n5
+v0171,どっち,どっち,どっち,which of two (casual),pronoun,,10,Pointing at things,,waller_n5
+v0172,何,何,なに,what,pronoun,,10,Pointing at things,1,waller_n5
+v0173,何,何,なん,"what (before です, の and counters)",pronoun,,10,Pointing at things,1,waller_n5
+v0174,本,本,ほん,book,noun,,10,Pointing at things,1,waller_n5
+v0175,辞書,辞書,じしょ,dictionary,noun,,10,Pointing at things,1,waller_n5
+v0176,字引,字引,じびき,dictionary (old word),noun,,10,Pointing at things,3,waller_n5
+v0177,雑誌,雑誌,ざっし,magazine,noun,,10,Pointing at things,0,waller_n5
+v0178,新聞,新聞,しんぶん,newspaper,noun,,10,Pointing at things,0,waller_n5
+v0179,鉛筆,鉛筆,えんぴつ,pencil,noun,,10,Pointing at things,0,waller_n5
+v0180,万年筆,万年筆,まんねんひつ,fountain pen,noun,,10,Pointing at things,3,waller_n5
+v0181,鞄,かばん,かばん,bag,noun,,10,Pointing at things,0,waller_n5
+v0182,傘,傘,かさ,umbrella,noun,,10,Pointing at things,1,waller_n5
+v0183,鍵,鍵,かぎ,key,noun,,10,Pointing at things,2,waller_n5
+v0184,時計,時計,とけい,"clock, watch",noun,,10,Pointing at things,0,waller_n5
+v0185,眼鏡,めがね,めがね,glasses,noun,,10,Pointing at things,1,waller_n5
+v0186,財布,財布,さいふ,wallet,noun,,10,Pointing at things,0,waller_n5
+v0187,机,机,つくえ,desk,noun,,10,Pointing at things,0,waller_n5
+v0188,椅子,いす,いす,chair,noun,,10,Pointing at things,0,waller_n5
+v0189,紙,紙,かみ,paper,noun,,10,Pointing at things,2,waller_n5
+v0190,今,今,いま,now,noun,,11,"Clock, money and days of the week",1,waller_n5
+v0191,時間,時間,じかん,time; hour,noun,,11,"Clock, money and days of the week",0,waller_n5
+v0192,午前,午前,ごぜん,"morning, a.m.",noun,,11,"Clock, money and days of the week",1,waller_n5
+v0193,午後,午後,ごご,"afternoon, p.m.",noun,,11,"Clock, money and days of the week",1,waller_n5
+v0194,半,半,はん,half; half past,noun,,11,"Clock, money and days of the week",1,waller_n5
+v0195,朝,朝,あさ,morning,noun,,11,"Clock, money and days of the week",1,waller_n5
+v0196,昼,昼,ひる,"midday, daytime",noun,,11,"Clock, money and days of the week",2,waller_n5
+v0197,夕方,夕方,ゆうがた,early evening,noun,,11,"Clock, money and days of the week",0,waller_n5
+v0198,晩,晩,ばん,evening,noun,,11,"Clock, money and days of the week",0,waller_n5
+v0199,夜,夜,よる,night,noun,,11,"Clock, money and days of the week",1,waller_n5
+v0200,百,百,ひゃく,hundred,number,,11,"Clock, money and days of the week",2,waller_n5
+v0201,千,千,せん,thousand,number,,11,"Clock, money and days of the week",1,waller_n5
+v0202,万,万,まん,ten thousand,number,,11,"Clock, money and days of the week",1,waller_n5
+v0203,お金,お金,おかね,money,noun,,11,"Clock, money and days of the week",0,waller_n5
+v0204,円,円,えん,yen,counter,,11,"Clock, money and days of the week",1,added
+v0205,いくら,いくら,いくら,how much,adverb,,11,"Clock, money and days of the week",,waller_n5
+v0206,時,時,じ,o'clock,counter,,11,"Clock, money and days of the week",1,added
+v0207,分,分,ふん,minute,counter,,11,"Clock, money and days of the week",1,added
+v0208,番号,番号,ばんごう,number (label),noun,,11,"Clock, money and days of the week",3,waller_n5
+v0209,電話,電話,でんわ,telephone,noun,,11,"Clock, money and days of the week",0,waller_n5
+v0210,月曜日,月曜日,げつようび,Monday,noun,,11,"Clock, money and days of the week",3,waller_n5
+v0211,火曜日,火曜日,かようび,Tuesday,noun,,11,"Clock, money and days of the week",2,waller_n5
+v0212,水曜日,水曜日,すいようび,Wednesday,noun,,11,"Clock, money and days of the week",3,waller_n5
+v0213,木曜日,木曜日,もくようび,Thursday,noun,,11,"Clock, money and days of the week",3,waller_n5
+v0214,金曜日,金曜日,きんようび,Friday,noun,,11,"Clock, money and days of the week",3,waller_n5
+v0215,土曜日,土曜日,どようび,Saturday,noun,,11,"Clock, money and days of the week",2,waller_n5
+v0216,日曜日,日曜日,にちようび,Sunday,noun,,11,"Clock, money and days of the week",3,waller_n5
+v0217,何曜日,何曜日,なんようび,what day of the week,noun,,11,"Clock, money and days of the week",3,added
+v0218,起きる,起きる,おきる,to get up,verb,ichidan,12,Daily routine,2,waller_n5
+v0219,寝る,寝る,ねる,"to go to bed, to sleep",verb,ichidan,12,Daily routine,0,waller_n5
+v0220,食べる,食べる,たべる,to eat,verb,ichidan,12,Daily routine,2,waller_n5
+v0221,飲む,飲む,のむ,to drink,verb,godan,12,Daily routine,1,waller_n5
+v0222,見る,見る,みる,"to see, to watch",verb,ichidan,12,Daily routine,1,waller_n5
+v0223,観る,観る,みる,to watch (a film or show),verb,ichidan,12,Daily routine,,waller_n5
+v0224,聞く,聞く,きく,"to hear, to listen; to ask",verb,godan,12,Daily routine,0,waller_n5
+v0225,読む,読む,よむ,to read,verb,godan,12,Daily routine,1,waller_n5
+v0226,書く,書く,かく,to write,verb,godan,12,Daily routine,1,waller_n5
+v0227,働く,働く,はたらく,to work,verb,godan,12,Daily routine,0,waller_n5
+v0228,勉強,勉強,べんきょう,study,noun,,12,Daily routine,0,waller_n5
+v0229,始まる,始まる,はじまる,to begin,verb,godan,12,Daily routine,0,waller_n5
+v0230,終わる,終わる,おわる,to finish,verb,godan,12,Daily routine,0,waller_n5
+v0231,浴びる,浴びる,あびる,to take (a shower),verb,ichidan,12,Daily routine,0,waller_n5
+v0232,洗う,洗う,あらう,to wash,verb,godan,12,Daily routine,0,waller_n5
+v0233,磨く,磨く,みがく,"to brush, to polish",verb,godan,12,Daily routine,0,waller_n5
+v0234,ご飯,ご飯,ごはん,cooked rice; a meal,noun,,12,Daily routine,1,waller_n5
+v0235,朝ご飯,朝ご飯,あさごはん,breakfast,noun,,12,Daily routine,3,waller_n5
+v0236,昼ご飯,昼ご飯,ひるごはん,lunch,noun,,12,Daily routine,3,waller_n5
+v0237,晩ご飯,晩ご飯,ばんごはん,dinner,noun,,12,Daily routine,3,waller_n5
+v0238,夕飯,夕飯,ゆうはん,dinner,noun,,12,Daily routine,0,waller_n5
+v0239,毎日,毎日,まいにち,every day,noun,,12,Daily routine,1,waller_n5
+v0240,毎朝,毎朝,まいあさ,every morning,noun,,12,Daily routine,"1,0",waller_n5
+v0241,毎晩,毎晩,まいばん,every evening,noun,,12,Daily routine,"1,0",waller_n5
+v0242,いつも,いつも,いつも,always,adverb,,12,Daily routine,,waller_n5
+v0243,よく,よく,よく,often; well,adverb,,12,Daily routine,,waller_n5
+v0244,時々,時々,ときどき,sometimes,adverb,,12,Daily routine,"0,2",waller_n5
+v0245,あまり,あまり,あまり,not very (with a negative),adverb,,12,Daily routine,,waller_n5
+v0246,仕事,仕事,しごと,"work, job",noun,,12,Daily routine,0,waller_n5
+v0247,音楽,音楽,おんがく,music,noun,,12,Daily routine,1,waller_n5
+v0248,歯,歯,は,tooth,noun,,12,Daily routine,1,waller_n5
+v0249,お風呂,お風呂,おふろ,bath,noun,,12,Daily routine,2,waller_n5
+v0250,風呂,風呂,ふろ,bath,noun,,12,Daily routine,"2,1",waller_n5
+v0251,行く,行く,いく,to go,verb,godan,13,Going places and calendar words,0,waller_n5
+v0252,行く,行く,ゆく,to go (formal reading),verb,godan,13,Going places and calendar words,0,waller_n5
+v0253,来る,来る,くる,to come,verb,irregular,13,Going places and calendar words,1,waller_n5
+v0254,帰る,帰る,かえる,"to go home, to return",verb,godan,13,Going places and calendar words,1,waller_n5
+v0255,出かける,出かける,でかける,to go out,verb,ichidan,13,Going places and calendar words,0,waller_n5
+v0256,電車,電車,でんしゃ,train,noun,,13,Going places and calendar words,"0,1",waller_n5
+v0257,地下鉄,地下鉄,ちかてつ,subway,noun,,13,Going places and calendar words,0,waller_n5
+v0258,車,車,くるま,car,noun,,13,Going places and calendar words,0,waller_n5
+v0259,自動車,自動車,じどうしゃ,automobile,noun,,13,Going places and calendar words,"2,0",waller_n5
+v0260,自転車,自転車,じてんしゃ,bicycle,noun,,13,Going places and calendar words,"2,0",waller_n5
+v0261,飛行機,飛行機,ひこうき,aeroplane,noun,,13,Going places and calendar words,2,waller_n5
+v0262,駅,駅,えき,station,noun,,13,Going places and calendar words,1,waller_n5
+v0263,切符,切符,きっぷ,ticket,noun,,13,Going places and calendar words,0,waller_n5
+v0264,歩く,歩く,あるく,to walk,verb,godan,13,Going places and calendar words,2,waller_n5
+v0265,旅行,旅行,りょこう,"trip, travel",noun,,13,Going places and calendar words,0,waller_n5
+v0266,今日,今日,きょう,today,noun,,13,Going places and calendar words,1,waller_n5
+v0267,昨日,昨日,きのう,yesterday,noun,,13,Going places and calendar words,2,waller_n5
+v0268,明日,明日,あした,tomorrow,noun,,13,Going places and calendar words,3,waller_n5
+v0269,明後日,あさって,あさって,day after tomorrow,noun,,13,Going places and calendar words,2,waller_n5
+v0270,一昨日,おととい,おととい,day before yesterday,noun,,13,Going places and calendar words,3,waller_n5
+v0271,今週,今週,こんしゅう,this week,noun,,13,Going places and calendar words,0,waller_n5
+v0272,先週,先週,せんしゅう,last week,noun,,13,Going places and calendar words,0,waller_n5
+v0273,来週,来週,らいしゅう,next week,noun,,13,Going places and calendar words,0,waller_n5
+v0274,毎週,毎週,まいしゅう,every week,noun,,13,Going places and calendar words,0,waller_n5
+v0275,今月,今月,こんげつ,this month,noun,,13,Going places and calendar words,0,waller_n5
+v0276,先月,先月,せんげつ,last month,noun,,13,Going places and calendar words,1,waller_n5
+v0277,来月,来月,らいげつ,next month,noun,,13,Going places and calendar words,1,waller_n5
+v0278,毎月,毎月,まいつき,every month,noun,,13,Going places and calendar words,0,waller_n5
+v0279,毎月,毎月,まいげつ,every month,noun,,13,Going places and calendar words,0,waller_n5
+v0280,今年,今年,ことし,this year,noun,,13,Going places and calendar words,0,waller_n5
+v0281,去年,去年,きょねん,last year,noun,,13,Going places and calendar words,1,waller_n5
+v0282,来年,来年,らいねん,next year,noun,,13,Going places and calendar words,0,waller_n5
+v0283,再来年,再来年,さらいねん,year after next,noun,,13,Going places and calendar words,0,waller_n5
+v0284,一昨年,おととし,おととし,year before last,noun,,13,Going places and calendar words,2,waller_n5
+v0285,毎年,毎年,まいとし,every year,noun,,13,Going places and calendar words,0,waller_n5
+v0286,毎年,毎年,まいねん,every year,noun,,13,Going places and calendar words,0,waller_n5
+v0287,有る,ある,ある,"to be, to exist (things)",verb,godan,14,Where things are,1,waller_n5
+v0288,居る,いる,いる,"to be, to exist (people, animals)",verb,ichidan,14,Where things are,0,waller_n5
+v0289,上,上,うえ,"on, above",noun,,14,Where things are,"0,2",waller_n5
+v0290,下,下,した,"under, below",noun,,14,Where things are,0,waller_n5
+v0291,中,中,なか,inside,noun,,14,Where things are,1,waller_n5
+v0292,外,外,そと,outside,noun,,14,Where things are,1,waller_n5
+v0293,前,前,まえ,in front; before,noun,,14,Where things are,1,waller_n5
+v0294,後ろ,後ろ,うしろ,behind,noun,,14,Where things are,0,waller_n5
+v0295,右,右,みぎ,right,noun,,14,Where things are,0,waller_n5
+v0296,左,左,ひだり,left,noun,,14,Where things are,0,waller_n5
+v0297,隣,隣,となり,next to; next door,noun,,14,Where things are,0,waller_n5
+v0298,側,そば,そば,beside,noun,,14,Where things are,1,waller_n5
+v0299,横,横,よこ,"side, beside",noun,,14,Where things are,0,waller_n5
+v0300,近く,近く,ちかく,nearby,noun,,14,Where things are,"2,1",waller_n5
+v0301,向こう,向こう,むこう,"over there, the other side",noun,,14,Where things are,"2,0",waller_n5
+v0302,辺,辺,へん,"area, around",noun,,14,Where things are,0,waller_n5
+v0303,部屋,部屋,へや,room,noun,,14,Where things are,2,waller_n5
+v0304,台所,台所,だいどころ,kitchen,noun,,14,Where things are,0,waller_n5
+v0305,お手洗い,お手洗い,おてあらい,restroom,noun,,14,Where things are,3,waller_n5
+v0306,玄関,玄関,げんかん,entrance hall,noun,,14,Where things are,1,waller_n5
+v0307,庭,庭,にわ,garden,noun,,14,Where things are,0,waller_n5
+v0308,窓,窓,まど,window,noun,,14,Where things are,1,waller_n5
+v0309,戸,戸,と,door (sliding),noun,,14,Where things are,0,waller_n5
+v0310,門,門,もん,gate,noun,,14,Where things are,1,waller_n5
+v0311,階段,階段,かいだん,stairs,noun,,14,Where things are,0,waller_n5
+v0312,廊下,廊下,ろうか,corridor,noun,,14,Where things are,0,waller_n5
+v0313,本棚,本棚,ほんだな,bookshelf,noun,,14,Where things are,1,waller_n5
+v0314,冷蔵庫,冷蔵庫,れいぞうこ,refrigerator,noun,,14,Where things are,3,waller_n5
+v0315,箱,箱,はこ,box,noun,,14,Where things are,0,waller_n5
+v0316,灰皿,灰皿,はいざら,ashtray,noun,,14,Where things are,0,waller_n5
+v0317,電気,電気,でんき,electricity; electric light,noun,,14,Where things are,1,waller_n5
+v0318,物,物,もの,thing,noun,,14,Where things are,"2,0",waller_n5
+v0319,所,所,ところ,place,noun,,14,Where things are,0,waller_n5
+v0320,大きい,大きい,おおきい,big,i_adjective,,15,Describing places and things,3,waller_n5
+v0321,大きな,大きな,おおきな,big (before a noun),pre_noun,,15,Describing places and things,1,waller_n5
+v0322,小さい,小さい,ちいさい,small,i_adjective,,15,Describing places and things,3,waller_n5
+v0323,小さな,小さな,ちいさな,small (before a noun),pre_noun,,15,Describing places and things,1,waller_n5
+v0324,新しい,新しい,あたらしい,new,i_adjective,,15,Describing places and things,4,waller_n5
+v0325,古い,古い,ふるい,old (things),i_adjective,,15,Describing places and things,2,waller_n5
+v0326,高い,高い,たかい,high; expensive,i_adjective,,15,Describing places and things,2,waller_n5
+v0327,安い,安い,やすい,cheap,i_adjective,,15,Describing places and things,2,waller_n5
+v0328,低い,低い,ひくい,low,i_adjective,,15,Describing places and things,2,waller_n5
+v0329,いい,いい,いい,good,i_adjective,,15,Describing places and things,,waller_n5
+v0330,良い,良い,よい,good,i_adjective,,15,Describing places and things,1,waller_n5
+v0331,悪い,悪い,わるい,bad,i_adjective,,15,Describing places and things,2,waller_n5
+v0332,長い,長い,ながい,long,i_adjective,,15,Describing places and things,2,waller_n5
+v0333,短い,短い,みじかい,short,i_adjective,,15,Describing places and things,3,waller_n5
+v0334,広い,広い,ひろい,"wide, spacious",i_adjective,,15,Describing places and things,2,waller_n5
+v0335,狭い,狭い,せまい,"narrow, cramped",i_adjective,,15,Describing places and things,2,waller_n5
+v0336,明るい,明るい,あかるい,bright,i_adjective,,15,Describing places and things,"0,3",waller_n5
+v0337,暗い,暗い,くらい,dark,i_adjective,,15,Describing places and things,0,waller_n5
+v0338,丸い,丸い,まるい,round,i_adjective,,15,Describing places and things,"0,2",waller_n5
+v0339,円い,円い,まるい,circular,i_adjective,,15,Describing places and things,"0,2",waller_n5
+v0340,きれい,きれい,きれい,pretty; clean,na_adjective,,15,Describing places and things,,waller_n5
+v0341,静か,静か,しずか,quiet,na_adjective,,15,Describing places and things,1,waller_n5
+v0342,賑やか,にぎやか,にぎやか,lively,na_adjective,,15,Describing places and things,2,waller_n5
+v0343,有名,有名,ゆうめい,famous,na_adjective,,15,Describing places and things,0,waller_n5
+v0344,便利,便利,べんり,convenient,na_adjective,,15,Describing places and things,1,waller_n5
+v0345,丈夫,丈夫,じょうぶ,"sturdy, strong",na_adjective,,15,Describing places and things,0,waller_n5
+v0346,立派,立派,りっぱ,splendid,na_adjective,,15,Describing places and things,0,waller_n5
+v0347,かわいい,かわいい,かわいい,cute,i_adjective,,15,Describing places and things,,waller_n5
+v0348,とても,とても,とても,very,adverb,,15,Describing places and things,,waller_n5
+v0349,建物,建物,たてもの,building,noun,,15,Describing places and things,"2,3",waller_n5
+v0350,ちょっと,ちょっと,ちょっと,a little,adverb,,15,Describing places and things,,waller_n5
+v0351,天気,天気,てんき,weather,noun,,16,"Weather, seasons and feelings",1,waller_n5
+v0352,雨,雨,あめ,rain,noun,,16,"Weather, seasons and feelings",1,waller_n5
+v0353,雪,雪,ゆき,snow,noun,,16,"Weather, seasons and feelings",2,waller_n5
+v0354,風,風,かぜ,wind,noun,,16,"Weather, seasons and feelings",0,waller_n5
+v0355,晴れ,晴れ,はれ,clear weather,noun,,16,"Weather, seasons and feelings",2,waller_n5
+v0356,晴れる,晴れる,はれる,"to be sunny, to clear up",verb,ichidan,16,"Weather, seasons and feelings",2,waller_n5
+v0357,曇り,曇り,くもり,cloudy weather,noun,,16,"Weather, seasons and feelings",3,waller_n5
+v0358,曇る,曇る,くもる,to become cloudy,verb,godan,16,"Weather, seasons and feelings",2,waller_n5
+v0359,降る,降る,ふる,"to fall (rain, snow)",verb,godan,16,"Weather, seasons and feelings",1,waller_n5
+v0360,吹く,吹く,ふく,to blow,verb,godan,16,"Weather, seasons and feelings","1,2",waller_n5
+v0361,暑い,暑い,あつい,hot (weather),i_adjective,,16,"Weather, seasons and feelings",2,waller_n5
+v0362,寒い,寒い,さむい,cold (weather),i_adjective,,16,"Weather, seasons and feelings",2,waller_n5
+v0363,暖かい,暖かい,あたたかい,warm,i_adjective,,16,"Weather, seasons and feelings",4,waller_n5
+v0364,涼しい,涼しい,すずしい,cool,i_adjective,,16,"Weather, seasons and feelings",3,waller_n5
+v0365,春,春,はる,spring,noun,,16,"Weather, seasons and feelings",1,waller_n5
+v0366,夏,夏,なつ,summer,noun,,16,"Weather, seasons and feelings",2,waller_n5
+v0367,秋,秋,あき,autumn,noun,,16,"Weather, seasons and feelings",1,waller_n5
+v0368,冬,冬,ふゆ,winter,noun,,16,"Weather, seasons and feelings",2,waller_n5
+v0369,夏休み,夏休み,なつやすみ,summer holiday,noun,,16,"Weather, seasons and feelings",3,waller_n5
+v0370,面白い,面白い,おもしろい,"interesting, funny",i_adjective,,16,"Weather, seasons and feelings",4,waller_n5
+v0371,楽しい,楽しい,たのしい,"fun, enjoyable",i_adjective,,16,"Weather, seasons and feelings",3,waller_n5
+v0372,つまらない,つまらない,つまらない,boring,i_adjective,,16,"Weather, seasons and feelings",,waller_n5
+v0373,忙しい,忙しい,いそがしい,busy,i_adjective,,16,"Weather, seasons and feelings",4,waller_n5
+v0374,難しい,難しい,むずかしい,difficult,i_adjective,,16,"Weather, seasons and feelings","4,0",waller_n5
+v0375,易しい,易しい,やさしい,easy,i_adjective,,16,"Weather, seasons and feelings","0,3",waller_n5
+v0376,大変,大変,たいへん,"tough, hard going",na_adjective,,16,"Weather, seasons and feelings",0,waller_n5
+v0377,どう,どう,どう,how,adverb,,16,"Weather, seasons and feelings",1,waller_n5
+v0378,どんな,どんな,どんな,what kind of,pre_noun,,16,"Weather, seasons and feelings",1,waller_n5
+v0379,こんな,こんな,こんな,this kind of,pre_noun,,16,"Weather, seasons and feelings",0,waller_n5
+v0380,好き,好き,すき,to like (な-adjective),na_adjective,,17,"Likes, skills and food",2,waller_n5
+v0381,大好き,大好き,だいすき,to love (な-adjective),na_adjective,,17,"Likes, skills and food",1,waller_n5
+v0382,嫌い,嫌い,きらい,to dislike (な-adjective),na_adjective,,17,"Likes, skills and food",0,waller_n5
+v0383,嫌,嫌,いや,"unpleasant, unwanted",na_adjective,,17,"Likes, skills and food",2,waller_n5
+v0384,上手,上手,じょうず,good at,na_adjective,,17,"Likes, skills and food",3,waller_n5
+v0385,下手,下手,へた,bad at,na_adjective,,17,"Likes, skills and food",2,waller_n5
+v0386,分かる,分かる,わかる,to understand,verb,godan,17,"Likes, skills and food",2,waller_n5
+v0387,歌,歌,うた,song,noun,,17,"Likes, skills and food",2,waller_n5
+v0388,歌う,歌う,うたう,to sing,verb,godan,17,"Likes, skills and food",0,waller_n5
+v0389,弾く,弾く,ひく,"to play (strings, piano)",verb,godan,17,"Likes, skills and food",0,waller_n5
+v0390,映画,映画,えいが,film,noun,,17,"Likes, skills and food","1,0",waller_n5
+v0391,絵,絵,え,"picture, drawing",noun,,17,"Likes, skills and food",1,waller_n5
+v0392,料理,料理,りょうり,"cooking, dish",noun,,17,"Likes, skills and food",1,waller_n5
+v0393,漢字,漢字,かんじ,kanji,noun,,17,"Likes, skills and food",0,waller_n5
+v0394,言葉,言葉,ことば,"word, language",noun,,17,"Likes, skills and food",3,waller_n5
+v0395,意味,意味,いみ,meaning,noun,,17,"Likes, skills and food",1,waller_n5
+v0396,肉,肉,にく,meat,noun,,17,"Likes, skills and food",2,waller_n5
+v0397,牛肉,牛肉,ぎゅうにく,beef,noun,,17,"Likes, skills and food",0,waller_n5
+v0398,豚肉,豚肉,ぶたにく,pork,noun,,17,"Likes, skills and food",0,waller_n5
+v0399,鶏肉,鶏肉,とりにく,chicken,noun,,17,"Likes, skills and food",0,waller_n5
+v0400,魚,魚,さかな,fish,noun,,17,"Likes, skills and food",0,waller_n5
+v0401,野菜,野菜,やさい,vegetable,noun,,17,"Likes, skills and food",0,waller_n5
+v0402,果物,果物,くだもの,fruit,noun,,17,"Likes, skills and food",2,waller_n5
+v0403,卵,卵,たまご,egg,noun,,17,"Likes, skills and food","2,0",waller_n5
+v0404,美味しい,おいしい,おいしい,delicious,i_adjective,,17,"Likes, skills and food","0,3",waller_n5
+v0405,不味い,まずい,まずい,bad tasting,i_adjective,,17,"Likes, skills and food",2,waller_n5
+v0406,甘い,甘い,あまい,sweet,i_adjective,,17,"Likes, skills and food",0,waller_n5
+v0407,辛い,辛い,からい,spicy,i_adjective,,17,"Likes, skills and food",2,waller_n5
+v0408,塩,塩,しお,salt,noun,,17,"Likes, skills and food",2,waller_n5
+v0409,砂糖,砂糖,さとう,sugar,noun,,17,"Likes, skills and food",2,waller_n5
+v0410,醤油,しょうゆ,しょうゆ,soy sauce,noun,,17,"Likes, skills and food",0,waller_n5
+v0411,どうして,どうして,どうして,why,adverb,,17,"Likes, skills and food",,waller_n5
+v0412,何故,なぜ,なぜ,why,adverb,,17,"Likes, skills and food",1,waller_n5
+v0413,一緒,一緒,いっしょ,together (used as 一緒に),adverb,,18,Inviting people and drinks,0,waller_n5
+v0414,会う,会う,あう,to meet,verb,godan,18,Inviting people and drinks,1,waller_n5
+v0415,遊ぶ,遊ぶ,あそぶ,"to play, to hang out",verb,godan,18,Inviting people and drinks,0,waller_n5
+v0416,散歩,散歩,さんぽ,a walk,noun,,18,Inviting people and drinks,0,waller_n5
+v0417,公園,公園,こうえん,park,noun,,18,Inviting people and drinks,0,waller_n5
+v0418,喫茶店,喫茶店,きっさてん,cafe,noun,,18,Inviting people and drinks,"3,0",waller_n5
+v0419,映画館,映画館,えいがかん,cinema,noun,,18,Inviting people and drinks,3,waller_n5
+v0420,誕生日,誕生日,たんじょうび,birthday,noun,,18,Inviting people and drinks,3,waller_n5
+v0421,食べ物,食べ物,たべもの,food,noun,,18,Inviting people and drinks,"3,2",waller_n5
+v0422,飲み物,飲み物,のみもの,drink,noun,,18,Inviting people and drinks,"3,2",waller_n5
+v0423,水,水,みず,water,noun,,18,Inviting people and drinks,0,waller_n5
+v0424,お茶,お茶,おちゃ,tea,noun,,18,Inviting people and drinks,0,waller_n5
+v0425,紅茶,紅茶,こうちゃ,black tea,noun,,18,Inviting people and drinks,0,waller_n5
+v0426,牛乳,牛乳,ぎゅうにゅう,milk,noun,,18,Inviting people and drinks,0,waller_n5
+v0427,お酒,お酒,おさけ,"alcohol, sake",noun,,18,Inviting people and drinks,,waller_n5
+v0428,お菓子,お菓子,おかし,"sweets, snacks",noun,,18,Inviting people and drinks,2,waller_n5
+v0429,飴,あめ,あめ,candy,noun,,18,Inviting people and drinks,0,waller_n5
+v0430,お弁当,お弁当,おべんとう,boxed lunch,noun,,18,Inviting people and drinks,0,waller_n5
+v0431,暇,暇,ひま,"free, not busy",na_adjective,,18,Inviting people and drinks,0,waller_n5
+v0432,如何,いかが,いかが,how about (polite),adverb,,18,Inviting people and drinks,2,waller_n5
+v0433,結構,結構,けっこう,fine; no thank you,na_adjective,,18,Inviting people and drinks,"0,3,1",waller_n5
+v0434,大丈夫,大丈夫,だいじょうぶ,all right,na_adjective,,18,Inviting people and drinks,3,waller_n5
+v0435,約束,約束,やくそく,"promise, appointment",noun,,18,Inviting people and drinks,0,added
+v0436,何時,いつ,いつ,when,pronoun,,18,Inviting people and drinks,1,waller_n5
+v0437,さあ,さあ,さあ,come on; well,expression,,18,Inviting people and drinks,1,waller_n5
+v0438,欲しい,ほしい,ほしい,to want (a thing),i_adjective,,19,Shopping and clothes,2,waller_n5
+v0439,買う,買う,かう,to buy,verb,godan,19,Shopping and clothes,0,waller_n5
+v0440,買い物,買い物,かいもの,shopping,noun,,19,Shopping and clothes,0,waller_n5
+v0441,売る,売る,うる,to sell,verb,godan,19,Shopping and clothes,0,waller_n5
+v0442,店,店,みせ,shop,noun,,19,Shopping and clothes,2,waller_n5
+v0443,八百屋,八百屋,やおや,greengrocer,noun,,19,Shopping and clothes,0,waller_n5
+v0444,服,服,ふく,clothes,noun,,19,Shopping and clothes,2,waller_n5
+v0445,洋服,洋服,ようふく,western clothes,noun,,19,Shopping and clothes,0,waller_n5
+v0446,上着,上着,うわぎ,jacket,noun,,19,Shopping and clothes,0,waller_n5
+v0447,背広,背広,せびろ,business suit,noun,,19,Shopping and clothes,,waller_n5
+v0448,靴,靴,くつ,shoes,noun,,19,Shopping and clothes,2,waller_n5
+v0449,靴下,靴下,くつした,socks,noun,,19,Shopping and clothes,"2,4",waller_n5
+v0450,帽子,帽子,ぼうし,hat,noun,,19,Shopping and clothes,0,waller_n5
+v0451,着る,着る,きる,to wear (upper body),verb,ichidan,19,Shopping and clothes,0,waller_n5
+v0452,履く,履く,はく,"to wear (lower body, shoes)",verb,godan,19,Shopping and clothes,0,waller_n5
+v0453,脱ぐ,脱ぐ,ぬぐ,to take off (clothes),verb,godan,19,Shopping and clothes,1,waller_n5
+v0454,掛ける,かける,かける,to put on (glasses); to make (a call),verb,ichidan,19,Shopping and clothes,2,waller_n5
+v0455,締める,締める,しめる,"to fasten, to tie",verb,ichidan,19,Shopping and clothes,2,waller_n5
+v0456,要る,要る,いる,to need,verb,godan,19,Shopping and clothes,0,waller_n5
+v0457,これから,これから,これから,from now on,adverb,,19,Shopping and clothes,,added
+v0458,一つ,一つ,ひとつ,one (thing),number,,20,"Counting, giving and the post office",2,waller_n5
+v0459,二つ,二つ,ふたつ,two (things),number,,20,"Counting, giving and the post office",3,waller_n5
+v0460,三つ,三つ,みっつ,three (things),number,,20,"Counting, giving and the post office",3,waller_n5
+v0461,四つ,四つ,よっつ,four (things),number,,20,"Counting, giving and the post office",3,waller_n5
+v0462,五つ,五つ,いつつ,five (things),number,,20,"Counting, giving and the post office",2,waller_n5
+v0463,六つ,六つ,むっつ,six (things),number,,20,"Counting, giving and the post office",3,waller_n5
+v0464,七つ,七つ,ななつ,seven (things),number,,20,"Counting, giving and the post office",2,waller_n5
+v0465,八つ,八つ,やっつ,eight (things),number,,20,"Counting, giving and the post office",3,waller_n5
+v0466,九つ,九つ,ここのつ,nine (things),number,,20,"Counting, giving and the post office",2,waller_n5
+v0467,十,十,とお,ten (things),number,,20,"Counting, giving and the post office",1,waller_n5
+v0468,いくつ,いくつ,いくつ,how many; how old,adverb,,20,"Counting, giving and the post office",,waller_n5
+v0469,一人,一人,ひとり,one person,noun,,20,"Counting, giving and the post office",2,waller_n5
+v0470,二人,二人,ふたり,two people,noun,,20,"Counting, giving and the post office",3,waller_n5
+v0471,大勢,大勢,おおぜい,many people,noun,,20,"Counting, giving and the post office",3,waller_n5
+v0472,全部,全部,ぜんぶ,all,adverb,,20,"Counting, giving and the post office",1,waller_n5
+v0473,半分,半分,はんぶん,half,noun,,20,"Counting, giving and the post office",3,waller_n5
+v0474,沢山,たくさん,たくさん,"many, a lot",adverb,,20,"Counting, giving and the post office",3,waller_n5
+v0475,少し,少し,すこし,a little,adverb,,20,"Counting, giving and the post office",2,waller_n5
+v0476,もっと,もっと,もっと,more,adverb,,20,"Counting, giving and the post office",1,waller_n5
+v0477,切手,切手,きって,postage stamp,noun,,20,"Counting, giving and the post office",0,waller_n5
+v0478,葉書,はがき,はがき,postcard,noun,,20,"Counting, giving and the post office",0,waller_n5
+v0479,手紙,手紙,てがみ,letter,noun,,20,"Counting, giving and the post office",0,waller_n5
+v0480,封筒,封筒,ふうとう,envelope,noun,,20,"Counting, giving and the post office",0,waller_n5
+v0481,郵便局,郵便局,ゆうびんきょく,post office,noun,,20,"Counting, giving and the post office",3,waller_n5
+v0482,荷物,荷物,にもつ,"luggage, parcel",noun,,20,"Counting, giving and the post office",1,waller_n5
+v0483,花瓶,花瓶,かびん,vase,noun,,20,"Counting, giving and the post office",0,waller_n5
+v0484,お皿,お皿,おさら,plate,noun,,20,"Counting, giving and the post office",,waller_n5
+v0485,茶碗,ちゃわん,ちゃわん,rice bowl,noun,,20,"Counting, giving and the post office",0,waller_n5
+v0486,箸,箸,はし,chopsticks,noun,,20,"Counting, giving and the post office",1,waller_n5
+v0487,上げる,あげる,あげる,to give,verb,ichidan,20,"Counting, giving and the post office",0,waller_n5
+v0488,貰う,もらう,もらう,to receive,verb,godan,20,"Counting, giving and the post office",0,added
+v0489,呉れる,くれる,くれる,to give (to me),verb,ichidan,20,"Counting, giving and the post office",0,added
+v0490,貸す,貸す,かす,to lend,verb,godan,20,"Counting, giving and the post office",0,waller_n5
+v0491,借りる,借りる,かりる,to borrow,verb,ichidan,20,"Counting, giving and the post office",0,waller_n5
+v0492,教室,教室,きょうしつ,classroom,noun,,21,Classroom and requests,0,waller_n5
+v0493,授業,授業,じゅぎょう,"lesson, class",noun,,21,Classroom and requests,1,waller_n5
+v0494,宿題,宿題,しゅくだい,homework,noun,,21,Classroom and requests,0,waller_n5
+v0495,質問,質問,しつもん,question,noun,,21,Classroom and requests,0,waller_n5
+v0496,答える,答える,こたえる,to answer,verb,ichidan,21,Classroom and requests,"3,2",waller_n5
+v0497,問題,問題,もんだい,"problem, question",noun,,21,Classroom and requests,0,waller_n5
+v0498,練習,練習,れんしゅう,practice,noun,,21,Classroom and requests,0,waller_n5
+v0499,作文,作文,さくぶん,"composition, essay",noun,,21,Classroom and requests,0,waller_n5
+v0500,文章,文章,ぶんしょう,"text, piece of writing",noun,,21,Classroom and requests,1,waller_n5
+v0501,言う,言う,いう,to say,verb,godan,21,Classroom and requests,0,waller_n5
+v0502,話す,話す,はなす,to speak,verb,godan,21,Classroom and requests,2,waller_n5
+v0503,話,話,はなし,"talk, story",noun,,21,Classroom and requests,3,waller_n5
+v0504,教える,教える,おしえる,"to teach, to tell",verb,ichidan,21,Classroom and requests,0,waller_n5
+v0505,覚える,覚える,おぼえる,"to memorise, to remember",verb,ichidan,21,Classroom and requests,3,waller_n5
+v0506,見せる,見せる,みせる,to show,verb,ichidan,21,Classroom and requests,2,waller_n5
+v0507,待つ,待つ,まつ,to wait,verb,godan,21,Classroom and requests,1,waller_n5
+v0508,立つ,立つ,たつ,to stand,verb,godan,21,Classroom and requests,1,waller_n5
+v0509,座る,座る,すわる,to sit,verb,godan,21,Classroom and requests,0,waller_n5
+v0510,開ける,開ける,あける,to open (something),verb,ichidan,21,Classroom and requests,0,waller_n5
+v0511,閉める,閉める,しめる,to close (something),verb,ichidan,21,Classroom and requests,2,waller_n5
+v0512,入れる,入れる,いれる,to put in,verb,ichidan,21,Classroom and requests,0,waller_n5
+v0513,出す,出す,だす,to take out; to hand in,verb,godan,21,Classroom and requests,1,waller_n5
+v0514,押す,押す,おす,to push,verb,godan,21,Classroom and requests,0,waller_n5
+v0515,引く,引く,ひく,to pull,verb,godan,21,Classroom and requests,0,waller_n5
+v0516,取る,取る,とる,"to take, to pick up",verb,godan,21,Classroom and requests,1,waller_n5
+v0517,下さい,ください,ください,please give me; please do,expression,,21,Classroom and requests,3,waller_n5
+v0518,ゆっくり,ゆっくり,ゆっくり,slowly,adverb,,21,Classroom and requests,3,waller_n5
+v0519,もう一度,もう一度,もういちど,once more,adverb,,21,Classroom and requests,,waller_n5
+v0520,頼む,頼む,たのむ,"to ask, to order",verb,godan,21,Classroom and requests,2,waller_n5
+v0521,呼ぶ,呼ぶ,よぶ,to call,verb,godan,21,Classroom and requests,0,waller_n5
+v0522,家族,家族,かぞく,family,noun,,22,Family and life right now,1,waller_n5
+v0523,両親,両親,りょうしん,parents,noun,,22,Family and life right now,1,waller_n5
+v0524,父,父,ちち,(my) father,noun,,22,Family and life right now,"2,1",added
+v0525,母,母,はは,(my) mother,noun,,22,Family and life right now,1,added
+v0526,お父さん,お父さん,おとうさん,father,noun,,22,Family and life right now,2,waller_n5
+v0527,お母さん,お母さん,おかあさん,mother,noun,,22,Family and life right now,2,waller_n5
+v0528,兄弟,兄弟,きょうだい,siblings,noun,,22,Family and life right now,1,waller_n5
+v0529,兄,兄,あに,(my) older brother,noun,,22,Family and life right now,1,waller_n5
+v0530,姉,姉,あね,(my) older sister,noun,,22,Family and life right now,0,waller_n5
+v0531,弟,弟,おとうと,younger brother,noun,,22,Family and life right now,4,waller_n5
+v0532,妹,妹,いもうと,younger sister,noun,,22,Family and life right now,4,waller_n5
+v0533,お兄さん,お兄さん,おにいさん,older brother,noun,,22,Family and life right now,2,waller_n5
+v0534,お姉さん,お姉さん,おねえさん,older sister,noun,,22,Family and life right now,2,waller_n5
+v0535,お祖父さん,おじいさん,おじいさん,grandfather; old man,noun,,22,Family and life right now,2,waller_n5
+v0536,お祖母さん,おばあさん,おばあさん,grandmother; old woman,noun,,22,Family and life right now,2,waller_n5
+v0537,叔父さん,おじさん,おじさん,uncle; middle-aged man,noun,,22,Family and life right now,0,waller_n5
+v0538,伯母さん,おばさん,おばさん,aunt; middle-aged woman,noun,,22,Family and life right now,0,waller_n5
+v0539,奥さん,奥さん,おくさん,wife (someone else's),noun,,22,Family and life right now,1,waller_n5
+v0540,子供,子供,こども,child,noun,,22,Family and life right now,0,waller_n5
+v0541,結婚,結婚,けっこん,marriage,noun,,22,Family and life right now,0,waller_n5
+v0542,家庭,家庭,かてい,household,noun,,22,Family and life right now,0,waller_n5
+v0543,住む,住む,すむ,to live (somewhere),verb,godan,22,Family and life right now,1,waller_n5
+v0544,勤める,勤める,つとめる,to work for (a company),verb,ichidan,22,Family and life right now,3,waller_n5
+v0545,知る,知る,しる,to get to know,verb,godan,22,Family and life right now,0,waller_n5
+v0546,持つ,持つ,もつ,"to hold, to have",verb,godan,22,Family and life right now,1,waller_n5
+v0547,作る,作る,つくる,to make,verb,godan,22,Family and life right now,2,waller_n5
+v0548,使う,使う,つかう,to use,verb,godan,22,Family and life right now,0,waller_n5
+v0549,掃除,掃除,そうじ,cleaning,noun,,22,Family and life right now,0,waller_n5
+v0550,洗濯,洗濯,せんたく,laundry,noun,,22,Family and life right now,0,waller_n5
+v0551,置く,置く,おく,"to put, to place",verb,godan,22,Family and life right now,0,waller_n5
+v0552,点ける,つける,つける,to turn on,verb,ichidan,22,Family and life right now,2,waller_n5
+v0553,消す,消す,けす,to turn off; to erase,verb,godan,22,Family and life right now,0,waller_n5
+v0554,咲く,咲く,さく,to bloom,verb,godan,22,Family and life right now,0,waller_n5
+v0555,図書館,図書館,としょかん,library,noun,,23,Rules around town,2,waller_n5
+v0556,病院,病院,びょういん,hospital,noun,,23,Rules around town,0,waller_n5
+v0557,銀行,銀行,ぎんこう,bank,noun,,23,Rules around town,0,waller_n5
+v0558,大使館,大使館,たいしかん,embassy,noun,,23,Rules around town,3,waller_n5
+v0559,食堂,食堂,しょくどう,dining hall,noun,,23,Rules around town,0,waller_n5
+v0560,交番,交番,こうばん,police box,noun,,23,Rules around town,0,waller_n5
+v0561,警官,警官,けいかん,police officer,noun,,23,Rules around town,0,waller_n5
+v0562,お巡りさん,おまわりさん,おまわりさん,police officer (friendly),noun,,23,Rules around town,2,waller_n5
+v0563,交差点,交差点,こうさてん,crossroads,noun,,23,Rules around town,"0,3",waller_n5
+v0564,角,角,かど,corner,noun,,23,Rules around town,1,waller_n5
+v0565,道,道,みち,"road, way",noun,,23,Rules around town,0,waller_n5
+v0566,真っ直ぐ,まっすぐ,まっすぐ,straight ahead,adverb,,23,Rules around town,3,waller_n5
+v0567,曲がる,曲がる,まがる,to turn,verb,godan,23,Rules around town,0,waller_n5
+v0568,渡る,渡る,わたる,to cross,verb,godan,23,Rules around town,0,waller_n5
+v0569,渡す,渡す,わたす,to hand over,verb,godan,23,Rules around town,0,waller_n5
+v0570,止まる,止まる,とまる,to stop,verb,godan,23,Rules around town,0,waller_n5
+v0571,入口,入口,いりぐち,entrance,noun,,23,Rules around town,0,waller_n5
+v0572,出口,出口,でぐち,exit,noun,,23,Rules around town,1,waller_n5
+v0573,入る,入る,はいる,to enter,verb,godan,23,Rules around town,1,waller_n5
+v0574,出る,出る,でる,"to go out, to leave",verb,ichidan,23,Rules around town,1,waller_n5
+v0575,着く,着く,つく,to arrive,verb,godan,23,Rules around town,"1,2",waller_n5
+v0576,乗る,乗る,のる,"to get on, to ride",verb,godan,23,Rules around town,0,waller_n5
+v0577,降りる,降りる,おりる,to get off,verb,ichidan,23,Rules around town,2,waller_n5
+v0578,写真,写真,しゃしん,photograph,noun,,23,Rules around town,0,waller_n5
+v0579,撮る,撮る,とる,to take (a photo),verb,godan,23,Rules around town,1,waller_n5
+v0580,煙草,たばこ,たばこ,cigarette,noun,,23,Rules around town,0,waller_n5
+v0581,吸う,吸う,すう,"to smoke, to breathe in",verb,godan,23,Rules around town,0,waller_n5
+v0582,泳ぐ,泳ぐ,およぐ,to swim,verb,godan,23,Rules around town,2,waller_n5
+v0583,石鹸,せっけん,せっけん,soap,noun,,23,Rules around town,0,waller_n5
+v0584,頭,頭,あたま,head,noun,,24,"Body, health and duties","3,2",waller_n5
+v0585,顔,顔,かお,face,noun,,24,"Body, health and duties",0,added
+v0586,体,体,からだ,body,noun,,24,"Body, health and duties",0,waller_n5
+v0587,目,目,め,eye,noun,,24,"Body, health and duties",1,waller_n5
+v0588,耳,耳,みみ,ear,noun,,24,"Body, health and duties",2,waller_n5
+v0589,鼻,鼻,はな,nose,noun,,24,"Body, health and duties",0,waller_n5
+v0590,口,口,くち,mouth,noun,,24,"Body, health and duties",0,waller_n5
+v0591,手,手,て,hand,noun,,24,"Body, health and duties",1,waller_n5
+v0592,足,足,あし,"foot, leg",noun,,24,"Body, health and duties",2,waller_n5
+v0593,お腹,おなか,おなか,stomach,noun,,24,"Body, health and duties",0,waller_n5
+v0594,背,背,せ,height; back,noun,,24,"Body, health and duties","0,1",waller_n5
+v0595,声,声,こえ,voice,noun,,24,"Body, health and duties",1,waller_n5
+v0596,病気,病気,びょうき,illness,noun,,24,"Body, health and duties",0,waller_n5
+v0597,風邪,風邪,かぜ,a cold,noun,,24,"Body, health and duties",0,waller_n5
+v0598,薬,薬,くすり,medicine,noun,,24,"Body, health and duties",0,waller_n5
+v0599,痛い,痛い,いたい,painful,i_adjective,,24,"Body, health and duties",2,waller_n5
+v0600,元気,元気,げんき,"healthy, lively",na_adjective,,24,"Body, health and duties",1,waller_n5
+v0601,疲れる,疲れる,つかれる,to get tired,verb,ichidan,24,"Body, health and duties",3,waller_n5
+v0602,休む,休む,やすむ,to rest; to be absent,verb,godan,24,"Body, health and duties",2,waller_n5
+v0603,休み,休み,やすみ,"rest, holiday",noun,,24,"Body, health and duties",3,waller_n5
+v0604,困る,困る,こまる,to be in trouble,verb,godan,24,"Body, health and duties",2,waller_n5
+v0605,忘れる,忘れる,わすれる,to forget,verb,ichidan,24,"Body, health and duties",0,waller_n5
+v0606,無くす,なくす,なくす,to lose (something),verb,godan,24,"Body, health and duties",0,waller_n5
+v0607,返す,返す,かえす,to give back,verb,godan,24,"Body, health and duties",1,waller_n5
+v0608,大切,大切,たいせつ,important,na_adjective,,24,"Body, health and duties",0,waller_n5
+v0609,危ない,危ない,あぶない,dangerous,i_adjective,,24,"Body, health and duties","0,3",waller_n5
+v0610,死ぬ,死ぬ,しぬ,to die,verb,godan,24,"Body, health and duties",0,waller_n5
+v0611,生まれる,生まれる,うまれる,to be born,verb,ichidan,24,"Body, health and duties",0,waller_n5
+v0612,出来る,できる,できる,to be able to,verb,ichidan,25,Hobbies and ability,2,waller_n5
+v0613,為る,する,する,to do,verb,irregular,25,Hobbies and ability,0,waller_n5
+v0614,遣る,やる,やる,to do (casual),verb,godan,25,Hobbies and ability,0,waller_n5
+v0615,走る,走る,はしる,to run,verb,godan,25,Hobbies and ability,2,waller_n5
+v0616,飛ぶ,飛ぶ,とぶ,"to fly, to jump",verb,godan,25,Hobbies and ability,0,waller_n5
+v0617,登る,登る,のぼる,to climb,verb,godan,25,Hobbies and ability,0,waller_n5
+v0618,習う,習う,ならう,to learn (from someone),verb,godan,25,Hobbies and ability,2,waller_n5
+v0619,鳴く,鳴く,なく,"to chirp, bark, meow",verb,godan,25,Hobbies and ability,0,waller_n5
+v0620,並ぶ,並ぶ,ならぶ,to line up,verb,godan,25,Hobbies and ability,0,waller_n5
+v0621,並べる,並べる,ならべる,to arrange in a line,verb,ichidan,25,Hobbies and ability,0,waller_n5
+v0622,貼る,はる,はる,"to stick, to paste",verb,godan,25,Hobbies and ability,0,waller_n5
+v0623,切る,切る,きる,to cut,verb,godan,25,Hobbies and ability,1,waller_n5
+v0624,差す,差す,さす,to put up (an umbrella),verb,godan,25,Hobbies and ability,1,waller_n5
+v0625,趣味,趣味,しゅみ,hobby,noun,,25,Hobbies and ability,1,added
+v0626,アニメ,アニメ,アニメ,anime,noun,,25,Hobbies and ability,"1,0",added
+v0627,ゲーム,ゲーム,ゲーム,game,noun,,25,Hobbies and ability,1,added
+v0628,後,後,あと,"after, later",noun,,25,Hobbies and ability,1,waller_n5
+v0629,初めて,初めて,はじめて,for the first time,adverb,,26,Trips and experiences,2,waller_n5
+v0630,初め,初め,はじめ,beginning,noun,,26,Trips and experiences,0,waller_n5
+v0631,始め,始め,はじめ,"beginning, start",noun,,26,Trips and experiences,0,waller_n5
+v0632,次,次,つぎ,next,noun,,26,Trips and experiences,2,waller_n5
+v0633,先,先,さき,ahead; first,noun,,26,Trips and experiences,0,waller_n5
+v0634,また,また,また,again,adverb,,26,Trips and experiences,,waller_n5
+v0635,地図,地図,ちず,map,noun,,26,Trips and experiences,1,waller_n5
+v0636,外,ほか,ほか,other,noun,,26,Trips and experiences,0,waller_n5
+v0637,お寺,お寺,おてら,temple,noun,,26,Trips and experiences,0,added
+v0638,神社,神社,じんじゃ,shrine,noun,,26,Trips and experiences,1,added
+v0639,京都,京都,きょうと,Kyoto,noun,,26,Trips and experiences,1,added
+v0640,東京,東京,とうきょう,Tokyo,noun,,26,Trips and experiences,0,added
+v0641,温泉,温泉,おんせん,hot spring,noun,,26,Trips and experiences,0,added
+v0642,富士山,富士山,ふじさん,Mount Fuji,noun,,26,Trips and experiences,,added
+v0643,色々,色々,いろいろ,various,na_adjective,,26,Trips and experiences,0,waller_n5
+v0644,二十歳,二十歳,はたち,20 years old,noun,,26,Trips and experiences,1,waller_n5
+v0645,一日,一日,いちにち,"one day, all day",noun,,26,Trips and experiences,4,waller_n5
+v0646,一月,ひと月,ひとつき,one month,noun,,26,Trips and experiences,2,waller_n5
+v0647,一番,一番,いちばん,"number one, most",adverb,,27,"Comparing, colours and directions","2,0",waller_n5
+v0648,より,より,より,than,particle,,27,"Comparing, colours and directions",0,waller_n5
+v0649,方,方,ほう,side; the one that is more,noun,,27,"Comparing, colours and directions",1,waller_n5
+v0650,多い,多い,おおい,many,i_adjective,,27,"Comparing, colours and directions","1,2",waller_n5
+v0651,少ない,少ない,すくない,few,i_adjective,,27,"Comparing, colours and directions",3,waller_n5
+v0652,速い,速い,はやい,fast,i_adjective,,27,"Comparing, colours and directions",2,waller_n5
+v0653,早い,早い,はやい,early,i_adjective,,27,"Comparing, colours and directions",2,waller_n5
+v0654,遅い,遅い,おそい,slow; late,i_adjective,,27,"Comparing, colours and directions","0,2",waller_n5
+v0655,強い,強い,つよい,strong,i_adjective,,27,"Comparing, colours and directions",2,waller_n5
+v0656,弱い,弱い,よわい,weak,i_adjective,,27,"Comparing, colours and directions",2,waller_n5
+v0657,重い,重い,おもい,heavy,i_adjective,,27,"Comparing, colours and directions",0,waller_n5
+v0658,軽い,軽い,かるい,light (weight),i_adjective,,27,"Comparing, colours and directions",0,waller_n5
+v0659,太い,太い,ふとい,thick (round things),i_adjective,,27,"Comparing, colours and directions",2,waller_n5
+v0660,細い,細い,ほそい,"thin, slender",i_adjective,,27,"Comparing, colours and directions",2,waller_n5
+v0661,厚い,厚い,あつい,thick (flat things),i_adjective,,27,"Comparing, colours and directions",0,waller_n5
+v0662,薄い,薄い,うすい,thin (flat things); weak (taste),i_adjective,,27,"Comparing, colours and directions","0,2",waller_n5
+v0663,熱い,熱い,あつい,hot (to touch),i_adjective,,27,"Comparing, colours and directions",2,waller_n5
+v0664,冷たい,冷たい,つめたい,cold (to touch),i_adjective,,27,"Comparing, colours and directions","0,3",waller_n5
+v0665,温い,ぬるい,ぬるい,lukewarm,i_adjective,,27,"Comparing, colours and directions",2,waller_n5
+v0666,近い,近い,ちかい,near,i_adjective,,27,"Comparing, colours and directions",2,waller_n5
+v0667,遠い,遠い,とおい,far,i_adjective,,27,"Comparing, colours and directions",0,waller_n5
+v0668,同じ,同じ,おなじ,same (no な before a noun),na_adjective,,27,"Comparing, colours and directions",0,waller_n5
+v0669,色,色,いろ,colour,noun,,27,"Comparing, colours and directions",2,waller_n5
+v0670,赤,赤,あか,red (noun),noun,,27,"Comparing, colours and directions",1,waller_n5
+v0671,赤い,赤い,あかい,red,i_adjective,,27,"Comparing, colours and directions",0,waller_n5
+v0672,青,青,あお,blue (noun),noun,,27,"Comparing, colours and directions",1,waller_n5
+v0673,青い,青い,あおい,blue,i_adjective,,27,"Comparing, colours and directions",2,waller_n5
+v0674,白,白,しろ,white (noun),noun,,27,"Comparing, colours and directions",1,waller_n5
+v0675,白い,白い,しろい,white,i_adjective,,27,"Comparing, colours and directions",2,waller_n5
+v0676,黒,黒,くろ,black (noun),noun,,27,"Comparing, colours and directions",1,waller_n5
+v0677,黒い,黒い,くろい,black,i_adjective,,27,"Comparing, colours and directions",2,waller_n5
+v0678,黄色,黄色,きいろ,yellow (noun),noun,,27,"Comparing, colours and directions",0,waller_n5
+v0679,黄色い,黄色い,きいろい,yellow,i_adjective,,27,"Comparing, colours and directions",0,waller_n5
+v0680,緑,緑,みどり,green,noun,,27,"Comparing, colours and directions",1,waller_n5
+v0681,茶色,茶色,ちゃいろ,brown,noun,,27,"Comparing, colours and directions",0,waller_n5
+v0682,東,東,ひがし,east,noun,,27,"Comparing, colours and directions","0,3",waller_n5
+v0683,西,西,にし,west,noun,,27,"Comparing, colours and directions",0,waller_n5
+v0684,南,南,みなみ,south,noun,,27,"Comparing, colours and directions",0,waller_n5
+v0685,北,北,きた,north,noun,,27,"Comparing, colours and directions","0,2",waller_n5
+v0686,一日,一日,ついたち,1st of the month,noun,,28,Dates and life events,4,waller_n5
+v0687,二日,二日,ふつか,2nd; two days,noun,,28,Dates and life events,0,waller_n5
+v0688,三日,三日,みっか,3rd; three days,noun,,28,Dates and life events,0,waller_n5
+v0689,四日,四日,よっか,4th; four days,noun,,28,Dates and life events,0,waller_n5
+v0690,五日,五日,いつか,5th; five days,noun,,28,Dates and life events,"3,0",waller_n5
+v0691,六日,六日,むいか,6th; six days,noun,,28,Dates and life events,0,waller_n5
+v0692,七日,七日,なのか,7th; seven days,noun,,28,Dates and life events,0,waller_n5
+v0693,八日,八日,ようか,8th; eight days,noun,,28,Dates and life events,0,waller_n5
+v0694,九日,九日,ここのか,9th; nine days,noun,,28,Dates and life events,4,waller_n5
+v0695,十日,十日,とおか,10th; ten days,noun,,28,Dates and life events,0,waller_n5
+v0696,二十日,二十日,はつか,20th; twenty days,noun,,28,Dates and life events,0,waller_n5
+v0697,時,時,とき,"time, when",noun,,28,Dates and life events,2,waller_n5
+v0698,年,年,とし,year; age,noun,,28,Dates and life events,2,waller_n5
+v0699,若い,若い,わかい,young,i_adjective,,28,Dates and life events,2,waller_n5
+v0700,大人,大人,おとな,adult,noun,,28,Dates and life events,0,waller_n5
+v0701,男,男,おとこ,man,noun,,28,Dates and life events,3,waller_n5
+v0702,女,女,おんな,woman,noun,,28,Dates and life events,3,waller_n5
+v0703,男の子,男の子,おとこのこ,boy,noun,,28,Dates and life events,3,waller_n5
+v0704,女の子,女の子,おんなのこ,girl,noun,,28,Dates and life events,3,waller_n5
+v0705,自分,自分,じぶん,oneself,pronoun,,28,Dates and life events,0,waller_n5
+v0706,今朝,今朝,けさ,this morning,noun,,28,Dates and life events,1,waller_n5
+v0707,今晩,今晩,こんばん,this evening,noun,,28,Dates and life events,1,waller_n5
+v0708,昨夜,ゆうべ,ゆうべ,last night,noun,,28,Dates and life events,3,waller_n5
+v0709,なる,なる,なる,to become,verb,godan,29,Changes and states,,waller_n5
+v0710,段々,だんだん,だんだん,gradually,adverb,,29,Changes and states,"0,1",waller_n5
+v0711,もう,もう,もう,already,adverb,,29,Changes and states,"1,0",waller_n5
+v0712,まだ,まだ,まだ,"still, not yet",adverb,,29,Changes and states,,waller_n5
+v0713,直ぐに,すぐに,すぐに,at once,adverb,,29,Changes and states,1,waller_n5
+v0714,丁度,ちょうど,ちょうど,"exactly, just",adverb,,29,Changes and states,0,waller_n5
+v0715,消える,消える,きえる,"to go out, to vanish",verb,ichidan,29,Changes and states,0,waller_n5
+v0716,開く,開く,あく,to open (by itself),verb,godan,29,Changes and states,0,waller_n5
+v0717,閉まる,閉まる,しまる,to close (by itself),verb,godan,29,Changes and states,2,waller_n5
+v0718,掛かる,かかる,かかる,"to take (time, money)",verb,godan,29,Changes and states,2,waller_n5
+v0719,汚い,汚い,きたない,dirty,i_adjective,,29,Changes and states,3,waller_n5
+v0720,煩い,うるさい,うるさい,"noisy, annoying",i_adjective,,29,Changes and states,3,waller_n5
+v0721,多分,多分,たぶん,probably,adverb,,30,Reasons and guesses,"0,1",waller_n5
+v0722,本当,本当,ほんとう,"truth, really",noun,,30,Reasons and guesses,0,waller_n5
+v0723,違う,違う,ちがう,"to be different, to be wrong",verb,godan,30,Reasons and guesses,0,waller_n5
+v0724,然し,しかし,しかし,however,conjunction,,30,Reasons and guesses,2,waller_n5
+v0725,でも,でも,でも,but,conjunction,,30,Reasons and guesses,1,waller_n5
+v0726,では,では,では,well then,conjunction,,30,Reasons and guesses,1,waller_n5
+v0727,じゃあ,じゃあ,じゃあ,well then (casual),conjunction,,30,Reasons and guesses,,waller_n5
+v0728,じゃ,じゃ,じゃ,well then (casual),conjunction,,30,Reasons and guesses,,waller_n5
+v0729,それでは,それでは,それでは,well then,conjunction,,30,Reasons and guesses,,waller_n5
+v0730,だから,だから,だから,"so, therefore",conjunction,,30,Reasons and guesses,1,added
+v0731,縦,縦,たて,"length, height",noun,,31,How to do it,1,waller_n5
+v0732,作り方,作り方,つくりかた,how to make,noun,,31,How to do it,"4,5",added
+v0733,使い方,使い方,つかいかた,how to use,noun,,31,How to do it,0,added
+v0734,読み方,読み方,よみかた,how to read,noun,,31,How to do it,"3,0",added
+v0735,切り方,切り方,きりかた,how to cut,noun,,31,How to do it,"4,3",added
+v0736,そして,そして,そして,and then,conjunction,,32,Joining it all together,,waller_n5
+v0737,そうして,そうして,そうして,and then,conjunction,,32,Joining it all together,,waller_n5
+v0738,それから,それから,それから,after that,conjunction,,32,Joining it all together,,waller_n5
+v0739,など,など,など,and so on,particle,,32,Joining it all together,,waller_n5
+v0740,皆さん,皆さん,みなさん,everyone (polite),noun,,32,Joining it all together,2,waller_n5
+v0741,皆,みんな,みんな,everyone,pronoun,,32,Joining it all together,3,waller_n5
+v0742,誰か,誰か,だれか,somebody,pronoun,,32,Joining it all together,1,waller_n5
+v0743,何か,何か,なにか,something,pronoun,,32,Joining it all together,1,added
+v0744,どこか,どこか,どこか,somewhere,pronoun,,32,Joining it all together,,added

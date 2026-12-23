@@ -1,0 +1,453 @@
+{
+ "note": "How each Japanese pattern maps to Hindi. Written by Claude for Hindi speakers. The Japanese uses only patterns already checked in this pack. The Hindi has not been checked by a second reader yet. Example Hindi uses the masculine form for \"I\".",
+ "items": [
+  {
+   "grammar_id": "desu",
+   "ja": "は … です",
+   "hi": "… है / हूँ / हैं",
+   "match": "same",
+   "note": "は marks what you talk about. Hindi has no word for it and simply puts it first. です comes last, like है.",
+   "example": {
+    "ja": "私は学生です。",
+    "kana": "わたしは がくせいです。",
+    "markup": "{私|わたし}は {学生|がくせい}です。",
+    "hi": "मैं विद्यार्थी हूँ।",
+    "en": "I am a student."
+   }
+  },
+  {
+   "grammar_id": "ka",
+   "ja": "か at the end",
+   "hi": "क्या at the start",
+   "match": "different",
+   "note": "Japanese adds か at the end of the sentence. Nothing else moves.",
+   "example": {
+    "ja": "これは本ですか。",
+    "kana": "これは ほんですか。",
+    "markup": "これは {本|ほん}ですか。",
+    "hi": "क्या यह किताब है?",
+    "en": "Is this a book?"
+   }
+  },
+  {
+   "grammar_id": "mo",
+   "ja": "も",
+   "hi": "भी",
+   "match": "same",
+   "note": "も follows the noun just as भी does. It replaces は, が and を.",
+   "example": {
+    "ja": "私も行きます。",
+    "kana": "わたしも いきます。",
+    "markup": "{私|わたし}も {行|い}きます。",
+    "hi": "मैं भी जाऊँगा।",
+    "en": "I will go too."
+   }
+  },
+  {
+   "grammar_id": "no",
+   "ja": "の",
+   "hi": "का / की / के",
+   "match": "same",
+   "note": "Same place, owner first. の never changes, so there is no gender to agree with.",
+   "example": {
+    "ja": "田中さんの車です。",
+    "kana": "たなかさんの くるまです。",
+    "markup": "{田中|たなか}さんの {車|くるま}です。",
+    "hi": "यह तनाका जी की गाड़ी है।",
+    "en": "It is Tanaka's car."
+   }
+  },
+  {
+   "grammar_id": "kore_sore_are",
+   "ja": "これ / それ / あれ",
+   "hi": "यह / वह",
+   "match": "different",
+   "note": "Hindi has two steps, near and far. Japanese has three: near me, near you, far from both.",
+   "example": {
+    "ja": "それは何ですか。",
+    "kana": "それは なんですか。",
+    "markup": "それは {何|なん}ですか。",
+    "hi": "वह क्या है?",
+    "en": "What is that (near you)?"
+   }
+  },
+  {
+   "grammar_id": "ne",
+   "ja": "ね",
+   "hi": "है न?",
+   "match": "same",
+   "note": "A small check at the end that asks the listener to agree.",
+   "example": {
+    "ja": "暑いですね。",
+    "kana": "あついですね。",
+    "markup": "{暑|あつ}いですね。",
+    "hi": "गर्मी है न?",
+    "en": "It's hot, isn't it?"
+   }
+  },
+  {
+   "grammar_id": "kara_made",
+   "ja": "から … まで",
+   "hi": "से … तक",
+   "match": "same",
+   "note": "The same order and the same job, for time and for place.",
+   "example": {
+    "ja": "九時から五時まで働きます。",
+    "kana": "くじから ごじまで はたらきます。",
+    "markup": "{九時|くじ}から {五時|ごじ}まで {働|はたら}きます。",
+    "hi": "मैं नौ बजे से पाँच बजे तक काम करता हूँ।",
+    "en": "I work from nine to five."
+   }
+  },
+  {
+   "grammar_id": "to_noun",
+   "ja": "と (and)",
+   "hi": "और",
+   "match": "same",
+   "note": "Only joins nouns. To join sentences, use the て-form.",
+   "example": {
+    "ja": "パンと卵を買いました。",
+    "kana": "パンと たまごを かいました。",
+    "markup": "パンと {卵|たまご}を {買|か}いました。",
+    "hi": "मैंने ब्रेड और अंडे ख़रीदे।",
+    "en": "I bought bread and eggs."
+   }
+  },
+  {
+   "grammar_id": "masu",
+   "ja": "verb at the end",
+   "hi": "verb at the end",
+   "match": "same",
+   "note": "Subject, object, verb: the order you already use in Hindi. The Japanese verb does not change for man, woman, one or many.",
+   "example": {
+    "ja": "兄は水を飲みます。",
+    "kana": "あには みずを のみます。",
+    "markup": "{兄|あに}は {水|みず}を {飲|の}みます。",
+    "hi": "मेरा बड़ा भाई पानी पीता है।",
+    "en": "My older brother drinks water."
+   }
+  },
+  {
+   "grammar_id": "wo",
+   "ja": "を",
+   "hi": "को, or nothing",
+   "match": "different",
+   "note": "を marks the thing the verb acts on, always. Hindi uses को mostly for people and specific things, and leaves it out otherwise.",
+   "example": {
+    "ja": "本を読みます。",
+    "kana": "ほんを よみます。",
+    "markup": "{本|ほん}を {読|よ}みます。",
+    "hi": "मैं किताब पढ़ता हूँ।",
+    "en": "I read a book."
+   }
+  },
+  {
+   "grammar_id": "ni_time",
+   "ja": "に (time)",
+   "hi": "को / बजे / में",
+   "match": "same",
+   "note": "One に covers all three. Words such as きょう and あした take no に, as आज and कल take nothing.",
+   "example": {
+    "ja": "日曜日に会いましょう。",
+    "kana": "にちようびに あいましょう。",
+    "markup": "{日曜日|にちようび}に {会|あ}いましょう。",
+    "hi": "रविवार को मिलते हैं।",
+    "en": "Let's meet on Sunday."
+   }
+  },
+  {
+   "grammar_id": "ni_e_iku",
+   "ja": "に / へ (going)",
+   "hi": "nothing, or को",
+   "match": "different",
+   "note": "Hindi says स्कूल जाता हूँ with no marker. Japanese needs に or へ.",
+   "example": {
+    "ja": "学校へ行きます。",
+    "kana": "がっこうへ いきます。",
+    "markup": "{学校|がっこう}へ {行|い}きます。",
+    "hi": "मैं स्कूल जाता हूँ।",
+    "en": "I go to school."
+   }
+  },
+  {
+   "grammar_id": "de_means",
+   "ja": "で (by means of)",
+   "hi": "से",
+   "match": "same",
+   "note": "से does several jobs in Hindi. Here it matches で, not から.",
+   "example": {
+    "ja": "バスで行きます。",
+    "kana": "バスで いきます。",
+    "markup": "バスで {行|い}きます。",
+    "hi": "मैं बस से जाता हूँ।",
+    "en": "I go by bus."
+   }
+  },
+  {
+   "grammar_id": "to_with",
+   "ja": "と (with)",
+   "hi": "के साथ",
+   "match": "same",
+   "note": "と follows the person.",
+   "example": {
+    "ja": "友達と話しました。",
+    "kana": "ともだちと はなしました。",
+    "markup": "{友達|ともだち}と {話|はな}しました。",
+    "hi": "मैंने दोस्त के साथ बात की।",
+    "en": "I talked with a friend."
+   }
+  },
+  {
+   "grammar_id": "arimasu_imasu",
+   "ja": "あります / います",
+   "hi": "है",
+   "match": "different",
+   "note": "Hindi has one verb. Japanese asks if the thing moves by itself: います for people and animals, あります for things.",
+   "example": {
+    "ja": "犬がいます。",
+    "kana": "いぬが います。",
+    "markup": "{犬|いぬ}が います。",
+    "hi": "एक कुत्ता है।",
+    "en": "There is a dog."
+   }
+  },
+  {
+   "grammar_id": "ni_location",
+   "ja": "に (where something is)",
+   "hi": "में / पर",
+   "match": "same",
+   "note": "Use に with あります and います.",
+   "example": {
+    "ja": "部屋に猫がいます。",
+    "kana": "へやに ねこが います。",
+    "markup": "{部屋|へや}に {猫|ねこ}が います。",
+    "hi": "कमरे में बिल्ली है।",
+    "en": "There is a cat in the room."
+   }
+  },
+  {
+   "grammar_id": "de_place",
+   "ja": "で (where something happens)",
+   "hi": "में / पर",
+   "match": "different",
+   "note": "Hindi uses में for both. Japanese switches to で when there is an action.",
+   "example": {
+    "ja": "図書館で勉強します。",
+    "kana": "としょかんで べんきょうします。",
+    "markup": "{図書館|としょかん}で {勉強|べんきょう}します。",
+    "hi": "मैं पुस्तकालय में पढ़ता हूँ।",
+    "en": "I study at the library."
+   }
+  },
+  {
+   "grammar_id": "adj_noun",
+   "ja": "adjective + noun",
+   "hi": "adjective + noun",
+   "match": "same",
+   "note": "The adjective comes first in both, and in Japanese it never changes for gender or number.",
+   "example": {
+    "ja": "大きい家です。",
+    "kana": "おおきい いえです。",
+    "markup": "{大|おお}きい {家|いえ}です。",
+    "hi": "यह बड़ा घर है।",
+    "en": "It is a big house."
+   }
+  },
+  {
+   "grammar_id": "suki_kirai",
+   "ja": "… が すきです",
+   "hi": "… पसंद है",
+   "match": "same",
+   "note": "The thing you like is not the object. が marks it, just as किताब stays plain in मुझे किताब पसंद है.",
+   "example": {
+    "ja": "猫が好きです。",
+    "kana": "ねこが すきです。",
+    "markup": "{猫|ねこ}が {好|す}きです。",
+    "hi": "मुझे बिल्लियाँ पसंद हैं।",
+    "en": "I like cats."
+   }
+  },
+  {
+   "grammar_id": "kara_reason",
+   "ja": "から (reason)",
+   "hi": "इसलिए / क्योंकि",
+   "match": "different",
+   "note": "から sits after the reason, and the reason comes first. It works like इसलिए, not like क्योंकि.",
+   "example": {
+    "ja": "雨ですから、行きません。",
+    "kana": "あめですから、いきません。",
+    "markup": "{雨|あめ}ですから、{行|い}きません。",
+    "hi": "बारिश है, इसलिए नहीं जाऊँगा।",
+    "en": "It's raining, so I won't go."
+   }
+  },
+  {
+   "grammar_id": "masenka",
+   "ja": "… ませんか",
+   "hi": "… नहीं …?",
+   "match": "same",
+   "note": "A negative question as a soft invitation, as in चाय नहीं पिएँगे?",
+   "example": {
+    "ja": "お茶を飲みませんか。",
+    "kana": "おちゃを のみませんか。",
+    "markup": "お{茶|ちゃ}を {飲|の}みませんか。",
+    "hi": "चाय नहीं पिएँगे?",
+    "en": "Won't you have some tea?"
+   }
+  },
+  {
+   "grammar_id": "tai",
+   "ja": "… たいです",
+   "hi": "… चाहता / चाहती हूँ",
+   "match": "same",
+   "note": "Added to the verb, at the end. The same form for men and women.",
+   "example": {
+    "ja": "日本へ行きたいです。",
+    "kana": "にほんへ いきたいです。",
+    "markup": "{日本|にほん}へ {行|い}きたいです。",
+    "hi": "मैं जापान जाना चाहता हूँ।",
+    "en": "I want to go to Japan."
+   }
+  },
+  {
+   "grammar_id": "te_kudasai",
+   "ja": "… てください",
+   "hi": "… इए / कीजिए",
+   "match": "same",
+   "note": "A polite request, at the same level as रुकिए.",
+   "example": {
+    "ja": "ちょっと待ってください。",
+    "kana": "ちょっと まって ください。",
+    "markup": "ちょっと {待|ま}って ください。",
+    "hi": "ज़रा रुकिए।",
+    "en": "Please wait a moment."
+   }
+  },
+  {
+   "grammar_id": "te_sequence",
+   "ja": "… て、…",
+   "hi": "… कर / के",
+   "match": "same",
+   "note": "The て-form does what -कर does: one thing, then the next. Tense shows only on the last verb.",
+   "example": {
+    "ja": "朝ご飯を食べて、出かけます。",
+    "kana": "あさごはんを たべて、でかけます。",
+    "markup": "{朝|あさ}ご{飯|はん}を {食|た}べて、{出|で}かけます。",
+    "hi": "मैं नाश्ता करके निकलता हूँ।",
+    "en": "I eat breakfast and go out."
+   }
+  },
+  {
+   "grammar_id": "te_iru_now",
+   "ja": "… ています",
+   "hi": "… रहा / रही है",
+   "match": "same",
+   "note": "An action going on now.",
+   "example": {
+    "ja": "今本を読んでいます。",
+    "kana": "いま ほんを よんで います。",
+    "markup": "{今|いま} {本|ほん}を {読|よ}んで います。",
+    "hi": "मैं अभी किताब पढ़ रहा हूँ।",
+    "en": "I am reading a book now."
+   }
+  },
+  {
+   "grammar_id": "te_iru_state",
+   "ja": "… ています (state)",
+   "hi": "… हुआ है / … है",
+   "match": "different",
+   "note": "The same form also shows a lasting state. けっこんしています is शादीशुदा, not \"is getting married\".",
+   "example": {
+    "ja": "姉は結婚しています。",
+    "kana": "あねは けっこんして います。",
+    "markup": "{姉|あね}は {結婚|けっこん}して います。",
+    "hi": "मेरी बड़ी बहन शादीशुदा है।",
+    "en": "My older sister is married."
+   }
+  },
+  {
+   "grammar_id": "te_mo_ii",
+   "ja": "… てもいいですか",
+   "hi": "क्या मैं … सकता हूँ?",
+   "match": "same",
+   "note": "Asks for permission.",
+   "example": {
+    "ja": "ここに座ってもいいですか。",
+    "kana": "ここに すわっても いいですか。",
+    "markup": "ここに {座|すわ}っても いいですか。",
+    "hi": "क्या मैं यहाँ बैठ सकता हूँ?",
+    "en": "May I sit here?"
+   }
+  },
+  {
+   "grammar_id": "relative_clause",
+   "ja": "verb + noun",
+   "hi": "जो … वह, or -ने वाला",
+   "match": "different",
+   "note": "There is no जो. The whole description stands before the noun, like खाने वाला आदमी.",
+   "example": {
+    "ja": "本を読んでいる人は誰ですか。",
+    "kana": "ほんを よんで いる ひとは だれですか。",
+    "markup": "{本|ほん}を {読|よ}んで いる {人|ひと}は {誰|だれ}ですか。",
+    "hi": "जो किताब पढ़ रहा है, वह कौन है?",
+    "en": "Who is the person reading a book?"
+   }
+  },
+  {
+   "grammar_id": "yori",
+   "ja": "より",
+   "hi": "से (comparison)",
+   "match": "same",
+   "note": "Follows the thing you compare against, as से does.",
+   "example": {
+    "ja": "バスは電車より安いです。",
+    "kana": "バスは でんしゃより やすいです。",
+    "markup": "バスは {電車|でんしゃ}より {安|やす}いです。",
+    "hi": "बस ट्रेन से सस्ती है।",
+    "en": "The bus is cheaper than the train."
+   }
+  },
+  {
+   "grammar_id": "mou_mada",
+   "ja": "もう / まだ",
+   "hi": "… चुका / अभी … नहीं",
+   "match": "same",
+   "note": "もう goes with something done, まだ with something not done yet.",
+   "example": {
+    "ja": "もう食べましたか。",
+    "kana": "もう たべましたか。",
+    "markup": "もう {食|た}べましたか。",
+    "hi": "क्या आप खा चुके हैं?",
+    "en": "Have you eaten already?"
+   }
+  },
+  {
+   "grammar_id": "ga_subject",
+   "ja": "が",
+   "hi": "(no word)",
+   "match": "different",
+   "note": "が is not ने. Hindi uses ने only with some past verbs. が marks who or what, in any tense.",
+   "example": {
+    "ja": "誰が来ましたか。",
+    "kana": "だれが きましたか。",
+    "markup": "{誰|だれ}が {来|き}ましたか。",
+    "hi": "कौन आया?",
+    "en": "Who came?"
+   }
+  },
+  {
+   "grammar_id": "counters",
+   "ja": "number + counter",
+   "hi": "number",
+   "match": "different",
+   "note": "Hindi just says दो किताबें. Japanese needs a counter that fits the thing.",
+   "example": {
+    "ja": "本を二冊買いました。",
+    "kana": "ほんを にさつ かいました。",
+    "markup": "{本|ほん}を {二冊|にさつ} {買|か}いました。",
+    "hi": "मैंने दो किताबें ख़रीदीं।",
+    "en": "I bought two books."
+   }
+  }
+ ]
+}

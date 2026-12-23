@@ -1,0 +1,110 @@
+{
+ "note": "Section times and pass marks follow the format in use since December 2020. Item counts are estimates from a commercial mock exam, because jlpt.jp was offline on 23 December 2026. Recheck them on jlpt.jp.",
+ "papers": [
+  {
+   "paper": "Vocabulary",
+   "minutes": 20,
+   "parts": [
+    [
+     "Kanji reading",
+     7,
+     "choose_reading"
+    ],
+    [
+     "Orthography",
+     5,
+     "choose_word"
+    ],
+    [
+     "Contextually-defined expressions",
+     6,
+     "choose_word"
+    ],
+    [
+     "Paraphrases",
+     3,
+     "choose_meaning"
+    ]
+   ]
+  },
+  {
+   "paper": "Grammar and Reading",
+   "minutes": 40,
+   "parts": [
+    [
+     "Sentential grammar 1 (form)",
+     9,
+     "particle_slot"
+    ],
+    [
+     "Sentential grammar 2 (composition)",
+     4,
+     "find_the_star"
+    ],
+    [
+     "Text grammar",
+     4,
+     "particle_slot"
+    ],
+    [
+     "Short passages",
+     3,
+     "short_passage"
+    ],
+    [
+     "Mid-size passages",
+     1,
+     "short_passage"
+    ],
+    [
+     "Information retrieval",
+     1,
+     "read_notice"
+    ]
+   ]
+  },
+  {
+   "paper": "Listening",
+   "minutes": 30,
+   "parts": [
+    [
+     "Task-based comprehension",
+     7,
+     "listen_for_task"
+    ],
+    [
+     "Comprehension of key points",
+     6,
+     "listen_for_task"
+    ],
+    [
+     "Utterance expressions",
+     5,
+     "picture_utterance"
+    ],
+    [
+     "Quick response",
+     6,
+     "dialogue_reply"
+    ]
+   ]
+  }
+ ],
+ "scoring": {
+  "total": 180,
+  "pass_total": 80,
+  "sections": [
+   {
+    "name": "Language knowledge and reading",
+    "max": 120,
+    "minimum": 38
+   },
+   {
+    "name": "Listening",
+    "max": 60,
+    "minimum": 19
+   }
+  ],
+  "cefr": "A1 on a pass, since December 2025"
+ }
+}

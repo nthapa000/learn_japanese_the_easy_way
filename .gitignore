@@ -1,0 +1,17 @@
+node_modules/
+dist/
+.env
+.env.*
+!.env.example
+*.jks
+*.keystore
+.claude/settings.local.json
+app/android/app/build/
+app/android/.gradle/
+app/android/local.properties
+playwright-report/
+test-results/
+
+# trial output of the Sarvam tools
+tools/sarvam/out/
+__pycache__/

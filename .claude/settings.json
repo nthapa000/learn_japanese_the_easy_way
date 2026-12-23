@@ -1,0 +1,24 @@
+{
+  "attribution": { "commit": "", "pr": "", "sessionUrl": false },
+  "permissions": {
+    "allow": [
+      "Bash(pnpm check)",
+      "Bash(pnpm test *)",
+      "Bash(git add *)",
+      "Bash(git commit *)",
+      "Bash(git push origin *)"
+    ],
+    "ask": [
+      "Bash(git push --force *)",
+      "Bash(git push origin main *)",
+      "Bash(gh pr merge *)",
+      "Bash(gh release *)"
+    ],
+    "deny": [
+      "Read(./.env)",
+      "Read(./.env.*)",
+      "Read(./**/*.jks)",
+      "Read(./**/*.keystore)"
+    ]
+  }
+}

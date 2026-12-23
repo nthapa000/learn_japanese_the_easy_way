@@ -1,0 +1,6681 @@
+[
+ {
+  "id": "c_s01",
+  "level": "N5",
+  "field": "software",
+  "title": "First day on the team",
+  "place": "Office, morning",
+  "can_do": "Introduce yourself to a dev team",
+  "open_from_unit": 9,
+  "learner_role": "アミット",
+  "roles": [
+   {
+    "ja": "佐藤",
+    "en": "Sato"
+   },
+   {
+    "ja": "アミット",
+    "en": "Amit"
+   },
+   {
+    "ja": "鈴木",
+    "en": "Suzuki"
+   }
+  ],
+  "lines": [
+   {
+    "who": "佐藤",
+    "ja": "皆さん、新しいメンバーのアミットさんです。",
+    "kana": "みなさん、あたらしいメンバーのアミットさんです。",
+    "markup": "{皆|みな}さん、{新|あたら}しい メンバーの アミットさんです。",
+    "en": "Everyone, this is Amit, our new member."
+   },
+   {
+    "who": "アミット",
+    "ja": "おはようございます。アミットです。インドから来ました。バックエンドのエンジニアです。",
+    "kana": "おはようございます。アミットです。インドからきました。バックエンドのエンジニアです。",
+    "markup": "おはようございます。アミットです。インドから {来|き}ました。バックエンドの エンジニアです。",
+    "en": "Good morning. I'm Amit. I come from India. I'm a backend engineer."
+   },
+   {
+    "who": "佐藤",
+    "ja": "アミットさんはPythonとGoができます。",
+    "kana": "アミットさんはPythonとGoができます。",
+    "markup": "アミットさんは Python と Go が できます。",
+    "en": "Amit knows Python and Go."
+   },
+   {
+    "who": "アミット",
+    "ja": "日本語はまだまだですが、頑張ります。よろしくお願いします。",
+    "kana": "にほんごはまだまだですが、がんばります。よろしくおねがいします。",
+    "markup": "{日本語|にほんご}は まだまだですが、{頑張|がんば}ります。よろしく お{願|ねが}いします。",
+    "en": "My Japanese still has a long way to go, but I'll do my best. I look forward to working with you."
+   },
+   {
+    "who": "鈴木",
+    "ja": "フロントエンドの鈴木です。よろしくお願いします。",
+    "kana": "フロントエンドのすずきです。よろしくおねがいします。",
+    "markup": "フロントエンドの {鈴木|すずき}です。よろしく お{願|ねが}いします。",
+    "en": "I'm Suzuki, frontend. Nice to meet you."
+   },
+   {
+    "who": "鈴木",
+    "ja": "分からないことは、何でも聞いてください。",
+    "kana": "わからないことは、なんでもきいてください。",
+    "markup": "{分|わ}からない ことは、{何|なん}でも {聞|き}いて ください。",
+    "en": "If there is anything you don't understand, just ask."
+   }
+  ],
+  "phrases": [
+   {
+    "markup": "よろしくお{願|ねが}いします",
+    "ja": "よろしくお願いします",
+    "en": "please treat me well, thanks in advance",
+    "note": "One of the most used lines at work. It opens and closes almost everything.",
+    "evidence": [
+     {
+      "source": "Business Scene Dialogue corpus, 190329_J07_03#34",
+      "url": "https://github.com/tsuruoka-lab/BSD"
+     }
+    ]
+   },
+   {
+    "markup": "{頑張|がんば}ります",
+    "ja": "頑張ります",
+    "en": "I'll do my best",
+    "note": "A warm way to end a self-introduction.",
+    "evidence": [
+     {
+      "source": "Business Scene Dialogue corpus, 190315_J001_07#35",
+      "url": "https://github.com/tsuruoka-lab/BSD"
+     }
+    ]
+   }
+  ],
+  "question": {
+   "ja": "アミットさんの仕事は何ですか。",
+   "kana": "アミットさんのしごとはなんですか。",
+   "markup": "アミットさんの {仕事|しごと}は {何|なん}ですか。",
+   "options": [
+    {
+     "ja": "バックエンドのエンジニア",
+     "kana": "バックエンドのエンジニア",
+     "markup": "バックエンドの エンジニア"
+    },
+    {
+     "ja": "フロントエンドのエンジニア",
+     "kana": "フロントエンドのエンジニア",
+     "markup": "フロントエンドの エンジニア"
+    },
+    {
+     "ja": "日本語の先生",
+     "kana": "にほんごのせんせい",
+     "markup": "{日本語|にほんご}の {先生|せんせい}"
+    }
+   ],
+   "answer_index": 0
+  },
+  "change_the_scene": "Replay as yourself: your name, your city, your stack.",
+  "tip": "Say your name plainly, without さん. さん is only for other people.",
+  "new_words": [
+   {
+    "markup": "メンバー",
+    "ja": "メンバー",
+    "kana": "メンバー",
+    "en": "member"
+   },
+   {
+    "markup": "エンジニア",
+    "ja": "エンジニア",
+    "kana": "エンジニア",
+    "en": "engineer"
+   },
+   {
+    "markup": "バックエンド",
+    "ja": "バックエンド",
+    "kana": "バックエンド",
+    "en": "backend"
+   },
+   {
+    "markup": "フロントエンド",
+    "ja": "フロントエンド",
+    "kana": "フロントエンド",
+    "en": "frontend"
+   },
+   {
+    "markup": "{頑張|がんば}る",
+    "ja": "頑張る",
+    "kana": "がんばる",
+    "en": "to do your best"
+   },
+   {
+    "markup": "こと",
+    "ja": "こと",
+    "kana": "こと",
+    "en": "thing, matter"
+   },
+   {
+    "markup": "まだまだ",
+    "ja": "まだまだ",
+    "kana": "まだまだ",
+    "en": "still a long way to go"
+   }
+  ],
+  "grammar_ids": [
+   "desu",
+   "kara_made",
+   "ka",
+   "te_kudasai",
+   "ga_but",
+   "koto_ga_dekiru"
+  ],
+  "learned_as_whole_phrase_first": [
+   "kara_made",
+   "te_kudasai",
+   "ga_but",
+   "koto_ga_dekiru"
+  ],
+  "goal_references": [
+   {
+    "can_do": "Introduce yourself briefly",
+    "source": "Marugoto Starter A1 Can-do checklist, Japan Foundation Sydney",
+    "where": "Can-do number 5",
+    "url": "https://sydney.jpf.go.jp/jpf/jpfmedia/Fillable-Can-do_Nihongo-check-list_Starter-A1.pdf"
+   },
+   {
+    "can_do": "Introduce yourself: name plus home country or town",
+    "source": "Irodori Starter (A1), Japan Foundation",
+    "where": "Starter, Lesson 3, Can-do 1 in that lesson's list",
+    "url": "https://www.irodori.jpf.go.jp/assets/data/starter/pdf/X_contents_en.pdf"
+   }
+  ],
+  "source_ids": []
+ },
+ {
+  "id": "c_s02",
+  "level": "N5",
+  "field": "software",
+  "title": "The morning stand-up",
+  "place": "Team call, 10:00",
+  "can_do": "Say what you did, what you will do and what blocks you",
+  "open_from_unit": 29,
+  "learner_role": "アミット",
+  "roles": [
+   {
+    "ja": "佐藤",
+    "en": "Sato"
+   },
+   {
+    "ja": "アミット",
+    "en": "Amit"
+   }
+  ],
+  "lines": [
+   {
+    "who": "佐藤",
+    "ja": "おはようございます。朝会を始めます。アミットさん、お願いします。",
+    "kana": "おはようございます。あさかいをはじめます。アミットさん、おねがいします。",
+    "markup": "おはようございます。{朝会|あさかい}を {始|はじ}めます。アミットさん、お{願|ねが}いします。",
+    "en": "Good morning. Let's start the stand-up. Amit, please go ahead."
+   },
+   {
+    "who": "アミット",
+    "ja": "はい。昨日はログイン画面のバグを直しました。",
+    "kana": "はい。きのうはログインがめんのバグをなおしました。",
+    "markup": "はい。{昨日|きのう}は ログイン{画面|がめん}の バグを {直|なお}しました。",
+    "en": "Yes. Yesterday I fixed the bug on the login screen."
+   },
+   {
+    "who": "アミット",
+    "ja": "今日はテストを書きます。",
+    "kana": "きょうはテストをかきます。",
+    "markup": "{今日|きょう}は テストを {書|か}きます。",
+    "en": "Today I will write tests."
+   },
+   {
+    "who": "佐藤",
+    "ja": "困っていることはありますか。",
+    "kana": "こまっていることはありますか。",
+    "markup": "{困|こま}って いる ことは ありますか。",
+    "en": "Is anything giving you trouble?"
+   },
+   {
+    "who": "アミット",
+    "ja": "はい。テスト環境が動きません。",
+    "kana": "はい。テストかんきょうがうごきません。",
+    "markup": "はい。テスト{環境|かんきょう}が {動|うご}きません。",
+    "en": "Yes. The test environment is not working."
+   },
+   {
+    "who": "佐藤",
+    "ja": "分かりました。後で一緒に見ましょう。",
+    "kana": "わかりました。あとでいっしょにみましょう。",
+    "markup": "{分|わ}かりました。{後|あと}で {一緒|いっしょ}に {見|み}ましょう。",
+    "en": "Got it. Let's look at it together later."
+   },
+   {
+    "who": "アミット",
+    "ja": "ありがとうございます。以上です。",
+    "kana": "ありがとうございます。いじょうです。",
+    "markup": "ありがとうございます。{以上|いじょう}です。",
+    "en": "Thank you. That's all from me."
+   }
+  ],
+  "phrases": [
+   {
+    "markup": "{以上|いじょう}です",
+    "ja": "以上です",
+    "en": "that's all",
+    "note": "Say it when your update is over. Everyone then knows it is the next person's turn.",
+    "evidence": [
+     {
+      "source": "Business Scene Dialogue corpus, 190329_E04_12#21",
+      "url": "https://github.com/tsuruoka-lab/BSD"
+     }
+    ]
+   },
+   {
+    "markup": "{困|こま}っていることはありますか",
+    "ja": "困っていることはありますか",
+    "en": "any blockers?",
+    "note": "The usual third stand-up question.",
+    "evidence": [
+     {
+      "source": "Business Scene Dialogue corpus, 190329_J02_04#1",
+      "url": "https://github.com/tsuruoka-lab/BSD"
+     }
+    ]
+   }
+  ],
+  "question": {
+   "ja": "今日アミットさんは何をしますか。",
+   "kana": "きょうアミットさんはなにをしますか。",
+   "markup": "{今日|きょう} アミットさんは {何|なに}を しますか。",
+   "options": [
+    {
+     "ja": "テストを書きます",
+     "kana": "テストをかきます",
+     "markup": "テストを {書|か}きます"
+    },
+    {
+     "ja": "バグを直します",
+     "kana": "バグをなおします",
+     "markup": "バグを {直|なお}します"
+    },
+    {
+     "ja": "画面を作ります",
+     "kana": "がめんをつくります",
+     "markup": "{画面|がめん}を {作|つく}ります"
+    }
+   ],
+   "answer_index": 0
+  },
+  "change_the_scene": "Replay with your real yesterday, today and blocker.",
+  "tip": "Past tense for yesterday, ます for today. Three short sentences are enough.",
+  "new_words": [
+   {
+    "markup": "こと",
+    "ja": "こと",
+    "kana": "こと",
+    "en": "thing, matter"
+   },
+   {
+    "markup": "{朝会|あさかい}",
+    "ja": "朝会",
+    "kana": "あさかい",
+    "en": "stand-up, morning meeting"
+   },
+   {
+    "markup": "ログイン",
+    "ja": "ログイン",
+    "kana": "ログイン",
+    "en": "login"
+   },
+   {
+    "markup": "{画面|がめん}",
+    "ja": "画面",
+    "kana": "がめん",
+    "en": "screen"
+   },
+   {
+    "markup": "バグ",
+    "ja": "バグ",
+    "kana": "バグ",
+    "en": "bug"
+   },
+   {
+    "markup": "{直|なお}す",
+    "ja": "直す",
+    "kana": "なおす",
+    "en": "to fix"
+   },
+   {
+    "markup": "テスト{環境|かんきょう}",
+    "ja": "テスト環境",
+    "kana": "テストかんきょう",
+    "en": "test environment"
+   },
+   {
+    "markup": "{動|うご}く",
+    "ja": "動く",
+    "kana": "うごく",
+    "en": "to work, to run"
+   }
+  ],
+  "grammar_ids": [
+   "mashita",
+   "masu",
+   "mashou",
+   "te_iru_state",
+   "ka"
+  ],
+  "learned_as_whole_phrase_first": [],
+  "goal_references": [],
+  "source_ids": [
+   "hiranabe",
+   "atmarkit",
+   "japandev"
+  ]
+ },
+ {
+  "id": "c_s03",
+  "level": "N5",
+  "field": "software",
+  "title": "Reporting a bug",
+  "place": "At a desk",
+  "can_do": "Ask when a problem started and say you will check",
+  "open_from_unit": 22,
+  "learner_role": "アミット",
+  "roles": [
+   {
+    "ja": "鈴木",
+    "en": "Suzuki"
+   },
+   {
+    "ja": "アミット",
+    "en": "Amit"
+   }
+  ],
+  "lines": [
+   {
+    "who": "鈴木",
+    "ja": "アミットさん、ちょっといいですか。",
+    "kana": "アミットさん、ちょっといいですか。",
+    "markup": "アミットさん、ちょっと いいですか。",
+    "en": "Amit, do you have a moment?"
+   },
+   {
+    "who": "アミット",
+    "ja": "はい、どうしましたか。",
+    "kana": "はい、どうしましたか。",
+    "markup": "はい、どうしましたか。",
+    "en": "Yes, what's the matter?"
+   },
+   {
+    "who": "鈴木",
+    "ja": "ログインができません。エラーが出ています。",
+    "kana": "ログインができません。エラーがでています。",
+    "markup": "ログインが できません。エラーが {出|で}て います。",
+    "en": "I can't log in. There is an error showing."
+   },
+   {
+    "who": "アミット",
+    "ja": "いつからですか。",
+    "kana": "いつからですか。",
+    "markup": "いつからですか。",
+    "en": "Since when?"
+   },
+   {
+    "who": "鈴木",
+    "ja": "今朝からです。昨日は大丈夫でした。",
+    "kana": "けさからです。きのうはだいじょうぶでした。",
+    "markup": "{今朝|けさ}からです。{昨日|きのう}は {大丈夫|だいじょうぶ}でした。",
+    "en": "Since this morning. It was fine yesterday."
+   },
+   {
+    "who": "アミット",
+    "ja": "ログを見ます。少し待ってください。",
+    "kana": "ログをみます。すこしまってください。",
+    "markup": "ログを {見|み}ます。{少|すこ}し {待|ま}って ください。",
+    "en": "I'll look at the logs. Please wait a little."
+   },
+   {
+    "who": "鈴木",
+    "ja": "ありがとうございます。助かります。",
+    "kana": "ありがとうございます。たすかります。",
+    "markup": "ありがとうございます。{助|たす}かります。",
+    "en": "Thank you. That helps a lot."
+   }
+  ],
+  "phrases": [
+   {
+    "markup": "ちょっといいですか",
+    "ja": "ちょっといいですか",
+    "en": "do you have a moment?",
+    "note": "The polite tap on the shoulder. Use it before any question.",
+    "evidence": [
+     {
+      "source": "Business Scene Dialogue corpus, 190329_J01_10#19",
+      "url": "https://github.com/tsuruoka-lab/BSD"
+     }
+    ]
+   },
+   {
+    "markup": "{助|たす}かります",
+    "ja": "助かります",
+    "en": "that helps me",
+    "note": "Warmer than a plain thank you when someone saves you time.",
+    "evidence": [
+     {
+      "source": "Business Scene Dialogue corpus, 190315_J012_10#13",
+      "url": "https://github.com/tsuruoka-lab/BSD"
+     }
+    ]
+   }
+  ],
+  "question": {
+   "ja": "エラーはいつからですか。",
+   "kana": "エラーはいつからですか。",
+   "markup": "エラーは いつからですか。",
+   "options": [
+    {
+     "ja": "今朝から",
+     "kana": "けさから",
+     "markup": "{今朝|けさ}から"
+    },
+    {
+     "ja": "昨日から",
+     "kana": "きのうから",
+     "markup": "{昨日|きのう}から"
+    },
+    {
+     "ja": "先週から",
+     "kana": "せんしゅうから",
+     "markup": "{先週|せんしゅう}から"
+    }
+   ],
+   "answer_index": 0
+  },
+  "change_the_scene": "Now the error started after lunch, and it is the payment page (支払いのページ).",
+  "tip": "いつからですか and どんなエラーですか get you most of a bug report.",
+  "new_words": [
+   {
+    "markup": "ログイン",
+    "ja": "ログイン",
+    "kana": "ログイン",
+    "en": "login"
+   },
+   {
+    "markup": "エラー",
+    "ja": "エラー",
+    "kana": "エラー",
+    "en": "error"
+   },
+   {
+    "markup": "ログ",
+    "ja": "ログ",
+    "kana": "ログ",
+    "en": "log"
+   },
+   {
+    "markup": "{助|たす}かる",
+    "ja": "助かる",
+    "kana": "たすかる",
+    "en": "to be a big help"
+   }
+  ],
+  "grammar_ids": [
+   "kara_made",
+   "te_iru_state",
+   "te_kudasai",
+   "mashita"
+  ],
+  "learned_as_whole_phrase_first": [],
+  "goal_references": [
+   {
+    "can_do": "Follow a short instruction at work",
+    "source": "Irodori Starter (A1), Japan Foundation",
+    "where": "Starter, Lesson 10, Can-do 1 in that lesson's list",
+    "url": "https://www.irodori.jpf.go.jp/assets/data/starter/pdf/X_contents_en.pdf"
+   }
+  ],
+  "source_ids": [
+   "devto"
+  ]
+ },
+ {
+  "id": "c_s04",
+  "level": "N5",
+  "field": "software",
+  "title": "Code review",
+  "place": "Video call",
+  "can_do": "Take feedback and promise a fix",
+  "open_from_unit": 21,
+  "learner_role": "アミット",
+  "roles": [
+   {
+    "ja": "佐藤",
+    "en": "Sato"
+   },
+   {
+    "ja": "アミット",
+    "en": "Amit"
+   }
+  ],
+  "lines": [
+   {
+    "who": "佐藤",
+    "ja": "プルリクエストを見ました。一つお願いがあります。",
+    "kana": "プルリクエストをみました。ひとつおねがいがあります。",
+    "markup": "プルリクエストを {見|み}ました。{一|ひと}つ お{願|ねが}いが あります。",
+    "en": "I looked at your pull request. I have one request."
+   },
+   {
+    "who": "アミット",
+    "ja": "はい、何ですか。",
+    "kana": "はい、なんですか。",
+    "markup": "はい、{何|なん}ですか。",
+    "en": "Yes, what is it?"
+   },
+   {
+    "who": "佐藤",
+    "ja": "この関数は少し長いですね。二つに分けてください。",
+    "kana": "このかんすうはすこしながいですね。ふたつにわけてください。",
+    "markup": "この {関数|かんすう}は {少|すこ}し {長|なが}いですね。{二|ふた}つに {分|わ}けて ください。",
+    "en": "This function is a bit long. Please split it in two."
+   },
+   {
+    "who": "アミット",
+    "ja": "分かりました。名前はこれでいいですか。",
+    "kana": "わかりました。なまえはこれでいいですか。",
+    "markup": "{分|わ}かりました。{名前|なまえ}は これで いいですか。",
+    "en": "Understood. Is the name all right like this?"
+   },
+   {
+    "who": "佐藤",
+    "ja": "名前はそれでいいです。でも、コメントがありませんね。",
+    "kana": "なまえはそれでいいです。でも、コメントがありませんね。",
+    "markup": "{名前|なまえ}は それで いいです。でも、コメントが ありませんね。",
+    "en": "The name is fine like that. But there are no comments, are there?"
+   },
+   {
+    "who": "アミット",
+    "ja": "すみません。今日直します。",
+    "kana": "すみません。きょうなおします。",
+    "markup": "すみません。{今日|きょう} {直|なお}します。",
+    "en": "Sorry. I'll fix it today."
+   },
+   {
+    "who": "佐藤",
+    "ja": "お願いします。ほかはとてもいいです。",
+    "kana": "おねがいします。ほかはとてもいいです。",
+    "markup": "お{願|ねが}いします。ほかは とても いいです。",
+    "en": "Please do. The rest is very good."
+   }
+  ],
+  "phrases": [
+   {
+    "markup": "これでいいですか",
+    "ja": "これでいいですか",
+    "en": "is this all right?",
+    "note": "Works for names, designs, commands, anything on screen.",
+    "evidence": [
+     {
+      "source": "Business Scene Dialogue corpus, 190315_J001_10#5",
+      "url": "https://github.com/tsuruoka-lab/BSD"
+     }
+    ]
+   },
+   {
+    "markup": "{直|なお}します",
+    "ja": "直します",
+    "en": "I'll fix it",
+    "note": "Say it with a time word: 今日直します.",
+    "evidence": [
+     {
+      "source": "TokyoDev",
+      "url": "https://www.tokyodev.com/articles/working-and-communicating-with-japanese-engineers"
+     }
+    ]
+   }
+  ],
+  "question": {
+   "ja": "アミットさんは今日何をしますか。",
+   "kana": "アミットさんはきょうなにをしますか。",
+   "markup": "アミットさんは {今日|きょう} {何|なに}を しますか。",
+   "options": [
+    {
+     "ja": "コードを直します",
+     "kana": "コードをなおします",
+     "markup": "コードを {直|なお}します"
+    },
+    {
+     "ja": "名前を書きます",
+     "kana": "なまえをかきます",
+     "markup": "{名前|なまえ}を {書|か}きます"
+    },
+    {
+     "ja": "テストを見ます",
+     "kana": "テストをみます",
+     "markup": "テストを {見|み}ます"
+    }
+   ],
+   "answer_index": 0
+  },
+  "change_the_scene": "Now the reviewer dislikes the name, not the length.",
+  "tip": "少し and ちょっと soften criticism. 少し長いですね means please make it shorter.",
+  "new_words": [
+   {
+    "markup": "{直|なお}す",
+    "ja": "直す",
+    "kana": "なおす",
+    "en": "to fix"
+   },
+   {
+    "markup": "プルリクエスト",
+    "ja": "プルリクエスト",
+    "kana": "プルリクエスト",
+    "en": "pull request"
+   },
+   {
+    "markup": "{関数|かんすう}",
+    "ja": "関数",
+    "kana": "かんすう",
+    "en": "function"
+   },
+   {
+    "markup": "{分|わ}ける",
+    "ja": "分ける",
+    "kana": "わける",
+    "en": "to split"
+   },
+   {
+    "markup": "コメント",
+    "ja": "コメント",
+    "kana": "コメント",
+    "en": "comment"
+   }
+  ],
+  "grammar_ids": [
+   "te_kudasai",
+   "ne",
+   "arimasu_imasu",
+   "masu"
+  ],
+  "learned_as_whole_phrase_first": [],
+  "goal_references": [
+   {
+    "can_do": "Repeat back key points to check them",
+    "source": "Irodori Starter (A1), Japan Foundation",
+    "where": "Starter, Lesson 10, Can-do 2 in that lesson's list",
+    "url": "https://www.irodori.jpf.go.jp/assets/data/starter/pdf/X_contents_en.pdf"
+   }
+  ],
+  "source_ids": [
+   "github_ja",
+   "tokyodev"
+  ]
+ },
+ {
+  "id": "c_s05",
+  "level": "N5",
+  "field": "software",
+  "title": "Can I merge this?",
+  "place": "Team chat, Friday 17:00",
+  "can_do": "Ask permission and hear what not to do",
+  "open_from_unit": 23,
+  "learner_role": "アミット",
+  "roles": [
+   {
+    "ja": "アミット",
+    "en": "Amit"
+   },
+   {
+    "ja": "佐藤",
+    "en": "Sato"
+   }
+  ],
+  "lines": [
+   {
+    "who": "アミット",
+    "ja": "佐藤さん、直しました。マージしてもいいですか。",
+    "kana": "さとうさん、なおしました。マージしてもいいですか。",
+    "markup": "{佐藤|さとう}さん、{直|なお}しました。マージしても いいですか。",
+    "en": "Sato-san, I've fixed it. May I merge?"
+   },
+   {
+    "who": "佐藤",
+    "ja": "テストは通りましたか。",
+    "kana": "テストはとおりましたか。",
+    "markup": "テストは {通|とお}りましたか。",
+    "en": "Did the tests pass?"
+   },
+   {
+    "who": "アミット",
+    "ja": "はい、全部通りました。",
+    "kana": "はい、ぜんぶとおりました。",
+    "markup": "はい、{全部|ぜんぶ} {通|とお}りました。",
+    "en": "Yes, they all passed."
+   },
+   {
+    "who": "佐藤",
+    "ja": "じゃあ、マージしてください。でも、今日はデプロイしないでください。",
+    "kana": "じゃあ、マージしてください。でも、きょうはデプロイしないでください。",
+    "markup": "じゃあ、マージして ください。でも、{今日|きょう}は デプロイしないで ください。",
+    "en": "Then please merge. But please don't deploy today."
+   },
+   {
+    "who": "アミット",
+    "ja": "金曜日だからですか。",
+    "kana": "きんようびだからですか。",
+    "markup": "{金曜日|きんようび}だからですか。",
+    "en": "Because it's Friday?"
+   },
+   {
+    "who": "佐藤",
+    "ja": "はい。デプロイは月曜日にしましょう。",
+    "kana": "はい。デプロイはげつようびにしましょう。",
+    "markup": "はい。デプロイは {月曜日|げつようび}に しましょう。",
+    "en": "Yes. Let's deploy on Monday."
+   }
+  ],
+  "phrases": [
+   {
+    "markup": "マージしてもいいですか",
+    "ja": "マージしてもいいですか",
+    "en": "may I merge?",
+    "note": "Swap the verb: デプロイしてもいいですか, 消してもいいですか.",
+    "evidence": [
+     {
+      "source": "June, DEV Community",
+      "url": "https://dev.to/jun_f_kirk/the-japanese-you-learned-wont-help-you-say-git-push-4loo"
+     }
+    ]
+   },
+   {
+    "markup": "テストが{通|とお}りました",
+    "ja": "テストが通りました",
+    "en": "the tests passed",
+    "note": "通る is what tests, builds and reviews do in Japanese.",
+    "evidence": [
+     {
+      "source": "Hiranabe, ITmedia, on 朝会",
+      "url": "https://blogs.itmedia.co.jp/hiranabe/2012/02/daily-scrum-or-standup-meeting.html"
+     }
+    ]
+   }
+  ],
+  "question": {
+   "ja": "いつデプロイしますか。",
+   "kana": "いつデプロイしますか。",
+   "markup": "いつ デプロイしますか。",
+   "options": [
+    {
+     "ja": "月曜日",
+     "kana": "げつようび",
+     "markup": "{月曜日|げつようび}"
+    },
+    {
+     "ja": "今日",
+     "kana": "きょう",
+     "markup": "{今日|きょう}"
+    },
+    {
+     "ja": "金曜日",
+     "kana": "きんようび",
+     "markup": "{金曜日|きんようび}"
+    }
+   ],
+   "answer_index": 0
+  },
+  "change_the_scene": "Now one test failed. What do you say?",
+  "tip": "Loanwords become verbs with する: マージする, デプロイする, レビューする.",
+  "new_words": [
+   {
+    "markup": "{直|なお}す",
+    "ja": "直す",
+    "kana": "なおす",
+    "en": "to fix"
+   },
+   {
+    "markup": "マージする",
+    "ja": "マージする",
+    "kana": "マージする",
+    "en": "to merge"
+   },
+   {
+    "markup": "{通|とお}る",
+    "ja": "通る",
+    "kana": "とおる",
+    "en": "to pass"
+   },
+   {
+    "markup": "デプロイ",
+    "ja": "デプロイ",
+    "kana": "デプロイ",
+    "en": "deploy"
+   }
+  ],
+  "grammar_ids": [
+   "te_mo_ii",
+   "nai_de_kudasai",
+   "kara_reason",
+   "ni_suru"
+  ],
+  "learned_as_whole_phrase_first": [
+   "nai_de_kudasai"
+  ],
+  "goal_references": [
+   {
+    "can_do": "Follow a short instruction at work",
+    "source": "Irodori Starter (A1), Japan Foundation",
+    "where": "Starter, Lesson 10, Can-do 1 in that lesson's list",
+    "url": "https://www.irodori.jpf.go.jp/assets/data/starter/pdf/X_contents_en.pdf"
+   }
+  ],
+  "source_ids": [
+   "devto",
+   "hiranabe",
+   "github_ja"
+  ]
+ },
+ {
+  "id": "c_s06",
+  "level": "N5",
+  "field": "software",
+  "title": "Production is down",
+  "place": "Incident call",
+  "can_do": "Stay calm, ask facts, offer a rollback",
+  "open_from_unit": 30,
+  "learner_role": "アミット",
+  "roles": [
+   {
+    "ja": "佐藤",
+    "en": "Sato"
+   },
+   {
+    "ja": "アミット",
+    "en": "Amit"
+   }
+  ],
+  "lines": [
+   {
+    "who": "佐藤",
+    "ja": "本番のサーバーが止まっています。",
+    "kana": "ほんばんのサーバーがとまっています。",
+    "markup": "{本番|ほんばん}の サーバーが {止|と}まって います。",
+    "en": "The production server is down."
+   },
+   {
+    "who": "アミット",
+    "ja": "えっ、いつからですか。",
+    "kana": "えっ、いつからですか。",
+    "markup": "えっ、いつからですか。",
+    "en": "What? Since when?"
+   },
+   {
+    "who": "佐藤",
+    "ja": "十分前からです。新しいリリースの後です。",
+    "kana": "じゅっぷんまえからです。あたらしいリリースのあとです。",
+    "markup": "{十分|じゅっぷん} {前|まえ}からです。{新|あたら}しい リリースの {後|あと}です。",
+    "en": "For ten minutes. Since the new release."
+   },
+   {
+    "who": "アミット",
+    "ja": "じゃあ、前のバージョンに戻しましょうか。",
+    "kana": "じゃあ、まえのバージョンにもどしましょうか。",
+    "markup": "じゃあ、{前|まえ}の バージョンに {戻|もど}しましょうか。",
+    "en": "Then shall I roll back to the previous version?"
+   },
+   {
+    "who": "佐藤",
+    "ja": "はい、お願いします。",
+    "kana": "はい、おねがいします。",
+    "markup": "はい、お{願|ねが}いします。",
+    "en": "Yes, please."
+   },
+   {
+    "who": "アミット",
+    "ja": "戻しました。今、動いています。",
+    "kana": "もどしました。いま、うごいています。",
+    "markup": "{戻|もど}しました。{今|いま}、{動|うご}いて います。",
+    "en": "I've rolled it back. It's running now."
+   },
+   {
+    "who": "佐藤",
+    "ja": "よかった。ありがとうございます。原因は後で調べましょう。",
+    "kana": "よかった。ありがとうございます。げんいんはあとでしらべましょう。",
+    "markup": "よかった。ありがとうございます。{原因|げんいん}は {後|あと}で {調|しら}べましょう。",
+    "en": "Good. Thank you. Let's look into the cause later."
+   }
+  ],
+  "phrases": [
+   {
+    "markup": "{本番|ほんばん}",
+    "ja": "本番",
+    "en": "production",
+    "note": "Literally the real performance. The opposite is テスト環境 or 開発環境.",
+    "evidence": [
+     {
+      "source": "Japan Dev word list",
+      "url": "https://japan-dev.com/blog/essential-japanese-for-software-engineers?lang=jp"
+     }
+    ]
+   },
+   {
+    "markup": "{動|うご}いています / {止|と}まっています",
+    "ja": "動いています/止まっています",
+    "en": "it is running / it is down",
+    "note": "The two status lines you need in any incident.",
+    "evidence": [
+     {
+      "source": "AMI Meeting Parallel Corpus, EN2009d#572",
+      "url": "https://github.com/tsuruoka-lab/AMI-Meeting-Parallel-Corpus"
+     },
+     {
+      "source": "JMdict entry 1310620",
+      "url": "https://www.edrdg.org/jmdict/j_jmdict.html"
+     }
+    ]
+   }
+  ],
+  "question": {
+   "ja": "サーバーはいつ止まりましたか。",
+   "kana": "サーバーはいつとまりましたか。",
+   "markup": "サーバーは いつ {止|と}まりましたか。",
+   "options": [
+    {
+     "ja": "新しいリリースの後",
+     "kana": "あたらしいリリースのあと",
+     "markup": "{新|あたら}しい リリースの {後|あと}"
+    },
+    {
+     "ja": "昨日の夜",
+     "kana": "きのうのよる",
+     "markup": "{昨日|きのう}の {夜|よる}"
+    },
+    {
+     "ja": "朝会の前",
+     "kana": "あさかいのまえ",
+     "markup": "{朝会|あさかい}の {前|まえ}"
+    }
+   ],
+   "answer_index": 0
+  },
+  "change_the_scene": "Now the rollback does not work. Ask Sato to look with you.",
+  "tip": "〜ましょうか offers action without sounding pushy.",
+  "new_words": [
+   {
+    "markup": "{動|うご}く",
+    "ja": "動く",
+    "kana": "うごく",
+    "en": "to work, to run"
+   },
+   {
+    "markup": "{本番|ほんばん}",
+    "ja": "本番",
+    "kana": "ほんばん",
+    "en": "production"
+   },
+   {
+    "markup": "サーバー",
+    "ja": "サーバー",
+    "kana": "サーバー",
+    "en": "server"
+   },
+   {
+    "markup": "リリース",
+    "ja": "リリース",
+    "kana": "リリース",
+    "en": "release"
+   },
+   {
+    "markup": "バージョン",
+    "ja": "バージョン",
+    "kana": "バージョン",
+    "en": "version"
+   },
+   {
+    "markup": "{戻|もど}す",
+    "ja": "戻す",
+    "kana": "もどす",
+    "en": "to put back, roll back"
+   },
+   {
+    "markup": "{原因|げんいん}",
+    "ja": "原因",
+    "kana": "げんいん",
+    "en": "cause"
+   },
+   {
+    "markup": "{調|しら}べる",
+    "ja": "調べる",
+    "kana": "しらべる",
+    "en": "to look into"
+   }
+  ],
+  "grammar_ids": [
+   "te_iru_state",
+   "mashouka",
+   "kara_made",
+   "mashou"
+  ],
+  "learned_as_whole_phrase_first": [],
+  "goal_references": [
+   {
+    "can_do": "Follow a short instruction at work",
+    "source": "Irodori Starter (A1), Japan Foundation",
+    "where": "Starter, Lesson 10, Can-do 1 in that lesson's list",
+    "url": "https://www.irodori.jpf.go.jp/assets/data/starter/pdf/X_contents_en.pdf"
+   }
+  ],
+  "source_ids": [
+   "japandev",
+   "devto"
+  ]
+ },
+ {
+  "id": "c_s07",
+  "level": "N5",
+  "field": "software",
+  "title": "Can you hear me?",
+  "place": "Online meeting",
+  "can_do": "Handle sound and screen trouble",
+  "open_from_unit": 22,
+  "learner_role": "アミット",
+  "roles": [
+   {
+    "ja": "佐藤",
+    "en": "Sato"
+   },
+   {
+    "ja": "アミット",
+    "en": "Amit"
+   },
+   {
+    "ja": "鈴木",
+    "en": "Suzuki"
+   }
+  ],
+  "lines": [
+   {
+    "who": "佐藤",
+    "ja": "皆さん、聞こえますか。",
+    "kana": "みなさん、きこえますか。",
+    "markup": "{皆|みな}さん、{聞|き}こえますか。",
+    "en": "Can everyone hear me?"
+   },
+   {
+    "who": "アミット",
+    "ja": "はい、聞こえます。でも、画面が見えません。",
+    "kana": "はい、きこえます。でも、がめんがみえません。",
+    "markup": "はい、{聞|き}こえます。でも、{画面|がめん}が {見|み}えません。",
+    "en": "Yes, I can hear you. But I can't see the screen."
+   },
+   {
+    "who": "佐藤",
+    "ja": "すみません。今、共有します。どうですか。",
+    "kana": "すみません。いま、きょうゆうします。どうですか。",
+    "markup": "すみません。{今|いま}、{共有|きょうゆう}します。どうですか。",
+    "en": "Sorry. I'll share it now. How is it?"
+   },
+   {
+    "who": "アミット",
+    "ja": "あ、見えました。ありがとうございます。",
+    "kana": "あ、みえました。ありがとうございます。",
+    "markup": "あ、{見|み}えました。ありがとうございます。",
+    "en": "Ah, I can see it. Thank you."
+   },
+   {
+    "who": "佐藤",
+    "ja": "鈴木さん、ミュートになっていますよ。",
+    "kana": "すずきさん、ミュートになっていますよ。",
+    "markup": "{鈴木|すずき}さん、ミュートに なって いますよ。",
+    "en": "Suzuki-san, you're on mute."
+   },
+   {
+    "who": "鈴木",
+    "ja": "すみません。聞こえますか。",
+    "kana": "すみません。きこえますか。",
+    "markup": "すみません。{聞|き}こえますか。",
+    "en": "Sorry. Can you hear me?"
+   },
+   {
+    "who": "佐藤",
+    "ja": "はい、大丈夫です。じゃあ、始めましょう。",
+    "kana": "はい、だいじょうぶです。じゃあ、はじめましょう。",
+    "markup": "はい、{大丈夫|だいじょうぶ}です。じゃあ、{始|はじ}めましょう。",
+    "en": "Yes, it's fine. Then let's start."
+   }
+  ],
+  "phrases": [
+   {
+    "markup": "{聞|き}こえますか",
+    "ja": "聞こえますか",
+    "en": "can you hear me?",
+    "note": "聞こえる is sound reaching you. 聞く is listening on purpose.",
+    "evidence": [
+     {
+      "source": "Native Camp, Zoom phrases",
+      "url": "https://nativecamp.net/blog/20221117-zoom"
+     }
+    ]
+   },
+   {
+    "markup": "{画面|がめん}が{見|み}えません",
+    "ja": "画面が見えません",
+    "en": "I can't see the screen",
+    "note": "見える works the same way for sight.",
+    "evidence": [
+     {
+      "source": "Native Camp, Zoom phrases",
+      "url": "https://nativecamp.net/blog/20221117-zoom"
+     }
+    ]
+   }
+  ],
+  "question": {
+   "ja": "アミットさんは何が見えませんでしたか。",
+   "kana": "アミットさんはなにがみえませんでしたか。",
+   "markup": "アミットさんは {何|なに}が {見|み}えませんでしたか。",
+   "options": [
+    {
+     "ja": "画面",
+     "kana": "がめん",
+     "markup": "{画面|がめん}"
+    },
+    {
+     "ja": "鈴木さん",
+     "kana": "すずきさん",
+     "markup": "{鈴木|すずき}さん"
+    },
+    {
+     "ja": "マイク",
+     "kana": "マイク",
+     "markup": "マイク"
+    }
+   ],
+   "answer_index": 0
+  },
+  "change_the_scene": "Now you can see but not hear.",
+  "tip": "Learn this scene by heart. You will use it in your first online call.",
+  "new_words": [
+   {
+    "markup": "{画面|がめん}",
+    "ja": "画面",
+    "kana": "がめん",
+    "en": "screen"
+   },
+   {
+    "markup": "{聞|き}こえる",
+    "ja": "聞こえる",
+    "kana": "きこえる",
+    "en": "can be heard"
+   },
+   {
+    "markup": "{見|み}える",
+    "ja": "見える",
+    "kana": "みえる",
+    "en": "can be seen"
+   },
+   {
+    "markup": "{共有|きょうゆう}する",
+    "ja": "共有する",
+    "kana": "きょうゆうする",
+    "en": "to share"
+   },
+   {
+    "markup": "ミュート",
+    "ja": "ミュート",
+    "kana": "ミュート",
+    "en": "mute"
+   }
+  ],
+  "grammar_ids": [
+   "ga_subject",
+   "naru",
+   "yo",
+   "mashou"
+  ],
+  "learned_as_whole_phrase_first": [
+   "naru"
+  ],
+  "goal_references": [
+   {
+    "can_do": "Get a speaker to say it again when lost",
+    "source": "Irodori Starter (A1), Japan Foundation",
+    "where": "Starter, Lesson 2, Can-do 1 in that lesson's list",
+    "url": "https://www.irodori.jpf.go.jp/assets/data/starter/pdf/X_contents_en.pdf"
+   }
+  ],
+  "source_ids": [
+   "mynavi",
+   "chime"
+  ]
+ },
+ {
+  "id": "c_s08",
+  "level": "N5",
+  "field": "software",
+  "title": "Asking a teammate for help",
+  "place": "At a desk",
+  "can_do": "Ask how to use something and thank them",
+  "open_from_unit": 31,
+  "learner_role": "アミット",
+  "roles": [
+   {
+    "ja": "アミット",
+    "en": "Amit"
+   },
+   {
+    "ja": "鈴木",
+    "en": "Suzuki"
+   }
+  ],
+  "lines": [
+   {
+    "who": "アミット",
+    "ja": "鈴木さん、今ちょっといいですか。",
+    "kana": "すずきさん、いまちょっといいですか。",
+    "markup": "{鈴木|すずき}さん、{今|いま} ちょっと いいですか。",
+    "en": "Suzuki-san, do you have a moment now?"
+   },
+   {
+    "who": "鈴木",
+    "ja": "はい、いいですよ。",
+    "kana": "はい、いいですよ。",
+    "markup": "はい、いいですよ。",
+    "en": "Yes, sure."
+   },
+   {
+    "who": "アミット",
+    "ja": "このAPIの使い方が分かりません。教えてもらえますか。",
+    "kana": "このAPIのつかいかたがわかりません。おしえてもらえますか。",
+    "markup": "この API の {使|つか}い{方|かた}が {分|わ}かりません。{教|おし}えて もらえますか。",
+    "en": "I don't understand how to use this API. Could you show me?"
+   },
+   {
+    "who": "鈴木",
+    "ja": "画面を見せてください。ああ、ここですね。トークンがありません。",
+    "kana": "がめんをみせてください。ああ、ここですね。トークンがありません。",
+    "markup": "{画面|がめん}を {見|み}せて ください。ああ、ここですね。トークンが ありません。",
+    "en": "Show me the screen, please. Ah, it's here. There's no token."
+   },
+   {
+    "who": "アミット",
+    "ja": "あ、本当だ。すみません。",
+    "kana": "あ、ほんとうだ。すみません。",
+    "markup": "あ、{本当|ほんとう}だ。すみません。",
+    "en": "Oh, you're right. Sorry."
+   },
+   {
+    "who": "鈴木",
+    "ja": "いいえ。一緒に直しましょう。",
+    "kana": "いいえ。いっしょになおしましょう。",
+    "markup": "いいえ。{一緒|いっしょ}に {直|なお}しましょう。",
+    "en": "No problem. Let's fix it together."
+   }
+  ],
+  "phrases": [
+   {
+    "markup": "{教|おし}えてもらえますか",
+    "ja": "教えてもらえますか",
+    "en": "could you show me?",
+    "note": "The everyday polite request between colleagues. 教えてくださいませんか is more formal.",
+    "evidence": [
+     {
+      "source": "Business Scene Dialogue corpus, 190315_E002_15#4",
+      "url": "https://github.com/tsuruoka-lab/BSD"
+     }
+    ]
+   },
+   {
+    "markup": "{使|つか}い{方|かた}が{分|わ}かりません",
+    "ja": "使い方が分かりません",
+    "en": "I don't know how to use it",
+    "note": "Verb stem + 方 covers how to do anything.",
+    "evidence": [
+     {
+      "source": "built from the grammar listed on this page",
+      "url": ""
+     }
+    ]
+   }
+  ],
+  "question": {
+   "ja": "何がありませんでしたか。",
+   "kana": "なにがありませんでしたか。",
+   "markup": "{何|なに}が ありませんでしたか。",
+   "options": [
+    {
+     "ja": "トークン",
+     "kana": "トークン",
+     "markup": "トークン"
+    },
+    {
+     "ja": "画面",
+     "kana": "がめん",
+     "markup": "{画面|がめん}"
+    },
+    {
+     "ja": "API",
+     "kana": "API",
+     "markup": "API"
+    }
+   ],
+   "answer_index": 0
+  },
+  "change_the_scene": "Now ask how to read an error message (読み方).",
+  "tip": "Naming the thing you do not understand gets help faster than 分かりません alone.",
+  "new_words": [
+   {
+    "markup": "{画面|がめん}",
+    "ja": "画面",
+    "kana": "がめん",
+    "en": "screen"
+   },
+   {
+    "markup": "{直|なお}す",
+    "ja": "直す",
+    "kana": "なおす",
+    "en": "to fix"
+   },
+   {
+    "markup": "トークン",
+    "ja": "トークン",
+    "kana": "トークン",
+    "en": "token"
+   }
+  ],
+  "grammar_ids": [
+   "kata",
+   "wakaru",
+   "te_kudasai",
+   "mashou"
+  ],
+  "learned_as_whole_phrase_first": [],
+  "goal_references": [
+   {
+    "can_do": "Borrow something from a colleague",
+    "source": "Irodori Starter (A1), Japan Foundation",
+    "where": "Starter, Lesson 10, Can-do 4 in that lesson's list",
+    "url": "https://www.irodori.jpf.go.jp/assets/data/starter/pdf/X_contents_en.pdf"
+   }
+  ],
+  "source_ids": []
+ },
+ {
+  "id": "c_s09",
+  "level": "N5",
+  "field": "software",
+  "title": "How long will it take?",
+  "place": "Planning meeting",
+  "can_do": "Give an estimate and ask for more time",
+  "open_from_unit": 20,
+  "learner_role": "アミット",
+  "roles": [
+   {
+    "ja": "佐藤",
+    "en": "Sato"
+   },
+   {
+    "ja": "アミット",
+    "en": "Amit"
+   }
+  ],
+  "lines": [
+   {
+    "who": "佐藤",
+    "ja": "この機能は何日ぐらいかかりますか。",
+    "kana": "このきのうはなんにちぐらいかかりますか。",
+    "markup": "この {機能|きのう}は {何日|なんにち}ぐらい かかりますか。",
+    "en": "About how many days will this feature take?"
+   },
+   {
+    "who": "アミット",
+    "ja": "三日ぐらいです。",
+    "kana": "みっかぐらいです。",
+    "markup": "{三日|みっか}ぐらいです。",
+    "en": "About three days."
+   },
+   {
+    "who": "佐藤",
+    "ja": "金曜日までにできますか。",
+    "kana": "きんようびまでにできますか。",
+    "markup": "{金曜日|きんようび}までに できますか。",
+    "en": "Can you do it by Friday?"
+   },
+   {
+    "who": "アミット",
+    "ja": "テストも書きますから、月曜日でもいいですか。",
+    "kana": "テストもかきますから、げつようびでもいいですか。",
+    "markup": "テストも {書|か}きますから、{月曜日|げつようび}でも いいですか。",
+    "en": "I'll write tests too, so is Monday all right?"
+   },
+   {
+    "who": "佐藤",
+    "ja": "月曜日ですね。いいですよ。",
+    "kana": "げつようびですね。いいですよ。",
+    "markup": "{月曜日|げつようび}ですね。いいですよ。",
+    "en": "Monday, then. That's fine."
+   },
+   {
+    "who": "アミット",
+    "ja": "ありがとうございます。頑張ります。",
+    "kana": "ありがとうございます。がんばります。",
+    "markup": "ありがとうございます。{頑張|がんば}ります。",
+    "en": "Thank you. I'll do my best."
+   }
+  ],
+  "phrases": [
+   {
+    "markup": "〜までに",
+    "ja": "〜までに",
+    "en": "by (a deadline)",
+    "note": "A step above N5, but you will hear it every week. まで is until, までに is by.",
+    "evidence": [
+     {
+      "source": "Business Scene Dialogue corpus, 190329_J05_06#19",
+      "url": "https://github.com/tsuruoka-lab/BSD"
+     }
+    ]
+   },
+   {
+    "markup": "{月曜日|げつようび}でもいいですか",
+    "ja": "月曜日でもいいですか",
+    "en": "is Monday all right too?",
+    "note": "A polite way to move a date.",
+    "evidence": [
+     {
+      "source": "built from the grammar listed on this page",
+      "url": ""
+     }
+    ]
+   }
+  ],
+  "question": {
+   "ja": "この機能はいつできますか。",
+   "kana": "このきのうはいつできますか。",
+   "markup": "この {機能|きのう}は いつ できますか。",
+   "options": [
+    {
+     "ja": "月曜日",
+     "kana": "げつようび",
+     "markup": "{月曜日|げつようび}"
+    },
+    {
+     "ja": "金曜日",
+     "kana": "きんようび",
+     "markup": "{金曜日|きんようび}"
+    },
+    {
+     "ja": "今日",
+     "kana": "きょう",
+     "markup": "{今日|きょう}"
+    }
+   ],
+   "answer_index": 0
+  },
+  "change_the_scene": "Now it takes two weeks. Explain why with から.",
+  "tip": "Give a reason first, then the request. You will also hear ので, a softer because.",
+  "new_words": [
+   {
+    "markup": "{頑張|がんば}る",
+    "ja": "頑張る",
+    "kana": "がんばる",
+    "en": "to do your best"
+   },
+   {
+    "markup": "{機能|きのう}",
+    "ja": "機能",
+    "kana": "きのう",
+    "en": "feature"
+   }
+  ],
+  "grammar_ids": [
+   "counters",
+   "gurai",
+   "kara_reason",
+   "te_mo_ii"
+  ],
+  "learned_as_whole_phrase_first": [
+   "te_mo_ii"
+  ],
+  "goal_references": [
+   {
+    "can_do": "Follow the plan of a working day",
+    "source": "Irodori Starter (A1), Japan Foundation",
+    "where": "Starter, Lesson 9, Can-do 2 in that lesson's list",
+    "url": "https://www.irodori.jpf.go.jp/assets/data/starter/pdf/X_contents_en.pdf"
+   }
+  ],
+  "source_ids": [
+   "japandev"
+  ]
+ },
+ {
+  "id": "c_s10",
+  "level": "N5",
+  "field": "software",
+  "title": "What comes first?",
+  "place": "Sprint planning",
+  "can_do": "Compare tasks and volunteer",
+  "open_from_unit": 27,
+  "learner_role": "アミット",
+  "roles": [
+   {
+    "ja": "佐藤",
+    "en": "Sato"
+   },
+   {
+    "ja": "鈴木",
+    "en": "Suzuki"
+   },
+   {
+    "ja": "アミット",
+    "en": "Amit"
+   }
+  ],
+  "lines": [
+   {
+    "who": "佐藤",
+    "ja": "今週のタスクは三つです。どれが一番大切ですか。",
+    "kana": "こんしゅうのタスクはみっつです。どれがいちばんたいせつですか。",
+    "markup": "{今週|こんしゅう}の タスクは {三|みっ}つです。どれが {一番|いちばん} {大切|たいせつ}ですか。",
+    "en": "There are three tasks this week. Which is the most important?"
+   },
+   {
+    "who": "鈴木",
+    "ja": "ログインのバグです。ユーザーが困っています。",
+    "kana": "ログインのバグです。ユーザーがこまっています。",
+    "markup": "ログインの バグです。ユーザーが {困|こま}って います。",
+    "en": "The login bug. Users are having trouble."
+   },
+   {
+    "who": "アミット",
+    "ja": "私もそう思います。",
+    "kana": "わたしもそうおもいます。",
+    "markup": "{私|わたし}も そう {思|おも}います。",
+    "en": "I think so too."
+   },
+   {
+    "who": "佐藤",
+    "ja": "じゃあ、バグが先ですね。誰がやりますか。",
+    "kana": "じゃあ、バグがさきですね。だれがやりますか。",
+    "markup": "じゃあ、バグが {先|さき}ですね。{誰|だれ}が やりますか。",
+    "en": "Then the bug comes first. Who will do it?"
+   },
+   {
+    "who": "アミット",
+    "ja": "私がやります。",
+    "kana": "わたしがやります。",
+    "markup": "{私|わたし}が やります。",
+    "en": "I'll do it."
+   },
+   {
+    "who": "佐藤",
+    "ja": "お願いします。デザインは来週にしましょう。",
+    "kana": "おねがいします。デザインはらいしゅうにしましょう。",
+    "markup": "お{願|ねが}いします。デザインは {来週|らいしゅう}に しましょう。",
+    "en": "Thank you. Let's leave the design for next week."
+   }
+  ],
+  "phrases": [
+   {
+    "markup": "{私|わたし}がやります",
+    "ja": "私がやります",
+    "en": "I'll do it",
+    "note": "が, not は. You are answering who.",
+    "evidence": [
+     {
+      "source": "Business Scene Dialogue corpus, 190315_J005_09#30",
+      "url": "https://github.com/tsuruoka-lab/BSD"
+     }
+    ]
+   },
+   {
+    "markup": "そう{思|おも}います",
+    "ja": "そう思います",
+    "en": "I think so",
+    "note": "Lets you join in before you can argue a point.",
+    "evidence": [
+     {
+      "source": "Business Scene Dialogue corpus, 190315_E004_08#19",
+      "url": "https://github.com/tsuruoka-lab/BSD"
+     }
+    ]
+   }
+  ],
+  "question": {
+   "ja": "来週何をしますか。",
+   "kana": "らいしゅうなにをしますか。",
+   "markup": "{来週|らいしゅう} {何|なに}を しますか。",
+   "options": [
+    {
+     "ja": "デザイン",
+     "kana": "デザイン",
+     "markup": "デザイン"
+    },
+    {
+     "ja": "ログインのバグ",
+     "kana": "ログインのバグ",
+     "markup": "ログインの バグ"
+    },
+    {
+     "ja": "テスト",
+     "kana": "テスト",
+     "markup": "テスト"
+    }
+   ],
+   "answer_index": 0
+  },
+  "change_the_scene": "Now you disagree. The design is more important. Use より.",
+  "tip": "誰が asks for a が answer. This one swap makes your answer sound natural.",
+  "new_words": [
+   {
+    "markup": "ログイン",
+    "ja": "ログイン",
+    "kana": "ログイン",
+    "en": "login"
+   },
+   {
+    "markup": "バグ",
+    "ja": "バグ",
+    "kana": "バグ",
+    "en": "bug"
+   },
+   {
+    "markup": "タスク",
+    "ja": "タスク",
+    "kana": "タスク",
+    "en": "task"
+   },
+   {
+    "markup": "ユーザー",
+    "ja": "ユーザー",
+    "kana": "ユーザー",
+    "en": "user"
+   },
+   {
+    "markup": "{思|おも}う",
+    "ja": "思う",
+    "kana": "おもう",
+    "en": "to think"
+   },
+   {
+    "markup": "デザイン",
+    "ja": "デザイン",
+    "kana": "デザイン",
+    "en": "design"
+   }
+  ],
+  "grammar_ids": [
+   "ichiban",
+   "ga_subject",
+   "to_omoimasu",
+   "ni_suru"
+  ],
+  "learned_as_whole_phrase_first": [
+   "to_omoimasu"
+  ],
+  "goal_references": [
+   {
+    "can_do": "Follow the plan of a working day",
+    "source": "Irodori Starter (A1), Japan Foundation",
+    "where": "Starter, Lesson 9, Can-do 2 in that lesson's list",
+    "url": "https://www.irodori.jpf.go.jp/assets/data/starter/pdf/X_contents_en.pdf"
+   }
+  ],
+  "source_ids": [
+   "devto",
+   "japandev"
+  ]
+ },
+ {
+  "id": "c_s11",
+  "level": "N5",
+  "field": "software",
+  "title": "I need a day off",
+  "place": "Team chat, 8:30",
+  "can_do": "Report sick and hand over work",
+  "open_from_unit": 30,
+  "learner_role": "アミット",
+  "roles": [
+   {
+    "ja": "アミット",
+    "en": "Amit"
+   },
+   {
+    "ja": "佐藤",
+    "en": "Sato"
+   }
+  ],
+  "lines": [
+   {
+    "who": "アミット",
+    "ja": "おはようございます。頭が痛いので、今日は休んでもいいですか。",
+    "kana": "おはようございます。あたまがいたいので、きょうはやすんでもいいですか。",
+    "markup": "おはようございます。{頭|あたま}が {痛|いた}いので、{今日|きょう}は {休|やす}んでも いいですか。",
+    "en": "Good morning. I have a headache, so may I take today off?"
+   },
+   {
+    "who": "佐藤",
+    "ja": "分かりました。大丈夫ですか。",
+    "kana": "わかりました。だいじょうぶですか。",
+    "markup": "{分|わ}かりました。{大丈夫|だいじょうぶ}ですか。",
+    "en": "Understood. Are you all right?"
+   },
+   {
+    "who": "アミット",
+    "ja": "はい、薬を飲みました。",
+    "kana": "はい、くすりをのみました。",
+    "markup": "はい、{薬|くすり}を {飲|の}みました。",
+    "en": "Yes, I've taken medicine."
+   },
+   {
+    "who": "佐藤",
+    "ja": "急ぎの仕事はありますか。",
+    "kana": "いそぎのしごとはありますか。",
+    "markup": "{急|いそ}ぎの {仕事|しごと}は ありますか。",
+    "en": "Is there any urgent work?"
+   },
+   {
+    "who": "アミット",
+    "ja": "プルリクエストが一つあります。鈴木さんにお願いしました。",
+    "kana": "プルリクエストがひとつあります。すずきさんにおねがいしました。",
+    "markup": "プルリクエストが {一|ひと}つ あります。{鈴木|すずき}さんに お{願|ねが}いしました。",
+    "en": "There is one pull request. I asked Suzuki-san to handle it."
+   },
+   {
+    "who": "佐藤",
+    "ja": "分かりました。ゆっくり休んでください。お大事に。",
+    "kana": "わかりました。ゆっくりやすんでください。おだいじに。",
+    "markup": "{分|わ}かりました。ゆっくり {休|やす}んで ください。お{大事|だいじ}に。",
+    "en": "Got it. Please rest well. Get well soon."
+   }
+  ],
+  "phrases": [
+   {
+    "markup": "お{大事|だいじ}に",
+    "ja": "お大事に",
+    "en": "get well soon",
+    "note": "Only when someone is ill or hurt, or their family is.",
+    "evidence": [
+     {
+      "source": "JMdict entry 1002390",
+      "url": "https://www.edrdg.org/jmdict/j_jmdict.html"
+     }
+    ]
+   },
+   {
+    "markup": "{休|やす}んでもいいですか",
+    "ja": "休んでもいいですか",
+    "en": "may I take the day off?",
+    "note": "Reason with ので first, request second.",
+    "evidence": [
+     {
+      "source": "Tanaka Corpus, train:45072",
+      "url": "http://www.edrdg.org/wiki/index.php/Tanaka_Corpus"
+     }
+    ]
+   }
+  ],
+  "question": {
+   "ja": "プルリクエストは誰が見ますか。",
+   "kana": "プルリクエストはだれがみますか。",
+   "markup": "プルリクエストは {誰|だれ}が {見|み}ますか。",
+   "options": [
+    {
+     "ja": "鈴木さん",
+     "kana": "すずきさん",
+     "markup": "{鈴木|すずき}さん"
+    },
+    {
+     "ja": "佐藤さん",
+     "kana": "さとうさん",
+     "markup": "{佐藤|さとう}さん"
+    },
+    {
+     "ja": "アミットさん",
+     "kana": "アミットさん",
+     "markup": "アミットさん"
+    }
+   ],
+   "answer_index": 0
+  },
+  "change_the_scene": "Now it is not you but your child who is sick.",
+  "tip": "ので sounds softer than から in a request.",
+  "new_words": [
+   {
+    "markup": "プルリクエスト",
+    "ja": "プルリクエスト",
+    "kana": "プルリクエスト",
+    "en": "pull request"
+   },
+   {
+    "markup": "{急|いそ}ぎ",
+    "ja": "急ぎ",
+    "kana": "いそぎ",
+    "en": "urgent"
+   }
+  ],
+  "grammar_ids": [
+   "node",
+   "te_mo_ii",
+   "mashita",
+   "counters"
+  ],
+  "learned_as_whole_phrase_first": [],
+  "goal_references": [],
+  "source_ids": [
+   "mhlw_tool",
+   "devto"
+  ]
+ },
+ {
+  "id": "c_s12",
+  "level": "N5",
+  "field": "software",
+  "title": "Leaving for the day",
+  "place": "Office, 18:30",
+  "can_do": "Leave politely and wish someone well",
+  "open_from_unit": 24,
+  "learner_role": "アミット",
+  "roles": [
+   {
+    "ja": "アミット",
+    "en": "Amit"
+   },
+   {
+    "ja": "鈴木",
+    "en": "Suzuki"
+   }
+  ],
+  "lines": [
+   {
+    "who": "アミット",
+    "ja": "お先に失礼します。",
+    "kana": "おさきにしつれいします。",
+    "markup": "お{先|さき}に {失礼|しつれい}します。",
+    "en": "I'm heading out before you."
+   },
+   {
+    "who": "鈴木",
+    "ja": "お疲れ様でした。",
+    "kana": "おつかれさまでした。",
+    "markup": "お{疲|つか}れ{様|さま}でした。",
+    "en": "Thanks for your work today."
+   },
+   {
+    "who": "アミット",
+    "ja": "鈴木さんはまだ仕事ですか。",
+    "kana": "すずきさんはまだしごとですか。",
+    "markup": "{鈴木|すずき}さんは まだ {仕事|しごと}ですか。",
+    "en": "Are you still working, Suzuki-san?"
+   },
+   {
+    "who": "鈴木",
+    "ja": "もう少しやります。レビューが二つありますから。",
+    "kana": "もうすこしやります。レビューがふたつありますから。",
+    "markup": "もう {少|すこ}し やります。レビューが {二|ふた}つ ありますから。",
+    "en": "I'll do a bit more. I have two reviews."
+   },
+   {
+    "who": "アミット",
+    "ja": "そうですか。無理しないでくださいね。",
+    "kana": "そうですか。むりしないでくださいね。",
+    "markup": "そうですか。{無理|むり}しないで くださいね。",
+    "en": "I see. Please don't overdo it."
+   },
+   {
+    "who": "鈴木",
+    "ja": "ありがとう。また明日。",
+    "kana": "ありがとう。またあした。",
+    "markup": "ありがとう。また {明日|あした}。",
+    "en": "Thanks. See you tomorrow."
+   }
+  ],
+  "phrases": [
+   {
+    "markup": "お{先|さき}に{失礼|しつれい}します",
+    "ja": "お先に失礼します",
+    "en": "excuse me for leaving first",
+    "note": "Said by the person who leaves.",
+    "evidence": [
+     {
+      "source": "JMdict entry 2196920",
+      "url": "https://www.edrdg.org/jmdict/j_jmdict.html"
+     }
+    ]
+   },
+   {
+    "markup": "お{疲|つか}れ{様|さま}でした",
+    "ja": "お疲れ様でした",
+    "en": "thanks for your hard work",
+    "note": "Said to the person who leaves, and at the end of any shared work.",
+    "evidence": [
+     {
+      "source": "Business Scene Dialogue corpus, 190329_J05_07#31",
+      "url": "https://github.com/tsuruoka-lab/BSD"
+     }
+    ]
+   }
+  ],
+  "question": {
+   "ja": "鈴木さんは何をしますか。",
+   "kana": "すずきさんはなにをしますか。",
+   "markup": "{鈴木|すずき}さんは {何|なに}を しますか。",
+   "options": [
+    {
+     "ja": "レビュー",
+     "kana": "レビュー",
+     "markup": "レビュー"
+    },
+    {
+     "ja": "デプロイ",
+     "kana": "デプロイ",
+     "markup": "デプロイ"
+    },
+    {
+     "ja": "朝会",
+     "kana": "あさかい",
+     "markup": "{朝会|あさかい}"
+    }
+   ],
+   "answer_index": 0
+  },
+  "change_the_scene": "Now you are the one who stays.",
+  "tip": "Avoid ご苦労様 to a senior. It is said downwards.",
+  "new_words": [
+   {
+    "markup": "レビュー",
+    "ja": "レビュー",
+    "kana": "レビュー",
+    "en": "review"
+   },
+   {
+    "markup": "{無理|むり}する",
+    "ja": "無理する",
+    "kana": "むりする",
+    "en": "to overdo it"
+   }
+  ],
+  "grammar_ids": [
+   "kara_reason",
+   "nai_de_kudasai",
+   "counters",
+   "masu"
+  ],
+  "learned_as_whole_phrase_first": [],
+  "goal_references": [
+   {
+    "can_do": "Part politely when you go",
+    "source": "Irodori Starter (A1), Japan Foundation",
+    "where": "Starter, Lesson 1, Can-do 2 in that lesson's list",
+    "url": "https://www.irodori.jpf.go.jp/assets/data/starter/pdf/X_contents_en.pdf"
+   }
+  ],
+  "source_ids": []
+ },
+ {
+  "id": "c_s13",
+  "level": "N5",
+  "field": "software",
+  "title": "Team lunch",
+  "place": "Office, noon",
+  "can_do": "Say what you eat and agree on a place",
+  "open_from_unit": 19,
+  "learner_role": "アミット",
+  "roles": [
+   {
+    "ja": "鈴木",
+    "en": "Suzuki"
+   },
+   {
+    "ja": "アミット",
+    "en": "Amit"
+   }
+  ],
+  "lines": [
+   {
+    "who": "鈴木",
+    "ja": "アミットさん、お昼、一緒にどうですか。",
+    "kana": "アミットさん、おひる、いっしょにどうですか。",
+    "markup": "アミットさん、お{昼|ひる}、{一緒|いっしょ}に どうですか。",
+    "en": "Amit, how about lunch together?"
+   },
+   {
+    "who": "アミット",
+    "ja": "いいですね。行きましょう。",
+    "kana": "いいですね。いきましょう。",
+    "markup": "いいですね。{行|い}きましょう。",
+    "en": "Sounds good. Let's go."
+   },
+   {
+    "who": "鈴木",
+    "ja": "食べられないものはありますか。",
+    "kana": "たべられないものはありますか。",
+    "markup": "{食|た}べられない ものは ありますか。",
+    "en": "Is there anything you can't eat?"
+   },
+   {
+    "who": "アミット",
+    "ja": "肉と魚は食べません。ベジタリアンです。",
+    "kana": "にくとさかなはたべません。ベジタリアンです。",
+    "markup": "{肉|にく}と {魚|さかな}は {食|た}べません。ベジタリアンです。",
+    "en": "I don't eat meat or fish. I'm vegetarian."
+   },
+   {
+    "who": "鈴木",
+    "ja": "じゃあ、カレー屋はどうですか。野菜カレーがありますよ。",
+    "kana": "じゃあ、カレーやはどうですか。やさいカレーがありますよ。",
+    "markup": "じゃあ、カレー{屋|や}は どうですか。{野菜|やさい}カレーが ありますよ。",
+    "en": "Then how about a curry place? They have vegetable curry."
+   },
+   {
+    "who": "アミット",
+    "ja": "いいですね。辛いのが好きです。",
+    "kana": "いいですね。からいのがすきです。",
+    "markup": "いいですね。{辛|から}いのが {好|す}きです。",
+    "en": "Great. I like it spicy."
+   }
+  ],
+  "phrases": [
+   {
+    "markup": "{食|た}べられないものはありますか",
+    "ja": "食べられないものはありますか",
+    "en": "is there anything you can't eat?",
+    "note": "Learn it whole. The verb form is N4, the question is everyday.",
+    "evidence": [
+     {
+      "source": "Weblio column",
+      "url": "https://eikaiwa.weblio.jp/column/omotenashi/omotenashi_restaurant/restaurant31"
+     }
+    ]
+   },
+   {
+    "markup": "〜はどうですか",
+    "ja": "〜はどうですか",
+    "en": "how about ...?",
+    "note": "The easiest way to suggest something.",
+    "evidence": [
+     {
+      "source": "Business Scene Dialogue corpus, 190315_E013_10#26",
+      "url": "https://github.com/tsuruoka-lab/BSD"
+     }
+    ]
+   }
+  ],
+  "question": {
+   "ja": "二人はどんな店に行きますか。",
+   "kana": "ふたりはどんなみせにいきますか。",
+   "markup": "{二人|ふたり}は どんな {店|みせ}に {行|い}きますか。",
+   "options": [
+    {
+     "ja": "カレー屋",
+     "kana": "カレーや",
+     "markup": "カレー{屋|や}"
+    },
+    {
+     "ja": "ラーメン屋",
+     "kana": "ラーメンや",
+     "markup": "ラーメン{屋|や}"
+    },
+    {
+     "ja": "魚の店",
+     "kana": "さかなのみせ",
+     "markup": "{魚|さかな}の {店|みせ}"
+    }
+   ],
+   "answer_index": 0
+  },
+  "change_the_scene": "Now you eat everything except eggs.",
+  "tip": "Answer with 〜は食べません. A flat 食べません can sound like you refuse lunch.",
+  "new_words": [
+   {
+    "markup": "ベジタリアン",
+    "ja": "ベジタリアン",
+    "kana": "ベジタリアン",
+    "en": "vegetarian"
+   }
+  ],
+  "grammar_ids": [
+   "dou_donna",
+   "ga_but",
+   "suki_kirai",
+   "no_pronoun"
+  ],
+  "learned_as_whole_phrase_first": [],
+  "goal_references": [
+   {
+    "can_do": "Agree on a lunch place with a friend",
+    "source": "Marugoto Starter A1 Can-do checklist, Japan Foundation Sydney",
+    "where": "Can-do number 13",
+    "url": "https://sydney.jpf.go.jp/jpf/jpfmedia/Fillable-Can-do_Nihongo-check-list_Starter-A1.pdf"
+   },
+   {
+    "can_do": "Name foods you love and foods you avoid",
+    "source": "Irodori Starter (A1), Japan Foundation",
+    "where": "Starter, Lesson 5, Can-do 1 in that lesson's list",
+    "url": "https://www.irodori.jpf.go.jp/assets/data/starter/pdf/X_contents_en.pdf"
+   }
+  ],
+  "source_ids": [
+   "weblio_food"
+  ]
+ },
+ {
+  "id": "c_s14",
+  "level": "N5",
+  "field": "software",
+  "title": "The job interview",
+  "place": "Video interview",
+  "can_do": "Introduce your background and answer why",
+  "open_from_unit": 26,
+  "learner_role": "アミット",
+  "roles": [
+   {
+    "ja": "面接官",
+    "en": "Interviewer"
+   },
+   {
+    "ja": "アミット",
+    "en": "Amit"
+   }
+  ],
+  "lines": [
+   {
+    "who": "面接官",
+    "ja": "自己紹介をお願いします。",
+    "kana": "じこしょうかいをおねがいします。",
+    "markup": "{自己紹介|じこしょうかい}を お{願|ねが}いします。",
+    "en": "Please introduce yourself."
+   },
+   {
+    "who": "アミット",
+    "ja": "アミット・シャルマと申します。大学で情報工学を勉強しました。",
+    "kana": "アミット・シャルマともうします。だいがくでじょうほうこうがくをべんきょうしました。",
+    "markup": "アミット・シャルマと {申|もう}します。{大学|だいがく}で {情報工学|じょうほうこうがく}を {勉強|べんきょう}しました。",
+    "en": "My name is Amit Sharma. I studied computer science at university."
+   },
+   {
+    "who": "面接官",
+    "ja": "今までどんな仕事をしましたか。",
+    "kana": "いままでどんなしごとをしましたか。",
+    "markup": "{今|いま}まで どんな {仕事|しごと}を しましたか。",
+    "en": "What kind of work have you done so far?"
+   },
+   {
+    "who": "アミット",
+    "ja": "三年間、ウェブアプリを作っていました。ReactとPythonを使っていました。",
+    "kana": "さんねんかん、ウェブアプリをつくっていました。ReactとPythonをつかっていました。",
+    "markup": "{三年間|さんねんかん}、ウェブアプリを {作|つく}って いました。React と Python を {使|つか}って いました。",
+    "en": "I built web apps for three years. I used React and Python."
+   },
+   {
+    "who": "面接官",
+    "ja": "チームで働いたことはありますか。",
+    "kana": "チームではたらいたことはありますか。",
+    "markup": "チームで {働|はたら}いた ことは ありますか。",
+    "en": "Have you worked in a team?"
+   },
+   {
+    "who": "アミット",
+    "ja": "はい、あります。五人のチームでした。",
+    "kana": "はい、あります。ごにんのチームでした。",
+    "markup": "はい、あります。{五人|ごにん}の チームでした。",
+    "en": "Yes, I have. It was a team of five."
+   },
+   {
+    "who": "面接官",
+    "ja": "どうして日本で働きたいんですか。",
+    "kana": "どうしてにほんではたらきたいんですか。",
+    "markup": "どうして {日本|にほん}で {働|はたら}きたいんですか。",
+    "en": "Why do you want to work in Japan?"
+   },
+   {
+    "who": "アミット",
+    "ja": "日本の技術が好きだからです。",
+    "kana": "にほんのぎじゅつがすきだからです。",
+    "markup": "{日本|にほん}の {技術|ぎじゅつ}が {好|す}きだからです。",
+    "en": "Because I like Japanese technology."
+   }
+  ],
+  "phrases": [
+   {
+    "markup": "〜と{申|もう}します",
+    "ja": "〜と申します",
+    "en": "my name is ...",
+    "note": "The humble form of と言います. Use it in interviews, on the phone and at first business meetings.",
+    "evidence": [
+     {
+      "source": "Business Scene Dialogue corpus, 190329_E02_05#16",
+      "url": "https://github.com/tsuruoka-lab/BSD"
+     }
+    ]
+   },
+   {
+    "markup": "{自己|じこ}{紹介|しょうかい}をお{願|ねが}いします",
+    "ja": "自己紹介をお願いします",
+    "en": "please introduce yourself",
+    "note": "Your cue for name, background, skills.",
+    "evidence": [
+     {
+      "source": "Business Scene Dialogue corpus, 190329_E05_01#4",
+      "url": "https://github.com/tsuruoka-lab/BSD"
+     }
+    ]
+   }
+  ],
+  "question": {
+   "ja": "アミットさんは何年仕事をしましたか。",
+   "kana": "アミットさんはなんねんしごとをしましたか。",
+   "markup": "アミットさんは {何年|なんねん} {仕事|しごと}を しましたか。",
+   "options": [
+    {
+     "ja": "三年",
+     "kana": "さんねん",
+     "markup": "{三年|さんねん}"
+    },
+    {
+     "ja": "五年",
+     "kana": "ごねん",
+     "markup": "{五年|ごねん}"
+    },
+    {
+     "ja": "一年",
+     "kana": "いちねん",
+     "markup": "{一年|いちねん}"
+    }
+   ],
+   "answer_index": 0
+  },
+  "change_the_scene": "Replay with your real history. Keep each answer to one sentence.",
+  "tip": "たことがありますか wants experience. はい、あります plus one fact is a full answer.",
+  "new_words": [
+   {
+    "markup": "こと",
+    "ja": "こと",
+    "kana": "こと",
+    "en": "thing, matter"
+   },
+   {
+    "markup": "{自己紹介|じこしょうかい}",
+    "ja": "自己紹介",
+    "kana": "じこしょうかい",
+    "en": "self-introduction"
+   },
+   {
+    "markup": "{申|もう}す",
+    "ja": "申す",
+    "kana": "もうす",
+    "en": "to be called (humble)"
+   },
+   {
+    "markup": "{情報工学|じょうほうこうがく}",
+    "ja": "情報工学",
+    "kana": "じょうほうこうがく",
+    "en": "computer science"
+   },
+   {
+    "markup": "ウェブアプリ",
+    "ja": "ウェブアプリ",
+    "kana": "ウェブアプリ",
+    "en": "web app"
+   },
+   {
+    "markup": "チーム",
+    "ja": "チーム",
+    "kana": "チーム",
+    "en": "team"
+   },
+   {
+    "markup": "{技術|ぎじゅつ}",
+    "ja": "技術",
+    "kana": "ぎじゅつ",
+    "en": "technology"
+   }
+  ],
+  "grammar_ids": [
+   "dou_donna",
+   "te_iru_state",
+   "ta_koto_ga_aru",
+   "tai",
+   "n_desu",
+   "kara_reason"
+  ],
+  "learned_as_whole_phrase_first": [
+   "n_desu"
+  ],
+  "goal_references": [
+   {
+    "can_do": "Introduce yourself: name plus home country or town",
+    "source": "Irodori Starter (A1), Japan Foundation",
+    "where": "Starter, Lesson 3, Can-do 1 in that lesson's list",
+    "url": "https://www.irodori.jpf.go.jp/assets/data/starter/pdf/X_contents_en.pdf"
+   }
+  ],
+  "source_ids": []
+ },
+ {
+  "id": "c_s15",
+  "level": "N5",
+  "field": "software",
+  "title": "Showing the demo",
+  "place": "Client meeting",
+  "can_do": "Explain the steps and answer \"can it do this?\"",
+  "open_from_unit": 25,
+  "learner_role": "アミット",
+  "roles": [
+   {
+    "ja": "アミット",
+    "en": "Amit"
+   },
+   {
+    "ja": "客",
+    "en": "Customer"
+   }
+  ],
+  "lines": [
+   {
+    "who": "アミット",
+    "ja": "新しい画面をお見せします。",
+    "kana": "あたらしいがめんをおみせします。",
+    "markup": "{新|あたら}しい {画面|がめん}を お{見|み}せします。",
+    "en": "Let me show you the new screen."
+   },
+   {
+    "who": "客",
+    "ja": "お願いします。",
+    "kana": "おねがいします。",
+    "markup": "お{願|ねが}いします。",
+    "en": "Please do."
+   },
+   {
+    "who": "アミット",
+    "ja": "ここに名前を入れて、このボタンを押します。",
+    "kana": "ここになまえをいれて、このボタンをおします。",
+    "markup": "ここに {名前|なまえ}を {入|い}れて、この ボタンを {押|お}します。",
+    "en": "You enter a name here and press this button."
+   },
+   {
+    "who": "客",
+    "ja": "簡単ですね。スマホでもできますか。",
+    "kana": "かんたんですね。スマホでもできますか。",
+    "markup": "{簡単|かんたん}ですね。スマホでも できますか。",
+    "en": "That's simple. Does it work on a phone too?"
+   },
+   {
+    "who": "アミット",
+    "ja": "はい、できます。",
+    "kana": "はい、できます。",
+    "markup": "はい、できます。",
+    "en": "Yes, it does."
+   },
+   {
+    "who": "客",
+    "ja": "色を変えることはできますか。",
+    "kana": "いろをかえることはできますか。",
+    "markup": "{色|いろ}を {変|か}える ことは できますか。",
+    "en": "Is it possible to change the colour?"
+   },
+   {
+    "who": "アミット",
+    "ja": "はい、できます。何色がよろしいですか。",
+    "kana": "はい、できます。なにいろがよろしいですか。",
+    "markup": "はい、できます。{何色|なにいろ}が よろしいですか。",
+    "en": "Yes, it is. What colour would you like?"
+   }
+  ],
+  "phrases": [
+   {
+    "markup": "お{見|み}せします",
+    "ja": "お見せします",
+    "en": "let me show you",
+    "note": "Humble, so it suits clients. With teammates 見せます is fine.",
+    "evidence": [
+     {
+      "source": "Business Scene Dialogue corpus, 190315_J012_08#35",
+      "url": "https://github.com/tsuruoka-lab/BSD"
+     }
+    ]
+   },
+   {
+    "markup": "〜ことはできますか",
+    "ja": "〜ことはできますか",
+    "en": "is it possible to ...?",
+    "note": "How clients ask for features.",
+    "evidence": [
+     {
+      "source": "Business Scene Dialogue corpus, 190329_E06_14#29",
+      "url": "https://github.com/tsuruoka-lab/BSD"
+     }
+    ]
+   }
+  ],
+  "question": {
+   "ja": "お客さんは何を変えたいと言っていますか。",
+   "kana": "おきゃくさんはなにをかえたいといっていますか。",
+   "markup": "お{客|きゃく}さんは {何|なに}を {変|か}えたいと {言|い}って いますか。",
+   "options": [
+    {
+     "ja": "色",
+     "kana": "いろ",
+     "markup": "{色|いろ}"
+    },
+    {
+     "ja": "名前",
+     "kana": "なまえ",
+     "markup": "{名前|なまえ}"
+    },
+    {
+     "ja": "ボタンの場所",
+     "kana": "ボタンのばしょ",
+     "markup": "ボタンの {場所|ばしょ}"
+    }
+   ],
+   "answer_index": 0
+  },
+  "change_the_scene": "Now the answer is no. Say it softly: すみません、それはちょっと。",
+  "tip": "て-form joins the steps. 入れて、押します is a whole user guide.",
+  "new_words": [
+   {
+    "markup": "こと",
+    "ja": "こと",
+    "kana": "こと",
+    "en": "thing, matter"
+   },
+   {
+    "markup": "{画面|がめん}",
+    "ja": "画面",
+    "kana": "がめん",
+    "en": "screen"
+   },
+   {
+    "markup": "{簡単|かんたん}",
+    "ja": "簡単",
+    "kana": "かんたん",
+    "en": "simple, easy"
+   },
+   {
+    "markup": "{変|か}える",
+    "ja": "変える",
+    "kana": "かえる",
+    "en": "to change"
+   },
+   {
+    "markup": "スマホ",
+    "ja": "スマホ",
+    "kana": "スマホ",
+    "en": "smartphone"
+   },
+   {
+    "markup": "ボタン",
+    "ja": "ボタン",
+    "kana": "ボタン",
+    "en": "button"
+   },
+   {
+    "markup": "よろしい",
+    "ja": "よろしい",
+    "kana": "よろしい",
+    "en": "polite いい"
+   }
+  ],
+  "grammar_ids": [
+   "te_sequence",
+   "koto_ga_dekiru",
+   "masu",
+   "kore_sore_are"
+  ],
+  "learned_as_whole_phrase_first": [],
+  "goal_references": [
+   {
+    "can_do": "Follow a short instruction at work",
+    "source": "Irodori Starter (A1), Japan Foundation",
+    "where": "Starter, Lesson 10, Can-do 1 in that lesson's list",
+    "url": "https://www.irodori.jpf.go.jp/assets/data/starter/pdf/X_contents_en.pdf"
+   }
+  ],
+  "source_ids": []
+ },
+ {
+  "id": "c_d01",
+  "level": "N5",
+  "field": "daily",
+  "title": "Meeting a new neighbour",
+  "place": "Apartment hallway",
+  "can_do": "Introduce yourself",
+  "open_from_unit": 9,
+  "learner_role": "プリヤ",
+  "roles": [
+   {
+    "ja": "森",
+    "en": "Mori"
+   },
+   {
+    "ja": "プリヤ",
+    "en": "Priya"
+   }
+  ],
+  "lines": [
+   {
+    "who": "森",
+    "ja": "はじめまして。森です。よろしくお願いします。",
+    "kana": "はじめまして。もりです。よろしくおねがいします。",
+    "markup": "はじめまして。{森|もり}です。よろしく お{願|ねが}いします。",
+    "en": "Nice to meet you. I'm Mori."
+   },
+   {
+    "who": "プリヤ",
+    "ja": "はじめまして。プリヤです。こちらこそ、よろしくお願いします。",
+    "kana": "はじめまして。プリヤです。こちらこそ、よろしくおねがいします。",
+    "markup": "はじめまして。プリヤです。こちらこそ、よろしく お{願|ねが}いします。",
+    "en": "Nice to meet you. I'm Priya. The pleasure is mine."
+   },
+   {
+    "who": "森",
+    "ja": "プリヤさん、お国はどちらですか。",
+    "kana": "プリヤさん、おくにはどちらですか。",
+    "markup": "プリヤさん、お{国|くに}は どちらですか。",
+    "en": "Priya, which country are you from?"
+   },
+   {
+    "who": "プリヤ",
+    "ja": "インドです。ムンバイから来ました。",
+    "kana": "インドです。ムンバイからきました。",
+    "markup": "インドです。ムンバイから {来|き}ました。",
+    "en": "India. I come from Mumbai."
+   },
+   {
+    "who": "森",
+    "ja": "そうですか。学生さんですか。",
+    "kana": "そうですか。がくせいさんですか。",
+    "markup": "そうですか。{学生|がくせい}さんですか。",
+    "en": "I see. Are you a student?"
+   },
+   {
+    "who": "プリヤ",
+    "ja": "いいえ、会社員です。",
+    "kana": "いいえ、かいしゃいんです。",
+    "markup": "いいえ、{会社員|かいしゃいん}です。",
+    "en": "No, I work at a company."
+   }
+  ],
+  "phrases": [
+   {
+    "markup": "こちらこそ",
+    "ja": "こちらこそ",
+    "en": "the pleasure is mine",
+    "note": "The natural reply to よろしくお願いします.",
+    "evidence": [
+     {
+      "source": "Business Scene Dialogue corpus, 190315_J007_06#8",
+      "url": "https://github.com/tsuruoka-lab/BSD"
+     }
+    ]
+   },
+   {
+    "markup": "お{国|くに}はどちらですか",
+    "ja": "お国はどちらですか",
+    "en": "which country are you from?",
+    "note": "どちら is the polite どこ.",
+    "evidence": [
+     {
+      "source": "italki lesson post, 3-3",
+      "url": "https://www.italki.com/en/post/exercise-217064"
+     }
+    ]
+   }
+  ],
+  "question": {
+   "ja": "プリヤさんは学生ですか。",
+   "kana": "プリヤさんはがくせいですか。",
+   "markup": "プリヤさんは {学生|がくせい}ですか。",
+   "options": [
+    {
+     "ja": "いいえ、会社員です",
+     "kana": "いいえ、かいしゃいんです",
+     "markup": "いいえ、{会社員|かいしゃいん}です"
+    },
+    {
+     "ja": "はい、学生です",
+     "kana": "はい、がくせいです",
+     "markup": "はい、{学生|がくせい}です"
+    },
+    {
+     "ja": "いいえ、先生です",
+     "kana": "いいえ、せんせいです",
+     "markup": "いいえ、{先生|せんせい}です"
+    }
+   ],
+   "answer_index": 0
+  },
+  "change_the_scene": "Replay with your own name, country and job.",
+  "tip": "はじめまして is for the first meeting only.",
+  "new_words": [],
+  "grammar_ids": [
+   "desu",
+   "dewa_arimasen",
+   "ka"
+  ],
+  "learned_as_whole_phrase_first": [],
+  "goal_references": [
+   {
+    "can_do": "Introduce yourself: name plus home country or town",
+    "source": "Irodori Starter (A1), Japan Foundation",
+    "where": "Starter, Lesson 3, Can-do 1 in that lesson's list",
+    "url": "https://www.irodori.jpf.go.jp/assets/data/starter/pdf/X_contents_en.pdf"
+   },
+   {
+    "can_do": "Swap answers about where each of you comes from",
+    "source": "Irodori Starter (A1), Japan Foundation",
+    "where": "Starter, Lesson 3, Can-do 3 in that lesson's list",
+    "url": "https://www.irodori.jpf.go.jp/assets/data/starter/pdf/X_contents_en.pdf"
+   }
+  ],
+  "source_ids": []
+ },
+ {
+  "id": "c_d02",
+  "level": "N5",
+  "field": "daily",
+  "title": "Which way to the station?",
+  "place": "Street",
+  "can_do": "Ask the way and check you heard it",
+  "open_from_unit": 21,
+  "learner_role": "プリヤ",
+  "roles": [
+   {
+    "ja": "プリヤ",
+    "en": "Priya"
+   },
+   {
+    "ja": "女の人",
+    "en": "Passer-by"
+   }
+  ],
+  "lines": [
+   {
+    "who": "プリヤ",
+    "ja": "すみません、駅はどこですか。",
+    "kana": "すみません、えきはどこですか。",
+    "markup": "すみません、{駅|えき}は どこですか。",
+    "en": "Excuse me, where is the station?"
+   },
+   {
+    "who": "女の人",
+    "ja": "あの信号を右に曲がって、まっすぐ行ってください。",
+    "kana": "あのしんごうをみぎにまがって、まっすぐいってください。",
+    "markup": "あの {信号|しんごう}を {右|みぎ}に {曲|ま}がって、まっすぐ {行|い}って ください。",
+    "en": "Turn right at that traffic light and go straight."
+   },
+   {
+    "who": "プリヤ",
+    "ja": "すみません、もう一度ゆっくりお願いします。",
+    "kana": "すみません、もういちどゆっくりおねがいします。",
+    "markup": "すみません、もう{一度|いちど} ゆっくり お{願|ねが}いします。",
+    "en": "Sorry, once more slowly, please."
+   },
+   {
+    "who": "女の人",
+    "ja": "あ、はい。あの信号を右に曲がってください。",
+    "kana": "あ、はい。あのしんごうをみぎにまがってください。",
+    "markup": "あ、はい。あの {信号|しんごう}を {右|みぎ}に {曲|ま}がって ください。",
+    "en": "Oh, sure. Please turn right at that traffic light."
+   },
+   {
+    "who": "プリヤ",
+    "ja": "右ですね。ありがとうございます。",
+    "kana": "みぎですね。ありがとうございます。",
+    "markup": "{右|みぎ}ですね。ありがとうございます。",
+    "en": "To the right. Thank you."
+   },
+   {
+    "who": "女の人",
+    "ja": "いいえ。気をつけて。",
+    "kana": "いいえ。きをつけて。",
+    "markup": "いいえ。{気|き}を つけて。",
+    "en": "You're welcome. Take care."
+   }
+  ],
+  "phrases": [
+   {
+    "markup": "もう{一|いち}{度|ど}ゆっくりお{願|ねが}いします",
+    "ja": "もう一度ゆっくりお願いします",
+    "en": "once more slowly, please",
+    "note": "The most useful sentence in this course.",
+    "evidence": [
+     {
+      "source": "Coto Academy, phrases by industry",
+      "url": "https://cotoacademy.com/ja/industry-specific-japanese-training-phrases/"
+     }
+    ]
+   },
+   {
+    "markup": "{右|みぎ}ですね",
+    "ja": "右ですね",
+    "en": "right, is it?",
+    "note": "Repeating with ですね checks what you heard.",
+    "evidence": [
+     {
+      "source": "built from the grammar listed on this page",
+      "url": ""
+     }
+    ]
+   }
+  ],
+  "question": {
+   "ja": "どこを曲がりますか。",
+   "kana": "どこをまがりますか。",
+   "markup": "どこを {曲|ま}がりますか。",
+   "options": [
+    {
+     "ja": "あの信号",
+     "kana": "あのしんごう",
+     "markup": "あの {信号|しんごう}"
+    },
+    {
+     "ja": "駅の前",
+     "kana": "えきのまえ",
+     "markup": "{駅|えき}の {前|まえ}"
+    },
+    {
+     "ja": "橋",
+     "kana": "はし",
+     "markup": "{橋|はし}"
+    }
+   ],
+   "answer_index": 0
+  },
+  "change_the_scene": "Now it is left at the second light.",
+  "tip": "People speed up again by habit. Repeat the key word back.",
+  "new_words": [
+   {
+    "markup": "{信号|しんごう}",
+    "ja": "信号",
+    "kana": "しんごう",
+    "en": "traffic light"
+   }
+  ],
+  "grammar_ids": [
+   "koko_soko_asoko",
+   "te_sequence",
+   "te_kudasai",
+   "ne"
+  ],
+  "learned_as_whole_phrase_first": [],
+  "goal_references": [
+   {
+    "can_do": "Get directions and follow them",
+    "source": "Irodori Starter (A1), Japan Foundation",
+    "where": "Starter, Lesson 13, Can-do 4 in that lesson's list",
+    "url": "https://www.irodori.jpf.go.jp/assets/data/starter/pdf/X_contents_en.pdf"
+   },
+   {
+    "can_do": "Repeat back key points to check them",
+    "source": "Irodori Starter (A1), Japan Foundation",
+    "where": "Starter, Lesson 10, Can-do 2 in that lesson's list",
+    "url": "https://www.irodori.jpf.go.jp/assets/data/starter/pdf/X_contents_en.pdf"
+   }
+  ],
+  "source_ids": [
+   "coto",
+   "mhlw_manual"
+  ]
+ },
+ {
+  "id": "c_d03",
+  "level": "N5",
+  "field": "daily",
+  "title": "At the convenience store",
+  "place": "Konbini till",
+  "can_do": "Answer the till questions and pay",
+  "open_from_unit": 20,
+  "learner_role": "客",
+  "roles": [
+   {
+    "ja": "店員",
+    "en": "Staff"
+   },
+   {
+    "ja": "客",
+    "en": "Customer"
+   }
+  ],
+  "lines": [
+   {
+    "who": "店員",
+    "ja": "いらっしゃいませ。お弁当は温めますか。",
+    "kana": "いらっしゃいませ。おべんとうはあたためますか。",
+    "markup": "いらっしゃいませ。お{弁当|べんとう}は {温|あたた}めますか。",
+    "en": "Welcome. Shall I heat up the lunch box?"
+   },
+   {
+    "who": "客",
+    "ja": "はい、お願いします。",
+    "kana": "はい、おねがいします。",
+    "markup": "はい、お{願|ねが}いします。",
+    "en": "Yes, please."
+   },
+   {
+    "who": "店員",
+    "ja": "袋は要りますか。",
+    "kana": "ふくろはいりますか。",
+    "markup": "{袋|ふくろ}は {要|い}りますか。",
+    "en": "Do you need a bag?"
+   },
+   {
+    "who": "客",
+    "ja": "いいえ、大丈夫です。",
+    "kana": "いいえ、だいじょうぶです。",
+    "markup": "いいえ、{大丈夫|だいじょうぶ}です。",
+    "en": "No, I'm fine."
+   },
+   {
+    "who": "店員",
+    "ja": "お箸は要りますか。",
+    "kana": "おはしはいりますか。",
+    "markup": "お{箸|はし}は {要|い}りますか。",
+    "en": "Do you need chopsticks?"
+   },
+   {
+    "who": "客",
+    "ja": "はい、お願いします。",
+    "kana": "はい、おねがいします。",
+    "markup": "はい、お{願|ねが}いします。",
+    "en": "Yes, please."
+   },
+   {
+    "who": "店員",
+    "ja": "六百二十円です。",
+    "kana": "ろっぴゃくにじゅうえんです。",
+    "markup": "{六百二十円|ろっぴゃくにじゅうえん}です。",
+    "en": "That's 620 yen."
+   },
+   {
+    "who": "客",
+    "ja": "カードでお願いします。",
+    "kana": "カードでおねがいします。",
+    "markup": "カードで お{願|ねが}いします。",
+    "en": "By card, please."
+   }
+  ],
+  "phrases": [
+   {
+    "markup": "{大丈夫|だいじょうぶ}です",
+    "ja": "大丈夫です",
+    "en": "no, thank you",
+    "note": "At a till it means no. For yes, say お願いします.",
+    "evidence": [
+     {
+      "source": "tsunagu Japan, convenience store phrases",
+      "url": "https://www.tsunagujapan.com/ja/12-phrases-at-convenience-stores-with-responses/"
+     }
+    ]
+   },
+   {
+    "markup": "カードでお{願|ねが}いします",
+    "ja": "カードでお願いします",
+    "en": "by card, please",
+    "note": "で marks the way you pay.",
+    "evidence": [
+     {
+      "source": "Business Scene Dialogue corpus, 190315_J013_04#15",
+      "url": "https://github.com/tsuruoka-lab/BSD"
+     }
+    ]
+   }
+  ],
+  "question": {
+   "ja": "袋は要りますか。",
+   "kana": "ふくろはいりますか。",
+   "markup": "{袋|ふくろ}は {要|い}りますか。",
+   "options": [
+    {
+     "ja": "いいえ、要りません",
+     "kana": "いいえ、いりません",
+     "markup": "いいえ、{要|い}りません"
+    },
+    {
+     "ja": "はい、一つ要ります",
+     "kana": "はい、ひとついります",
+     "markup": "はい、{一|ひと}つ {要|い}ります"
+    },
+    {
+     "ja": "はい、二つ要ります",
+     "kana": "はい、ふたついります",
+     "markup": "はい、{二|ふた}つ {要|い}ります"
+    }
+   ],
+   "answer_index": 0
+  },
+  "change_the_scene": "The clerk asks in a different order, and faster.",
+  "tip": "The topics repeat in every konbini, but the words change. お箸はお付けしますか also means: do you need chopsticks?",
+  "new_words": [
+   {
+    "markup": "{温|あたた}める",
+    "ja": "温める",
+    "kana": "あたためる",
+    "en": "to heat up"
+   },
+   {
+    "markup": "{袋|ふくろ}",
+    "ja": "袋",
+    "kana": "ふくろ",
+    "en": "bag"
+   },
+   {
+    "markup": "カード",
+    "ja": "カード",
+    "kana": "カード",
+    "en": "card"
+   }
+  ],
+  "grammar_ids": [
+   "ka",
+   "de_means",
+   "ikura"
+  ],
+  "learned_as_whole_phrase_first": [],
+  "goal_references": [
+   {
+    "can_do": "Handle the usual questions at a convenience store till",
+    "source": "Irodori Starter (A1), Japan Foundation",
+    "where": "Starter, Lesson 16, Can-do 4 in that lesson's list",
+    "url": "https://www.irodori.jpf.go.jp/assets/data/starter/pdf/X_contents_en.pdf"
+   }
+  ],
+  "source_ids": [
+   "tsunagu"
+  ]
+ },
+ {
+  "id": "c_d04",
+  "level": "N5",
+  "field": "daily",
+  "title": "Ordering dinner",
+  "place": "Small restaurant",
+  "can_do": "Order and ask what is in a dish",
+  "open_from_unit": 20,
+  "learner_role": "客",
+  "roles": [
+   {
+    "ja": "店員",
+    "en": "Staff"
+   },
+   {
+    "ja": "客",
+    "en": "Customer"
+   }
+  ],
+  "lines": [
+   {
+    "who": "店員",
+    "ja": "いらっしゃいませ。何名様ですか。",
+    "kana": "いらっしゃいませ。なんめいさまですか。",
+    "markup": "いらっしゃいませ。{何名様|なんめいさま}ですか。",
+    "en": "Welcome. How many people?"
+   },
+   {
+    "who": "客",
+    "ja": "二人です。",
+    "kana": "ふたりです。",
+    "markup": "{二人|ふたり}です。",
+    "en": "Two."
+   },
+   {
+    "who": "店員",
+    "ja": "こちらへどうぞ。",
+    "kana": "こちらへどうぞ。",
+    "markup": "こちらへ どうぞ。",
+    "en": "This way, please."
+   },
+   {
+    "who": "客",
+    "ja": "すみません、これは何ですか。",
+    "kana": "すみません、これはなんですか。",
+    "markup": "すみません、これは {何|なん}ですか。",
+    "en": "Excuse me, what is this?"
+   },
+   {
+    "who": "店員",
+    "ja": "野菜のカレーです。肉は入っていません。",
+    "kana": "やさいのカレーです。にくははいっていません。",
+    "markup": "{野菜|やさい}の カレーです。{肉|にく}は {入|はい}って いません。",
+    "en": "Vegetable curry. There is no meat in it."
+   },
+   {
+    "who": "客",
+    "ja": "じゃあ、それを二つお願いします。",
+    "kana": "じゃあ、それをふたつおねがいします。",
+    "markup": "じゃあ、それを {二|ふた}つ お{願|ねが}いします。",
+    "en": "Then two of those, please."
+   },
+   {
+    "who": "店員",
+    "ja": "はい、少々お待ちください。",
+    "kana": "はい、しょうしょうおまちください。",
+    "markup": "はい、{少々|しょうしょう} お{待|ま}ちください。",
+    "en": "Certainly, one moment please."
+   }
+  ],
+  "phrases": [
+   {
+    "markup": "{何名様|なんめいさま}ですか",
+    "ja": "何名様ですか",
+    "en": "how many people?",
+    "note": "Answer with 一人, 二人 or 三人 plus です.",
+    "evidence": [
+     {
+      "source": "Square Japan, serving customers",
+      "url": "https://squareup.com/jp/ja/townsquare/helpful-english-phrases-for-serving-customers-at-restaurants"
+     }
+    ]
+   },
+   {
+    "markup": "〜は{入|はい}っていません",
+    "ja": "〜は入っていません",
+    "en": "there is no ... in it",
+    "note": "Listen for this when you avoid a food.",
+    "evidence": [
+     {
+      "source": "built from the grammar listed on this page",
+      "url": ""
+     }
+    ]
+   }
+  ],
+  "question": {
+   "ja": "何を二つ注文しましたか。",
+   "kana": "なにをふたつちゅうもんしましたか。",
+   "markup": "{何|なに}を {二|ふた}つ {注文|ちゅうもん}しましたか。",
+   "options": [
+    {
+     "ja": "野菜のカレー",
+     "kana": "やさいのカレー",
+     "markup": "{野菜|やさい}の カレー"
+    },
+    {
+     "ja": "肉のカレー",
+     "kana": "にくのカレー",
+     "markup": "{肉|にく}の カレー"
+    },
+    {
+     "ja": "ラーメン",
+     "kana": "ラーメン",
+     "markup": "ラーメン"
+    }
+   ],
+   "answer_index": 0
+  },
+  "change_the_scene": "Now there is meat in it. Ask for something else.",
+  "tip": "Point and say これ. Nobody minds.",
+  "new_words": [],
+  "grammar_ids": [
+   "kore_sore_are",
+   "counters",
+   "wo_kudasai",
+   "te_iru_state"
+  ],
+  "learned_as_whole_phrase_first": [
+   "te_iru_state"
+  ],
+  "goal_references": [
+   {
+    "can_do": "Order in a restaurant and request a plate or glass",
+    "source": "Irodori Starter (A1), Japan Foundation",
+    "where": "Starter, Lesson 6, Can-do 4 in that lesson's list",
+    "url": "https://www.irodori.jpf.go.jp/assets/data/starter/pdf/X_contents_en.pdf"
+   }
+  ],
+  "source_ids": [
+   "square",
+   "coto"
+  ]
+ },
+ {
+  "id": "c_d05",
+  "level": "N5",
+  "field": "daily",
+  "title": "Is this the right train?",
+  "place": "Platform",
+  "can_do": "Check the train and the travel time",
+  "open_from_unit": 13,
+  "learner_role": "プリヤ",
+  "roles": [
+   {
+    "ja": "プリヤ",
+    "en": "Priya"
+   },
+   {
+    "ja": "男の人",
+    "en": "Passer-by"
+   }
+  ],
+  "lines": [
+   {
+    "who": "プリヤ",
+    "ja": "すみません、この電車は渋谷に行きますか。",
+    "kana": "すみません、このでんしゃはしぶやにいきますか。",
+    "markup": "すみません、この {電車|でんしゃ}は {渋谷|しぶや}に {行|い}きますか。",
+    "en": "Excuse me, does this train go to Shibuya?"
+   },
+   {
+    "who": "男の人",
+    "ja": "いいえ、行きません。三番線ですよ。",
+    "kana": "いいえ、いきません。さんばんせんですよ。",
+    "markup": "いいえ、{行|い}きません。{三番線|さんばんせん}ですよ。",
+    "en": "No, it doesn't. It's platform three."
+   },
+   {
+    "who": "プリヤ",
+    "ja": "三番線ですね。何分ぐらいかかりますか。",
+    "kana": "さんばんせんですね。なんぷんぐらいかかりますか。",
+    "markup": "{三番線|さんばんせん}ですね。{何分|なんぷん}ぐらい かかりますか。",
+    "en": "Platform three. About how many minutes does it take?"
+   },
+   {
+    "who": "男の人",
+    "ja": "十五分ぐらいです。",
+    "kana": "じゅうごふんぐらいです。",
+    "markup": "{十五分|じゅうごふん}ぐらいです。",
+    "en": "About fifteen minutes."
+   },
+   {
+    "who": "プリヤ",
+    "ja": "ありがとうございます。助かりました。",
+    "kana": "ありがとうございます。たすかりました。",
+    "markup": "ありがとうございます。{助|たす}かりました。",
+    "en": "Thank you. That helped a lot."
+   }
+  ],
+  "phrases": [
+   {
+    "markup": "〜{番線|ばんせん}",
+    "ja": "〜番線",
+    "en": "platform number ...",
+    "note": "You hear it in station announcements. JR stations around Osaka say 番のりば instead.",
+    "evidence": [
+     {
+      "source": "JMdict entry 1482330",
+      "url": "https://www.edrdg.org/jmdict/j_jmdict.html"
+     }
+    ]
+   },
+   {
+    "markup": "{助|たす}かりました",
+    "ja": "助かりました",
+    "en": "you saved me",
+    "note": "Past tense, because the help is done.",
+    "evidence": [
+     {
+      "source": "Business Scene Dialogue corpus, 190329_J06_04#11",
+      "url": "https://github.com/tsuruoka-lab/BSD"
+     }
+    ]
+   }
+  ],
+  "question": {
+   "ja": "渋谷に行く電車は何番線ですか。",
+   "kana": "しぶやにいくでんしゃはなんばんせんですか。",
+   "markup": "{渋谷|しぶや}に {行|い}く {電車|でんしゃ}は {何番線|なんばんせん}ですか。",
+   "options": [
+    {
+     "ja": "三番線",
+     "kana": "さんばんせん",
+     "markup": "{三番線|さんばんせん}"
+    },
+    {
+     "ja": "一番線",
+     "kana": "いちばんせん",
+     "markup": "{一番線|いちばんせん}"
+    },
+    {
+     "ja": "十五番線",
+     "kana": "じゅうごばんせん",
+     "markup": "{十五番線|じゅうごばんせん}"
+    }
+   ],
+   "answer_index": 0
+  },
+  "change_the_scene": "Now this is the right train, but it leaves in one minute.",
+  "tip": "行きますか gets a yes or no, which is easier to catch than where.",
+  "new_words": [
+   {
+    "markup": "{助|たす}かる",
+    "ja": "助かる",
+    "kana": "たすかる",
+    "en": "to be a big help"
+   },
+   {
+    "markup": "{番線|ばんせん}",
+    "ja": "番線",
+    "kana": "ばんせん",
+    "en": "platform"
+   }
+  ],
+  "grammar_ids": [
+   "ni_e_iku",
+   "gurai",
+   "yo",
+   "ne"
+  ],
+  "learned_as_whole_phrase_first": [
+   "gurai"
+  ],
+  "goal_references": [
+   {
+    "can_do": "Check that a bus or train goes to your stop",
+    "source": "Irodori Starter (A1), Japan Foundation",
+    "where": "Starter, Lesson 13, Can-do 1 in that lesson's list",
+    "url": "https://www.irodori.jpf.go.jp/assets/data/starter/pdf/X_contents_en.pdf"
+   },
+   {
+    "can_do": "Explain your commute and how long it takes",
+    "source": "Irodori Starter (A1), Japan Foundation",
+    "where": "Starter, Lesson 13, Can-do 3 in that lesson's list",
+    "url": "https://www.irodori.jpf.go.jp/assets/data/starter/pdf/X_contents_en.pdf"
+   }
+  ],
+  "source_ids": []
+ },
+ {
+  "id": "c_d06",
+  "level": "N5",
+  "field": "daily",
+  "title": "At the clinic",
+  "place": "Doctor's room",
+  "can_do": "Say what hurts and understand the medicine rule",
+  "open_from_unit": 26,
+  "learner_role": "患者",
+  "roles": [
+   {
+    "ja": "医者",
+    "en": "Doctor"
+   },
+   {
+    "ja": "患者",
+    "en": "Patient"
+   }
+  ],
+  "lines": [
+   {
+    "who": "医者",
+    "ja": "どうしましたか。",
+    "kana": "どうしましたか。",
+    "markup": "どうしましたか。",
+    "en": "What seems to be the matter?"
+   },
+   {
+    "who": "患者",
+    "ja": "昨日からおなかが痛いです。",
+    "kana": "きのうからおなかがいたいです。",
+    "markup": "{昨日|きのう}から おなかが {痛|いた}いです。",
+    "en": "My stomach has hurt since yesterday."
+   },
+   {
+    "who": "医者",
+    "ja": "熱はありますか。",
+    "kana": "ねつはありますか。",
+    "markup": "{熱|ねつ}は ありますか。",
+    "en": "Do you have a fever?"
+   },
+   {
+    "who": "患者",
+    "ja": "はい、三十八度です。",
+    "kana": "はい、さんじゅうはちどです。",
+    "markup": "はい、{三十八度|さんじゅうはちど}です。",
+    "en": "Yes, 38 degrees."
+   },
+   {
+    "who": "医者",
+    "ja": "薬を出します。一日に三回飲んでください。",
+    "kana": "くすりをだします。いちにちにさんかいのんでください。",
+    "markup": "{薬|くすり}を {出|だ}します。{一日|いちにち}に {三回|さんかい} {飲|の}んで ください。",
+    "en": "I'll give you some medicine. Please take it three times a day."
+   },
+   {
+    "who": "患者",
+    "ja": "食べる前ですか、食べた後ですか。",
+    "kana": "たべるまえですか、たべたあとですか。",
+    "markup": "{食|た}べる {前|まえ}ですか、{食|た}べた {後|あと}ですか。",
+    "en": "Is that before eating or after eating?"
+   },
+   {
+    "who": "医者",
+    "ja": "食べた後です。お大事に。",
+    "kana": "たべたあとです。おだいじに。",
+    "markup": "{食|た}べた {後|あと}です。お{大事|だいじ}に。",
+    "en": "After eating. Take care."
+   }
+  ],
+  "phrases": [
+   {
+    "markup": "どうしましたか",
+    "ja": "どうしましたか",
+    "en": "what's the matter?",
+    "note": "What doctors, colleagues and police all ask first.",
+    "evidence": [
+     {
+      "source": "Business Scene Dialogue corpus, 190329_E05_02#3",
+      "url": "https://github.com/tsuruoka-lab/BSD"
+     }
+    ]
+   },
+   {
+    "markup": "{一日|いちにち}に{三回|さんかい}",
+    "ja": "一日に三回",
+    "en": "three times a day",
+    "note": "に + 回 gives you any frequency.",
+    "evidence": [
+     {
+      "source": "Tanaka Corpus, train:31862",
+      "url": "http://www.edrdg.org/wiki/index.php/Tanaka_Corpus"
+     }
+    ]
+   }
+  ],
+  "question": {
+   "ja": "薬はいつ飲みますか。",
+   "kana": "くすりはいつのみますか。",
+   "markup": "{薬|くすり}は いつ {飲|の}みますか。",
+   "options": [
+    {
+     "ja": "食べた後",
+     "kana": "たべたあと",
+     "markup": "{食|た}べた {後|あと}"
+    },
+    {
+     "ja": "食べる前",
+     "kana": "たべるまえ",
+     "markup": "{食|た}べる {前|まえ}"
+    },
+    {
+     "ja": "寝る前",
+     "kana": "ねるまえ",
+     "markup": "{寝|ね}る {前|まえ}"
+    }
+   ],
+   "answer_index": 0
+  },
+  "change_the_scene": "Now it is your throat (のど) and there is no fever.",
+  "tip": "This is language practice, not medical advice. In real life ask for the written instructions too.",
+  "new_words": [
+   {
+    "markup": "{熱|ねつ}",
+    "ja": "熱",
+    "kana": "ねつ",
+    "en": "fever"
+   }
+  ],
+  "grammar_ids": [
+   "kara_made",
+   "mae_ni",
+   "ato_de",
+   "te_kudasai",
+   "i_adj"
+  ],
+  "learned_as_whole_phrase_first": [],
+  "goal_references": [],
+  "source_ids": []
+ },
+ {
+  "id": "c_d07",
+  "level": "N5",
+  "field": "daily",
+  "title": "How was your weekend?",
+  "place": "Chat with a friend",
+  "can_do": "Talk in casual style",
+  "open_from_unit": 28,
+  "learner_role": "アミット",
+  "roles": [
+   {
+    "ja": "ゆき",
+    "en": "Yuki"
+   },
+   {
+    "ja": "アミット",
+    "en": "Amit"
+   }
+  ],
+  "lines": [
+   {
+    "who": "ゆき",
+    "ja": "週末、何した?",
+    "kana": "しゅうまつ、なにした?",
+    "markup": "{週末|しゅうまつ}、{何|なに} した?",
+    "en": "What did you do at the weekend?"
+   },
+   {
+    "who": "アミット",
+    "ja": "家でゲームした。ゆきは?",
+    "kana": "いえでゲームした。ゆきは?",
+    "markup": "{家|いえ}で ゲームした。ゆきは?",
+    "en": "I played games at home. You?"
+   },
+   {
+    "who": "ゆき",
+    "ja": "友達と映画見た。",
+    "kana": "ともだちとえいがみた。",
+    "markup": "{友達|ともだち}と {映画|えいが} {見|み}た。",
+    "en": "I watched a film with a friend."
+   },
+   {
+    "who": "アミット",
+    "ja": "いいね。どうだった?",
+    "kana": "いいね。どうだった?",
+    "markup": "いいね。どうだった?",
+    "en": "Nice. How was it?"
+   },
+   {
+    "who": "ゆき",
+    "ja": "すごく面白かった。今度一緒に行かない?",
+    "kana": "すごくおもしろかった。こんどいっしょにいかない?",
+    "markup": "すごく {面白|おもしろ}かった。{今度|こんど} {一緒|いっしょ}に {行|い}かない?",
+    "en": "It was really good. Want to go together next time?"
+   },
+   {
+    "who": "アミット",
+    "ja": "うん、行きたい!",
+    "kana": "うん、いきたい!",
+    "markup": "うん、{行|い}きたい!",
+    "en": "Yeah, I'd like to!"
+   }
+  ],
+  "phrases": [
+   {
+    "markup": "どうだった?",
+    "ja": "どうだった?",
+    "en": "how was it?",
+    "note": "Casual どうでしたか.",
+    "evidence": [
+     {
+      "source": "Business Scene Dialogue corpus, 190329_J05_18#2",
+      "url": "https://github.com/tsuruoka-lab/BSD"
+     }
+    ]
+   },
+   {
+    "markup": "{行|い}かない?",
+    "ja": "行かない?",
+    "en": "want to go?",
+    "note": "Casual 行きませんか. The voice goes up.",
+    "evidence": [
+     {
+      "source": "built from the grammar listed on this page",
+      "url": ""
+     }
+    ]
+   }
+  ],
+  "question": {
+   "ja": "ゆきさんは週末何をしましたか。",
+   "kana": "ゆきさんはしゅうまつなにをしましたか。",
+   "markup": "ゆきさんは {週末|しゅうまつ} {何|なに}を しましたか。",
+   "options": [
+    {
+     "ja": "映画を見ました",
+     "kana": "えいがをみました",
+     "markup": "{映画|えいが}を {見|み}ました"
+    },
+    {
+     "ja": "ゲームをしました",
+     "kana": "ゲームをしました",
+     "markup": "ゲームを しました"
+    },
+    {
+     "ja": "買い物をしました",
+     "kana": "かいものをしました",
+     "markup": "{買|か}い{物|もの}を しました"
+    }
+   ],
+   "answer_index": 0
+  },
+  "change_the_scene": "Say the same talk politely, to a teacher.",
+  "tip": "Friends drop particles and です. Wait until the other person does it first.",
+  "new_words": [
+   {
+    "markup": "{週末|しゅうまつ}",
+    "ja": "週末",
+    "kana": "しゅうまつ",
+    "en": "weekend"
+   },
+   {
+    "markup": "すごく",
+    "ja": "すごく",
+    "kana": "すごく",
+    "en": "really, very"
+   },
+   {
+    "markup": "{今度|こんど}",
+    "ja": "今度",
+    "kana": "こんど",
+    "en": "next time"
+   }
+  ],
+  "grammar_ids": [
+   "plain_form",
+   "ta_form",
+   "to_with",
+   "tai"
+  ],
+  "learned_as_whole_phrase_first": [],
+  "goal_references": [
+   {
+    "can_do": "Trade stories and impressions of a day off",
+    "source": "Irodori Starter (A1), Japan Foundation",
+    "where": "Starter, Lesson 17, Can-do 2 in that lesson's list",
+    "url": "https://www.irodori.jpf.go.jp/assets/data/starter/pdf/X_contents_en.pdf"
+   }
+  ],
+  "source_ids": []
+ },
+ {
+  "id": "c_d08",
+  "level": "N5",
+  "field": "daily",
+  "title": "Making plans",
+  "place": "Messages",
+  "can_do": "Agree on a day, time and place",
+  "open_from_unit": 18,
+  "learner_role": "アミット",
+  "roles": [
+   {
+    "ja": "アミット",
+    "en": "Amit"
+   },
+   {
+    "ja": "森",
+    "en": "Mori"
+   }
+  ],
+  "lines": [
+   {
+    "who": "アミット",
+    "ja": "土曜日、時間がありますか。",
+    "kana": "どようび、じかんがありますか。",
+    "markup": "{土曜日|どようび}、{時間|じかん}が ありますか。",
+    "en": "Do you have time on Saturday?"
+   },
+   {
+    "who": "森",
+    "ja": "午前は仕事ですが、午後は大丈夫です。",
+    "kana": "ごぜんはしごとですが、ごごはだいじょうぶです。",
+    "markup": "{午前|ごぜん}は {仕事|しごと}ですが、{午後|ごご}は {大丈夫|だいじょうぶ}です。",
+    "en": "I work in the morning, but the afternoon is fine."
+   },
+   {
+    "who": "アミット",
+    "ja": "じゃあ、二時に駅の前で会いませんか。",
+    "kana": "じゃあ、にじにえきのまえであいませんか。",
+    "markup": "じゃあ、{二時|にじ}に {駅|えき}の {前|まえ}で {会|あ}いませんか。",
+    "en": "Then shall we meet at two in front of the station?"
+   },
+   {
+    "who": "森",
+    "ja": "いいですね。北口ですか。",
+    "kana": "いいですね。きたぐちですか。",
+    "markup": "いいですね。{北口|きたぐち}ですか。",
+    "en": "Good. The north exit?"
+   },
+   {
+    "who": "アミット",
+    "ja": "はい、北口です。じゃあ、また土曜日に。",
+    "kana": "はい、きたぐちです。じゃあ、またどようびに。",
+    "markup": "はい、{北口|きたぐち}です。じゃあ、また {土曜日|どようび}に。",
+    "en": "Yes, the north exit. See you on Saturday, then."
+   }
+  ],
+  "phrases": [
+   {
+    "markup": "〜は{大丈夫|だいじょうぶ}です",
+    "ja": "〜は大丈夫です",
+    "en": "... works for me",
+    "note": "The everyday yes to a time.",
+    "evidence": [
+     {
+      "source": "Business Scene Dialogue corpus, 190315_J007_16#21",
+      "url": "https://github.com/tsuruoka-lab/BSD"
+     }
+    ]
+   },
+   {
+    "markup": "また{土曜日|どようび}に",
+    "ja": "また土曜日に",
+    "en": "see you on Saturday",
+    "note": "また + day closes the chat.",
+    "evidence": [
+     {
+      "source": "built from the grammar listed on this page",
+      "url": ""
+     }
+    ]
+   }
+  ],
+  "question": {
+   "ja": "何時に会いますか。",
+   "kana": "なんじにあいますか。",
+   "markup": "{何時|なんじ}に {会|あ}いますか。",
+   "options": [
+    {
+     "ja": "二時",
+     "kana": "にじ",
+     "markup": "{二時|にじ}"
+    },
+    {
+     "ja": "午前十時",
+     "kana": "ごぜんじゅうじ",
+     "markup": "{午前|ごぜん} {十時|じゅうじ}"
+    },
+    {
+     "ja": "四時",
+     "kana": "よじ",
+     "markup": "{四時|よじ}"
+    }
+   ],
+   "answer_index": 0
+  },
+  "change_the_scene": "Now the afternoon is bad and Sunday is fine.",
+  "tip": "Contrast with は: 午前は仕事ですが、午後は大丈夫です.",
+  "new_words": [
+   {
+    "markup": "{北口|きたぐち}",
+    "ja": "北口",
+    "kana": "きたぐち",
+    "en": "north exit"
+   }
+  ],
+  "grammar_ids": [
+   "ga_but",
+   "masenka",
+   "de_place",
+   "time_ji_fun"
+  ],
+  "learned_as_whole_phrase_first": [],
+  "goal_references": [
+   {
+    "can_do": "Invite someone, or say yes to an invitation",
+    "source": "Irodori Starter (A1), Japan Foundation",
+    "where": "Starter, Lesson 12, Can-do 3 in that lesson's list",
+    "url": "https://www.irodori.jpf.go.jp/assets/data/starter/pdf/X_contents_en.pdf"
+   },
+   {
+    "can_do": "Say which times suit you",
+    "source": "Irodori Starter (A1), Japan Foundation",
+    "where": "Starter, Lesson 9, Can-do 4 in that lesson's list",
+    "url": "https://www.irodori.jpf.go.jp/assets/data/starter/pdf/X_contents_en.pdf"
+   }
+  ],
+  "source_ids": []
+ },
+ {
+  "id": "c_d09",
+  "level": "N5",
+  "field": "daily",
+  "title": "Which day is rubbish day?",
+  "place": "Outside the flat",
+  "can_do": "Ask about rules and repeat them",
+  "open_from_unit": 23,
+  "learner_role": "プリヤ",
+  "roles": [
+   {
+    "ja": "プリヤ",
+    "en": "Priya"
+   },
+   {
+    "ja": "森",
+    "en": "Mori"
+   }
+  ],
+  "lines": [
+   {
+    "who": "プリヤ",
+    "ja": "すみません、ごみの日は何曜日ですか。",
+    "kana": "すみません、ごみのひはなんようびですか。",
+    "markup": "すみません、ごみの {日|ひ}は {何曜日|なんようび}ですか。",
+    "en": "Excuse me, what day is rubbish day?"
+   },
+   {
+    "who": "森",
+    "ja": "燃えるごみは火曜日と金曜日です。",
+    "kana": "もえるごみはかようびときんようびです。",
+    "markup": "{燃|も}える ごみは {火曜日|かようび}と {金曜日|きんようび}です。",
+    "en": "Burnable rubbish is Tuesday and Friday."
+   },
+   {
+    "who": "プリヤ",
+    "ja": "朝何時までですか。",
+    "kana": "あさなんじまでですか。",
+    "markup": "{朝|あさ} {何時|なんじ}までですか。",
+    "en": "Until what time in the morning?"
+   },
+   {
+    "who": "森",
+    "ja": "八時までです。夜は出さないでくださいね。",
+    "kana": "はちじまでです。よるはださないでくださいね。",
+    "markup": "{八時|はちじ}までです。{夜|よる}は {出|だ}さないで くださいね。",
+    "en": "Until eight. Please don't put it out at night."
+   },
+   {
+    "who": "プリヤ",
+    "ja": "火曜日と金曜日ですね。分かりました。",
+    "kana": "かようびときんようびですね。わかりました。",
+    "markup": "{火曜日|かようび}と {金曜日|きんようび}ですね。{分|わ}かりました。",
+    "en": "Tuesday and Friday. Understood."
+   }
+  ],
+  "phrases": [
+   {
+    "markup": "{燃|も}えるごみ",
+    "ja": "燃えるごみ",
+    "en": "burnable rubbish",
+    "note": "On most rubbish signs. Some cities write 燃やすごみ or 可燃ごみ.",
+    "evidence": [
+     {
+      "source": "JMdict entry 2842183",
+      "url": "https://www.edrdg.org/jmdict/j_jmdict.html"
+     }
+    ]
+   },
+   {
+    "markup": "〜ないでくださいね",
+    "ja": "〜ないでくださいね",
+    "en": "please don't, all right?",
+    "note": "ね keeps it friendly. 〜てはいけません is for signs and rules.",
+    "evidence": [
+     {
+      "source": "Business Scene Dialogue corpus, 190315_J008_03#12",
+      "url": "https://github.com/tsuruoka-lab/BSD"
+     }
+    ]
+   }
+  ],
+  "question": {
+   "ja": "いつごみを出しますか。",
+   "kana": "いつごみをだしますか。",
+   "markup": "いつ ごみを {出|だ}しますか。",
+   "options": [
+    {
+     "ja": "火曜日の朝",
+     "kana": "かようびのあさ",
+     "markup": "{火曜日|かようび}の {朝|あさ}"
+    },
+    {
+     "ja": "木曜日の夜",
+     "kana": "もくようびのよる",
+     "markup": "{木曜日|もくようび}の {夜|よる}"
+    },
+    {
+     "ja": "日曜日の朝",
+     "kana": "にちようびのあさ",
+     "markup": "{日曜日|にちようび}の {朝|あさ}"
+    }
+   ],
+   "answer_index": 0
+  },
+  "change_the_scene": "Now ask about plastic (プラスチック).",
+  "tip": "Repeat the days back to check them.",
+  "new_words": [
+   {
+    "markup": "{燃|も}えるごみ",
+    "ja": "燃えるごみ",
+    "kana": "もえるごみ",
+    "en": "burnable rubbish"
+   }
+  ],
+  "grammar_ids": [
+   "question_words",
+   "kara_made",
+   "nai_de_kudasai",
+   "ne"
+  ],
+  "learned_as_whole_phrase_first": [
+   "nai_de_kudasai"
+  ],
+  "goal_references": [
+   {
+    "can_do": "Repeat back key points to check them",
+    "source": "Irodori Starter (A1), Japan Foundation",
+    "where": "Starter, Lesson 10, Can-do 2 in that lesson's list",
+    "url": "https://www.irodori.jpf.go.jp/assets/data/starter/pdf/X_contents_en.pdf"
+   }
+  ],
+  "source_ids": []
+ },
+ {
+  "id": "c_d10",
+  "level": "N5",
+  "field": "daily",
+  "title": "Trying on a shirt",
+  "place": "Clothes shop",
+  "can_do": "Ask for a colour and a size",
+  "open_from_unit": 23,
+  "learner_role": "客",
+  "roles": [
+   {
+    "ja": "客",
+    "en": "Customer"
+   },
+   {
+    "ja": "店員",
+    "en": "Staff"
+   }
+  ],
+  "lines": [
+   {
+    "who": "客",
+    "ja": "すみません、このシャツの青いのはありますか。",
+    "kana": "すみません、このシャツのあおいのはありますか。",
+    "markup": "すみません、この シャツの {青|あお}いのは ありますか。",
+    "en": "Excuse me, do you have this shirt in blue?"
+   },
+   {
+    "who": "店員",
+    "ja": "はい、ございます。サイズは何がよろしいですか。",
+    "kana": "はい、ございます。サイズはなにがよろしいですか。",
+    "markup": "はい、ございます。サイズは {何|なに}が よろしいですか。",
+    "en": "Yes, we do. What size would you like?"
+   },
+   {
+    "who": "客",
+    "ja": "Mをお願いします。試着してもいいですか。",
+    "kana": "Mをおねがいします。しちゃくしてもいいですか。",
+    "markup": "M を お{願|ねが}いします。{試着|しちゃく}しても いいですか。",
+    "en": "M, please. May I try it on?"
+   },
+   {
+    "who": "店員",
+    "ja": "はい、どうぞ。こちらです。",
+    "kana": "はい、どうぞ。こちらです。",
+    "markup": "はい、どうぞ。こちらです。",
+    "en": "Yes, of course. This way."
+   },
+   {
+    "who": "客",
+    "ja": "ちょっと大きいです。Sはありますか。",
+    "kana": "ちょっとおおきいです。Sはありますか。",
+    "markup": "ちょっと {大|おお}きいです。S は ありますか。",
+    "en": "It's a bit big. Do you have S?"
+   },
+   {
+    "who": "店員",
+    "ja": "少々お待ちください。",
+    "kana": "しょうしょうおまちください。",
+    "markup": "{少々|しょうしょう} お{待|ま}ちください。",
+    "en": "One moment, please."
+   }
+  ],
+  "phrases": [
+   {
+    "markup": "{試着|しちゃく}してもいいですか",
+    "ja": "試着してもいいですか",
+    "en": "may I try it on?",
+    "note": "Always ask before you go into the fitting room.",
+    "evidence": [
+     {
+      "source": "Tanaka Corpus, train:9659",
+      "url": "http://www.edrdg.org/wiki/index.php/Tanaka_Corpus"
+     }
+    ]
+   },
+   {
+    "markup": "{青|あお}いのはありますか",
+    "ja": "青いのはありますか",
+    "en": "do you have a blue one?",
+    "note": "の stands in for the thing you both see.",
+    "evidence": [
+     {
+      "source": "built from the grammar listed on this page",
+      "url": ""
+     }
+    ]
+   }
+  ],
+  "question": {
+   "ja": "どのサイズが大きかったですか。",
+   "kana": "どのサイズがおおきかったですか。",
+   "markup": "どの サイズが {大|おお}きかったですか。",
+   "options": [
+    {
+     "ja": "M",
+     "kana": "M",
+     "markup": "M"
+    },
+    {
+     "ja": "S",
+     "kana": "S",
+     "markup": "S"
+    },
+    {
+     "ja": "L",
+     "kana": "L",
+     "markup": "L"
+    }
+   ],
+   "answer_index": 0
+  },
+  "change_the_scene": "Now it is too expensive. Leave politely with ちょっと考えます.",
+  "tip": "ちょっと大きいです is enough. You do not need to say you will not buy.",
+  "new_words": [
+   {
+    "markup": "サイズ",
+    "ja": "サイズ",
+    "kana": "サイズ",
+    "en": "size"
+   },
+   {
+    "markup": "{試着|しちゃく}する",
+    "ja": "試着する",
+    "kana": "しちゃくする",
+    "en": "to try on"
+   },
+   {
+    "markup": "ございます",
+    "ja": "ございます",
+    "kana": "ございます",
+    "en": "polite あります"
+   },
+   {
+    "markup": "よろしい",
+    "ja": "よろしい",
+    "kana": "よろしい",
+    "en": "polite いい"
+   }
+  ],
+  "grammar_ids": [
+   "no_pronoun",
+   "te_mo_ii",
+   "i_adj"
+  ],
+  "learned_as_whole_phrase_first": [],
+  "goal_references": [
+   {
+    "can_do": "Ask staff for a price",
+    "source": "Irodori Starter (A1), Japan Foundation",
+    "where": "Starter, Lesson 16, Can-do 2 in that lesson's list",
+    "url": "https://www.irodori.jpf.go.jp/assets/data/starter/pdf/X_contents_en.pdf"
+   }
+  ],
+  "source_ids": []
+ },
+ {
+  "id": "c_d11",
+  "level": "N5",
+  "field": "daily",
+  "title": "I left my bag on the train",
+  "place": "Lost property desk",
+  "can_do": "Describe an object",
+  "open_from_unit": 31,
+  "learner_role": "プリヤ",
+  "roles": [
+   {
+    "ja": "プリヤ",
+    "en": "Priya"
+   },
+   {
+    "ja": "駅員",
+    "en": "Station staff"
+   }
+  ],
+  "lines": [
+   {
+    "who": "プリヤ",
+    "ja": "すみません、電車にかばんを忘れました。",
+    "kana": "すみません、でんしゃにかばんをわすれました。",
+    "markup": "すみません、{電車|でんしゃ}に かばんを {忘|わす}れました。",
+    "en": "Excuse me, I left my bag on the train."
+   },
+   {
+    "who": "駅員",
+    "ja": "どんなかばんですか。",
+    "kana": "どんなかばんですか。",
+    "markup": "どんな かばんですか。",
+    "en": "What kind of bag is it?"
+   },
+   {
+    "who": "プリヤ",
+    "ja": "黒くて小さいかばんです。",
+    "kana": "くろくてちいさいかばんです。",
+    "markup": "{黒|くろ}くて {小|ちい}さい かばんです。",
+    "en": "A small black bag."
+   },
+   {
+    "who": "駅員",
+    "ja": "中に何が入っていますか。",
+    "kana": "なかになにがはいっていますか。",
+    "markup": "{中|なか}に {何|なに}が {入|はい}って いますか。",
+    "en": "What is inside?"
+   },
+   {
+    "who": "プリヤ",
+    "ja": "財布と鍵が入っています。",
+    "kana": "さいふとかぎがはいっています。",
+    "markup": "{財布|さいふ}と {鍵|かぎ}が {入|はい}って います。",
+    "en": "A wallet and keys."
+   },
+   {
+    "who": "駅員",
+    "ja": "こちらですか。",
+    "kana": "こちらですか。",
+    "markup": "こちらですか。",
+    "en": "Is this it?"
+   },
+   {
+    "who": "プリヤ",
+    "ja": "はい、それです。ありがとうございます。",
+    "kana": "はい、それです。ありがとうございます。",
+    "markup": "はい、それです。ありがとうございます。",
+    "en": "Yes, that's it. Thank you."
+   }
+  ],
+  "phrases": [
+   {
+    "markup": "{電車|でんしゃ}に{忘|わす}れました",
+    "ja": "電車に忘れました",
+    "en": "I left it on the train",
+    "note": "に marks where you left it.",
+    "evidence": [
+     {
+      "source": "Tanaka Corpus, train:19679",
+      "url": "http://www.edrdg.org/wiki/index.php/Tanaka_Corpus"
+     }
+    ]
+   },
+   {
+    "markup": "{何|なに}が{入|はい}っていますか",
+    "ja": "何が入っていますか",
+    "en": "what is inside?",
+    "note": "They ask this to check it is yours.",
+    "evidence": [
+     {
+      "source": "Business Scene Dialogue corpus, 190329_J04_02#25",
+      "url": "https://github.com/tsuruoka-lab/BSD"
+     }
+    ]
+   }
+  ],
+  "question": {
+   "ja": "かばんの中に何がありますか。",
+   "kana": "かばんのなかになにがありますか。",
+   "markup": "かばんの {中|なか}に {何|なに}が ありますか。",
+   "options": [
+    {
+     "ja": "財布と鍵",
+     "kana": "さいふとかぎ",
+     "markup": "{財布|さいふ}と {鍵|かぎ}"
+    },
+    {
+     "ja": "本とペン",
+     "kana": "ほんとペン",
+     "markup": "{本|ほん}と ペン"
+    },
+    {
+     "ja": "スマホと傘",
+     "kana": "スマホとかさ",
+     "markup": "スマホと {傘|かさ}"
+    }
+   ],
+   "answer_index": 0
+  },
+  "change_the_scene": "Now it is a red umbrella from yesterday morning.",
+  "tip": "くて joins adjectives: 黒くて小さい.",
+  "new_words": [],
+  "grammar_ids": [
+   "kute_de",
+   "dou_donna",
+   "te_iru_state"
+  ],
+  "learned_as_whole_phrase_first": [],
+  "goal_references": [],
+  "source_ids": []
+ },
+ {
+  "id": "c_d12",
+  "level": "N5",
+  "field": "daily",
+  "title": "Visiting a friend's home",
+  "place": "Front door",
+  "can_do": "Enter politely, give a gift, choose a drink",
+  "open_from_unit": 27,
+  "learner_role": "プリヤ",
+  "roles": [
+   {
+    "ja": "ゆき",
+    "en": "Yuki"
+   },
+   {
+    "ja": "プリヤ",
+    "en": "Priya"
+   }
+  ],
+  "lines": [
+   {
+    "who": "ゆき",
+    "ja": "どうぞ、上がってください。",
+    "kana": "どうぞ、あがってください。",
+    "markup": "どうぞ、{上|あ}がって ください。",
+    "en": "Please come in."
+   },
+   {
+    "who": "プリヤ",
+    "ja": "お邪魔します。",
+    "kana": "おじゃまします。",
+    "markup": "お{邪魔|じゃま}します。",
+    "en": "Thank you for having me."
+   },
+   {
+    "who": "ゆき",
+    "ja": "お茶とコーヒーと、どちらがいいですか。",
+    "kana": "おちゃとコーヒーと、どちらがいいですか。",
+    "markup": "お{茶|ちゃ}と コーヒーと、どちらが いいですか。",
+    "en": "Which would you like, tea or coffee?"
+   },
+   {
+    "who": "プリヤ",
+    "ja": "お茶をお願いします。これ、インドのお菓子です。どうぞ。",
+    "kana": "おちゃをおねがいします。これ、インドのおかしです。どうぞ。",
+    "markup": "お{茶|ちゃ}を お{願|ねが}いします。これ、インドの お{菓子|かし}です。どうぞ。",
+    "en": "Tea, please. These are sweets from India. For you."
+   },
+   {
+    "who": "ゆき",
+    "ja": "わあ、ありがとうございます。食べてもいいですか。",
+    "kana": "わあ、ありがとうございます。たべてもいいですか。",
+    "markup": "わあ、ありがとうございます。{食|た}べても いいですか。",
+    "en": "Oh, thank you. May I eat one?"
+   },
+   {
+    "who": "プリヤ",
+    "ja": "もちろんです。",
+    "kana": "もちろんです。",
+    "markup": "もちろんです。",
+    "en": "Of course."
+   }
+  ],
+  "phrases": [
+   {
+    "markup": "お{邪魔|じゃま}します",
+    "ja": "お邪魔します",
+    "en": "thank you for having me",
+    "note": "Said as you step in. When you leave: お邪魔しました.",
+    "evidence": [
+     {
+      "source": "JMdict entry 1002050",
+      "url": "https://www.edrdg.org/jmdict/j_jmdict.html"
+     }
+    ]
+   },
+   {
+    "markup": "どうぞ",
+    "ja": "どうぞ",
+    "en": "here you are, please",
+    "note": "Works for giving, inviting and letting someone go first.",
+    "evidence": [
+     {
+      "source": "Business Scene Dialogue corpus, 190329_J03_06#11",
+      "url": "https://github.com/tsuruoka-lab/BSD"
+     }
+    ]
+   }
+  ],
+  "question": {
+   "ja": "プリヤさんは何を飲みますか。",
+   "kana": "プリヤさんはなにをのみますか。",
+   "markup": "プリヤさんは {何|なに}を {飲|の}みますか。",
+   "options": [
+    {
+     "ja": "お茶",
+     "kana": "おちゃ",
+     "markup": "お{茶|ちゃ}"
+    },
+    {
+     "ja": "コーヒー",
+     "kana": "コーヒー",
+     "markup": "コーヒー"
+    },
+    {
+     "ja": "水",
+     "kana": "みず",
+     "markup": "{水|みず}"
+    }
+   ],
+   "answer_index": 0
+  },
+  "change_the_scene": "Now you are the host.",
+  "tip": "Shoes come off at the 玄関. Say お邪魔します there, not outside.",
+  "new_words": [
+   {
+    "markup": "もちろん",
+    "ja": "もちろん",
+    "kana": "もちろん",
+    "en": "of course"
+   }
+  ],
+  "grammar_ids": [
+   "dochira",
+   "te_mo_ii",
+   "te_kudasai"
+  ],
+  "learned_as_whole_phrase_first": [],
+  "goal_references": [
+   {
+    "can_do": "Accept or turn down a drink",
+    "source": "Irodori Starter (A1), Japan Foundation",
+    "where": "Starter, Lesson 5, Can-do 3 in that lesson's list",
+    "url": "https://www.irodori.jpf.go.jp/assets/data/starter/pdf/X_contents_en.pdf"
+   },
+   {
+    "can_do": "Offer a drink to a guest",
+    "source": "Marugoto Starter A1 Can-do checklist, Japan Foundation Sydney",
+    "where": "Can-do number 10",
+    "url": "https://sydney.jpf.go.jp/jpf/jpfmedia/Fillable-Can-do_Nihongo-check-list_Starter-A1.pdf"
+   }
+  ],
+  "source_ids": []
+ },
+ {
+  "id": "c_d13",
+  "level": "N5",
+  "field": "daily",
+  "title": "Cold today, isn't it?",
+  "place": "Lift",
+  "can_do": "Make small talk about the weather",
+  "open_from_unit": 16,
+  "learner_role": "アミット",
+  "roles": [
+   {
+    "ja": "近所の人",
+    "en": "Neighbour"
+   },
+   {
+    "ja": "アミット",
+    "en": "Amit"
+   }
+  ],
+  "lines": [
+   {
+    "who": "近所の人",
+    "ja": "おはようございます。今日は寒いですね。",
+    "kana": "おはようございます。きょうはさむいですね。",
+    "markup": "おはようございます。{今日|きょう}は {寒|さむ}いですね。",
+    "en": "Good morning. It's cold today, isn't it?"
+   },
+   {
+    "who": "アミット",
+    "ja": "おはようございます。本当に寒いですね。",
+    "kana": "おはようございます。ほんとうにさむいですね。",
+    "markup": "おはようございます。{本当|ほんとう}に {寒|さむ}いですね。",
+    "en": "Good morning. It really is cold."
+   },
+   {
+    "who": "近所の人",
+    "ja": "昨日は暖かかったですけどね。",
+    "kana": "きのうはあたたかかったですけどね。",
+    "markup": "{昨日|きのう}は {暖|あたた}かかったですけどね。",
+    "en": "It was warm yesterday, though."
+   },
+   {
+    "who": "アミット",
+    "ja": "そうですね。明日も寒いですか。",
+    "kana": "そうですね。あしたもさむいですか。",
+    "markup": "そうですね。{明日|あした}も {寒|さむ}いですか。",
+    "en": "It was. Will it be cold tomorrow too?"
+   },
+   {
+    "who": "近所の人",
+    "ja": "明日は雪ですよ。",
+    "kana": "あしたはゆきですよ。",
+    "markup": "{明日|あした}は {雪|ゆき}ですよ。",
+    "en": "Tomorrow it will snow."
+   },
+   {
+    "who": "アミット",
+    "ja": "えっ、雪ですか。初めてです。",
+    "kana": "えっ、ゆきですか。はじめてです。",
+    "markup": "えっ、{雪|ゆき}ですか。{初|はじ}めてです。",
+    "en": "Snow? It will be my first time."
+   }
+  ],
+  "phrases": [
+   {
+    "markup": "{本当|ほんとう}に{寒|さむ}いですね",
+    "ja": "本当に寒いですね",
+    "en": "it really is cold",
+    "note": "Agree, repeat the word, add ね. That is a complete reply.",
+    "evidence": [
+     {
+      "source": "built from the grammar listed on this page",
+      "url": ""
+     }
+    ]
+   },
+   {
+    "markup": "{初|はじ}めてです",
+    "ja": "初めてです",
+    "en": "it's my first time",
+    "note": "People love hearing it, and the talk goes on.",
+    "evidence": [
+     {
+      "source": "Business Scene Dialogue corpus, 190315_E012_20#28",
+      "url": "https://github.com/tsuruoka-lab/BSD"
+     }
+    ]
+   }
+  ],
+  "question": {
+   "ja": "明日の天気はどうですか。",
+   "kana": "あしたのてんきはどうですか。",
+   "markup": "{明日|あした}の {天気|てんき}は どうですか。",
+   "options": [
+    {
+     "ja": "雪です",
+     "kana": "ゆきです",
+     "markup": "{雪|ゆき}です"
+    },
+    {
+     "ja": "雨です",
+     "kana": "あめです",
+     "markup": "{雨|あめ}です"
+    },
+    {
+     "ja": "晴れです",
+     "kana": "はれです",
+     "markup": "{晴|は}れです"
+    }
+   ],
+   "answer_index": 0
+  },
+  "change_the_scene": "Now it is hot, and tomorrow brings rain.",
+  "tip": "Weather talk is about agreeing, not about the weather.",
+  "new_words": [],
+  "grammar_ids": [
+   "i_adj_past",
+   "ne",
+   "kedo",
+   "mo"
+  ],
+  "learned_as_whole_phrase_first": [],
+  "goal_references": [
+   {
+    "can_do": "Greet people you meet",
+    "source": "Irodori Starter (A1), Japan Foundation",
+    "where": "Starter, Lesson 1, Can-do 1 in that lesson's list",
+    "url": "https://www.irodori.jpf.go.jp/assets/data/starter/pdf/X_contents_en.pdf"
+   }
+  ],
+  "source_ids": []
+ },
+ {
+  "id": "c_d14",
+  "level": "N5",
+  "field": "daily",
+  "title": "What do you do for fun?",
+  "place": "Language exchange",
+  "can_do": "Talk about hobbies and invite someone",
+  "open_from_unit": 25,
+  "learner_role": "プリヤ",
+  "roles": [
+   {
+    "ja": "森",
+    "en": "Mori"
+   },
+   {
+    "ja": "プリヤ",
+    "en": "Priya"
+   }
+  ],
+  "lines": [
+   {
+    "who": "森",
+    "ja": "趣味は何ですか。",
+    "kana": "しゅみはなんですか。",
+    "markup": "{趣味|しゅみ}は {何|なん}ですか。",
+    "en": "What are your hobbies?"
+   },
+   {
+    "who": "プリヤ",
+    "ja": "アニメを見ることです。森さんは?",
+    "kana": "アニメをみることです。もりさんは?",
+    "markup": "アニメを {見|み}る ことです。{森|もり}さんは?",
+    "en": "Watching anime. And you?"
+   },
+   {
+    "who": "森",
+    "ja": "私は歌うのが好きです。一番好きなアニメは何ですか。",
+    "kana": "わたしはうたうのがすきです。いちばんすきなアニメはなんですか。",
+    "markup": "{私|わたし}は {歌|うた}うのが {好|す}きです。{一番|いちばん} {好|す}きな アニメは {何|なん}ですか。",
+    "en": "I like singing. What is your favourite anime?"
+   },
+   {
+    "who": "プリヤ",
+    "ja": "難しいですね。たくさんあります。",
+    "kana": "むずかしいですね。たくさんあります。",
+    "markup": "{難|むずか}しいですね。たくさん あります。",
+    "en": "That's hard. There are so many."
+   },
+   {
+    "who": "森",
+    "ja": "今度、カラオケに行きませんか。",
+    "kana": "こんど、カラオケにいきませんか。",
+    "markup": "{今度|こんど}、カラオケに {行|い}きませんか。",
+    "en": "Shall we go to karaoke some time?"
+   },
+   {
+    "who": "プリヤ",
+    "ja": "行きたいです。でも、歌は下手ですよ。",
+    "kana": "いきたいです。でも、うたはへたですよ。",
+    "markup": "{行|い}きたいです。でも、{歌|うた}は {下手|へた}ですよ。",
+    "en": "I'd like to. But I'm bad at singing."
+   }
+  ],
+  "phrases": [
+   {
+    "markup": "{難|むずか}しいですね",
+    "ja": "難しいですね",
+    "en": "that's a hard one",
+    "note": "Buys you time to think, politely.",
+    "evidence": [
+     {
+      "source": "Business Scene Dialogue corpus, 190315_J006_03#20",
+      "url": "https://github.com/tsuruoka-lab/BSD"
+     }
+    ]
+   },
+   {
+    "markup": "〜ことです / 〜のが{好|す}きです",
+    "ja": "〜ことです/〜のが好きです",
+    "en": "it's doing ... / I like doing ...",
+    "note": "Two ways to turn a verb into a hobby.",
+    "evidence": [
+     {
+      "source": "built from the grammar listed on this page",
+      "url": ""
+     },
+     {
+      "source": "Business Scene Dialogue corpus, 190315_E002_03#33",
+      "url": "https://github.com/tsuruoka-lab/BSD"
+     }
+    ]
+   }
+  ],
+  "question": {
+   "ja": "森さんの趣味は何ですか。",
+   "kana": "もりさんのしゅみはなんですか。",
+   "markup": "{森|もり}さんの {趣味|しゅみ}は {何|なん}ですか。",
+   "options": [
+    {
+     "ja": "歌うこと",
+     "kana": "うたうこと",
+     "markup": "{歌|うた}う こと"
+    },
+    {
+     "ja": "アニメを見ること",
+     "kana": "アニメをみること",
+     "markup": "アニメを {見|み}る こと"
+    },
+    {
+     "ja": "山に登ること",
+     "kana": "やまにのぼること",
+     "markup": "{山|やま}に {登|のぼ}る こと"
+    }
+   ],
+   "answer_index": 0
+  },
+  "change_the_scene": "Replay with your real hobby.",
+  "tip": "Throw the question back with 〜さんは? to keep it a conversation.",
+  "new_words": [
+   {
+    "markup": "こと",
+    "ja": "こと",
+    "kana": "こと",
+    "en": "thing, matter"
+   },
+   {
+    "markup": "{今度|こんど}",
+    "ja": "今度",
+    "kana": "こんど",
+    "en": "next time"
+   },
+   {
+    "markup": "カラオケ",
+    "ja": "カラオケ",
+    "kana": "カラオケ",
+    "en": "karaoke"
+   },
+   {
+    "markup": "アニメ",
+    "ja": "アニメ",
+    "kana": "アニメ",
+    "en": "anime"
+   }
+  ],
+  "grammar_ids": [
+   "no_ga_suki",
+   "dictionary_form",
+   "ichiban",
+   "masenka",
+   "tai"
+  ],
+  "learned_as_whole_phrase_first": [
+   "ichiban"
+  ],
+  "goal_references": [
+   {
+    "can_do": "Answer simply about your hobbies",
+    "source": "Irodori Starter (A1), Japan Foundation",
+    "where": "Starter, Lesson 11, Can-do 1 in that lesson's list",
+    "url": "https://www.irodori.jpf.go.jp/assets/data/starter/pdf/X_contents_en.pdf"
+   },
+   {
+    "can_do": "Invite someone, or say yes to an invitation",
+    "source": "Irodori Starter (A1), Japan Foundation",
+    "where": "Starter, Lesson 12, Can-do 3 in that lesson's list",
+    "url": "https://www.irodori.jpf.go.jp/assets/data/starter/pdf/X_contents_en.pdf"
+   }
+  ],
+  "source_ids": []
+ },
+ {
+  "id": "c_d15",
+  "level": "N5",
+  "field": "daily",
+  "title": "When you do not understand",
+  "place": "Anywhere",
+  "can_do": "Keep the talk alive in Japanese",
+  "open_from_unit": 21,
+  "learner_role": "プリヤ",
+  "roles": [
+   {
+    "ja": "プリヤ",
+    "en": "Priya"
+   },
+   {
+    "ja": "森",
+    "en": "Mori"
+   }
+  ],
+  "lines": [
+   {
+    "who": "プリヤ",
+    "ja": "すみません、日本語はまだ上手じゃありません。",
+    "kana": "すみません、にほんごはまだじょうずじゃありません。",
+    "markup": "すみません、{日本語|にほんご}は まだ {上手|じょうず}じゃありません。",
+    "en": "Sorry, my Japanese is not good yet."
+   },
+   {
+    "who": "森",
+    "ja": "大丈夫ですよ。ゆっくり話しますね。",
+    "kana": "だいじょうぶですよ。ゆっくりはなしますね。",
+    "markup": "{大丈夫|だいじょうぶ}ですよ。ゆっくり {話|はな}しますね。",
+    "en": "That's fine. I'll speak slowly."
+   },
+   {
+    "who": "プリヤ",
+    "ja": "ありがとうございます。「改札」は英語で何ですか。",
+    "kana": "ありがとうございます。「かいさつ」はえいごでなんですか。",
+    "markup": "ありがとうございます。「{改札|かいさつ}」は {英語|えいご}で {何|なん}ですか。",
+    "en": "Thank you. What is \"kaisatsu\" in English?"
+   },
+   {
+    "who": "森",
+    "ja": "「ticketgate」です。",
+    "kana": "「ticketgate」です。",
+    "markup": "「ticket gate」です。",
+    "en": "It's \"ticket gate\"."
+   },
+   {
+    "who": "プリヤ",
+    "ja": "ああ、分かりました。これは日本語で何と言いますか。",
+    "kana": "ああ、わかりました。これはにほんごでなんといいますか。",
+    "markup": "ああ、{分|わ}かりました。これは {日本語|にほんご}で {何|なん}と {言|い}いますか。",
+    "en": "Ah, I see. What do you call this in Japanese?"
+   },
+   {
+    "who": "森",
+    "ja": "「切符」と言います。",
+    "kana": "「きっぷ」といいます。",
+    "markup": "「{切符|きっぷ}」と {言|い}います。",
+    "en": "We call it \"kippu\"."
+   }
+  ],
+  "phrases": [
+   {
+    "markup": "〜は{英語|えいご}で{何|なん}ですか",
+    "ja": "〜は英語で何ですか",
+    "en": "what is ... in English?",
+    "note": "Works for any word you catch.",
+    "evidence": [
+     {
+      "source": "built from the grammar listed on this page",
+      "url": ""
+     }
+    ]
+   },
+   {
+    "markup": "{日本語|にほんご}で{何|なん}と{言|い}いますか",
+    "ja": "日本語で何と言いますか",
+    "en": "how do you say it in Japanese?",
+    "note": "Point and ask. This turns the street into a classroom.",
+    "evidence": [
+     {
+      "source": "Tanaka Corpus, train:18975",
+      "url": "http://www.edrdg.org/wiki/index.php/Tanaka_Corpus"
+     }
+    ]
+   }
+  ],
+  "question": {
+   "ja": "「改札」は何ですか。",
+   "kana": "「かいさつ」はなんですか。",
+   "markup": "「{改札|かいさつ}」は {何|なん}ですか。",
+   "options": [
+    {
+     "ja": "ticketgate",
+     "kana": "ticketgate",
+     "markup": "ticket gate"
+    },
+    {
+     "ja": "ticket",
+     "kana": "ticket",
+     "markup": "ticket"
+    },
+    {
+     "ja": "train",
+     "kana": "train",
+     "markup": "train"
+    }
+   ],
+   "answer_index": 0
+  },
+  "change_the_scene": "Now ask about three things in the room.",
+  "tip": "Say the word you did not catch. It shows you are listening.",
+  "new_words": [
+   {
+    "markup": "{改札|かいさつ}",
+    "ja": "改札",
+    "kana": "かいさつ",
+    "en": "ticket gate"
+   }
+  ],
+  "grammar_ids": [
+   "jouzu_heta",
+   "de_means",
+   "ne"
+  ],
+  "learned_as_whole_phrase_first": [],
+  "goal_references": [
+   {
+    "can_do": "Get a speaker to say it again when lost",
+    "source": "Irodori Starter (A1), Japan Foundation",
+    "where": "Starter, Lesson 2, Can-do 1 in that lesson's list",
+    "url": "https://www.irodori.jpf.go.jp/assets/data/starter/pdf/X_contents_en.pdf"
+   },
+   {
+    "can_do": "Find out the Japanese word for something",
+    "source": "Irodori Starter (A1), Japan Foundation",
+    "where": "Starter, Lesson 2, Can-do 3 in that lesson's list",
+    "url": "https://www.irodori.jpf.go.jp/assets/data/starter/pdf/X_contents_en.pdf"
+   }
+  ],
+  "source_ids": []
+ },
+ {
+  "id": "c_d16",
+  "level": "N5",
+  "field": "daily",
+  "title": "Taking a taxi",
+  "place": "Taxi",
+  "can_do": "Give a destination and ask the time",
+  "open_from_unit": 13,
+  "learner_role": "客",
+  "roles": [
+   {
+    "ja": "運転手",
+    "en": "Driver"
+   },
+   {
+    "ja": "客",
+    "en": "Customer"
+   }
+  ],
+  "lines": [
+   {
+    "who": "運転手",
+    "ja": "どちらまでですか。",
+    "kana": "どちらまでですか。",
+    "markup": "どちらまでですか。",
+    "en": "Where to?"
+   },
+   {
+    "who": "客",
+    "ja": "東京駅までお願いします。",
+    "kana": "とうきょうえきまでおねがいします。",
+    "markup": "{東京駅|とうきょうえき}まで お{願|ねが}いします。",
+    "en": "To Tokyo Station, please."
+   },
+   {
+    "who": "運転手",
+    "ja": "はい。今、道が混んでいますね。",
+    "kana": "はい。いま、みちがこんでいますね。",
+    "markup": "はい。{今|いま}、{道|みち}が {混|こ}んで いますね。",
+    "en": "Sure. The roads are busy now."
+   },
+   {
+    "who": "客",
+    "ja": "何分ぐらいかかりますか。",
+    "kana": "なんぷんぐらいかかりますか。",
+    "markup": "{何分|なんぷん}ぐらい かかりますか。",
+    "en": "About how many minutes will it take?"
+   },
+   {
+    "who": "運転手",
+    "ja": "三十分ぐらいです。",
+    "kana": "さんじゅっぷんぐらいです。",
+    "markup": "{三十分|さんじゅっぷん}ぐらいです。",
+    "en": "About thirty minutes."
+   },
+   {
+    "who": "客",
+    "ja": "分かりました。お願いします。",
+    "kana": "わかりました。おねがいします。",
+    "markup": "{分|わ}かりました。お{願|ねが}いします。",
+    "en": "All right. Please go ahead."
+   }
+  ],
+  "phrases": [
+   {
+    "markup": "〜までお{願|ねが}いします",
+    "ja": "〜までお願いします",
+    "en": "to ..., please",
+    "note": "The only taxi sentence you really need.",
+    "evidence": [
+     {
+      "source": "built from the grammar listed on this page",
+      "url": ""
+     }
+    ]
+   },
+   {
+    "markup": "{道|みち}が{混|こ}んでいます",
+    "ja": "道が混んでいます",
+    "en": "the roads are busy",
+    "note": "Your warning that it will take longer.",
+    "evidence": [
+     {
+      "source": "Tatoeba, Kanjium set, 1711",
+      "url": "https://tatoeba.org"
+     }
+    ]
+   }
+  ],
+  "question": {
+   "ja": "東京駅まで何分かかりますか。",
+   "kana": "とうきょうえきまでなんぷんかかりますか。",
+   "markup": "{東京駅|とうきょうえき}まで {何分|なんぷん} かかりますか。",
+   "options": [
+    {
+     "ja": "三十分ぐらい",
+     "kana": "さんじゅっぷんぐらい",
+     "markup": "{三十分|さんじゅっぷん}ぐらい"
+    },
+    {
+     "ja": "十分ぐらい",
+     "kana": "じゅっぷんぐらい",
+     "markup": "{十分|じゅっぷん}ぐらい"
+    },
+    {
+     "ja": "一時間ぐらい",
+     "kana": "いちじかんぐらい",
+     "markup": "{一時間|いちじかん}ぐらい"
+    }
+   ],
+   "answer_index": 0
+  },
+  "change_the_scene": "Now you are in a hurry. Ask if the train is faster.",
+  "tip": "The rear door opens by itself. Do not pull it.",
+  "new_words": [
+   {
+    "markup": "{混|こ}む",
+    "ja": "混む",
+    "kana": "こむ",
+    "en": "to be crowded"
+   }
+  ],
+  "grammar_ids": [
+   "kara_made",
+   "gurai",
+   "te_iru_state"
+  ],
+  "learned_as_whole_phrase_first": [
+   "gurai",
+   "te_iru_state"
+  ],
+  "goal_references": [
+   {
+    "can_do": "Explain your commute and how long it takes",
+    "source": "Irodori Starter (A1), Japan Foundation",
+    "where": "Starter, Lesson 13, Can-do 3 in that lesson's list",
+    "url": "https://www.irodori.jpf.go.jp/assets/data/starter/pdf/X_contents_en.pdf"
+   }
+  ],
+  "source_ids": []
+ },
+ {
+  "id": "c_w01",
+  "level": "N5",
+  "field": "office",
+  "title": "Calling a client",
+  "place": "Phone",
+  "can_do": "Ask for someone and call back later",
+  "open_from_unit": 22,
+  "learner_role": "アミット",
+  "roles": [
+   {
+    "ja": "受付",
+    "en": "Reception"
+   },
+   {
+    "ja": "アミット",
+    "en": "Amit"
+   }
+  ],
+  "lines": [
+   {
+    "who": "受付",
+    "ja": "はい、さくら商事です。",
+    "kana": "はい、さくらしょうじです。",
+    "markup": "はい、さくら{商事|しょうじ}です。",
+    "en": "Hello, Sakura Trading."
+   },
+   {
+    "who": "アミット",
+    "ja": "インドテックのアミットです。いつもお世話になっております。田中さんをお願いします。",
+    "kana": "インドテックのアミットです。いつもおせわになっております。たなかさんをおねがいします。",
+    "markup": "インドテックの アミットです。いつも お{世話|せわ}に なって おります。{田中|たなか}さんを お{願|ねが}いします。",
+    "en": "This is Amit from IndoTech. Thank you for your continued support. May I speak to Tanaka-san?"
+   },
+   {
+    "who": "受付",
+    "ja": "お世話になっております。申し訳ありません。田中は今会議中です。",
+    "kana": "おせわになっております。もうしわけありません。たなかはいまかいぎちゅうです。",
+    "markup": "お{世話|せわ}に なって おります。{申|もう}し{訳|わけ}ありません。{田中|たなか}は {今|いま} {会議中|かいぎちゅう}です。",
+    "en": "Thank you for calling. I'm very sorry, Tanaka is in a meeting now."
+   },
+   {
+    "who": "アミット",
+    "ja": "何時に終わりますか。",
+    "kana": "なんじにおわりますか。",
+    "markup": "{何時|なんじ}に {終|お}わりますか。",
+    "en": "What time does it finish?"
+   },
+   {
+    "who": "受付",
+    "ja": "三時に終わります。",
+    "kana": "さんじにおわります。",
+    "markup": "{三時|さんじ}に {終|お}わります。",
+    "en": "It finishes at three."
+   },
+   {
+    "who": "アミット",
+    "ja": "では、三時にまたお電話します。",
+    "kana": "では、さんじにまたおでんわします。",
+    "markup": "では、{三時|さんじ}に また お{電話|でんわ}します。",
+    "en": "Then I'll call again at three."
+   },
+   {
+    "who": "受付",
+    "ja": "はい、お願いします。",
+    "kana": "はい、おねがいします。",
+    "markup": "はい、お{願|ねが}いします。",
+    "en": "Yes, thank you."
+   }
+  ],
+  "phrases": [
+   {
+    "markup": "{会議中|かいぎちゅう}です",
+    "ja": "会議中です",
+    "en": "in a meeting",
+    "note": "中 after a noun means in the middle of it.",
+    "evidence": [
+     {
+      "source": "Tanaka Corpus, train:16940",
+      "url": "http://www.edrdg.org/wiki/index.php/Tanaka_Corpus"
+     }
+    ]
+   },
+   {
+    "markup": "いつもお{世話|せわ}になっております",
+    "ja": "いつもお世話になっております",
+    "en": "thank you for your continued support",
+    "note": "The fixed opening of a business call. Learn it whole.",
+    "evidence": [
+     {
+      "source": "Business Scene Dialogue corpus, 190329_J07_03#3",
+      "url": "https://github.com/tsuruoka-lab/BSD"
+     }
+    ]
+   },
+   {
+    "markup": "またお{電話|でんわ}します",
+    "ja": "またお電話します",
+    "en": "I'll call again",
+    "note": "お + 電話します is humble, so it suits a client.",
+    "evidence": [
+     {
+      "source": "Business Scene Dialogue corpus, 190329_J03_08#16",
+      "url": "https://github.com/tsuruoka-lab/BSD"
+     }
+    ]
+   }
+  ],
+  "question": {
+   "ja": "アミットさんはいつ電話しますか。",
+   "kana": "アミットさんはいつでんわしますか。",
+   "markup": "アミットさんは いつ {電話|でんわ}しますか。",
+   "options": [
+    {
+     "ja": "三時",
+     "kana": "さんじ",
+     "markup": "{三時|さんじ}"
+    },
+    {
+     "ja": "今",
+     "kana": "いま",
+     "markup": "{今|いま}"
+    },
+    {
+     "ja": "明日",
+     "kana": "あした",
+     "markup": "{明日|あした}"
+    }
+   ],
+   "answer_index": 0
+  },
+  "change_the_scene": "Now Tanaka is off today. Call tomorrow.",
+  "tip": "The receptionist says 田中, not 田中さん. Inside people lose さん when you talk to outsiders.",
+  "new_words": [
+   {
+    "markup": "{申|もう}す",
+    "ja": "申す",
+    "kana": "もうす",
+    "en": "to be called (humble)"
+   },
+   {
+    "markup": "{会議中|かいぎちゅう}",
+    "ja": "会議中",
+    "kana": "かいぎちゅう",
+    "en": "in a meeting"
+   },
+   {
+    "markup": "お{世話|せわ}になっております",
+    "ja": "お世話になっております",
+    "kana": "おせわになっております",
+    "en": "thank you for your support (business)"
+   }
+  ],
+  "grammar_ids": [
+   "time_ji_fun",
+   "masu",
+   "ni_time"
+  ],
+  "learned_as_whole_phrase_first": [],
+  "goal_references": [
+   {
+    "can_do": "Find out where a colleague is",
+    "source": "Irodori Starter (A1), Japan Foundation",
+    "where": "Starter, Lesson 8, Can-do 2 in that lesson's list",
+    "url": "https://www.irodori.jpf.go.jp/assets/data/starter/pdf/X_contents_en.pdf"
+   }
+  ],
+  "source_ids": []
+ },
+ {
+  "id": "c_w02",
+  "level": "N5",
+  "field": "office",
+  "title": "Exchanging business cards",
+  "place": "Client visit",
+  "can_do": "Greet, answer small talk and take a compliment",
+  "open_from_unit": 26,
+  "learner_role": "プリヤ",
+  "roles": [
+   {
+    "ja": "中村",
+    "en": "Nakamura"
+   },
+   {
+    "ja": "プリヤ",
+    "en": "Priya"
+   }
+  ],
+  "lines": [
+   {
+    "who": "中村",
+    "ja": "はじめまして。ABCの中村と申します。",
+    "kana": "はじめまして。ABCのなかむらともうします。",
+    "markup": "はじめまして。ABC の {中村|なかむら}と {申|もう}します。",
+    "en": "Nice to meet you. I'm Nakamura from ABC."
+   },
+   {
+    "who": "プリヤ",
+    "ja": "テックインドのプリヤと申します。よろしくお願いします。",
+    "kana": "テックインドのプリヤともうします。よろしくおねがいします。",
+    "markup": "テックインドの プリヤと {申|もう}します。よろしく お{願|ねが}いします。",
+    "en": "I'm Priya from TechIndo. Pleased to meet you."
+   },
+   {
+    "who": "中村",
+    "ja": "日本は初めてですか。",
+    "kana": "にほんははじめてですか。",
+    "markup": "{日本|にほん}は {初|はじ}めてですか。",
+    "en": "Is this your first time in Japan?"
+   },
+   {
+    "who": "プリヤ",
+    "ja": "いいえ、二回目です。",
+    "kana": "いいえ、にかいめです。",
+    "markup": "いいえ、{二回目|にかいめ}です。",
+    "en": "No, it's my second time."
+   },
+   {
+    "who": "中村",
+    "ja": "そうですか。日本語がお上手ですね。",
+    "kana": "そうですか。にほんごがおじょうずですね。",
+    "markup": "そうですか。{日本語|にほんご}が お{上手|じょうず}ですね。",
+    "en": "I see. Your Japanese is very good."
+   },
+   {
+    "who": "プリヤ",
+    "ja": "いいえ、まだまだです。",
+    "kana": "いいえ、まだまだです。",
+    "markup": "いいえ、まだまだです。",
+    "en": "No, I still have a long way to go."
+   }
+  ],
+  "phrases": [
+   {
+    "markup": "まだまだです",
+    "ja": "まだまだです",
+    "en": "I still have a long way to go",
+    "note": "The classic answer to 日本語がお上手ですね.",
+    "evidence": [
+     {
+      "source": "JMdict entry 1527150",
+      "url": "https://www.edrdg.org/jmdict/j_jmdict.html"
+     }
+    ]
+   },
+   {
+    "markup": "〜の 〜と{申|もう}します",
+    "ja": "〜の〜と申します",
+    "en": "I'm (name) from (company)",
+    "note": "Company first, then name.",
+    "evidence": [
+     {
+      "source": "Business Scene Dialogue corpus, 190329_E02_05#16",
+      "url": "https://github.com/tsuruoka-lab/BSD"
+     }
+    ]
+   }
+  ],
+  "question": {
+   "ja": "プリヤさんは、日本は何回目ですか。",
+   "kana": "プリヤさんは、にほんはなんかいめですか。",
+   "markup": "プリヤさんは、{日本|にほん}は {何回目|なんかいめ}ですか。",
+   "options": [
+    {
+     "ja": "二回目",
+     "kana": "にかいめ",
+     "markup": "{二回目|にかいめ}"
+    },
+    {
+     "ja": "初めて",
+     "kana": "はじめて",
+     "markup": "{初|はじ}めて"
+    },
+    {
+     "ja": "三回目",
+     "kana": "さんかいめ",
+     "markup": "{三回目|さんかいめ}"
+    }
+   ],
+   "answer_index": 0
+  },
+  "change_the_scene": "Now it is your first time in Japan.",
+  "tip": "Take the card with both hands and read it before you put it down.",
+  "new_words": [
+   {
+    "markup": "{申|もう}す",
+    "ja": "申す",
+    "kana": "もうす",
+    "en": "to be called (humble)"
+   },
+   {
+    "markup": "まだまだ",
+    "ja": "まだまだ",
+    "kana": "まだまだ",
+    "en": "still a long way to go"
+   }
+  ],
+  "grammar_ids": [
+   "desu",
+   "dewa_arimasen",
+   "counters"
+  ],
+  "learned_as_whole_phrase_first": [],
+  "goal_references": [
+   {
+    "can_do": "Find name and company on a business card",
+    "source": "Marugoto Starter A1 Can-do checklist, Japan Foundation Sydney",
+    "where": "Can-do number 6",
+    "url": "https://sydney.jpf.go.jp/jpf/jpfmedia/Fillable-Can-do_Nihongo-check-list_Starter-A1.pdf"
+   },
+   {
+    "can_do": "Introduce yourself briefly",
+    "source": "Marugoto Starter A1 Can-do checklist, Japan Foundation Sydney",
+    "where": "Can-do number 5",
+    "url": "https://sydney.jpf.go.jp/jpf/jpfmedia/Fillable-Can-do_Nihongo-check-list_Starter-A1.pdf"
+   }
+  ],
+  "source_ids": []
+ },
+ {
+  "id": "c_w03",
+  "level": "N5",
+  "field": "restaurant",
+  "title": "Seating guests",
+  "place": "Restaurant floor",
+  "can_do": "Greet, apologise for a wait and seat people",
+  "open_from_unit": 21,
+  "learner_role": "店員",
+  "roles": [
+   {
+    "ja": "店員",
+    "en": "Staff"
+   },
+   {
+    "ja": "客",
+    "en": "Customer"
+   }
+  ],
+  "lines": [
+   {
+    "who": "店員",
+    "ja": "いらっしゃいませ。何名様ですか。",
+    "kana": "いらっしゃいませ。なんめいさまですか。",
+    "markup": "いらっしゃいませ。{何名様|なんめいさま}ですか。",
+    "en": "Welcome. How many people?"
+   },
+   {
+    "who": "客",
+    "ja": "四人です。",
+    "kana": "よにんです。",
+    "markup": "{四人|よにん}です。",
+    "en": "Four."
+   },
+   {
+    "who": "店員",
+    "ja": "申し訳ありません。今、満席です。十分ぐらいお待ちください。",
+    "kana": "もうしわけありません。いま、まんせきです。じゅっぷんぐらいおまちください。",
+    "markup": "{申|もう}し{訳|わけ}ありません。{今|いま}、{満席|まんせき}です。{十分|じゅっぷん}ぐらい お{待|ま}ちください。",
+    "en": "I'm very sorry. We're full now. Please wait about ten minutes."
+   },
+   {
+    "who": "客",
+    "ja": "分かりました。",
+    "kana": "わかりました。",
+    "markup": "{分|わ}かりました。",
+    "en": "All right."
+   },
+   {
+    "who": "店員",
+    "ja": "お待たせしました。こちらへどうぞ。",
+    "kana": "おまたせしました。こちらへどうぞ。",
+    "markup": "お{待|ま}たせしました。こちらへ どうぞ。",
+    "en": "Thank you for waiting. This way, please."
+   },
+   {
+    "who": "客",
+    "ja": "すみません、子供のいすはありますか。",
+    "kana": "すみません、こどものいすはありますか。",
+    "markup": "すみません、{子供|こども}の いすは ありますか。",
+    "en": "Excuse me, do you have a chair for a child?"
+   },
+   {
+    "who": "店員",
+    "ja": "はい、すぐお持ちします。",
+    "kana": "はい、すぐおもちします。",
+    "markup": "はい、すぐ お{持|も}ちします。",
+    "en": "Yes, I'll bring one right away."
+   }
+  ],
+  "phrases": [
+   {
+    "markup": "お{待|ま}たせしました",
+    "ja": "お待たせしました",
+    "en": "thank you for waiting",
+    "note": "Said whenever something finally arrives.",
+    "evidence": [
+     {
+      "source": "Business Scene Dialogue corpus, 190315_J012_14#19",
+      "url": "https://github.com/tsuruoka-lab/BSD"
+     }
+    ]
+   },
+   {
+    "markup": "{申|もう}し{訳|わけ}ありません",
+    "ja": "申し訳ありません",
+    "en": "I am very sorry",
+    "note": "The service version of すみません.",
+    "evidence": [
+     {
+      "source": "Business Scene Dialogue corpus, 190315_E011_17#3",
+      "url": "https://github.com/tsuruoka-lab/BSD"
+     }
+    ]
+   }
+  ],
+  "question": {
+   "ja": "何分ぐらい待ちますか。",
+   "kana": "なんぷんぐらいまちますか。",
+   "markup": "{何分|なんぷん}ぐらい {待|ま}ちますか。",
+   "options": [
+    {
+     "ja": "十分",
+     "kana": "じゅっぷん",
+     "markup": "{十分|じゅっぷん}"
+    },
+    {
+     "ja": "四分",
+     "kana": "よんぷん",
+     "markup": "{四分|よんぷん}"
+    },
+    {
+     "ja": "二十分",
+     "kana": "にじゅっぷん",
+     "markup": "{二十分|にじゅっぷん}"
+    }
+   ],
+   "answer_index": 0
+  },
+  "change_the_scene": "Now there is one table free, but it is outside.",
+  "tip": "Smile and bow a little on いらっしゃいませ. No answer is expected.",
+  "new_words": [
+   {
+    "markup": "{申|もう}す",
+    "ja": "申す",
+    "kana": "もうす",
+    "en": "to be called (humble)"
+   },
+   {
+    "markup": "{満席|まんせき}",
+    "ja": "満席",
+    "kana": "まんせき",
+    "en": "full (seats)"
+   },
+   {
+    "markup": "お{持|も}ちします",
+    "ja": "お持ちします",
+    "kana": "おもちします",
+    "en": "I will bring it (humble)"
+   }
+  ],
+  "grammar_ids": [
+   "counters",
+   "gurai",
+   "te_kudasai",
+   "arimasu_imasu"
+  ],
+  "learned_as_whole_phrase_first": [],
+  "goal_references": [
+   {
+    "can_do": "Recognise what a restaurant sells from its sign",
+    "source": "Irodori Starter (A1), Japan Foundation",
+    "where": "Starter, Lesson 6, Can-do 5 in that lesson's list",
+    "url": "https://www.irodori.jpf.go.jp/assets/data/starter/pdf/X_contents_en.pdf"
+   }
+  ],
+  "source_ids": [
+   "square",
+   "coto"
+  ]
+ },
+ {
+  "id": "c_w04",
+  "level": "N5",
+  "field": "restaurant",
+  "title": "Calling orders to the kitchen",
+  "place": "Kitchen",
+  "can_do": "Pass orders and numbers quickly",
+  "open_from_unit": 20,
+  "learner_role": "ホール",
+  "roles": [
+   {
+    "ja": "ホール",
+    "en": "Floor staff"
+   },
+   {
+    "ja": "キッチン",
+    "en": "Kitchen"
+   }
+  ],
+  "lines": [
+   {
+    "who": "ホール",
+    "ja": "オーダーです。ラーメン二つ、カレー一つお願いします。",
+    "kana": "オーダーです。ラーメンふたつ、カレーひとつおねがいします。",
+    "markup": "オーダーです。ラーメン {二|ふた}つ、カレー {一|ひと}つ お{願|ねが}いします。",
+    "en": "Order in. Two ramen and one curry, please."
+   },
+   {
+    "who": "キッチン",
+    "ja": "はい。カレーは辛いのと甘いのと、どちらですか。",
+    "kana": "はい。カレーはからいのとあまいのと、どちらですか。",
+    "markup": "はい。カレーは {辛|から}いのと {甘|あま}いのと、どちらですか。",
+    "en": "OK. Which curry, the spicy one or the mild one?"
+   },
+   {
+    "who": "ホール",
+    "ja": "お子さんが食べますから、甘いのをお願いします。",
+    "kana": "おこさんがたべますから、あまいのをおねがいします。",
+    "markup": "お{子|こ}さんが {食|た}べますから、{甘|あま}いのを お{願|ねが}いします。",
+    "en": "A child is eating it, so the mild one, please."
+   },
+   {
+    "who": "キッチン",
+    "ja": "はい。ラーメン、できました。三番テーブルです。",
+    "kana": "はい。ラーメン、できました。さんばんテーブルです。",
+    "markup": "はい。ラーメン、できました。{三番|さんばん}テーブルです。",
+    "en": "OK. Ramen's ready. Table three."
+   },
+   {
+    "who": "ホール",
+    "ja": "三番ですね。",
+    "kana": "さんばんですね。",
+    "markup": "{三番|さんばん}ですね。",
+    "en": "Table three."
+   },
+   {
+    "who": "キッチン",
+    "ja": "熱いですよ。気をつけて。",
+    "kana": "あついですよ。きをつけて。",
+    "markup": "{熱|あつ}いですよ。{気|き}を つけて。",
+    "en": "It's hot. Be careful."
+   }
+  ],
+  "phrases": [
+   {
+    "markup": "できました",
+    "ja": "できました",
+    "en": "it's ready",
+    "note": "Kitchens, builds and homework all use it.",
+    "evidence": [
+     {
+      "source": "Business Scene Dialogue corpus, 190329_E04_11#2",
+      "url": "https://github.com/tsuruoka-lab/BSD"
+     }
+    ]
+   },
+   {
+    "markup": "{気|き}をつけて",
+    "ja": "気をつけて",
+    "en": "be careful",
+    "note": "Short form of 気をつけてください.",
+    "evidence": [
+     {
+      "source": "Business Scene Dialogue corpus, 190315_J003_15#33",
+      "url": "https://github.com/tsuruoka-lab/BSD"
+     }
+    ]
+   }
+  ],
+  "question": {
+   "ja": "ラーメンはどのテーブルですか。",
+   "kana": "ラーメンはどのテーブルですか。",
+   "markup": "ラーメンは どの テーブルですか。",
+   "options": [
+    {
+     "ja": "三番",
+     "kana": "さんばん",
+     "markup": "{三番|さんばん}"
+    },
+    {
+     "ja": "二番",
+     "kana": "にばん",
+     "markup": "{二番|にばん}"
+    },
+    {
+     "ja": "一番",
+     "kana": "いちばん",
+     "markup": "{一番|いちばん}"
+    }
+   ],
+   "answer_index": 0
+  },
+  "change_the_scene": "Now table five wants three curries, one spicy.",
+  "tip": "Repeat the number back. In a loud kitchen that is how mistakes get caught.",
+  "new_words": [
+   {
+    "markup": "{熱|ねつ}",
+    "ja": "熱",
+    "kana": "ねつ",
+    "en": "fever"
+   },
+   {
+    "markup": "オーダー",
+    "ja": "オーダー",
+    "kana": "オーダー",
+    "en": "order"
+   },
+   {
+    "markup": "ラーメン",
+    "ja": "ラーメン",
+    "kana": "ラーメン",
+    "en": "ramen"
+   },
+   {
+    "markup": "お{子|こ}さん",
+    "ja": "お子さん",
+    "kana": "おこさん",
+    "en": "your child (polite)"
+   }
+  ],
+  "grammar_ids": [
+   "counters",
+   "dochira",
+   "kara_reason",
+   "no_pronoun"
+  ],
+  "learned_as_whole_phrase_first": [
+   "dochira"
+  ],
+  "goal_references": [
+   {
+    "can_do": "Repeat back key points to check them",
+    "source": "Irodori Starter (A1), Japan Foundation",
+    "where": "Starter, Lesson 10, Can-do 2 in that lesson's list",
+    "url": "https://www.irodori.jpf.go.jp/assets/data/starter/pdf/X_contents_en.pdf"
+   }
+  ],
+  "source_ids": []
+ },
+ {
+  "id": "c_w05",
+  "level": "N5",
+  "field": "retail",
+  "title": "Helping a customer",
+  "place": "Shoe shop",
+  "can_do": "Check stock and offer another colour",
+  "open_from_unit": 27,
+  "learner_role": "店員",
+  "roles": [
+   {
+    "ja": "客",
+    "en": "Customer"
+   },
+   {
+    "ja": "店員",
+    "en": "Staff"
+   }
+  ],
+  "lines": [
+   {
+    "who": "客",
+    "ja": "すみません、この黒い靴の二十六センチはありますか。",
+    "kana": "すみません、このくろいくつのにじゅうろくセンチはありますか。",
+    "markup": "すみません、この {黒|くろ}い {靴|くつ}の {二十六|にじゅうろく}センチは ありますか。",
+    "en": "Excuse me, do you have these black shoes in 26 cm?"
+   },
+   {
+    "who": "店員",
+    "ja": "少々お待ちください。",
+    "kana": "しょうしょうおまちください。",
+    "markup": "{少々|しょうしょう} お{待|ま}ちください。",
+    "en": "One moment, please."
+   },
+   {
+    "who": "店員",
+    "ja": "申し訳ありません。黒は二十六センチがございません。茶色はございます。",
+    "kana": "もうしわけありません。くろはにじゅうろくセンチがございません。ちゃいろはございます。",
+    "markup": "{申|もう}し{訳|わけ}ありません。{黒|くろ}は {二十六|にじゅうろく}センチが ございません。{茶色|ちゃいろ}は ございます。",
+    "en": "I'm very sorry. We don't have 26 cm in black. We do have it in brown."
+   },
+   {
+    "who": "客",
+    "ja": "茶色を見せてください。",
+    "kana": "ちゃいろをみせてください。",
+    "markup": "{茶色|ちゃいろ}を {見|み}せて ください。",
+    "en": "Please show me the brown ones."
+   },
+   {
+    "who": "店員",
+    "ja": "はい、どうぞ。いかがですか。",
+    "kana": "はい、どうぞ。いかがですか。",
+    "markup": "はい、どうぞ。いかがですか。",
+    "en": "Here you are. How are they?"
+   },
+   {
+    "who": "客",
+    "ja": "いいですね。これをください。",
+    "kana": "いいですね。これをください。",
+    "markup": "いいですね。これを ください。",
+    "en": "They're nice. I'll take these."
+   }
+  ],
+  "phrases": [
+   {
+    "markup": "{少々|しょうしょう}お{待|ま}ちください",
+    "ja": "少々お待ちください",
+    "en": "one moment, please",
+    "note": "Say it before you leave the customer to check something.",
+    "evidence": [
+     {
+      "source": "Business Scene Dialogue corpus, 190329_J07_03#8",
+      "url": "https://github.com/tsuruoka-lab/BSD"
+     }
+    ]
+   },
+   {
+    "markup": "いかがですか",
+    "ja": "いかがですか",
+    "en": "how is it?",
+    "note": "The polite どうですか.",
+    "evidence": [
+     {
+      "source": "Business Scene Dialogue corpus, 190315_J010_07#32",
+      "url": "https://github.com/tsuruoka-lab/BSD"
+     }
+    ]
+   }
+  ],
+  "question": {
+   "ja": "お客さんは何色を買いますか。",
+   "kana": "おきゃくさんはなにいろをかいますか。",
+   "markup": "お{客|きゃく}さんは {何色|なにいろ}を {買|か}いますか。",
+   "options": [
+    {
+     "ja": "茶色",
+     "kana": "ちゃいろ",
+     "markup": "{茶色|ちゃいろ}"
+    },
+    {
+     "ja": "黒",
+     "kana": "くろ",
+     "markup": "{黒|くろ}"
+    },
+    {
+     "ja": "白",
+     "kana": "しろ",
+     "markup": "{白|しろ}"
+    }
+   ],
+   "answer_index": 0
+  },
+  "change_the_scene": "Now you have black, but only 27 cm.",
+  "tip": "黒は ... 茶色は: two は make a clear no and yes.",
+  "new_words": [
+   {
+    "markup": "{申|もう}す",
+    "ja": "申す",
+    "kana": "もうす",
+    "en": "to be called (humble)"
+   },
+   {
+    "markup": "センチ",
+    "ja": "センチ",
+    "kana": "センチ",
+    "en": "centimetre"
+   },
+   {
+    "markup": "ございます",
+    "ja": "ございます",
+    "kana": "ございます",
+    "en": "polite あります"
+   }
+  ],
+  "grammar_ids": [
+   "te_kudasai",
+   "wo_kudasai",
+   "wa_ga_adj"
+  ],
+  "learned_as_whole_phrase_first": [],
+  "goal_references": [
+   {
+    "can_do": "Tell staff how much or how many you want",
+    "source": "Irodori Starter (A1), Japan Foundation",
+    "where": "Starter, Lesson 16, Can-do 3 in that lesson's list",
+    "url": "https://www.irodori.jpf.go.jp/assets/data/starter/pdf/X_contents_en.pdf"
+   }
+  ],
+  "source_ids": [
+   "coto"
+  ]
+ },
+ {
+  "id": "c_w06",
+  "level": "N5",
+  "field": "hotel",
+  "title": "Checking a guest in",
+  "place": "Front desk",
+  "can_do": "Take a name and explain breakfast",
+  "open_from_unit": 22,
+  "learner_role": "フロント",
+  "roles": [
+   {
+    "ja": "客",
+    "en": "Customer"
+   },
+   {
+    "ja": "フロント",
+    "en": "Front desk"
+   }
+  ],
+  "lines": [
+   {
+    "who": "客",
+    "ja": "すみません、チェックインをお願いします。",
+    "kana": "すみません、チェックインをおねがいします。",
+    "markup": "すみません、チェックインを お{願|ねが}いします。",
+    "en": "Excuse me, I'd like to check in."
+   },
+   {
+    "who": "フロント",
+    "ja": "いらっしゃいませ。お名前をお願いします。",
+    "kana": "いらっしゃいませ。おなまえをおねがいします。",
+    "markup": "いらっしゃいませ。お{名前|なまえ}を お{願|ねが}いします。",
+    "en": "Welcome. May I have your name?"
+   },
+   {
+    "who": "客",
+    "ja": "山本です。",
+    "kana": "やまもとです。",
+    "markup": "{山本|やまもと}です。",
+    "en": "Yamamoto."
+   },
+   {
+    "who": "フロント",
+    "ja": "山本様ですね。お部屋は五階です。",
+    "kana": "やまもとさまですね。おへやはごかいです。",
+    "markup": "{山本様|やまもとさま}ですね。お{部屋|へや}は {五階|ごかい}です。",
+    "en": "Yamamoto-sama. Your room is on the fifth floor."
+   },
+   {
+    "who": "客",
+    "ja": "朝ご飯は何時からですか。",
+    "kana": "あさごはんはなんじからですか。",
+    "markup": "{朝|あさ}ご{飯|はん}は {何時|なんじ}からですか。",
+    "en": "What time does breakfast start?"
+   },
+   {
+    "who": "フロント",
+    "ja": "七時から十時までです。一階のレストランです。",
+    "kana": "しちじからじゅうじまでです。いっかいのレストランです。",
+    "markup": "{七時|しちじ}から {十時|じゅうじ}までです。{一階|いっかい}の レストランです。",
+    "en": "From seven to ten. It's in the restaurant on the first floor."
+   },
+   {
+    "who": "客",
+    "ja": "ありがとうございます。",
+    "kana": "ありがとうございます。",
+    "markup": "ありがとうございます。",
+    "en": "Thank you."
+   },
+   {
+    "who": "フロント",
+    "ja": "ごゆっくりどうぞ。",
+    "kana": "ごゆっくりどうぞ。",
+    "markup": "ごゆっくり どうぞ。",
+    "en": "Please enjoy your stay."
+   }
+  ],
+  "phrases": [
+   {
+    "markup": "〜{様|さま}",
+    "ja": "〜様",
+    "en": "Mr, Ms (for guests)",
+    "note": "One step above さん. Never use it for yourself.",
+    "evidence": [
+     {
+      "source": "JMdict entry 1545790",
+      "url": "https://www.edrdg.org/jmdict/j_jmdict.html"
+     }
+    ]
+   },
+   {
+    "markup": "ごゆっくりどうぞ",
+    "ja": "ごゆっくりどうぞ",
+    "en": "please take your time",
+    "note": "Hotels, cafes and shops all use it.",
+    "evidence": [
+     {
+      "source": "Tanaka Corpus, train:244",
+      "url": "http://www.edrdg.org/wiki/index.php/Tanaka_Corpus"
+     }
+    ]
+   }
+  ],
+  "question": {
+   "ja": "朝ご飯は何階ですか。",
+   "kana": "あさごはんはなんがいですか。",
+   "markup": "{朝|あさ}ご{飯|はん}は {何階|なんがい}ですか。",
+   "options": [
+    {
+     "ja": "一階",
+     "kana": "いっかい",
+     "markup": "{一階|いっかい}"
+    },
+    {
+     "ja": "五階",
+     "kana": "ごかい",
+     "markup": "{五階|ごかい}"
+    },
+    {
+     "ja": "七階",
+     "kana": "ななかい",
+     "markup": "{七階|ななかい}"
+    }
+   ],
+   "answer_index": 0
+  },
+  "change_the_scene": "Now breakfast is over. Suggest a cafe near the station.",
+  "tip": "In Japan the first floor is the ground floor.",
+  "new_words": [
+   {
+    "markup": "チェックイン",
+    "ja": "チェックイン",
+    "kana": "チェックイン",
+    "en": "check-in"
+   }
+  ],
+  "grammar_ids": [
+   "kara_made",
+   "ni_location",
+   "counters"
+  ],
+  "learned_as_whole_phrase_first": [],
+  "goal_references": [
+   {
+    "can_do": "Check that a room has the things you need",
+    "source": "Irodori Starter (A1), Japan Foundation",
+    "where": "Starter, Lesson 7, Can-do 2 in that lesson's list",
+    "url": "https://www.irodori.jpf.go.jp/assets/data/starter/pdf/X_contents_en.pdf"
+   }
+  ],
+  "source_ids": [
+   "coto"
+  ]
+ },
+ {
+  "id": "c_w07",
+  "level": "N5",
+  "field": "nursing",
+  "title": "Morning round",
+  "place": "Hospital ward",
+  "can_do": "Ask how someone feels and remind about medicine",
+  "open_from_unit": 29,
+  "learner_role": "看護師",
+  "roles": [
+   {
+    "ja": "看護師",
+    "en": "Nurse"
+   },
+   {
+    "ja": "患者",
+    "en": "Patient"
+   }
+  ],
+  "lines": [
+   {
+    "who": "看護師",
+    "ja": "おはようございます。ご気分はいかがですか。",
+    "kana": "おはようございます。ごきぶんはいかがですか。",
+    "markup": "おはようございます。ご{気分|きぶん}は いかがですか。",
+    "en": "Good morning. How are you feeling?"
+   },
+   {
+    "who": "患者",
+    "ja": "昨日よりいいです。でも、まだ足が痛いです。",
+    "kana": "きのうよりいいです。でも、まだあしがいたいです。",
+    "markup": "{昨日|きのう}より いいです。でも、まだ {足|あし}が {痛|いた}いです。",
+    "en": "Better than yesterday. But my foot still hurts."
+   },
+   {
+    "who": "看護師",
+    "ja": "足のどこが痛いですか。",
+    "kana": "あしのどこがいたいですか。",
+    "markup": "{足|あし}の どこが {痛|いた}いですか。",
+    "en": "Where on your foot does it hurt?"
+   },
+   {
+    "who": "患者",
+    "ja": "ここです。",
+    "kana": "ここです。",
+    "markup": "ここです。",
+    "en": "Here."
+   },
+   {
+    "who": "看護師",
+    "ja": "分かりました。先生に伝えますね。お薬はもう飲みましたか。",
+    "kana": "わかりました。せんせいにつたえますね。おくすりはもうのみましたか。",
+    "markup": "{分|わ}かりました。{先生|せんせい}に {伝|つた}えますね。お{薬|くすり}は もう {飲|の}みましたか。",
+    "en": "I see. I'll let the doctor know. Have you taken your medicine yet?"
+   },
+   {
+    "who": "患者",
+    "ja": "いいえ、まだです。",
+    "kana": "いいえ、まだです。",
+    "markup": "いいえ、まだです。",
+    "en": "No, not yet."
+   },
+   {
+    "who": "看護師",
+    "ja": "ご飯の後で飲んでくださいね。",
+    "kana": "ごはんのあとでのんでくださいね。",
+    "markup": "ご{飯|はん}の {後|あと}で {飲|の}んで くださいね。",
+    "en": "Please take it after your meal."
+   }
+  ],
+  "phrases": [
+   {
+    "markup": "ご{気分|きぶん}はいかがですか",
+    "ja": "ご気分はいかがですか",
+    "en": "how are you feeling?",
+    "note": "For patients. Do not use it as a hello.",
+    "evidence": [
+     {
+      "source": "Tanaka Corpus, train:2988",
+      "url": "http://www.edrdg.org/wiki/index.php/Tanaka_Corpus"
+     }
+    ]
+   },
+   {
+    "markup": "{先生|せんせい}に{伝|つた}えますね",
+    "ja": "先生に伝えますね",
+    "en": "I'll let the doctor know",
+    "note": "先生 is the doctor here, not a teacher.",
+    "evidence": [
+     {
+      "source": "Business Scene Dialogue corpus, 190315_E013_05#33",
+      "url": "https://github.com/tsuruoka-lab/BSD"
+     }
+    ]
+   }
+  ],
+  "question": {
+   "ja": "患者は薬を飲みましたか。",
+   "kana": "かんじゃはくすりをのみましたか。",
+   "markup": "{患者|かんじゃ}は {薬|くすり}を {飲|の}みましたか。",
+   "options": [
+    {
+     "ja": "まだ飲んでいません",
+     "kana": "まだのんでいません",
+     "markup": "まだ {飲|の}んで いません"
+    },
+    {
+     "ja": "もう飲みました",
+     "kana": "もうのみました",
+     "markup": "もう {飲|の}みました"
+    },
+    {
+     "ja": "薬はありません",
+     "kana": "くすりはありません",
+     "markup": "{薬|くすり}は ありません"
+    }
+   ],
+   "answer_index": 0
+  },
+  "change_the_scene": "Now the patient could not sleep (眠れませんでした).",
+  "tip": "ね at the end makes an instruction gentle.",
+  "new_words": [
+   {
+    "markup": "{気分|きぶん}",
+    "ja": "気分",
+    "kana": "きぶん",
+    "en": "how you feel"
+   },
+   {
+    "markup": "{伝|つた}える",
+    "ja": "伝える",
+    "kana": "つたえる",
+    "en": "to pass on, let someone know"
+   }
+  ],
+  "grammar_ids": [
+   "yori",
+   "mou_mada",
+   "ato_de",
+   "wa_ga_adj"
+  ],
+  "learned_as_whole_phrase_first": [],
+  "goal_references": [],
+  "source_ids": []
+ },
+ {
+  "id": "c_w08",
+  "level": "N5",
+  "field": "care",
+  "title": "Bath time at the care home",
+  "place": "Care home",
+  "can_do": "Encourage, check safety and comfort",
+  "open_from_unit": 24,
+  "learner_role": "介護士",
+  "roles": [
+   {
+    "ja": "介護士",
+    "en": "Care worker"
+   },
+   {
+    "ja": "田中",
+    "en": "Tanaka"
+   }
+  ],
+  "lines": [
+   {
+    "who": "介護士",
+    "ja": "田中さん、お風呂の時間ですよ。",
+    "kana": "たなかさん、おふろのじかんですよ。",
+    "markup": "{田中|たなか}さん、お{風呂|ふろ}の {時間|じかん}ですよ。",
+    "en": "Tanaka-san, it's bath time."
+   },
+   {
+    "who": "田中",
+    "ja": "今日はちょっと寒いね。",
+    "kana": "きょうはちょっとさむいね。",
+    "markup": "{今日|きょう}は ちょっと {寒|さむ}いね。",
+    "en": "It's a bit cold today."
+   },
+   {
+    "who": "介護士",
+    "ja": "お風呂は温かいですよ。ゆっくり立ちましょう。",
+    "kana": "おふろはあたたかいですよ。ゆっくりたちましょう。",
+    "markup": "お{風呂|ふろ}は {温|あたた}かいですよ。ゆっくり {立|た}ちましょう。",
+    "en": "The bath is nice and warm. Let's stand up slowly."
+   },
+   {
+    "who": "田中",
+    "ja": "はい。ありがとう。",
+    "kana": "はい。ありがとう。",
+    "markup": "はい。ありがとう。",
+    "en": "All right. Thank you."
+   },
+   {
+    "who": "介護士",
+    "ja": "足は痛くないですか。",
+    "kana": "あしはいたくないですか。",
+    "markup": "{足|あし}は {痛|いた}くないですか。",
+    "en": "Your legs don't hurt?"
+   },
+   {
+    "who": "田中",
+    "ja": "大丈夫。今日は元気だよ。",
+    "kana": "だいじょうぶ。きょうはげんきだよ。",
+    "markup": "{大丈夫|だいじょうぶ}。{今日|きょう}は {元気|げんき}だよ。",
+    "en": "I'm fine. I feel good today."
+   }
+  ],
+  "phrases": [
+   {
+    "markup": "〜の{時間|じかん}ですよ",
+    "ja": "〜の時間ですよ",
+    "en": "it's time for ...",
+    "note": "Friendlier than an order.",
+    "evidence": [
+     {
+      "source": "Tanaka Corpus, train:29616",
+      "url": "http://www.edrdg.org/wiki/index.php/Tanaka_Corpus"
+     }
+    ]
+   },
+   {
+    "markup": "ゆっくり{立|た}ちましょう",
+    "ja": "ゆっくり立ちましょう",
+    "en": "let's stand up slowly",
+    "note": "ましょう walks with the person instead of commanding.",
+    "evidence": [
+     {
+      "source": "built from the grammar listed on this page",
+      "url": ""
+     }
+    ]
+   }
+  ],
+  "question": {
+   "ja": "田中さんは足が痛いですか。",
+   "kana": "たなかさんはあしがいたいですか。",
+   "markup": "{田中|たなか}さんは {足|あし}が {痛|いた}いですか。",
+   "options": [
+    {
+     "ja": "いいえ、痛くないです",
+     "kana": "いいえ、いたくないです",
+     "markup": "いいえ、{痛|いた}くないです"
+    },
+    {
+     "ja": "はい、少し痛いです",
+     "kana": "はい、すこしいたいです",
+     "markup": "はい、{少|すこ}し {痛|いた}いです"
+    },
+    {
+     "ja": "はい、とても痛いです",
+     "kana": "はい、とてもいたいです",
+     "markup": "はい、とても {痛|いた}いです"
+    }
+   ],
+   "answer_index": 0
+  },
+  "change_the_scene": "Now Tanaka-san does not want a bath today.",
+  "tip": "Residents speak casually. You stay polite.",
+  "new_words": [],
+  "grammar_ids": [
+   "mashou",
+   "i_adj",
+   "ne"
+  ],
+  "learned_as_whole_phrase_first": [],
+  "goal_references": [],
+  "source_ids": []
+ },
+ {
+  "id": "c_w09",
+  "level": "N5",
+  "field": "factory",
+  "title": "Safety first",
+  "place": "Building site",
+  "can_do": "Understand must and must not",
+  "open_from_unit": 24,
+  "learner_role": "作業員",
+  "roles": [
+   {
+    "ja": "リーダー",
+    "en": "Leader"
+   },
+   {
+    "ja": "作業員",
+    "en": "Worker"
+   }
+  ],
+  "lines": [
+   {
+    "who": "リーダー",
+    "ja": "おはようございます。今日の仕事は三階です。",
+    "kana": "おはようございます。きょうのしごとはさんがいです。",
+    "markup": "おはようございます。{今日|きょう}の {仕事|しごと}は {三階|さんがい}です。",
+    "en": "Good morning. Today's work is on the third floor."
+   },
+   {
+    "who": "作業員",
+    "ja": "はい。ヘルメットはどこですか。",
+    "kana": "はい。ヘルメットはどこですか。",
+    "markup": "はい。ヘルメットは どこですか。",
+    "en": "OK. Where are the helmets?"
+   },
+   {
+    "who": "リーダー",
+    "ja": "あそこにあります。必ずかぶってください。",
+    "kana": "あそこにあります。かならずかぶってください。",
+    "markup": "あそこに あります。{必|かなら}ず かぶって ください。",
+    "en": "Over there. Always wear one."
+   },
+   {
+    "who": "作業員",
+    "ja": "分かりました。この機械を使ってもいいですか。",
+    "kana": "わかりました。このきかいをつかってもいいですか。",
+    "markup": "{分|わ}かりました。この {機械|きかい}を {使|つか}っても いいですか。",
+    "en": "Understood. May I use this machine?"
+   },
+   {
+    "who": "リーダー",
+    "ja": "だめです。危ないですから、触らないでください。",
+    "kana": "だめです。あぶないですから、さわらないでください。",
+    "markup": "だめです。{危|あぶ}ないですから、{触|さわ}らないで ください。",
+    "en": "No. It's dangerous, so please don't touch it."
+   },
+   {
+    "who": "作業員",
+    "ja": "はい、分かりました。",
+    "kana": "はい、わかりました。",
+    "markup": "はい、{分|わ}かりました。",
+    "en": "Yes, understood."
+   }
+  ],
+  "phrases": [
+   {
+    "markup": "{必|かなら}ず",
+    "ja": "必ず",
+    "en": "without fail",
+    "note": "A safety word. It means no exceptions.",
+    "evidence": [
+     {
+      "source": "JMdict entry 1487400",
+      "url": "https://www.edrdg.org/jmdict/j_jmdict.html"
+     }
+    ]
+   },
+   {
+    "markup": "{触|さわ}らないでください",
+    "ja": "触らないでください",
+    "en": "please don't touch",
+    "note": "You will see it on signs too: さわらないで.",
+    "evidence": [
+     {
+      "source": "AMI Meeting Parallel Corpus, IS1003d#63",
+      "url": "https://github.com/tsuruoka-lab/AMI-Meeting-Parallel-Corpus"
+     }
+    ]
+   }
+  ],
+  "question": {
+   "ja": "今日の仕事は何階ですか。",
+   "kana": "きょうのしごとはなんがいですか。",
+   "markup": "{今日|きょう}の {仕事|しごと}は {何階|なんがい}ですか。",
+   "options": [
+    {
+     "ja": "三階",
+     "kana": "さんがい",
+     "markup": "{三階|さんがい}"
+    },
+    {
+     "ja": "一階",
+     "kana": "いっかい",
+     "markup": "{一階|いっかい}"
+    },
+    {
+     "ja": "四階",
+     "kana": "よんかい",
+     "markup": "{四階|よんかい}"
+    }
+   ],
+   "answer_index": 0
+  },
+  "change_the_scene": "Now the machine is safe, but you need gloves (手袋).",
+  "tip": "If you did not catch a safety rule, stop and ask: もう一度お願いします.",
+  "new_words": [
+   {
+    "markup": "ヘルメット",
+    "ja": "ヘルメット",
+    "kana": "ヘルメット",
+    "en": "helmet"
+   },
+   {
+    "markup": "{必|かなら}ず",
+    "ja": "必ず",
+    "kana": "かならず",
+    "en": "always, without fail"
+   },
+   {
+    "markup": "かぶる",
+    "ja": "かぶる",
+    "kana": "かぶる",
+    "en": "to wear on the head"
+   },
+   {
+    "markup": "{機械|きかい}",
+    "ja": "機械",
+    "kana": "きかい",
+    "en": "machine"
+   },
+   {
+    "markup": "{触|さわ}る",
+    "ja": "触る",
+    "kana": "さわる",
+    "en": "to touch"
+   }
+  ],
+  "grammar_ids": [
+   "te_mo_ii",
+   "nai_de_kudasai",
+   "kara_reason",
+   "koko_soko_asoko"
+  ],
+  "learned_as_whole_phrase_first": [],
+  "goal_references": [
+   {
+    "can_do": "Follow a short instruction at work",
+    "source": "Irodori Starter (A1), Japan Foundation",
+    "where": "Starter, Lesson 10, Can-do 1 in that lesson's list",
+    "url": "https://www.irodori.jpf.go.jp/assets/data/starter/pdf/X_contents_en.pdf"
+   },
+   {
+    "can_do": "Find out where a tool or machine is kept",
+    "source": "Irodori Starter (A1), Japan Foundation",
+    "where": "Starter, Lesson 8, Can-do 3 in that lesson's list",
+    "url": "https://www.irodori.jpf.go.jp/assets/data/starter/pdf/X_contents_en.pdf"
+   }
+  ],
+  "source_ids": [
+   "coto",
+   "mhlw_manual"
+  ]
+ },
+ {
+  "id": "c_w10",
+  "level": "N5",
+  "field": "teaching",
+  "title": "Running a class",
+  "place": "Classroom",
+  "can_do": "Give classroom instructions",
+  "open_from_unit": 21,
+  "learner_role": "先生",
+  "roles": [
+   {
+    "ja": "先生",
+    "en": "Teacher"
+   },
+   {
+    "ja": "生徒",
+    "en": "Student"
+   }
+  ],
+  "lines": [
+   {
+    "who": "先生",
+    "ja": "皆さん、二十ページを見てください。",
+    "kana": "みなさん、にじゅっページをみてください。",
+    "markup": "{皆|みな}さん、{二十|にじゅっ}ページを {見|み}て ください。",
+    "en": "Everyone, please look at page twenty."
+   },
+   {
+    "who": "生徒",
+    "ja": "先生、本を忘れました。",
+    "kana": "せんせい、ほんをわすれました。",
+    "markup": "{先生|せんせい}、{本|ほん}を {忘|わす}れました。",
+    "en": "Teacher, I forgot my book."
+   },
+   {
+    "who": "先生",
+    "ja": "隣の人と一緒に見てください。",
+    "kana": "となりのひとといっしょにみてください。",
+    "markup": "{隣|となり}の {人|ひと}と {一緒|いっしょ}に {見|み}て ください。",
+    "en": "Please share with the person next to you."
+   },
+   {
+    "who": "生徒",
+    "ja": "はい。先生、この言葉の意味は何ですか。",
+    "kana": "はい。せんせい、このことばのいみはなんですか。",
+    "markup": "はい。{先生|せんせい}、この {言葉|ことば}の {意味|いみ}は {何|なん}ですか。",
+    "en": "OK. Teacher, what does this word mean?"
+   },
+   {
+    "who": "先生",
+    "ja": "いい質問ですね。誰か分かりますか。",
+    "kana": "いいしつもんですね。だれかわかりますか。",
+    "markup": "いい {質問|しつもん}ですね。{誰|だれ}か {分|わ}かりますか。",
+    "en": "Good question. Does anyone know?"
+   },
+   {
+    "who": "生徒",
+    "ja": "はい。",
+    "kana": "はい。",
+    "markup": "はい。",
+    "en": "Yes."
+   }
+  ],
+  "phrases": [
+   {
+    "markup": "いい{質問|しつもん}ですね",
+    "ja": "いい質問ですね",
+    "en": "good question",
+    "note": "Works in class, meetings and interviews.",
+    "evidence": [
+     {
+      "source": "Business Scene Dialogue corpus, 190329_J03_06#13",
+      "url": "https://github.com/tsuruoka-lab/BSD"
+     }
+    ]
+   },
+   {
+    "markup": "〜の{意味|いみ}は{何|なん}ですか",
+    "ja": "〜の意味は何ですか",
+    "en": "what does ... mean?",
+    "note": "The question to teach your students first.",
+    "evidence": [
+     {
+      "source": "Tanaka Corpus, train:8565",
+      "url": "http://www.edrdg.org/wiki/index.php/Tanaka_Corpus"
+     }
+    ]
+   }
+  ],
+  "question": {
+   "ja": "生徒は何を忘れましたか。",
+   "kana": "せいとはなにをわすれましたか。",
+   "markup": "{生徒|せいと}は {何|なに}を {忘|わす}れましたか。",
+   "options": [
+    {
+     "ja": "本",
+     "kana": "ほん",
+     "markup": "{本|ほん}"
+    },
+    {
+     "ja": "ペン",
+     "kana": "ペン",
+     "markup": "ペン"
+    },
+    {
+     "ja": "宿題",
+     "kana": "しゅくだい",
+     "markup": "{宿題|しゅくだい}"
+    }
+   ],
+   "answer_index": 0
+  },
+  "change_the_scene": "Now three students forgot their homework.",
+  "tip": "When you introduce yourself, say your name + です, without 先生. With small children, teachers do call themselves 先生.",
+  "new_words": [],
+  "grammar_ids": [
+   "te_kudasai",
+   "to_with",
+   "question_words",
+   "mashita"
+  ],
+  "learned_as_whole_phrase_first": [],
+  "goal_references": [
+   {
+    "can_do": "Get by with set classroom phrases",
+    "source": "Marugoto Starter A1 Can-do checklist, Japan Foundation Sydney",
+    "where": "Can-do number 3",
+    "url": "https://sydney.jpf.go.jp/jpf/jpfmedia/Fillable-Can-do_Nihongo-check-list_Starter-A1.pdf"
+   }
+  ],
+  "source_ids": []
+ },
+ {
+  "id": "c_w11",
+  "level": "N5",
+  "field": "delivery",
+  "title": "Dropping off a parcel",
+  "place": "Front door",
+  "can_do": "Confirm a name and ask for a signature",
+  "open_from_unit": 21,
+  "learner_role": "配達員",
+  "roles": [
+   {
+    "ja": "配達員",
+    "en": "Courier"
+   },
+   {
+    "ja": "客",
+    "en": "Customer"
+   }
+  ],
+  "lines": [
+   {
+    "who": "配達員",
+    "ja": "こんにちは。宅配便です。",
+    "kana": "こんにちは。たくはいびんです。",
+    "markup": "こんにちは。{宅配便|たくはいびん}です。",
+    "en": "Hello, parcel delivery."
+   },
+   {
+    "who": "客",
+    "ja": "はい、ちょっと待ってください。",
+    "kana": "はい、ちょっとまってください。",
+    "markup": "はい、ちょっと {待|ま}って ください。",
+    "en": "Yes, one moment please."
+   },
+   {
+    "who": "配達員",
+    "ja": "山下様ですか。ここにサインをお願いします。",
+    "kana": "やましたさまですか。ここにサインをおねがいします。",
+    "markup": "{山下|やました}{様|さま}ですか。ここに サインを お{願|ねが}いします。",
+    "en": "Are you Yamashita-sama? Please sign here."
+   },
+   {
+    "who": "客",
+    "ja": "はい。これでいいですか。",
+    "kana": "はい。これでいいですか。",
+    "markup": "はい。これで いいですか。",
+    "en": "OK. Is this all right?"
+   },
+   {
+    "who": "配達員",
+    "ja": "はい、ありがとうございます。重いので、気をつけてください。",
+    "kana": "はい、ありがとうございます。おもいので、きをつけてください。",
+    "markup": "はい、ありがとうございます。{重|おも}いので、{気|き}を つけて ください。",
+    "en": "Yes, thank you. It's heavy, so please be careful."
+   },
+   {
+    "who": "客",
+    "ja": "どうも。",
+    "kana": "どうも。",
+    "markup": "どうも。",
+    "en": "Thanks."
+   }
+  ],
+  "phrases": [
+   {
+    "markup": "サインをお{願|ねが}いします",
+    "ja": "サインをお願いします",
+    "en": "please sign",
+    "note": "Noun + をお願いします is a request for anything.",
+    "evidence": [
+     {
+      "source": "Business Scene Dialogue corpus, 190329_E04_01#13",
+      "url": "https://github.com/tsuruoka-lab/BSD"
+     }
+    ]
+   },
+   {
+    "markup": "{宅配便|たくはいびん}です",
+    "ja": "宅配便です",
+    "en": "parcel delivery",
+    "note": "What you hear through the intercom.",
+    "evidence": [
+     {
+      "source": "JMdict entry 1415790",
+      "url": "https://www.edrdg.org/jmdict/j_jmdict.html"
+     }
+    ]
+   }
+  ],
+  "question": {
+   "ja": "配達員はどうして「気をつけてください」と言いましたか。",
+   "kana": "はいたついんはどうして「きをつけてください」といいましたか。",
+   "markup": "{配達員|はいたついん}は どうして 「{気|き}を つけて ください」と {言|い}いましたか。",
+   "options": [
+    {
+     "ja": "荷物が重いから",
+     "kana": "にもつがおもいから",
+     "markup": "{荷物|にもつ}が {重|おも}いから"
+    },
+    {
+     "ja": "荷物が熱いから",
+     "kana": "にもつがあついから",
+     "markup": "{荷物|にもつ}が {熱|あつ}いから"
+    },
+    {
+     "ja": "荷物が高いから",
+     "kana": "にもつがたかいから",
+     "markup": "{荷物|にもつ}が {高|たか}いから"
+    }
+   ],
+   "answer_index": 0
+  },
+  "change_the_scene": "Now it is the neighbour's parcel.",
+  "tip": "Say who you are first. The door opens after that.",
+  "new_words": [
+   {
+    "markup": "{宅配便|たくはいびん}",
+    "ja": "宅配便",
+    "kana": "たくはいびん",
+    "en": "parcel delivery"
+   },
+   {
+    "markup": "サイン",
+    "ja": "サイン",
+    "kana": "サイン",
+    "en": "signature"
+   }
+  ],
+  "grammar_ids": [
+   "te_kudasai",
+   "node"
+  ],
+  "learned_as_whole_phrase_first": [
+   "node"
+  ],
+  "goal_references": [
+   {
+    "can_do": "Give thanks and say sorry",
+    "source": "Irodori Starter (A1), Japan Foundation",
+    "where": "Starter, Lesson 1, Can-do 3 in that lesson's list",
+    "url": "https://www.irodori.jpf.go.jp/assets/data/starter/pdf/X_contents_en.pdf"
+   }
+  ],
+  "source_ids": []
+ },
+ {
+  "id": "c_w12",
+  "level": "N5",
+  "field": "research",
+  "title": "Talking about results",
+  "place": "University lab",
+  "can_do": "Report an experiment simply",
+  "open_from_unit": 27,
+  "learner_role": "学生",
+  "roles": [
+   {
+    "ja": "先生",
+    "en": "Teacher"
+   },
+   {
+    "ja": "学生",
+    "en": "Student"
+   }
+  ],
+  "lines": [
+   {
+    "who": "先生",
+    "ja": "実験はどうですか。",
+    "kana": "じっけんはどうですか。",
+    "markup": "{実験|じっけん}は どうですか。",
+    "en": "How is the experiment going?"
+   },
+   {
+    "who": "学生",
+    "ja": "昨日、二回しました。でも、結果が違います。",
+    "kana": "きのう、にかいしました。でも、けっかがちがいます。",
+    "markup": "{昨日|きのう}、{二回|にかい} しました。でも、{結果|けっか}が {違|ちが}います。",
+    "en": "I did it twice yesterday. But the results are different."
+   },
+   {
+    "who": "先生",
+    "ja": "データを見せてください。",
+    "kana": "データをみせてください。",
+    "markup": "データを {見|み}せて ください。",
+    "en": "Please show me the data."
+   },
+   {
+    "who": "学生",
+    "ja": "これです。一回目の方が高いです。",
+    "kana": "これです。いっかいめのほうがたかいです。",
+    "markup": "これです。{一回目|いっかいめ}の {方|ほう}が {高|たか}いです。",
+    "en": "Here it is. The first one is higher."
+   },
+   {
+    "who": "先生",
+    "ja": "温度は同じでしたか。",
+    "kana": "おんどはおなじでしたか。",
+    "markup": "{温度|おんど}は {同|おな}じでしたか。",
+    "en": "Was the temperature the same?"
+   },
+   {
+    "who": "学生",
+    "ja": "いいえ、違いました。明日もう一度します。",
+    "kana": "いいえ、ちがいました。あしたもういちどします。",
+    "markup": "いいえ、{違|ちが}いました。{明日|あした} もう{一度|いちど} します。",
+    "en": "No, it was different. I'll do it again tomorrow."
+   }
+  ],
+  "phrases": [
+   {
+    "markup": "{結果|けっか}が{違|ちが}います",
+    "ja": "結果が違います",
+    "en": "the results are different",
+    "note": "Report the fact first, the reason next.",
+    "evidence": [
+     {
+      "source": "built from the grammar listed on this page",
+      "url": ""
+     }
+    ]
+   },
+   {
+    "markup": "{一回目|いっかいめ} / {二回目|にかいめ}",
+    "ja": "一回目/二回目",
+    "en": "the first time / the second time",
+    "note": "Number + 回目 orders any trial.",
+    "evidence": [
+     {
+      "source": "Business Scene Dialogue corpus, 190315_J001_08#2",
+      "url": "https://github.com/tsuruoka-lab/BSD"
+     },
+     {
+      "source": "Business Scene Dialogue corpus, 190315_J001_08#2",
+      "url": "https://github.com/tsuruoka-lab/BSD"
+     }
+    ]
+   }
+  ],
+  "question": {
+   "ja": "学生は明日何をしますか。",
+   "kana": "がくせいはあしたなにをしますか。",
+   "markup": "{学生|がくせい}は {明日|あした} {何|なに}を しますか。",
+   "options": [
+    {
+     "ja": "実験",
+     "kana": "じっけん",
+     "markup": "{実験|じっけん}"
+    },
+    {
+     "ja": "発表",
+     "kana": "はっぴょう",
+     "markup": "{発表|はっぴょう}"
+    },
+    {
+     "ja": "旅行",
+     "kana": "りょこう",
+     "markup": "{旅行|りょこう}"
+    }
+   ],
+   "answer_index": 0
+  },
+  "change_the_scene": "Now the results are the same. Say what you will try next.",
+  "tip": "〜の方が高いです compares two runs with N5 grammar only.",
+  "new_words": [
+   {
+    "markup": "{実験|じっけん}",
+    "ja": "実験",
+    "kana": "じっけん",
+    "en": "experiment"
+   },
+   {
+    "markup": "{結果|けっか}",
+    "ja": "結果",
+    "kana": "けっか",
+    "en": "result"
+   },
+   {
+    "markup": "データ",
+    "ja": "データ",
+    "kana": "データ",
+    "en": "data"
+   },
+   {
+    "markup": "{温度|おんど}",
+    "ja": "温度",
+    "kana": "おんど",
+    "en": "temperature"
+   }
+  ],
+  "grammar_ids": [
+   "yori",
+   "mashita",
+   "ga_but",
+   "te_kudasai"
+  ],
+  "learned_as_whole_phrase_first": [],
+  "goal_references": [],
+  "source_ids": []
+ }
+]

@@ -1,0 +1,324 @@
+[
+ {
+  "lesson_id": "u01l01",
+  "minutes": 8,
+  "goal": "Read あ い う え お",
+  "steps": [
+   {
+    "type": "intro_kana",
+    "items": [
+     "あ",
+     "い",
+     "う",
+     "え",
+     "お"
+    ],
+    "show": [
+     "shape",
+     "hint",
+     "audio"
+    ],
+    "note": "One screen each. Tap to hear. Stroke order plays only when tapped."
+   },
+   {
+    "type": "hear_and_pick",
+    "prompt_audio": "い",
+    "options": [
+     "あ",
+     "い",
+     "う"
+    ],
+    "answer": 1,
+    "why": "い is the ee sound."
+   },
+   {
+    "type": "choose_reading",
+    "prompt": "え",
+    "options": [
+     "a",
+     "e",
+     "o"
+    ],
+    "answer": 1,
+    "why": "え is e as in exercise."
+   },
+   {
+    "type": "trace_stroke",
+    "target": "あ",
+    "mode": "trace"
+   },
+   {
+    "type": "hear_and_pick",
+    "prompt_audio": "お",
+    "options": [
+     "あ",
+     "お",
+     "う"
+    ],
+    "answer": 1,
+    "why": "お has the extra drop on the right."
+   },
+   {
+    "type": "match_pairs",
+    "pairs": [
+     [
+      "あ",
+      "a"
+     ],
+     [
+      "い",
+      "i"
+     ],
+     [
+      "う",
+      "u"
+     ],
+     [
+      "え",
+      "e"
+     ],
+     [
+      "お",
+      "o"
+     ]
+    ]
+   },
+   {
+    "type": "type_kana",
+    "prompt": "Write the word you hear",
+    "prompt_audio": "いえ",
+    "accepted": [
+     "いえ",
+     "家",
+     "ie"
+    ],
+    "why": "いえ means house. You can already read a real word."
+   },
+   {
+    "type": "write_from_memory",
+    "target": "い"
+   },
+   {
+    "type": "hear_and_pick",
+    "prompt_audio": "おはようございます",
+    "options": [
+     "good morning",
+     "good night",
+     "thank you"
+    ],
+    "answer": 0,
+    "why": "Said until late morning."
+   },
+   {
+    "type": "exit_check",
+    "items": [
+     "あ",
+     "え",
+     "お"
+    ],
+    "rule": "three quick recalls, a miss goes to tomorrow's review"
+   }
+  ]
+ },
+ {
+  "lesson_id": "u09l02",
+  "minutes": 8,
+  "goal": "Say what someone is not",
+  "steps": [
+   {
+    "type": "warm_up",
+    "source": "due_reviews",
+    "count": 8
+   },
+   {
+    "type": "grammar_card",
+    "grammar_id": "dewa_arimasen",
+    "examples": [
+     "s0004"
+    ]
+   },
+   {
+    "type": "choose_meaning",
+    "prompt": "学生じゃありません。",
+    "options": [
+     "Is not a student",
+     "Is a student",
+     "Was a student"
+    ],
+    "answer": 0,
+    "why": "じゃありません turns です into is not."
+   },
+   {
+    "type": "tile_order",
+    "en": "I am not a teacher.",
+    "tiles": [
+     "じゃありません",
+     "先生",
+     "は",
+     "私"
+    ],
+    "accepted": [
+     [
+      "私",
+      "は",
+      "先生",
+      "じゃありません"
+     ]
+    ],
+    "why": "Topic first, then the noun, then the negative ending."
+   },
+   {
+    "type": "particle_slot",
+    "before": "田中さん",
+    "after": "医者じゃありません。",
+    "options": [
+     "は",
+     "を",
+     "に"
+    ],
+    "answer": 0,
+    "why": "は marks who we are talking about."
+   },
+   {
+    "type": "type_kana",
+    "prompt": "Make it negative: 学生です",
+    "accepted": [
+     "学生じゃありません",
+     "がくせいじゃありません",
+     "学生ではありません",
+     "がくせいではありません",
+     "学生じゃないです",
+     "がくせいじゃないです",
+     "学生ではないです",
+     "がくせいではないです"
+    ],
+    "why": "じゃ, では and じゃないです are all correct here."
+   },
+   {
+    "type": "dialogue_reply",
+    "line": "先生ですか。",
+    "options": [
+     "いいえ、学生です。",
+     "はい、いいえ。",
+     "ここは学校です。"
+    ],
+    "answer": 0,
+    "why": "A yes or no question wants はい or いいえ plus the fact."
+   },
+   {
+    "type": "exit_check",
+    "items": [
+     "dewa_arimasen"
+    ],
+    "rule": "type one negative sentence of your own"
+   }
+  ]
+ },
+ {
+  "lesson_id": "u20l01",
+  "minutes": 9,
+  "goal": "Order the right number of things",
+  "game": "Konbini Counter",
+  "steps": [
+   {
+    "type": "warm_up",
+    "source": "due_reviews",
+    "count": 8
+   },
+   {
+    "type": "grammar_card",
+    "grammar_id": "counters",
+    "examples": [
+     "s0031",
+     "s0101"
+    ]
+   },
+   {
+    "type": "hear_and_pick",
+    "prompt_audio": "みっつ",
+    "options": [
+     "two things",
+     "three things",
+     "six things"
+    ],
+    "answer": 1,
+    "why": "みっつ is three, むっつ is six. Listen for み and む."
+   },
+   {
+    "type": "minimal_pair",
+    "prompt_audio": "よっつ",
+    "options": [
+     "よっつ (four)",
+     "やっつ (eight)"
+    ],
+    "answer": 0,
+    "why": "よ for four, や for eight."
+   },
+   {
+    "type": "tile_order",
+    "en": "Three stamps, please.",
+    "tiles": [
+     "ください",
+     "切手",
+     "三枚",
+     "を"
+    ],
+    "accepted": [
+     [
+      "切手",
+      "を",
+      "三枚",
+      "ください"
+     ]
+    ],
+    "why": "The amount goes after を, right before ください."
+   },
+   {
+    "type": "konbini_order",
+    "prompt_audio": "コーヒーを二つとパンを一つください。",
+    "shelf": [
+     "コーヒー",
+     "パン",
+     "お茶",
+     "牛乳"
+    ],
+    "answer": {
+     "コーヒー": 2,
+     "パン": 1
+    },
+    "why": "二つ is ふたつ, 一つ is ひとつ."
+   },
+   {
+    "type": "konbini_order",
+    "prompt_audio": "水を三本ください。",
+    "shelf": [
+     "水",
+     "ビール",
+     "お茶"
+    ],
+    "answer": {
+     "水": 3
+    },
+    "why": "Bottles take 本. Three is さんぼん, with a b sound."
+   },
+   {
+    "type": "type_kana",
+    "prompt": "How do you say 600 yen?",
+    "accepted": [
+     "ろっぴゃくえん",
+     "六百円",
+     "600円",
+     "roppyakuen"
+    ],
+    "why": "600 is ろっぴゃく, not ろくひゃく."
+   },
+   {
+    "type": "exit_check",
+    "items": [
+     "counters"
+    ],
+    "rule": "order two things by voice or tiles"
+   }
+  ]
+ }
+]

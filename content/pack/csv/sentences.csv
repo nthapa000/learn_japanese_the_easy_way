@@ -1,0 +1,191 @@
+﻿id,unit,grammar_id,ja,kana,en,markup
+s0001,9,desu,私は学生です。,わたしはがくせいです。,I am a student.,{私|わたし}は {学生|がくせい}です。
+s0002,9,desu,父は医者です。,ちちはいしゃです。,My father is a doctor.,{父|ちち}は {医者|いしゃ}です。
+s0003,9,desu,はじめまして。リナです。,はじめまして。リナです。,Nice to meet you. I'm Rina.,はじめまして。リナです。
+s0004,9,dewa_arimasen,私は先生じゃありません。,わたしはせんせいじゃありません。,I am not a teacher.,{私|わたし}は {先生|せんせい}じゃありません。
+s0005,9,dewa_arimasen,今日は日曜日ではありません。,きょうはにちようびではありません。,Today is not Sunday.,{今日|きょう}は {日曜日|にちようび}ではありません。
+s0006,9,ka,学生ですか。,がくせいですか。,Are you a student?,{学生|がくせい}ですか。
+s0007,9,ka,あの人は誰ですか。,あのひとはだれですか。,Who is that person?,あの{人|ひと}は {誰|だれ}ですか。
+s0008,9,mo,私もインド人です。,わたしもインドじんです。,I am Indian too.,{私|わたし}も インド{人|じん}です。
+s0009,9,mo,明日も休みです。,あしたもやすみです。,Tomorrow is a holiday too.,{明日|あした}も {休|やす}みです。
+s0010,9,no,私の名前はアミットです。,わたしのなまえはアミットです。,My name is Amit.,{私|わたし}の {名前|なまえ}は アミットです。
+s0011,9,no,日本語の先生です。,にほんごのせんせいです。,This is a teacher of Japanese.,{日本語|にほんご}の {先生|せんせい}です。
+s0012,10,kore_sore_are,これは何ですか。,これはなんですか。,What is this?,これは {何|なん}ですか。
+s0013,10,kore_sore_are,それは私の鍵です。,それはわたしのかぎです。,That (near you) is my key.,それは {私|わたし}の {鍵|かぎ}です。
+s0014,10,kore_sore_are,あれは学校です。,あれはがっこうです。,That over there is a school.,あれは {学校|がっこう}です。
+s0015,10,kono_sono_ano,この傘は誰のですか。,このかさはだれのですか。,Whose is this umbrella?,この{傘|かさ}は {誰|だれ}のですか。
+s0016,10,kono_sono_ano,あの人は先生です。,あのひとはせんせいです。,That person over there is a teacher.,あの{人|ひと}は {先生|せんせい}です。
+s0017,10,koko_soko_asoko,トイレはどこですか。,トイレはどこですか。,Where is the toilet?,トイレは どこですか。
+s0018,10,koko_soko_asoko,駅はあそこです。,えきはあそこです。,The station is over there.,{駅|えき}は あそこです。
+s0019,10,question_words,どれが先生の本ですか。,どれがせんせいのほんですか。,Which one is the teacher's book?,どれが {先生|せんせい}の {本|ほん}ですか。
+s0020,10,question_words,どのかばんですか。,どのかばんですか。,Which bag is it?,どのかばんですか。
+s0021,10,ne,いい天気ですね。,いいてんきですね。,"Nice weather, isn't it?",いい {天気|てんき}ですね。
+s0022,10,yo,鍵はここですよ。,かぎはここですよ。,"The key is here, you know.",{鍵|かぎ}は ここですよ。
+s0023,11,time_ji_fun,今、四時半です。,いま、よじはんです。,It is half past four now.,{今|いま}、{四時|よじ}{半|はん}です。
+s0024,11,time_ji_fun,授業は九時十分からです。,じゅぎょうはくじじゅっぷんからです。,Class is from 9:10.,{授業|じゅぎょう}は {九時|くじ}{十分|じゅっぷん}からです。
+s0025,11,kara_made,銀行は九時から三時までです。,ぎんこうはくじからさんじまでです。,The bank is open from nine to three.,{銀行|ぎんこう}は {九時|くじ}から {三時|さんじ}までです。
+s0026,11,kara_made,月曜日から金曜日まで働きます。,げつようびからきんようびまではたらきます。,I work from Monday to Friday.,{月曜日|げつようび}から {金曜日|きんようび}まで {働|はたら}きます。
+s0027,11,ikura,この本はいくらですか。,このほんはいくらですか。,How much is this book?,この{本|ほん}は いくらですか。
+s0028,11,ikura,全部で八百円です。,ぜんぶではっぴゃくえんです。,It is 800 yen altogether.,{全部|ぜんぶ}で {八百円|はっぴゃくえん}です。
+s0029,11,to_noun,コーヒーとケーキをください。,コーヒーとケーキをください。,"Coffee and cake, please.",コーヒーと ケーキを ください。
+s0030,11,to_noun,休みは土曜日と日曜日です。,やすみはどようびとにちようびです。,The days off are Saturday and Sunday.,{休|やす}みは {土曜日|どようび}と {日曜日|にちようび}です。
+s0031,11,wo_kudasai,コーヒーを一つください。,コーヒーをひとつください。,"One coffee, please.",コーヒーを {一|ひと}つ ください。
+s0032,12,masu,毎朝六時に起きます。,まいあさろくじにおきます。,I get up at six every morning.,{毎朝|まいあさ} {六時|ろくじ}に {起|お}きます。
+s0033,12,masu,肉を食べません。,にくをたべません。,I do not eat meat.,{肉|にく}を {食|た}べません。
+s0034,12,wo,水を飲みます。,みずをのみます。,I drink water.,{水|みず}を {飲|の}みます。
+s0035,12,wo,音楽を聞きます。,おんがくをききます。,I listen to music.,{音楽|おんがく}を {聞|き}きます。
+s0036,12,ni_time,七時に朝ご飯を食べます。,しちじにあさごはんをたべます。,I eat breakfast at seven.,{七時|しちじ}に {朝|あさ}ご{飯|はん}を {食|た}べます。
+s0037,12,ni_time,日曜日に映画を見ます。,にちようびにえいがをみます。,I watch a film on Sunday.,{日曜日|にちようび}に {映画|えいが}を {見|み}ます。
+s0038,12,frequency,時々本を読みます。,ときどきほんをよみます。,I sometimes read books.,{時々|ときどき} {本|ほん}を {読|よ}みます。
+s0039,12,frequency,テレビはあまり見ません。,テレビはあまりみません。,I do not watch much television.,テレビは あまり {見|み}ません。
+s0040,13,ni_e_iku,明日東京へ行きます。,あしたとうきょうへいきます。,I am going to Tokyo tomorrow.,{明日|あした} {東京|とうきょう}へ {行|い}きます。
+s0041,13,ni_e_iku,八時に家に帰ります。,はちじにいえにかえります。,I go home at eight.,{八時|はちじ}に {家|いえ}に {帰|かえ}ります。
+s0042,13,de_means,バスで学校へ行きます。,バスでがっこうへいきます。,I go to school by bus.,バスで {学校|がっこう}へ {行|い}きます。
+s0043,13,de_means,箸で食べます。,はしでたべます。,I eat with chopsticks.,{箸|はし}で {食|た}べます。
+s0044,13,de_means,日本語で話します。,にほんごではなします。,I speak in Japanese.,{日本語|にほんご}で {話|はな}します。
+s0045,13,to_with,友達と駅へ行きます。,ともだちとえきへいきます。,I go to the station with a friend.,{友達|ともだち}と {駅|えき}へ {行|い}きます。
+s0046,13,to_with,母と一緒に料理を作ります。,ははといっしょにりょうりをつくります。,I cook together with my mother.,{母|はは}と {一緒|いっしょ}に {料理|りょうり}を {作|つく}ります。
+s0047,13,mashita,昨日友達に会いました。,きのうともだちにあいました。,I met a friend yesterday.,{昨日|きのう} {友達|ともだち}に {会|あ}いました。
+s0048,13,mashita,昨日は勉強しませんでした。,きのうはべんきょうしませんでした。,I did not study yesterday.,{昨日|きのう}は {勉強|べんきょう}しませんでした。
+s0049,13,ka_or,バスか電車で行きます。,バスかでんしゃでいきます。,I will go by bus or train.,バスか {電車|でんしゃ}で {行|い}きます。
+s0050,14,arimasu_imasu,机の上に本があります。,つくえのうえにほんがあります。,There is a book on the desk.,{机|つくえ}の {上|うえ}に {本|ほん}が あります。
+s0051,14,arimasu_imasu,庭に猫がいます。,にわにねこがいます。,There is a cat in the garden.,{庭|にわ}に {猫|ねこ}が います。
+s0052,14,arimasu_imasu,弟が二人います。,おとうとがふたりいます。,I have two younger brothers.,{弟|おとうと}が {二人|ふたり} います。
+s0053,14,ni_location,先生は教室にいます。,せんせいはきょうしつにいます。,The teacher is in the classroom.,{先生|せんせい}は {教室|きょうしつ}に います。
+s0054,14,ni_location,冷蔵庫に牛乳があります。,れいぞうこにぎゅうにゅうがあります。,There is milk in the fridge.,{冷蔵庫|れいぞうこ}に {牛乳|ぎゅうにゅう}が あります。
+s0055,14,de_place,図書館で勉強します。,としょかんでべんきょうします。,I study at the library.,{図書館|としょかん}で {勉強|べんきょう}します。
+s0056,14,de_place,台所でご飯を作ります。,だいどころでごはんをつくります。,I cook in the kitchen.,{台所|だいどころ}で ご{飯|はん}を {作|つく}ります。
+s0057,14,position,銀行は駅の前です。,ぎんこうはえきのまえです。,The bank is in front of the station.,{銀行|ぎんこう}は {駅|えき}の {前|まえ}です。
+s0058,14,position,かばんの中に財布があります。,かばんのなかにさいふがあります。,There is a wallet in the bag.,かばんの {中|なか}に {財布|さいふ}が あります。
+s0059,15,i_adj,この部屋は広いです。,このへやはひろいです。,This room is spacious.,この{部屋|へや}は {広|ひろ}いです。
+s0060,15,i_adj,その靴は高くないです。,そのくつはたかくないです。,Those shoes are not expensive.,その{靴|くつ}は {高|たか}くないです。
+s0061,15,i_adj,天気がよくないです。,てんきがよくないです。,The weather is not good.,{天気|てんき}が よくないです。
+s0062,15,na_adj,この町は静かです。,このまちはしずかです。,This town is quiet.,この{町|まち}は {静|しず}かです。
+s0063,15,na_adj,この店は有名じゃありません。,このみせはゆうめいじゃありません。,This shop is not famous.,この{店|みせ}は {有名|ゆうめい}じゃありません。
+s0064,15,adj_noun,新しい車を買いました。,あたらしいくるまをかいました。,I bought a new car.,{新|あたら}しい {車|くるま}を {買|か}いました。
+s0065,15,adj_noun,静かな部屋が好きです。,しずかなへやがすきです。,I like quiet rooms.,{静|しず}かな {部屋|へや}が {好|す}きです。
+s0066,15,totemo_amari,日本語はとても面白いです。,にほんごはとてもおもしろいです。,Japanese is very interesting.,{日本語|にほんご}は とても {面白|おもしろ}いです。
+s0067,15,totemo_amari,この本はあまり難しくないです。,このほんはあまりむずかしくないです。,This book is not very difficult.,この{本|ほん}は あまり {難|むずか}しくないです。
+s0068,16,i_adj_past,昨日は暑かったです。,きのうはあつかったです。,It was hot yesterday.,{昨日|きのう}は {暑|あつ}かったです。
+s0069,16,i_adj_past,映画は面白くなかったです。,えいがはおもしろくなかったです。,The film was not interesting.,{映画|えいが}は {面白|おもしろ}くなかったです。
+s0070,16,na_adj_past,昨日は雨でした。,きのうはあめでした。,It was rainy yesterday.,{昨日|きのう}は {雨|あめ}でした。
+s0071,16,na_adj_past,去年、私は学生でした。,きょねん、わたしはがくせいでした。,Last year I was a student.,{去年|きょねん}、{私|わたし}は {学生|がくせい}でした。
+s0072,16,ga_but,日本語は難しいですが、面白いです。,にほんごはむずかしいですが、おもしろいです。,"Japanese is difficult, but interesting.",{日本語|にほんご}は {難|むずか}しいですが、{面白|おもしろ}いです。
+s0073,16,ga_but,安いですが、丈夫です。,やすいですが、じょうぶです。,It is cheap but sturdy.,{安|やす}いですが、{丈夫|じょうぶ}です。
+s0074,16,dou_donna,旅行はどうでしたか。,りょこうはどうでしたか。,How was the trip?,{旅行|りょこう}は どうでしたか。
+s0075,16,dou_donna,インドはどんな国ですか。,インドはどんなくにですか。,What kind of country is India?,インドは どんな {国|くに}ですか。
+s0076,16,kedo,少し高いけど、おいしいです。,すこしたかいけど、おいしいです。,"It is a little expensive, but tasty.",{少|すこ}し {高|たか}いけど、おいしいです。
+s0077,17,suki_kirai,私は魚が好きです。,わたしはさかながすきです。,I like fish.,{私|わたし}は {魚|さかな}が {好|す}きです。
+s0078,17,suki_kirai,妹は野菜が嫌いです。,いもうとはやさいがきらいです。,My younger sister dislikes vegetables.,{妹|いもうと}は {野菜|やさい}が {嫌|きら}いです。
+s0079,17,jouzu_heta,姉は歌が上手です。,あねはうたがじょうずです。,My older sister is good at singing.,{姉|あね}は {歌|うた}が {上手|じょうず}です。
+s0080,17,jouzu_heta,私は料理が下手です。,わたしはりょうりがへたです。,I am bad at cooking.,{私|わたし}は {料理|りょうり}が {下手|へた}です。
+s0081,17,wakaru,漢字が少し分かります。,かんじがすこしわかります。,I understand a little kanji.,{漢字|かんじ}が {少|すこ}し {分|わ}かります。
+s0082,17,wakaru,意味が分かりません。,いみがわかりません。,I do not understand the meaning.,{意味|いみ}が {分|わ}かりません。
+s0083,17,kara_reason,忙しいですから、行きません。,いそがしいですから、いきません。,"I am busy, so I will not go.",{忙|いそが}しいですから、{行|い}きません。
+s0084,17,kara_reason,どうして食べませんか。嫌いだからです。,どうしてたべませんか。きらいだからです。,Why do you not eat it? Because I dislike it.,どうして {食|た}べませんか。{嫌|きら}いだからです。
+s0085,17,ga_subject,誰が来ましたか。,だれがきましたか。,Who came?,{誰|だれ}が {来|き}ましたか。
+s0086,17,ga_subject,雨が降ります。,あめがふります。,It will rain.,{雨|あめ}が {降|ふ}ります。
+s0087,18,masenka,一緒に映画を見ませんか。,いっしょにえいがをみませんか。,Would you like to watch a film together?,{一緒|いっしょ}に {映画|えいが}を {見|み}ませんか。
+s0088,18,masenka,お茶を飲みませんか。,おちゃをのみませんか。,Would you like some tea?,お{茶|ちゃ}を {飲|の}みませんか。
+s0089,18,mashou,公園で会いましょう。,こうえんであいましょう。,Let's meet at the park.,{公園|こうえん}で {会|あ}いましょう。
+s0090,18,mashou,少し休みましょう。,すこしやすみましょう。,Let's rest a little.,{少|すこ}し {休|やす}みましょう。
+s0091,18,mashouka,窓を開けましょうか。,まどをあけましょうか。,Shall I open the window?,{窓|まど}を {開|あ}けましょうか。
+s0092,18,mashouka,何時に会いましょうか。,なんじにあいましょうか。,What time shall we meet?,{何時|なんじ}に {会|あ}いましょうか。
+s0093,18,ni_suru,私はカレーにします。,わたしはカレーにします。,I will have the curry.,{私|わたし}は カレーに します。
+s0094,19,ga_hoshii,新しい靴がほしいです。,あたらしいくつがほしいです。,I want new shoes.,{新|あたら}しい {靴|くつ}が ほしいです。
+s0095,19,ga_hoshii,今何がほしいですか。,いまなにがほしいですか。,What do you want now?,{今|いま} {何|なに}が ほしいですか。
+s0096,19,tai,日本へ行きたいです。,にほんへいきたいです。,I want to go to Japan.,{日本|にほん}へ {行|い}きたいです。
+s0097,19,tai,今日は何も食べたくないです。,きょうはなにもたべたくないです。,I do not want to eat anything today.,{今日|きょう}は {何|なに}も {食|た}べたくないです。
+s0098,19,ni_iku_purpose,服を買いに行きます。,ふくをかいにいきます。,I am going to buy clothes.,{服|ふく}を {買|か}いに {行|い}きます。
+s0099,19,ni_iku_purpose,友達が遊びに来ました。,ともだちがあそびにきました。,A friend came over to hang out.,{友達|ともだち}が {遊|あそ}びに {来|き}ました。
+s0100,19,no_pronoun,赤いのをください。,あかいのをください。,"The red one, please.",{赤|あか}いのを ください。
+s0101,20,counters,切手を三枚ください。,きってをさんまいください。,"Three stamps, please.",{切手|きって}を {三枚|さんまい} ください。
+s0102,20,counters,りんごを五つ買いました。,りんごをいつつかいました。,I bought five apples.,りんごを {五|いつ}つ {買|か}いました。
+s0103,20,counters,猫が二匹います。,ねこがにひきいます。,There are two cats.,{猫|ねこ}が {二匹|にひき} います。
+s0104,20,dake,一つだけください。,ひとつだけください。,"Just one, please.",{一|ひと}つだけ ください。
+s0105,20,dake,日曜日だけ休みます。,にちようびだけやすみます。,I rest only on Sundays.,{日曜日|にちようび}だけ {休|やす}みます。
+s0106,20,gurai,駅まで十分ぐらいです。,えきまでじゅっぷんぐらいです。,It is about ten minutes to the station.,{駅|えき}まで {十分|じゅっぷん}ぐらいです。
+s0107,20,gurai,二時間ぐらい勉強しました。,にじかんぐらいべんきょうしました。,I studied for about two hours.,{二時間|にじかん}ぐらい {勉強|べんきょう}しました。
+s0108,20,ageru_morau,母に花をあげました。,ははにはなをあげました。,I gave my mother flowers.,{母|はは}に {花|はな}を あげました。
+s0109,20,ageru_morau,友達に本をもらいました。,ともだちにほんをもらいました。,I got a book from a friend.,{友達|ともだち}に {本|ほん}を もらいました。
+s0110,20,ageru_morau,友達が私に本をくれました。,ともだちがわたしにほんをくれました。,A friend gave me a book.,{友達|ともだち}が {私|わたし}に {本|ほん}を くれました。
+s0111,20,shika,百円しかありません。,ひゃくえんしかありません。,I only have 100 yen.,{百円|ひゃくえん}しか ありません。
+s0112,21,te_kudasai,ゆっくり話してください。,ゆっくりはなしてください。,Please speak slowly.,ゆっくり {話|はな}して ください。
+s0113,21,te_kudasai,もう一度言ってください。,もういちどいってください。,Please say it once more.,もう{一度|いちど} {言|い}って ください。
+s0114,21,te_kudasaimasenka,写真を撮ってくださいませんか。,しゃしんをとってくださいませんか。,Could you please take a photo?,{写真|しゃしん}を {撮|と}って くださいませんか。
+s0115,21,te_sequence,朝起きて、シャワーを浴びます。,あさおきて、シャワーをあびます。,In the morning I get up and take a shower.,{朝|あさ} {起|お}きて、シャワーを {浴|あ}びます。
+s0116,21,te_sequence,家に帰って、ご飯を食べて、寝ました。,いえにかえって、ごはんをたべて、ねました。,"I went home, ate and went to bed.",{家|いえ}に {帰|かえ}って、ご{飯|はん}を {食|た}べて、{寝|ね}ました。
+s0117,21,te_kara,手を洗ってから、食べます。,てをあらってから、たべます。,I eat after washing my hands.,{手|て}を {洗|あら}ってから、{食|た}べます。
+s0118,22,te_iru_now,今ご飯を食べています。,いまごはんをたべています。,I am eating now.,{今|いま} ご{飯|はん}を {食|た}べて います。
+s0119,22,te_iru_now,父は新聞を読んでいます。,ちちはしんぶんをよんでいます。,My father is reading the newspaper.,{父|ちち}は {新聞|しんぶん}を {読|よ}んで います。
+s0120,22,te_iru_state,兄は東京に住んでいます。,あにはとうきょうにすんでいます。,My older brother lives in Tokyo.,{兄|あに}は {東京|とうきょう}に {住|す}んで います。
+s0121,22,te_iru_state,姉は結婚しています。,あねはけっこんしています。,My older sister is married.,{姉|あね}は {結婚|けっこん}して います。
+s0122,23,te_mo_ii,写真を撮ってもいいですか。,しゃしんをとってもいいですか。,May I take a photo?,{写真|しゃしん}を {撮|と}っても いいですか。
+s0123,23,te_mo_ii,ここに座ってもいいです。,ここにすわってもいいです。,You may sit here.,ここに {座|すわ}っても いいです。
+s0124,23,te_wa_ikemasen,ここでたばこを吸ってはいけません。,ここでたばこをすってはいけません。,You must not smoke here.,ここで たばこを {吸|す}っては いけません。
+s0125,23,te_wa_ikemasen,図書館で食べてはいけません。,としょかんでたべてはいけません。,You must not eat in the library.,{図書館|としょかん}で {食|た}べては いけません。
+s0126,24,nai_de_kudasai,窓を開けないでください。,まどをあけないでください。,Please do not open the window.,{窓|まど}を {開|あ}けないで ください。
+s0127,24,nai_de_kudasai,忘れないでください。,わすれないでください。,Please do not forget.,{忘|わす}れないで ください。
+s0128,24,nakereba,薬を飲まなければなりません。,くすりをのまなければなりません。,I have to take medicine.,{薬|くすり}を {飲|の}まなければ なりません。
+s0129,24,nakereba,明日早く起きなくてはいけません。,あしたはやくおきなくてはいけません。,I have to get up early tomorrow.,{明日|あした} {早|はや}く {起|お}きなくては いけません。
+s0130,24,nakute_mo_ii,今日は学校へ行かなくてもいいです。,きょうはがっこうへいかなくてもいいです。,You do not have to go to school today.,{今日|きょう}は {学校|がっこう}へ {行|い}かなくても いいです。
+s0131,24,wa_ga_adj,母は目が大きいです。,はははめがおおきいです。,My mother has big eyes.,{母|はは}は {目|め}が {大|おお}きいです。
+s0132,24,wa_ga_adj,私は歯が痛いです。,わたしははがいたいです。,I have a toothache.,{私|わたし}は {歯|は}が {痛|いた}いです。
+s0133,24,naide,朝ご飯を食べないで学校へ行きました。,あさごはんをたべないでがっこうへいきました。,I went to school without eating breakfast.,{朝|あさ}ご{飯|はん}を {食|た}べないで {学校|がっこう}へ {行|い}きました。
+s0134,25,dictionary_form,毎日日本語を勉強する。,まいにちにほんごをべんきょうする。,I study Japanese every day. (diary style),{毎日|まいにち} {日本語|にほんご}を {勉強|べんきょう}する。
+s0135,25,koto_ga_dekiru,妹は泳ぐことができます。,いもうとはおよぐことができます。,My younger sister can swim.,{妹|いもうと}は {泳|およ}ぐ ことが できます。
+s0136,25,koto_ga_dekiru,日本語ができますか。,にほんごができますか。,Can you speak Japanese?,{日本語|にほんご}が できますか。
+s0137,25,no_ga_suki,歌を歌うのが好きです。,うたをうたうのがすきです。,I like singing songs.,{歌|うた}を {歌|うた}うのが {好|す}きです。
+s0138,25,no_ga_suki,兄は絵を描くのが上手です。,あにはえをかくのがじょうずです。,My older brother is good at drawing.,{兄|あに}は {絵|え}を {描|か}くのが {上手|じょうず}です。
+s0139,25,mae_ni,寝る前に歯を磨きます。,ねるまえにはをみがきます。,I brush my teeth before going to bed.,{寝|ね}る {前|まえ}に {歯|は}を {磨|みが}きます。
+s0140,25,mae_ni,仕事の前にコーヒーを飲みます。,しごとのまえにコーヒーをのみます。,I drink coffee before work.,{仕事|しごと}の {前|まえ}に コーヒーを {飲|の}みます。
+s0141,25,tsumori,来年日本へ行くつもりです。,らいねんにほんへいくつもりです。,I plan to go to Japan next year.,{来年|らいねん} {日本|にほん}へ {行|い}く つもりです。
+s0142,26,ta_form,昨日友達と映画を見た。,きのうともだちとえいがをみた。,I watched a film with a friend yesterday. (diary style),{昨日|きのう} {友達|ともだち}と {映画|えいが}を {見|み}た。
+s0143,26,ta_koto_ga_aru,日本へ行ったことがあります。,にほんへいったことがあります。,I have been to Japan.,{日本|にほん}へ {行|い}った ことが あります。
+s0144,26,ta_koto_ga_aru,馬に乗ったことがありません。,うまにのったことがありません。,I have never ridden a horse.,{馬|うま}に {乗|の}った ことが ありません。
+s0145,26,tari,日曜日は本を読んだり、散歩したりします。,にちようびはほんをよんだり、さんぽしたりします。,"On Sundays I read, take walks and so on.",{日曜日|にちようび}は {本|ほん}を {読|よ}んだり、{散歩|さんぽ}したり します。
+s0146,26,ato_de,授業の後で友達に会います。,じゅぎょうのあとでともだちにあいます。,I will meet a friend after class.,{授業|じゅぎょう}の {後|あと}で {友達|ともだち}に {会|あ}います。
+s0147,26,ato_de,ご飯を食べた後で、薬を飲みます。,ごはんをたべたあとで、くすりをのみます。,I take medicine after eating.,ご{飯|はん}を {食|た}べた {後|あと}で、{薬|くすり}を {飲|の}みます。
+s0148,26,hou_ga_ii,早く寝た方がいいです。,はやくねたほうがいいです。,You should go to bed early.,{早|はや}く {寝|ね}た {方|ほう}が いいです。
+s0149,26,hou_ga_ii,今日は出かけない方がいいです。,きょうはでかけないほうがいいです。,It would be better not to go out today.,{今日|きょう}は {出|で}かけない {方|ほう}が いいです。
+s0150,27,yori,電車はバスより速いです。,でんしゃはバスよりはやいです。,The train is faster than the bus.,{電車|でんしゃ}は バスより {速|はや}いです。
+s0151,27,yori,今日は昨日より寒いです。,きょうはきのうよりさむいです。,Today is colder than yesterday.,{今日|きょう}は {昨日|きのう}より {寒|さむ}いです。
+s0152,27,dochira,犬と猫とどちらが好きですか。,いぬとねことどちらがすきですか。,"Which do you like more, dogs or cats?",{犬|いぬ}と {猫|ねこ}と どちらが {好|す}きですか。
+s0153,27,dochira,猫の方が好きです。,ねこのほうがすきです。,I like cats more.,{猫|ねこ}の {方|ほう}が {好|す}きです。
+s0154,27,ichiban,季節の中で春が一番好きです。,きせつのなかではるがいちばんすきです。,"Of the seasons, I like spring the most.",{季節|きせつ}の {中|なか}で {春|はる}が {一番|いちばん} {好|す}きです。
+s0155,27,ichiban,クラスで誰が一番背が高いですか。,クラスでだれがいちばんせがたかいですか。,Who is the tallest in the class?,クラスで {誰|だれ}が {一番|いちばん} {背|せ}が {高|たか}いですか。
+s0156,28,plain_form,明日は休みだ。,あしたはやすみだ。,Tomorrow is a holiday.,{明日|あした}は {休|やす}みだ。
+s0157,28,plain_form,昨日はどこへも行かなかった。,きのうはどこへもいかなかった。,I did not go anywhere yesterday.,{昨日|きのう}は どこへも {行|い}かなかった。
+s0158,28,toki,子供の時、この町に住んでいました。,こどものとき、このまちにすんでいました。,I lived in this town when I was a child.,{子供|こども}の {時|とき}、この{町|まち}に {住|す}んで いました。
+s0159,28,toki,暇な時、音楽を聞きます。,ひまなとき、おんがくをききます。,I listen to music when I am free.,{暇|ひま}な {時|とき}、{音楽|おんがく}を {聞|き}きます。
+s0160,28,dates,誕生日は七月五日です。,たんじょうびはしちがついつかです。,My birthday is July 5th.,{誕生日|たんじょうび}は {七月|しちがつ} {五日|いつか}です。
+s0161,28,dates,試験は十二月六日です。,しけんはじゅうにがつむいかです。,The exam is on December 6th.,{試験|しけん}は {十二月|じゅうにがつ} {六日|むいか}です。
+s0162,29,naru,寒くなりました。,さむくなりました。,It has got cold.,{寒|さむ}く なりました。
+s0163,29,naru,医者になりたいです。,いしゃになりたいです。,I want to become a doctor.,{医者|いしゃ}に なりたいです。
+s0164,29,mou_mada,もう宿題をしましたか。,もうしゅくだいをしましたか。,Have you done the homework already?,もう {宿題|しゅくだい}を しましたか。
+s0165,29,mou_mada,いいえ、まだしていません。,いいえ、まだしていません。,"No, I have not done it yet.",いいえ、まだ して いません。
+s0166,29,te_aru,窓が開けてあります。,まどがあけてあります。,The window has been opened (on purpose).,{窓|まど}が {開|あ}けて あります。
+s0167,29,te_aru,名前が書いてあります。,なまえがかいてあります。,There is a name written on it.,{名前|なまえ}が {書|か}いて あります。
+s0168,30,node,頭が痛いので、帰ります。,あたまがいたいので、かえります。,"I have a headache, so I am going home.",{頭|あたま}が {痛|いた}いので、{帰|かえ}ります。
+s0169,30,node,明日は休みなので、出かけます。,あしたはやすみなので、でかけます。,"Tomorrow is a holiday, so I am going out.",{明日|あした}は {休|やす}みなので、{出|で}かけます。
+s0170,30,deshou,明日は雨でしょう。,あしたはあめでしょう。,It will probably rain tomorrow.,{明日|あした}は {雨|あめ}でしょう。
+s0171,30,deshou,多分来るでしょう。,たぶんくるでしょう。,They will probably come.,{多分|たぶん} {来|く}るでしょう。
+s0172,30,n_desu,どうしたんですか。,どうしたんですか。,What happened?,どうしたんですか。
+s0173,30,n_desu,おなかが痛いんです。,おなかがいたいんです。,"The thing is, my stomach hurts.",おなかが {痛|いた}いんです。
+s0174,30,to_omoimasu,明日は晴れると思います。,あしたははれるとおもいます。,I think it will be sunny tomorrow.,{明日|あした}は {晴|は}れると {思|おも}います。
+s0175,31,kute_de,この部屋は広くて明るいです。,このへやはひろくてあかるいです。,This room is spacious and bright.,この{部屋|へや}は {広|ひろ}くて {明|あか}るいです。
+s0176,31,kute_de,町は静かで、きれいです。,まちはしずかで、きれいです。,The town is quiet and pretty.,{町|まち}は {静|しず}かで、きれいです。
+s0177,31,adverb_ku_ni,早く起きます。,はやくおきます。,I get up early.,{早|はや}く {起|お}きます。
+s0178,31,adverb_ku_ni,静かにしてください。,しずかにしてください。,Please be quiet.,{静|しず}かに して ください。
+s0179,31,kata,この漢字の読み方を教えてください。,このかんじのよみかたをおしえてください。,Please tell me how to read this kanji.,この{漢字|かんじ}の {読|よ}み{方|かた}を {教|おし}えて ください。
+s0180,31,sugiru,昨日食べすぎました。,きのうたべすぎました。,I ate too much yesterday.,{昨日|きのう} {食|た}べすぎました。
+s0181,31,sugiru,このかばんは高すぎます。,このかばんはたかすぎます。,This bag is too expensive.,このかばんは {高|たか}すぎます。
+s0182,31,douyatte,駅までどうやって行きますか。,えきまでどうやっていきますか。,How do I get to the station?,{駅|えき}まで どうやって {行|い}きますか。
+s0183,32,relative_clause,これは昨日買った本です。,これはきのうかったほんです。,This is the book I bought yesterday.,これは {昨日|きのう} {買|か}った {本|ほん}です。
+s0184,32,relative_clause,眼鏡をかけている人は誰ですか。,めがねをかけているひとはだれですか。,Who is the person wearing glasses?,{眼鏡|めがね}を かけて いる {人|ひと}は {誰|だれ}ですか。
+s0185,32,ya_nado,かばんの中に本やペンなどがあります。,かばんのなかにほんやペンなどがあります。,"In the bag there are books, pens and so on.",かばんの {中|なか}に {本|ほん}や ペンなどが あります。
+s0186,32,connectors,映画を見ました。それから、ご飯を食べました。,えいがをみました。それから、ごはんをたべました。,I watched a film. After that I ate.,{映画|えいが}を {見|み}ました。それから、ご{飯|はん}を {食|た}べました。
+s0187,32,connectors,日本の夏は暑いです。でも、楽しいです。,にほんのなつはあついです。でも、たのしいです。,Summer in Japan is hot. But it is fun.,{日本|にほん}の {夏|なつ}は {暑|あつ}いです。でも、{楽|たの}しいです。
+s0188,32,nani_ka_mo,何か飲みませんか。,なにかのみませんか。,Would you like something to drink?,{何|なに}か {飲|の}みませんか。
+s0189,32,nani_ka_mo,部屋に誰もいません。,へやにだれもいません。,There is nobody in the room.,{部屋|へや}に {誰|だれ}も いません。
+s0190,32,to_itte_imashita,田中さんは来ないと言っていました。,たなかさんはこないといっていました。,Tanaka said they would not come.,{田中|たなか}さんは {来|こ}ないと {言|い}って いました。

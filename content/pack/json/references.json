@@ -1,0 +1,298 @@
+{
+ "sources": [
+  {
+   "id": "bsd",
+   "kind": "corpus",
+   "title": "Business Scene Dialogue corpus (BSD)",
+   "by": "Tsuruoka Lab, University of Tokyo, 2020, CC BY-NC-SA 4.0",
+   "url": "https://github.com/tsuruoka-lab/BSD",
+   "used_for": "Checking business phrases and word pairs. Checked against, never copied"
+  },
+  {
+   "id": "ami",
+   "kind": "corpus",
+   "title": "AMI Meeting Parallel Corpus",
+   "by": "Tsuruoka Lab, University of Tokyo, 2020",
+   "url": "https://github.com/tsuruoka-lab/AMI-Meeting-Parallel-Corpus",
+   "used_for": "Checking meeting phrases. Checked against, never copied"
+  },
+  {
+   "id": "tanaka",
+   "kind": "corpus",
+   "title": "Tanaka Corpus subset (small_parallel_enja)",
+   "by": "Tanaka Yasuhito and volunteers, kept by EDRDG",
+   "url": "http://www.edrdg.org/wiki/index.php/Tanaka_Corpus",
+   "used_for": "Checking everyday sentences"
+  },
+  {
+   "id": "tatoeba",
+   "kind": "corpus",
+   "title": "Tatoeba sentences, from the Kanjium set",
+   "by": "Tatoeba volunteers",
+   "url": "https://tatoeba.org",
+   "used_for": "Checking everyday sentences"
+  },
+  {
+   "id": "jmdict",
+   "kind": "dictionary",
+   "title": "JMdict",
+   "by": "Electronic Dictionary Research and Development Group (EDRDG)",
+   "url": "https://www.edrdg.org/jmdict/j_jmdict.html",
+   "used_for": "Meaning and reading of every word"
+  },
+  {
+   "id": "kanjidic",
+   "kind": "dictionary",
+   "title": "KANJIDIC2",
+   "by": "EDRDG",
+   "url": "https://www.edrdg.org/wiki/index.php/KANJIDIC_Project",
+   "used_for": "Kanji readings, meanings and stroke counts"
+  },
+  {
+   "id": "kanjivg",
+   "kind": "data",
+   "title": "KanjiVG",
+   "by": "Ulrich Apel, CC BY-SA 3.0",
+   "url": "https://kanjivg.tagaini.net",
+   "used_for": "Stroke order"
+  },
+  {
+   "id": "kanjium",
+   "kind": "data",
+   "title": "Kanjium pitch accents",
+   "by": "mifunetoshiro, CC BY-SA 4.0",
+   "url": "https://github.com/mifunetoshiro/kanjium",
+   "used_for": "Pitch accent numbers"
+  },
+  {
+   "id": "unidic",
+   "kind": "tool",
+   "title": "UniDic with the fugashi tokenizer",
+   "by": "NINJAL; Paul McCann",
+   "url": "https://github.com/polm/fugashi",
+   "used_for": "Second opinion on every furigana reading"
+  },
+  {
+   "id": "waller",
+   "kind": "list",
+   "title": "JLPT Resources, N5 vocabulary",
+   "by": "Jonathan Waller, CC BY",
+   "url": "https://www.tanos.co.uk/jlpt/",
+   "used_for": "The N5 word list. An estimate, not an official list"
+  },
+  {
+   "id": "genki",
+   "kind": "textbook",
+   "title": "Genki, 3rd edition, grammar syllabus",
+   "by": "The Japan Times",
+   "url": "https://bookclub2.japantimes.co.jp/download/files/genki3/genki-3rd_syllabus_E.pdf",
+   "used_for": "Where each grammar point is taught"
+  },
+  {
+   "id": "irodori_s",
+   "kind": "textbook",
+   "title": "Irodori Starter (A1), contents and can-do list",
+   "by": "The Japan Foundation",
+   "url": "https://www.irodori.jpf.go.jp/assets/data/starter/pdf/X_contents_en.pdf",
+   "used_for": "Grammar points and real-life goals"
+  },
+  {
+   "id": "irodori_1",
+   "kind": "textbook",
+   "title": "Irodori Elementary 1 (A2), contents",
+   "by": "The Japan Foundation",
+   "url": "https://www.irodori.jpf.go.jp/assets/data/elementary01/pdf/Y_contents_jp.pdf",
+   "used_for": "Grammar points"
+  },
+  {
+   "id": "irodori_2",
+   "kind": "textbook",
+   "title": "Irodori Elementary 2 (A2), contents",
+   "by": "The Japan Foundation",
+   "url": "https://www.irodori.jpf.go.jp/assets/data/elementary02/pdf/Z_contents_en.pdf",
+   "used_for": "Grammar points"
+  },
+  {
+   "id": "marugoto",
+   "kind": "textbook",
+   "title": "Marugoto Starter A1, wordbook",
+   "by": "The Japan Foundation",
+   "url": "https://marugoto.jpf.go.jp/assets/docs/download/starter_a/MarugotoStarterWordbook_EN.pdf",
+   "used_for": "Grammar and phrases"
+  },
+  {
+   "id": "taekim",
+   "kind": "guide",
+   "title": "A Guide to Japanese Grammar",
+   "by": "Tae Kim",
+   "url": "https://guidetojapanese.org/learn/",
+   "used_for": "How each pattern is built"
+  },
+  {
+   "id": "sensei",
+   "kind": "list",
+   "title": "N5 grammar list",
+   "by": "JLPT Sensei",
+   "url": "https://jlptsensei.com/jlpt-n5-grammar-list/",
+   "used_for": "Level check"
+  },
+  {
+   "id": "wikibooks",
+   "kind": "guide",
+   "title": "JLPT Guide, N5 grammar",
+   "by": "Wikibooks",
+   "url": "https://en.wikibooks.org/wiki/JLPT_Guide/JLPT_N5_Grammar",
+   "used_for": "Level check"
+  },
+  {
+   "id": "mhlw_tool",
+   "kind": "government",
+   "title": "Goal-setting tool for Japanese at work, user guide",
+   "by": "Ministry of Health, Labour and Welfare, March 2021",
+   "url": "https://www.mhlw.go.jp/content/11800000/000773360.pdf",
+   "used_for": "Beginner can-dos at work: late, sick, starting work"
+  },
+  {
+   "id": "mhlw_manual",
+   "kind": "government",
+   "title": "Teacher manual for the workplace Japanese course",
+   "by": "Ministry of Health, Labour and Welfare, December 2021",
+   "url": "https://www.mhlw.go.jp/content/11650000/000881321.pdf",
+   "used_for": "Instructions, reporting, asking for time"
+  },
+  {
+   "id": "github_ja",
+   "kind": "software",
+   "title": "Reviewing changes in pull requests, Japanese edition",
+   "by": "GitHub Docs",
+   "url": "https://docs.github.com/ja/pull-requests/how-tos/review-pull-requests/reviewing-proposed-changes-in-a-pull-request",
+   "used_for": "Review and merge words"
+  },
+  {
+   "id": "japandev",
+   "kind": "software",
+   "title": "Essential Japanese for software engineers",
+   "by": "Alexander Chen, Japan Dev",
+   "url": "https://japan-dev.com/blog/essential-japanese-for-software-engineers?lang=jp",
+   "used_for": "朝会, 本番環境, 機能, 原因, 見積もり"
+  },
+  {
+   "id": "tokyodev",
+   "kind": "software",
+   "title": "Working and communicating with Japanese engineers",
+   "by": "Alex Chen, TokyoDev",
+   "url": "https://www.tokyodev.com/articles/working-and-communicating-with-japanese-engineers",
+   "used_for": "直す and team manners"
+  },
+  {
+   "id": "devto",
+   "kind": "software",
+   "title": "The Japanese you learned won't help you say git push",
+   "by": "June, DEV Community",
+   "url": "https://dev.to/jun_f_kirk/the-japanese-you-learned-wont-help-you-say-git-push-4loo",
+   "used_for": "マージする, デプロイする, レビューする, バグを修正"
+  },
+  {
+   "id": "hiranabe",
+   "kind": "software",
+   "title": "朝会 (daily scrum, stand-up)",
+   "by": "Hiranabe Kenji, ITmedia, 2012",
+   "url": "https://blogs.itmedia.co.jp/hiranabe/2012/02/daily-scrum-or-standup-meeting.html",
+   "used_for": "昨日やったこと, 今日やること, テストが通る"
+  },
+  {
+   "id": "atmarkit",
+   "kind": "software",
+   "title": "朝会 in a 15 minute scrum",
+   "by": "@IT, ITmedia, 2011",
+   "url": "https://atmarkit.itmedia.co.jp/ait/spv/1109/30/news129_2.html",
+   "used_for": "What a stand-up reports"
+  },
+  {
+   "id": "chime",
+   "kind": "software",
+   "title": "画面を共有する, meeting help",
+   "by": "Amazon Web Services, Japanese edition",
+   "url": "https://docs.aws.amazon.com/ja_jp/chime/latest/ug/screen-share.html",
+   "used_for": "画面を共有する"
+  },
+  {
+   "id": "mynavi",
+   "kind": "software",
+   "title": "Online meeting phrases",
+   "by": "Mynavi News, 2021",
+   "url": "https://news.mynavi.jp/article/20210810-1939735/",
+   "used_for": "画面を共有します, 声が聞こえません"
+  },
+  {
+   "id": "square",
+   "kind": "service",
+   "title": "Phrases for serving customers, restaurants",
+   "by": "Square Japan",
+   "url": "https://squareup.com/jp/ja/townsquare/helpful-english-phrases-for-serving-customers-at-restaurants",
+   "used_for": "何名様ですか, 満席, こちらへどうぞ"
+  },
+  {
+   "id": "tsunagu",
+   "kind": "service",
+   "title": "12 phrases at convenience stores with responses",
+   "by": "tsunagu Japan",
+   "url": "https://www.tsunagujapan.com/ja/12-phrases-at-convenience-stores-with-responses/",
+   "used_for": "お弁当温めますか and 大丈夫です at the till"
+  },
+  {
+   "id": "weblio_food",
+   "kind": "service",
+   "title": "食べられないものはありますか",
+   "by": "Weblio column",
+   "url": "https://eikaiwa.weblio.jp/column/omotenashi/omotenashi_restaurant/restaurant31",
+   "used_for": "食べられないものはありますか"
+  },
+  {
+   "id": "coto",
+   "kind": "service",
+   "title": "Japanese training phrases by industry",
+   "by": "Coto Academy",
+   "url": "https://cotoacademy.com/ja/industry-specific-japanese-training-phrases/",
+   "used_for": "Service and site phrases"
+  }
+ ],
+ "books_to_check_next": [
+  {
+   "title": "ゲンバの日本語 単語帳 IT",
+   "by": "AOTS, 3A Corporation, 2022",
+   "isbn": "978-4-88319-901-3",
+   "why": "IT words for foreign staff, beginner level. The closest match to the software scenes",
+   "opened": "catalogue entry only"
+  },
+  {
+   "title": "ゲンバの日本語 基礎編",
+   "by": "AOTS, 3A Corporation, 2021",
+   "isbn": "978-4-88319-875-7",
+   "why": "Ten workplace units at late N5 level",
+   "opened": "catalogue entry only"
+  },
+  {
+   "title": "ゲンバの日本語 単語帳 製造業",
+   "by": "AOTS, 3A Corporation",
+   "isbn": "978-4-88319-884-9",
+   "why": "Factory words",
+   "opened": "catalogue entry only"
+  },
+  {
+   "title": "ゲンバの日本語 単語帳 建設・設備",
+   "by": "AOTS, 3A Corporation",
+   "isbn": "978-4-88319-900-6",
+   "why": "Construction words",
+   "opened": "catalogue entry only"
+  },
+  {
+   "title": "はじめて学ぶ介護の日本語 生活知識とコミュニケーション",
+   "by": "Mitsuhashi Asako and others, 3A Corporation",
+   "isbn": "978-4-88319-847-4",
+   "why": "Care work, talking to residents",
+   "opened": "catalogue entry only"
+  }
+ ],
+ "note": "Lines were written for this pack. Sources were used to check them, and no dialogue was copied."
+}

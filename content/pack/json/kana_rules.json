@@ -1,0 +1,224 @@
+{
+ "rules": [
+  {
+   "id": "sokuon",
+   "title": "Small っ / ッ",
+   "rule": "Hold the next consonant for one full beat.",
+   "pairs": [
+    [
+     "きて",
+     "come (te-form)",
+     "きって",
+     "postage stamp"
+    ],
+    [
+     "もと",
+     "origin",
+     "もっと",
+     "more"
+    ],
+    [
+     "かこ",
+     "the past",
+     "かっこ",
+     "brackets"
+    ]
+   ]
+  },
+  {
+   "id": "long_vowel",
+   "title": "Long vowels",
+   "rule": "A long vowel is two beats. In hiragana: ああ, いい, うう, えい or ええ, おう or おお. In katakana use ー.",
+   "pairs": [
+    [
+     "おばさん",
+     "aunt",
+     "おばあさん",
+     "grandmother"
+    ],
+    [
+     "おじさん",
+     "uncle",
+     "おじいさん",
+     "grandfather"
+    ],
+    [
+     "ゆき",
+     "snow",
+     "ゆうき",
+     "courage"
+    ],
+    [
+     "ビル",
+     "building",
+     "ビール",
+     "beer"
+    ]
+   ]
+  },
+  {
+   "id": "yoon",
+   "title": "Small ゃ ゅ ょ",
+   "rule": "The small letter merges with the one before it into one beat.",
+   "pairs": [
+    [
+     "びよういん",
+     "hair salon",
+     "びょういん",
+     "hospital"
+    ],
+    [
+     "きやく",
+     "terms of use",
+     "きゃく",
+     "guest"
+    ]
+   ]
+  },
+  {
+   "id": "n_beat",
+   "title": "ん is its own beat",
+   "rule": "ん takes one full beat, even before a vowel.",
+   "pairs": [
+    [
+     "きねん",
+     "commemoration",
+     "きんえん",
+     "no smoking"
+    ]
+   ]
+  },
+  {
+   "id": "particles",
+   "title": "Three particles with old spelling",
+   "rule": "は is read wa, へ is read e and を is read o when they work as particles.",
+   "pairs": [
+    [
+     "は (ha)",
+     "kana",
+     "は (wa)",
+     "topic particle"
+    ],
+    [
+     "へ (he)",
+     "kana",
+     "へ (e)",
+     "direction particle"
+    ],
+    [
+     "を (wo)",
+     "kana",
+     "を (o)",
+     "object particle"
+    ]
+   ]
+  },
+  {
+   "id": "devoice",
+   "title": "Whispered i and u",
+   "rule": "i and u nearly vanish between k, s, t, h, p sounds and at the end of です and ます.",
+   "pairs": [
+    [
+     "すき",
+     "like",
+     "s'ki",
+     "how it sounds"
+    ],
+    [
+     "です",
+     "is",
+     "des'",
+     "how it sounds"
+    ]
+   ]
+  }
+ ],
+ "look_alike_sets": [
+  [
+   "シ",
+   "ツ",
+   "ソ",
+   "ン"
+  ],
+  [
+   "ぬ",
+   "め"
+  ],
+  [
+   "ね",
+   "れ",
+   "わ"
+  ],
+  [
+   "る",
+   "ろ"
+  ],
+  [
+   "は",
+   "ほ",
+   "ま"
+  ],
+  [
+   "さ",
+   "き",
+   "ち"
+  ],
+  [
+   "ク",
+   "ケ",
+   "タ",
+   "ワ"
+  ],
+  [
+   "ア",
+   "マ"
+  ],
+  [
+   "ウ",
+   "ワ",
+   "フ",
+   "ヲ"
+  ],
+  [
+   "コ",
+   "ユ",
+   "ロ",
+   "ヨ"
+  ],
+  [
+   "ラ",
+   "ヲ",
+   "フ"
+  ],
+  [
+   "ナ",
+   "メ",
+   "ヌ"
+  ],
+  [
+   "い",
+   "り"
+  ],
+  [
+   "く",
+   "へ"
+  ],
+  [
+   "チ",
+   "テ",
+   "千"
+  ],
+  [
+   "つ",
+   "し"
+  ],
+  [
+   "あ",
+   "お"
+  ],
+  [
+   "ル",
+   "レ"
+  ]
+ ]
+}

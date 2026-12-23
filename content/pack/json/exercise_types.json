@@ -1,0 +1,122 @@
+[
+ {
+  "id": "choose_meaning",
+  "what": "See or hear a word, pick the meaning",
+  "trains": "recognition",
+  "phase": 1
+ },
+ {
+  "id": "choose_reading",
+  "what": "See a word in kanji, pick the kana reading",
+  "trains": "recognition",
+  "phase": 1
+ },
+ {
+  "id": "choose_word",
+  "what": "See the meaning or picture, pick the Japanese word",
+  "trains": "recall with help",
+  "phase": 1
+ },
+ {
+  "id": "hear_and_pick",
+  "what": "Hear a word or line, pick the match",
+  "trains": "listening",
+  "phase": 1
+ },
+ {
+  "id": "minimal_pair",
+  "what": "Hear one of two near-twins (きて / きって), pick which",
+  "trains": "listening",
+  "phase": 1
+ },
+ {
+  "id": "match_pairs",
+  "what": "Match five pairs against a soft clock",
+  "trains": "fluency",
+  "phase": 1
+ },
+ {
+  "id": "trace_stroke",
+  "what": "Trace the kana or kanji stroke by stroke",
+  "trains": "writing",
+  "phase": 1
+ },
+ {
+  "id": "write_from_memory",
+  "what": "Write the character with no guide",
+  "trains": "writing",
+  "phase": 2
+ },
+ {
+  "id": "type_kana",
+  "what": "Type the word or line, romaji turns into kana",
+  "trains": "recall",
+  "phase": 1
+ },
+ {
+  "id": "particle_slot",
+  "what": "Pick the particle for the blank",
+  "trains": "grammar",
+  "phase": 1
+ },
+ {
+  "id": "tile_order",
+  "what": "Put word tiles in order, one word per tile",
+  "trains": "grammar",
+  "phase": 1
+ },
+ {
+  "id": "conjugate",
+  "what": "Turn the dictionary form into the asked form",
+  "trains": "grammar",
+  "phase": 2
+ },
+ {
+  "id": "find_the_star",
+  "what": "Order four pieces and say which one lands on the star",
+  "trains": "exam format",
+  "phase": 2
+ },
+ {
+  "id": "dialogue_reply",
+  "what": "Hear a line, pick the best reply from three spoken lines",
+  "trains": "listening, exam format",
+  "phase": 2
+ },
+ {
+  "id": "picture_utterance",
+  "what": "See a scene, pick what to say",
+  "trains": "listening, exam format",
+  "phase": 2
+ },
+ {
+  "id": "listen_for_task",
+  "what": "Hear a short dialogue once, answer what happens next",
+  "trains": "listening, exam format",
+  "phase": 2
+ },
+ {
+  "id": "read_notice",
+  "what": "Read a sign, note or timetable and find one fact",
+  "trains": "reading, exam format",
+  "phase": 2
+ },
+ {
+  "id": "short_passage",
+  "what": "Read about 80 characters, answer one question",
+  "trains": "reading, exam format",
+  "phase": 2
+ },
+ {
+  "id": "shadow_line",
+  "what": "Listen, repeat over the audio, compare by ear",
+  "trains": "speaking",
+  "phase": 2
+ },
+ {
+  "id": "explain_why",
+  "what": "After a miss, pick which rule was broken",
+  "trains": "grammar",
+  "phase": 2
+ }
+]

@@ -1,0 +1,742 @@
+[
+ {
+  "id": "c_m01",
+  "level": "N5",
+  "field": "first_steps",
+  "title": "Your umbrella",
+  "place": "Front door",
+  "can_do": "Greet someone and thank them",
+  "open_from_unit": 1,
+  "learner_role": "さき",
+  "roles": [
+   {
+    "ja": "さき",
+    "en": "Saki"
+   },
+   {
+    "ja": "あき",
+    "en": "Aki"
+   }
+  ],
+  "lines": [
+   {
+    "who": "さき",
+    "ja": "おはようございます。",
+    "kana": "おはようございます。",
+    "markup": "おはようございます。",
+    "en": "Good morning."
+   },
+   {
+    "who": "あき",
+    "ja": "おはようございます。あ、かさ!",
+    "kana": "おはようございます。あ、かさ!",
+    "markup": "おはようございます。 あ、かさ!",
+    "en": "Good morning. Oh, the umbrella!"
+   },
+   {
+    "who": "さき",
+    "ja": "あ、すみません。ありがとうございます。",
+    "kana": "あ、すみません。ありがとうございます。",
+    "markup": "あ、すみません。 ありがとうございます。",
+    "en": "Oh, sorry. Thank you."
+   },
+   {
+    "who": "あき",
+    "ja": "いいえ。",
+    "kana": "いいえ。",
+    "markup": "いいえ。",
+    "en": "Not at all."
+   }
+  ],
+  "phrases": [
+   {
+    "ja": "すみません",
+    "kana": "すみません",
+    "markup": "すみません",
+    "en": "sorry, and also thank you for the trouble",
+    "evidence": [
+     {
+      "source": "Business Scene Dialogue corpus, 190315_J009_13#6",
+      "url": "https://github.com/tsuruoka-lab/BSD"
+     }
+    ]
+   }
+  ],
+  "question": {
+   "ja": "さきさんはなにをわすれましたか。",
+   "kana": "さきさんはなにをわすれましたか。",
+   "markup": "さきさんは なにを わすれましたか。",
+   "en": "What did Saki forget?",
+   "options": [
+    {
+     "ja": "かさ",
+     "kana": "かさ",
+     "markup": "かさ"
+    },
+    {
+     "ja": "いす",
+     "kana": "いす",
+     "markup": "いす"
+    },
+    {
+     "ja": "くつ",
+     "kana": "くつ",
+     "markup": "くつ"
+    }
+   ],
+   "answer_index": 0
+  },
+  "tip": "すみません before ありがとうございます is very common when someone helps you."
+ },
+ {
+  "id": "c_m02",
+  "level": "N5",
+  "field": "first_steps",
+  "title": "Sushi, please",
+  "place": "Small restaurant",
+  "can_do": "Order one thing politely",
+  "open_from_unit": 2,
+  "learner_role": "あき",
+  "roles": [
+   {
+    "ja": "なつ",
+    "en": "Natsu"
+   },
+   {
+    "ja": "あき",
+    "en": "Aki"
+   }
+  ],
+  "lines": [
+   {
+    "who": "なつ",
+    "ja": "いらっしゃいませ。",
+    "kana": "いらっしゃいませ。",
+    "markup": "いらっしゃいませ。",
+    "en": "Welcome."
+   },
+   {
+    "who": "あき",
+    "ja": "すし、おねがいします。",
+    "kana": "すし、おねがいします。",
+    "markup": "すし、おねがいします。",
+    "en": "Sushi, please."
+   },
+   {
+    "who": "なつ",
+    "ja": "はい、どうぞ。",
+    "kana": "はい、どうぞ。",
+    "markup": "はい、どうぞ。",
+    "en": "Here you are."
+   },
+   {
+    "who": "あき",
+    "ja": "いただきます。",
+    "kana": "いただきます。",
+    "markup": "いただきます。",
+    "en": "Thank you for the food."
+   },
+   {
+    "who": "あき",
+    "ja": "ごちそうさまでした。",
+    "kana": "ごちそうさまでした。",
+    "markup": "ごちそうさまでした。",
+    "en": "That was a lovely meal."
+   }
+  ],
+  "phrases": [
+   {
+    "ja": "おねがいします",
+    "kana": "おねがいします",
+    "markup": "おねがいします",
+    "en": "please",
+    "evidence": [
+     {
+      "source": "Business Scene Dialogue corpus, 190329_J07_03#34",
+      "url": "https://github.com/tsuruoka-lab/BSD"
+     }
+    ]
+   }
+  ],
+  "question": {
+   "ja": "あきさんはなにをたべましたか。",
+   "kana": "あきさんはなにをたべましたか。",
+   "markup": "あきさんは なにを たべましたか。",
+   "en": "What did Aki eat?",
+   "options": [
+    {
+     "ja": "すし",
+     "kana": "すし",
+     "markup": "すし"
+    },
+    {
+     "ja": "にく",
+     "kana": "にく",
+     "markup": "にく"
+    },
+    {
+     "ja": "たこ",
+     "kana": "たこ",
+     "markup": "たこ"
+    }
+   ],
+   "answer_index": 0
+  },
+  "tip": "いただきます comes before eating, ごちそうさまでした after."
+ },
+ {
+  "id": "c_m03",
+  "level": "N5",
+  "field": "first_steps",
+  "title": "Hide and seek",
+  "place": "Park",
+  "can_do": "Count to ten and play",
+  "open_from_unit": 3,
+  "learner_role": "あき",
+  "roles": [
+   {
+    "ja": "あき",
+    "en": "Aki"
+   },
+   {
+    "ja": "なつ",
+    "en": "Natsu"
+   }
+  ],
+  "lines": [
+   {
+    "who": "あき",
+    "ja": "いち、に、さん、し、ご、ろく、しち、はち、きゅう、じゅう。",
+    "kana": "いち、に、さん、し、ご、ろく、しち、はち、きゅう、じゅう。",
+    "markup": "いち、に、さん、し、ご、ろく、しち、はち、きゅう、じゅう。",
+    "en": "One, two, three, four, five, six, seven, eight, nine, ten."
+   },
+   {
+    "who": "あき",
+    "ja": "もういいかい。",
+    "kana": "もういいかい。",
+    "markup": "もう いいかい。",
+    "en": "Ready?"
+   },
+   {
+    "who": "なつ",
+    "ja": "もういいよ。",
+    "kana": "もういいよ。",
+    "markup": "もう いいよ。",
+    "en": "Ready!"
+   },
+   {
+    "who": "あき",
+    "ja": "あ、みつけた!",
+    "kana": "あ、みつけた!",
+    "markup": "あ、みつけた!",
+    "en": "Ah, found you!"
+   }
+  ],
+  "phrases": [
+   {
+    "ja": "もういいよ",
+    "kana": "もういいよ",
+    "markup": "もう いいよ",
+    "en": "ready, it is fine now",
+    "evidence": [
+     {
+      "source": "Built from words and patterns taught in this pack",
+      "url": null
+     }
+    ]
+   }
+  ],
+  "question": {
+   "ja": "あきさんはいくつまでかぞえましたか。",
+   "kana": "あきさんはいくつまでかぞえましたか。",
+   "markup": "あきさんは いくつまで かぞえましたか。",
+   "en": "How far did Aki count?",
+   "options": [
+    {
+     "ja": "じゅう",
+     "kana": "じゅう",
+     "markup": "じゅう"
+    },
+    {
+     "ja": "ご",
+     "kana": "ご",
+     "markup": "ご"
+    },
+    {
+     "ja": "はち",
+     "kana": "はち",
+     "markup": "はち"
+    }
+   ],
+   "answer_index": 0
+  },
+  "tip": "When counting aloud, 4 is often し and 7 しち. Alone, よん and なな are clearer."
+ },
+ {
+  "id": "c_m04",
+  "level": "N5",
+  "field": "first_steps",
+  "title": "Is that a dog?",
+  "place": "Riverside walk",
+  "can_do": "Name things you see",
+  "open_from_unit": 4,
+  "learner_role": "なつ",
+  "roles": [
+   {
+    "ja": "なつ",
+    "en": "Natsu"
+   },
+   {
+    "ja": "あき",
+    "en": "Aki"
+   }
+  ],
+  "lines": [
+   {
+    "who": "なつ",
+    "ja": "あ、いぬ!",
+    "kana": "あ、いぬ!",
+    "markup": "あ、いぬ!",
+    "en": "Oh, a dog!"
+   },
+   {
+    "who": "あき",
+    "ja": "ううん、ねこだよ。",
+    "kana": "ううん、ねこだよ。",
+    "markup": "ううん、ねこだよ。",
+    "en": "No, it is a cat."
+   },
+   {
+    "who": "なつ",
+    "ja": "ほんとうだ。あ、とり!",
+    "kana": "ほんとうだ。あ、とり!",
+    "markup": "ほんとうだ。 あ、とり!",
+    "en": "You are right. Oh, a bird!"
+   },
+   {
+    "who": "あき",
+    "ja": "どこ?",
+    "kana": "どこ?",
+    "markup": "どこ?",
+    "en": "Where?"
+   },
+   {
+    "who": "なつ",
+    "ja": "あそこ。はしのうえ。",
+    "kana": "あそこ。はしのうえ。",
+    "markup": "あそこ。 はしの うえ。",
+    "en": "Over there. On the bridge."
+   }
+  ],
+  "phrases": [
+   {
+    "ja": "ほんとうだ",
+    "kana": "ほんとうだ",
+    "markup": "ほんとうだ",
+    "en": "you are right, so it is",
+    "evidence": [
+     {
+      "source": "Business Scene Dialogue corpus, 190315_J012_03#3",
+      "url": "https://github.com/tsuruoka-lab/BSD"
+     }
+    ]
+   }
+  ],
+  "question": {
+   "ja": "とりはどこにいますか。",
+   "kana": "とりはどこにいますか。",
+   "markup": "とりは どこに いますか。",
+   "en": "Where is the bird?",
+   "options": [
+    {
+     "ja": "はしのうえ",
+     "kana": "はしのうえ",
+     "markup": "はしの うえ"
+    },
+    {
+     "ja": "いえのなか",
+     "kana": "いえのなか",
+     "markup": "いえの なか"
+    },
+    {
+     "ja": "うみ",
+     "kana": "うみ",
+     "markup": "うみ"
+    }
+   ],
+   "answer_index": 0
+  },
+  "tip": "ほんとうだ is casual. With people you do not know, say ほんとうですね."
+ },
+ {
+  "id": "c_m05",
+  "level": "N5",
+  "field": "first_steps",
+  "title": "Coffee and cake",
+  "place": "Cafe",
+  "can_do": "Order two things",
+  "open_from_unit": 5,
+  "learner_role": "あき",
+  "roles": [
+   {
+    "ja": "なつ",
+    "en": "Natsu"
+   },
+   {
+    "ja": "あき",
+    "en": "Aki"
+   }
+  ],
+  "lines": [
+   {
+    "who": "なつ",
+    "ja": "いらっしゃいませ。",
+    "kana": "いらっしゃいませ。",
+    "markup": "いらっしゃいませ。",
+    "en": "Welcome."
+   },
+   {
+    "who": "あき",
+    "ja": "コーヒーとケーキ、おねがいします。",
+    "kana": "コーヒーとケーキ、おねがいします。",
+    "markup": "コーヒーと ケーキ、おねがいします。",
+    "en": "Coffee and cake, please."
+   },
+   {
+    "who": "なつ",
+    "ja": "アイスコーヒーですか。",
+    "kana": "アイスコーヒーですか。",
+    "markup": "アイスコーヒーですか。",
+    "en": "Iced coffee?"
+   },
+   {
+    "who": "あき",
+    "ja": "はい、アイスでおねがいします。",
+    "kana": "はい、アイスでおねがいします。",
+    "markup": "はい、アイスで おねがいします。",
+    "en": "Yes, iced, please."
+   },
+   {
+    "who": "なつ",
+    "ja": "はい、どうぞ。",
+    "kana": "はい、どうぞ。",
+    "markup": "はい、どうぞ。",
+    "en": "Here you are."
+   }
+  ],
+  "phrases": [
+   {
+    "ja": "アイスでおねがいします",
+    "kana": "アイスでおねがいします",
+    "markup": "アイスで おねがいします",
+    "en": "iced, please",
+    "evidence": [
+     {
+      "source": "Built from words and patterns taught in this pack",
+      "url": null
+     }
+    ]
+   }
+  ],
+  "question": {
+   "ja": "あきさんはなにをのみますか。",
+   "kana": "あきさんはなにをのみますか。",
+   "markup": "あきさんは なにを のみますか。",
+   "en": "What does Aki drink?",
+   "options": [
+    {
+     "ja": "アイスコーヒー",
+     "kana": "アイスコーヒー",
+     "markup": "アイスコーヒー"
+    },
+    {
+     "ja": "ジュース",
+     "kana": "ジュース",
+     "markup": "ジュース"
+    },
+    {
+     "ja": "ビール",
+     "kana": "ビール",
+     "markup": "ビール"
+    }
+   ],
+   "answer_index": 0
+  },
+  "tip": "A plain コーヒー can bring the question hot or iced. Listen for アイス."
+ },
+ {
+  "id": "c_m06",
+  "level": "N5",
+  "field": "first_steps",
+  "title": "Is this yours?",
+  "place": "Street",
+  "can_do": "Give back something lost",
+  "open_from_unit": 6,
+  "learner_role": "あき",
+  "roles": [
+   {
+    "ja": "なつ",
+    "en": "Natsu"
+   },
+   {
+    "ja": "あき",
+    "en": "Aki"
+   }
+  ],
+  "lines": [
+   {
+    "who": "なつ",
+    "ja": "すみません!ハンカチ!",
+    "kana": "すみません!ハンカチ!",
+    "markup": "すみません! ハンカチ!",
+    "en": "Excuse me! Your handkerchief!"
+   },
+   {
+    "who": "あき",
+    "ja": "あ、わたしのです。ありがとうございます。",
+    "kana": "あ、わたしのです。ありがとうございます。",
+    "markup": "あ、わたしのです。 ありがとうございます。",
+    "en": "Oh, that is mine. Thank you."
+   },
+   {
+    "who": "なつ",
+    "ja": "かわいいハンカチですね。",
+    "kana": "かわいいハンカチですね。",
+    "markup": "かわいい ハンカチですね。",
+    "en": "It is a cute handkerchief."
+   },
+   {
+    "who": "あき",
+    "ja": "ありがとうございます。ねこのハンカチです。",
+    "kana": "ありがとうございます。ねこのハンカチです。",
+    "markup": "ありがとうございます。 ねこの ハンカチです。",
+    "en": "Thank you. It has a cat on it."
+   }
+  ],
+  "phrases": [
+   {
+    "ja": "わたしのです",
+    "kana": "わたしのです",
+    "markup": "わたしのです",
+    "en": "it is mine",
+    "evidence": [
+     {
+      "source": "Business Scene Dialogue corpus, 190315_E007_03#30",
+      "url": "https://github.com/tsuruoka-lab/BSD"
+     }
+    ]
+   }
+  ],
+  "question": {
+   "ja": "ハンカチはだれのですか。",
+   "kana": "ハンカチはだれのですか。",
+   "markup": "ハンカチは だれのですか。",
+   "en": "Whose handkerchief is it?",
+   "options": [
+    {
+     "ja": "あきさん",
+     "kana": "あきさん",
+     "markup": "あきさん"
+    },
+    {
+     "ja": "なつさん",
+     "kana": "なつさん",
+     "markup": "なつさん"
+    },
+    {
+     "ja": "ねこ",
+     "kana": "ねこ",
+     "markup": "ねこ"
+    }
+   ],
+   "answer_index": 0
+  },
+  "tip": "わたしの alone means mine. No noun is needed after it."
+ },
+ {
+  "id": "c_m07",
+  "level": "N5",
+  "field": "first_steps",
+  "title": "Where is the hotel?",
+  "place": "Near a station",
+  "can_do": "Ask where a place is and check it",
+  "open_from_unit": 7,
+  "learner_role": "あき",
+  "roles": [
+   {
+    "ja": "あき",
+    "en": "Aki"
+   },
+   {
+    "ja": "なつ",
+    "en": "Natsu"
+   }
+  ],
+  "lines": [
+   {
+    "who": "あき",
+    "ja": "すみません、ホテルはどこですか。",
+    "kana": "すみません、ホテルはどこですか。",
+    "markup": "すみません、ホテルは どこですか。",
+    "en": "Excuse me, where is the hotel?"
+   },
+   {
+    "who": "なつ",
+    "ja": "あそこです。コンビニのとなりです。",
+    "kana": "あそこです。コンビニのとなりです。",
+    "markup": "あそこです。 コンビニの となりです。",
+    "en": "Over there. It is next to the convenience store."
+   },
+   {
+    "who": "あき",
+    "ja": "スーパーのとなりですか。",
+    "kana": "スーパーのとなりですか。",
+    "markup": "スーパーの となりですか。",
+    "en": "Next to the supermarket?"
+   },
+   {
+    "who": "なつ",
+    "ja": "いいえ、コンビニのとなりです。",
+    "kana": "いいえ、コンビニのとなりです。",
+    "markup": "いいえ、コンビニの となりです。",
+    "en": "No, next to the convenience store."
+   },
+   {
+    "who": "あき",
+    "ja": "わかりました。ありがとうございます。",
+    "kana": "わかりました。ありがとうございます。",
+    "markup": "わかりました。 ありがとうございます。",
+    "en": "I see. Thank you."
+   }
+  ],
+  "phrases": [
+   {
+    "ja": "コンビニのとなりです",
+    "kana": "コンビニのとなりです",
+    "markup": "コンビニの となりです",
+    "en": "it is next to the convenience store",
+    "evidence": [
+     {
+      "source": "Built from words and patterns taught in this pack",
+      "url": null
+     }
+    ]
+   }
+  ],
+  "question": {
+   "ja": "ホテルはどこですか。",
+   "kana": "ホテルはどこですか。",
+   "markup": "ホテルは どこですか。",
+   "en": "Where is the hotel?",
+   "options": [
+    {
+     "ja": "コンビニのとなり",
+     "kana": "コンビニのとなり",
+     "markup": "コンビニの となり"
+    },
+    {
+     "ja": "スーパーのとなり",
+     "kana": "スーパーのとなり",
+     "markup": "スーパーの となり"
+    },
+    {
+     "ja": "デパートのなか",
+     "kana": "デパートのなか",
+     "markup": "デパートの なか"
+    }
+   ],
+   "answer_index": 0
+  },
+  "tip": "Say the place back as a question. It is the fastest way to catch a mistake."
+ },
+ {
+  "id": "c_m08",
+  "level": "N5",
+  "field": "first_steps",
+  "title": "Your lunch box!",
+  "place": "Front door, morning",
+  "can_do": "Leave home and send someone off",
+  "open_from_unit": 8,
+  "learner_role": "なつ",
+  "roles": [
+   {
+    "ja": "なつ",
+    "en": "Natsu"
+   },
+   {
+    "ja": "あき",
+    "en": "Aki"
+   }
+  ],
+  "lines": [
+   {
+    "who": "なつ",
+    "ja": "いってきます。",
+    "kana": "いってきます。",
+    "markup": "いってきます。",
+    "en": "I am off."
+   },
+   {
+    "who": "あき",
+    "ja": "あ、ちょっとまって!おべんとう!",
+    "kana": "あ、ちょっとまって!おべんとう!",
+    "markup": "あ、ちょっと まって! おべんとう!",
+    "en": "Oh, wait a moment! Your lunch box!"
+   },
+   {
+    "who": "なつ",
+    "ja": "あっ、ありがとう。いってきます。",
+    "kana": "あっ、ありがとう。いってきます。",
+    "markup": "あっ、ありがとう。 いってきます。",
+    "en": "Ah, thanks. I am off."
+   },
+   {
+    "who": "あき",
+    "ja": "いってらっしゃい。",
+    "kana": "いってらっしゃい。",
+    "markup": "いってらっしゃい。",
+    "en": "See you later."
+   }
+  ],
+  "phrases": [
+   {
+    "ja": "ちょっとまって",
+    "kana": "ちょっとまって",
+    "markup": "ちょっと まって",
+    "en": "wait a moment",
+    "evidence": [
+     {
+      "source": "Business Scene Dialogue corpus, 190329_E05_08#11",
+      "url": "https://github.com/tsuruoka-lab/BSD"
+     }
+    ]
+   }
+  ],
+  "question": {
+   "ja": "なつさんはなにをわすれましたか。",
+   "kana": "なつさんはなにをわすれましたか。",
+   "markup": "なつさんは なにを わすれましたか。",
+   "en": "What did Natsu forget?",
+   "options": [
+    {
+     "ja": "おべんとう",
+     "kana": "おべんとう",
+     "markup": "おべんとう"
+    },
+    {
+     "ja": "きっぷ",
+     "kana": "きっぷ",
+     "markup": "きっぷ"
+    },
+    {
+     "ja": "ぼうし",
+     "kana": "ぼうし",
+     "markup": "ぼうし"
+    }
+   ],
+   "answer_index": 0
+  },
+  "tip": "いってきます and いってらっしゃい are a pair, said at the door every day."
+ }
+]
