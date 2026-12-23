@@ -9,13 +9,13 @@
   "scripts": {
     "prepare": "git config core.hooksPath .githooks || true",
     "types": "pnpm -r --parallel types",
-    "dev": "pnpm --filter @n5/app dev",
-    "build": "pnpm --filter @n5/app build",
+    "dev": "node content/src/build.ts && pnpm --filter @n5/app dev",
+    "build": "node content/src/build.ts && pnpm --filter @n5/app build",
     "lint": "eslint . && prettier --check .",
     "fix": "eslint . --fix && prettier --write .",
     "test": "vitest run",
     "e2e": "pnpm --filter @n5/e2e e2e",
-    "content": "python3 tools/content/check.py",
+    "content": "python3 tools/content/check.py && node content/src/build.ts",
     "check": "pnpm types && pnpm lint && pnpm test && pnpm content && pnpm build"
   },
   "devDependencies": {

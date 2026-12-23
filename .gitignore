@@ -17,3 +17,7 @@ tools/sarvam/out/
 __pycache__/
 
 n5-app-starter.zip
+
+# made from content/ by the build
+app/public/c/
+app/public/a/

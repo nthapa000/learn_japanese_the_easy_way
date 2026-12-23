@@ -2,6 +2,13 @@
   "name": "@n5/content",
   "private": true,
   "type": "module",
-  "exports": { ".": "./src/index.ts" },
-  "scripts": { "types": "tsc -p ." }
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "scripts": {
+    "types": "tsc -p ."
+  },
+  "dependencies": {
+    "zod": "4.6.7"
+  }
 }

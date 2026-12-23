@@ -30,3 +30,7 @@ Updated with every pull request. The task details are in `plan.md`, the reasons 
 | F-06 | Checks on GitHub | Done |
 | F-07 | ECC skills and review agents (came with the starter files) | Done |
 | F-08 | Look and base parts | Done |
+| C-01 | Bring in the content pack | Done |
+| C-02 | Shapes and unit bundles | Done |
+| C-03 | Content checks in CI | Done |
+| C-07 | Mini scenes for the kana units | Done |

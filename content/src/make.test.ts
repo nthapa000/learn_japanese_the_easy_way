@@ -1,0 +1,81 @@
+import { mkdtempSync, writeFileSync } from 'node:fs'
+import { tmpdir } from 'node:os'
+import { join, resolve } from 'node:path'
+import { gzipSync } from 'node:zlib'
+import { describe, expect, it } from 'vitest'
+import { load, make, read } from './make.ts'
+import { Vocab } from './shapes.ts'
+import type { UnitFile, Word } from './types.ts'
+
+const d = load(resolve(import.meta.dirname, '..'))
+const { index, files } = make(d)
+const unit = (n: number) => JSON.parse(files[index.files[`unit-${n}`]!]!) as UnitFile
+
+describe('the bundles', () => {
+  it('gives every unit one file of 60 KB or less', () => {
+    for (const u of index.units)
+      expect(gzipSync(files[index.files[`unit-${u.n}`]!]!).length, `unit ${u.n}`).toBeLessThan(60_000)
+  })
+  it('keeps every word, kanji, grammar point and lesson', () => {
+    const all = index.units.map((u) => unit(u.n))
+    expect(all.flatMap((u) => u.words)).toHaveLength(744)
+    expect(all.flatMap((u) => u.kanji)).toHaveLength(103)
+    expect(all.flatMap((u) => u.gram)).toHaveLength(102)
+    expect(all.flatMap((u) => u.lessons)).toHaveLength(273)
+  })
+  it('shows no kanji in the first eight units', () => {
+    for (let n = 1; n <= 8; n++)
+      expect(
+        unit(n)
+          .words.map((w) => w.w)
+          .join(''),
+      ).not.toMatch(/[一-龥]/)
+  })
+  it('names files by their content', () => {
+    const again = make(d)
+    expect(again.index.v).toBe(index.v)
+    const other = make({ ...d, vocab: d.vocab.map((v, i) => (i ? v : { ...v, meaning: 'changed' })) })
+    expect(other.index.files['unit-1']).not.toBe(index.files['unit-1'])
+    expect(other.index.files['unit-2']).toBe(index.files['unit-2'])
+  })
+})
+
+describe('scenes', () => {
+  it('gives units 1 to 32 a talk where the learner has a line', () => {
+    for (let n = 1; n <= 32; n++) {
+      const t = unit(n).talk
+      expect(t, `unit ${n}`).not.toBeNull()
+      expect(t!.lines.map((l) => l.who)).toContain(t!.me)
+      expect(new Set(t!.q.opts).size).toBe(3)
+    }
+  })
+  it('asks in English in units 1 to 4, before the kana are taught', () => {
+    for (let n = 1; n <= 4; n++) expect(unit(n).talk!.q.en).toBeTruthy()
+  })
+})
+
+describe('Hindi', () => {
+  it('is added to a line, and dropped when its English has changed', () => {
+    const w = d.vocab[0]!
+    const with_ = make({
+      ...d,
+      hindi: { [w.id]: { en: w.meaning, hi: 'सुप्रभात' }, v0002: { en: 'an older line', hi: 'x' } },
+    })
+    const words = JSON.parse(with_.files[with_.index.files['words']!]!) as Word[]
+    expect(words[0]!.hi).toBe('सुप्रभात')
+    expect(words[1]!.hi).toBeUndefined()
+    expect(with_.index.hindi).toBe(true)
+  })
+})
+
+describe('a broken file', () => {
+  const dir = mkdtempSync(join(tmpdir(), 'pack-'))
+  const bad = (change: object) => {
+    writeFileSync(join(dir, 'v.json'), JSON.stringify([{ ...d.vocab[0], ...change }]))
+    return () => read(dir, 'v.json', Vocab.array())
+  }
+  it('stops the build and says where', () => {
+    expect(bad({ kana: '漢字' })).toThrow('v.json at 0.kana: a reading may not hold kanji')
+    expect(bad({ meaning: undefined })).toThrow('0.meaning')
+  })
+})
