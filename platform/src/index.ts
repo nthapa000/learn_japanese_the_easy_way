@@ -3,9 +3,12 @@ export type Heard = { text: string[] } | { err: 'denied' | 'none' | 'busy' }
 export interface Platform {
   kind: 'web' | 'android'
   audio: {
+    // ends when the clip ends. id is a clip name such as 'v0101', 'hi/v0101' or 'fx/right'
     play(id: string, o?: { slow?: boolean }): Promise<void>
     stop(): void
-    get(unit: number, onPct?: (p: number) => void): Promise<void>
+    // keeps the sound of a unit for offline use
+    get(ids: string[], onPct?: (p: number) => void): Promise<void>
+    has(id: string): Promise<boolean>
   }
   speech: { ready(): Promise<boolean>; listen(ms: number): Promise<Heard>; stop(): void }
   haptic(k: 'tap' | 'good' | 'miss'): void
@@ -13,3 +16,5 @@ export interface Platform {
   backup: { save(json: string): Promise<void>; load(): Promise<string | null> }
   back(fn: () => boolean): () => void
 }
+
+export { fake } from './fake.ts'
