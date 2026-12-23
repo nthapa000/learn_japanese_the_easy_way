@@ -62,7 +62,8 @@ function dist(a: string, b: string): number {
   let row = Array.from({ length: b.length + 1 }, (_, i) => i)
   for (let i = 1; i <= a.length; i++) {
     const next = [i]
-    for (let j = 1; j <= b.length; j++) next[j] = Math.min(row[j]! + 1, next[j - 1]! + 1, row[j - 1]! + (a[i - 1] === b[j - 1] ? 0 : 1))
+    for (let j = 1; j <= b.length; j++)
+      next[j] = Math.min(row[j]! + 1, next[j - 1]! + 1, row[j - 1]! + (a[i - 1] === b[j - 1] ? 0 : 1))
     row = next
   }
   return row[b.length]!
@@ -81,7 +82,14 @@ function kindOf(got: string, want: string): Miss {
   const eg = got.match(ENDS)?.[0]
   const ew = want.match(ENDS)?.[0]
   const stem = (s: string, e?: string) => s.slice(0, s.length - (e?.length ?? 0))
-  if (eg && ew && eg !== ew && stem(got, eg)[0] === stem(want, ew)[0] && head.length >= Math.max(1, stem(want, ew).length - 1)) return 'form'
+  if (
+    eg &&
+    ew &&
+    eg !== ew &&
+    stem(got, eg)[0] === stem(want, ew)[0] &&
+    head.length >= Math.max(1, stem(want, ew).length - 1)
+  )
+    return 'form'
   return 'word'
 }
 
@@ -98,9 +106,15 @@ const SAY: Record<Miss, (near: string, got: string) => string> = {
 export function check(input: string, ok: readonly string[], name?: (kana: string) => string | undefined): Result {
   const got = clean(input)
   const all = ok.map((o) => ({ raw: o, c: clean(o) }))
-  if (all.some((a) => a.c === got || ear(a.c) === ear(got) || (got && loose(a.raw).includes(short(ear(got)))))) return { ok: true }
+  if (all.some((a) => a.c === got || ear(a.c) === ear(got) || (got && loose(a.raw).includes(short(ear(got))))))
+    return { ok: true }
   const best = all.reduce((a, b) => (dist(got, b.c) < dist(got, a.c) ? b : a))
   const miss = got ? kindOf(got, best.c) : 'word'
   const other = miss === 'word' && got ? name?.(got) : undefined
-  return { ok: false, miss, near: ok[0]!, say: other ? `That is "${other}". You need ${ok[0]!}` : SAY[miss](best.raw, got) }
+  return {
+    ok: false,
+    miss,
+    near: ok[0]!,
+    say: other ? `That is "${other}". You need ${ok[0]!}` : SAY[miss](best.raw, got),
+  }
 }

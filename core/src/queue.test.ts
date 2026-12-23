@@ -5,10 +5,12 @@ import { review, type CardS } from './sched.ts'
 
 const D0 = '2026-12-24'
 const card = (item: string, skill: Skill = 'recall', day = D0) => review(undefined, item, skill, 3, day)
-const many = (n: number, f = (i: number) => `v${String(i).padStart(4, '0')}`) => Array.from({ length: n }, (_, i) => card(f(i)))
+const many = (n: number, f = (i: number) => `v${String(i).padStart(4, '0')}`) =>
+  Array.from({ length: n }, (_, i) => card(f(i)))
 
 describe('the daily list', () => {
-  it('is empty when nothing is due', () => expect(due(many(5), addDays(D0, 1))).toEqual({ list: [], all: 0, heavy: false }))
+  it('is empty when nothing is due', () =>
+    expect(due(many(5), addDays(D0, 1))).toEqual({ list: [], all: 0, heavy: false }))
   it('holds what is due today', () => expect(due(many(20), addDays(D0, 3)).list).toHaveLength(20))
   it('stops at the cap after 30 days away, and suggests reviews first', () => {
     const r = due(many(140), addDays(D0, 33))
@@ -21,7 +23,9 @@ describe('the daily list', () => {
   })
   it('mixes kinds instead of asking all words in a row', () => {
     const cards: CardS[] = [...many(6), ...many(6, (i) => `h_${i}`)]
-    const kinds = due(cards, addDays(D0, 3)).list.slice(0, 6).map((c) => c.item[0])
+    const kinds = due(cards, addDays(D0, 3))
+      .list.slice(0, 6)
+      .map((c) => c.item[0])
     expect(new Set(kinds).size).toBe(2)
   })
   it('keeps words with one meaning at least five cards apart', () => {

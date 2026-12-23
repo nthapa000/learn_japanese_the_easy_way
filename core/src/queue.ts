@@ -6,9 +6,14 @@ export interface Due {
   heavy: boolean // so many that reviews should come before a new lesson
 }
 
-const kindOf = (c: CardS) => (/^v\d/.test(c.item) ? 'word' : /^c_|^d\d/.test(c.item) ? 'line' : /^[hk]_/.test(c.item) ? 'sign' : 'grammar')
+const kindOf = (c: CardS) =>
+  /^v\d/.test(c.item) ? 'word' : /^c_|^d\d/.test(c.item) ? 'line' : /^[hk]_/.test(c.item) ? 'sign' : 'grammar'
 
-export function due(cards: Iterable<CardS>, day: string, o: { cap?: number; twins?: (item: string) => readonly string[] } = {}): Due {
+export function due(
+  cards: Iterable<CardS>,
+  day: string,
+  o: { cap?: number; twins?: (item: string) => readonly string[] } = {},
+): Due {
   const { cap = 60, twins = () => [] } = o
   const open = [...cards].filter((c) => c.due <= day)
   // weakest memory first, and a fixed order when two are equal
@@ -33,7 +38,13 @@ export function due(cards: Iterable<CardS>, day: string, o: { cap?: number; twin
       took = true
     }
     // only twins are left: better close together than never asked
-    if (!took) for (const p of piles.values()) for (const c of p.splice(0, 1)) (list.push(c), left--)
+    if (took) continue
+    for (const p of piles.values()) {
+      const c = p.shift()
+      if (!c) continue
+      list.push(c)
+      left--
+    }
   }
   return { list, all: open.length, heavy: open.length > 100 }
 }

@@ -36,13 +36,19 @@ describe('replay', () => {
   const evs: Ev[] = []
   let s = 7
   const rnd = () => (s = (s * 16807) % 2147483647) / 2147483647
-  for (let i = 0; i < 5000; i++) evs.push(ev(i, `v${Math.floor(rnd() * 300)}`, (1 + Math.floor(rnd() * 3)) as Grade, addDays(D0, Math.floor(i / 40))))
+  for (let i = 0; i < 5000; i++)
+    evs.push(
+      ev(i, `v${Math.floor(rnd() * 300)}`, (1 + Math.floor(rnd() * 3)) as Grade, addDays(D0, Math.floor(i / 40))),
+    )
   const same = (m: Map<string, CardS>) => JSON.stringify([...m].sort(([a], [b]) => (a < b ? -1 : 1)))
 
   it('gives the same cards from 5,000 actions in any order', () => {
     const want = same(replay(evs))
     for (let k = 0; k < 3; k++) {
-      const mixed = evs.map((e) => [rnd(), e] as const).sort((a, b) => a[0] - b[0]).map((x) => x[1])
+      const mixed = evs
+        .map((e) => [rnd(), e] as const)
+        .sort((a, b) => a[0] - b[0])
+        .map((x) => x[1])
       expect(same(replay(mixed))).toBe(want)
     }
   })

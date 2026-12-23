@@ -67,7 +67,8 @@ describe('names the mistake', () => {
 
 describe('over the whole course', () => {
   it('takes every word in kana and as it is written', () => {
-    for (const v of d.vocab) for (const got of [v.kana, v.word, v.display]) expect(check(got, [v.display, v.word, v.kana]).ok, got).toBe(true)
+    for (const v of d.vocab)
+      for (const got of [v.kana, v.word, v.display]) expect(check(got, [v.display, v.word, v.kana]).ok, got).toBe(true)
   })
   it('never takes another word for this one, unless they sound the same', () => {
     let n = 0
