@@ -1,6 +1,7 @@
 import { StrictMode } from 'react'
 import { createRoot } from 'react-dom/client'
 import { RouterProvider } from 'react-router'
+import '@fontsource-variable/baloo-2'
 import './css.css'
 import { router } from './router.tsx'
 

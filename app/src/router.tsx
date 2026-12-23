@@ -20,6 +20,7 @@ export const router = createBrowserRouter([
       { path: '/settings', lazy: () => import('./routes/Settings.tsx') },
       { path: '/exam/:id', lazy: () => import('./routes/Exam.tsx') },
       { path: '/about', lazy: () => import('./routes/About.tsx') },
+      { path: '/parts', lazy: () => import('./routes/Parts.tsx') },
       { path: '*', lazy: () => import('./routes/Lost.tsx') },
     ],
   },

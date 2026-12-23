@@ -1,1 +1,218 @@
 @import 'tailwindcss';
+
+/* One rule for the whole app: an ink outline means "you can touch this". Nothing else gets one. */
+:root {
+  color-scheme: light dark;
+  --bg: light-dark(#fff8e4, #17143a);
+  --card: light-dark(#ffffff, #242056);
+  --soft: light-dark(#ffeebb, #332d70);
+  --sun: light-dark(#ffcf2b, #ffcf2b);
+  --ink: light-dark(#1d1a4b, #fff6da);
+  --mute: light-dark(#5b5780, #bfb9e4);
+  --line: light-dark(#1d1a4b26, #fff6da2b);
+  --main: light-dark(#cf2f1a, #ff7f66);
+  --on: light-dark(#ffffff, #17143a);
+  --good: light-dark(#1a56b0, #97c5ff);
+  --good-bg: light-dark(#e1edff, #21346f);
+  --miss: light-dark(#9c4100, #ffb880);
+  --miss-bg: light-dark(#ffe8d3, #50302c);
+}
+:root[data-theme='light'] {
+  color-scheme: light;
+}
+:root[data-theme='dark'] {
+  color-scheme: dark;
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-card: var(--card);
+  --color-soft: var(--soft);
+  --color-sun: var(--sun);
+  --color-ink: var(--ink);
+  --color-mute: var(--mute);
+  --color-line: var(--line);
+  --color-main: var(--main);
+  --color-on: var(--on);
+  --color-good: var(--good);
+  --color-good-bg: var(--good-bg);
+  --color-miss: var(--miss);
+  --color-miss-bg: var(--miss-bg);
+  --font-sans: 'Noto Sans JP', 'Noto Sans Devanagari', system-ui, sans-serif;
+  --font-head: 'Baloo 2 Variable', 'Noto Sans JP', system-ui, sans-serif;
+  --font-klee: 'Klee One', 'Noto Sans JP', serif;
+  --font-hi: 'Noto Sans Devanagari', system-ui, sans-serif;
+}
+
+@layer base {
+  html {
+    background: var(--bg);
+    color: var(--ink);
+    -webkit-text-size-adjust: 100%;
+    -webkit-font-smoothing: antialiased;
+  }
+  body {
+    @apply font-sans leading-normal;
+    min-height: 100dvh;
+    overscroll-behavior-y: contain;
+  }
+  h1,
+  h2,
+  h3 {
+    @apply font-head font-bold leading-tight;
+    text-wrap: balance;
+  }
+  h1 {
+    @apply text-3xl;
+  }
+  h2 {
+    @apply text-xl;
+  }
+  p,
+  li {
+    text-wrap: pretty;
+  }
+  button,
+  a,
+  input,
+  select,
+  summary {
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: transparent;
+  }
+  button {
+    cursor: pointer;
+  }
+  :focus-visible {
+    outline: 3px solid var(--good);
+    outline-offset: 3px;
+  }
+  /* Chinese fallback fonts draw some characters differently, so Japanese always names its font */
+  [lang='ja'] {
+    font-family: 'Noto Sans JP', sans-serif;
+    line-height: 1.9;
+    word-break: keep-all;
+    overflow-wrap: anywhere;
+  }
+  [lang='hi'] {
+    font-family: var(--font-hi);
+    line-height: 1.7;
+  }
+  rt {
+    font-size: 0.5em;
+    color: var(--mute);
+    font-weight: 400;
+    user-select: none;
+  }
+}
+
+@utility touch {
+  @apply border-2 border-ink rounded-2xl min-h-12;
+  transition:
+    transform 90ms ease-out,
+    background-color 120ms;
+  &:active:not(:disabled) {
+    transform: translateY(2px) scale(0.985);
+  }
+  &:disabled {
+    opacity: 0.45;
+    cursor: default;
+  }
+}
+
+@layer components {
+  .page {
+    @apply mx-auto flex min-h-dvh w-full max-w-xl flex-col gap-5 px-4;
+    padding-top: max(1rem, env(safe-area-inset-top));
+    padding-bottom: max(1.5rem, env(safe-area-inset-bottom));
+  }
+  .btn {
+    @apply touch inline-flex items-center justify-center gap-2 bg-card px-5 py-2.5 text-center font-head text-lg font-semibold text-ink no-underline;
+  }
+  .btn-main {
+    @apply bg-main text-on border-main;
+  }
+  .btn-sun {
+    @apply bg-sun;
+    color: #1d1a4b;
+    border-color: #1d1a4b;
+  }
+  .btn-bare {
+    @apply inline-flex min-h-11 items-center gap-1.5 rounded-xl px-2 font-head text-base font-semibold text-ink underline decoration-2 underline-offset-4;
+  }
+  .card {
+    @apply rounded-3xl bg-card p-5;
+  }
+}
+
+/* the lantern's dark outline needs a thin light edge at night */
+.chochi {
+  --edge: light-dark(transparent, #fff6da);
+  filter: drop-shadow(0 0 0.6px var(--edge)) drop-shadow(0 0 0.6px var(--edge)) drop-shadow(0 0 0.6px var(--edge));
+}
+
+/* calm mode and the system setting both stop movement */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+:root[data-calm] *,
+:root[data-calm] *::before,
+:root[data-calm] *::after {
+  animation-duration: 0.01ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.01ms !important;
+}
+
+@keyframes pop {
+  0% {
+    transform: scale(0.9);
+  }
+  60% {
+    transform: scale(1.04);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+@keyframes rise {
+  from {
+    transform: translateY(16px);
+    opacity: 0;
+  }
+}
+@keyframes shake {
+  25% {
+    transform: translateX(-5px);
+  }
+  75% {
+    transform: translateX(5px);
+  }
+}
+@keyframes sway {
+  0%,
+  100% {
+    transform: rotate(-2.5deg);
+  }
+  50% {
+    transform: rotate(2.5deg);
+  }
+}
+.pop {
+  animation: pop 220ms ease-out;
+}
+.rise {
+  animation: rise 220ms ease-out;
+}
+.shake {
+  animation: shake 120ms 2;
+}
+.sway {
+  animation: sway 3.2s ease-in-out infinite;
+  transform-origin: 50% 0;
+}

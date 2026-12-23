@@ -9,6 +9,7 @@
     "preview": "vite preview --port 4173 --strictPort"
   },
   "dependencies": {
+    "@fontsource-variable/baloo-2": "5.3.1",
     "@n5/core": "workspace:*",
     "@n5/platform": "workspace:*",
     "react": "19.3.1",
