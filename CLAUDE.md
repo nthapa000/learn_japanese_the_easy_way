@@ -1,4 +1,5 @@
 # N5 app
+- Add every decision and prompt to decision.md, and update status.md in each pull request.
 - plan.md holds the work. Read section 6, the component section for the task, and the task itself. Do not read the rest.
 - One task per branch and pull request. Do nothing outside the task. Write new ideas under "Later" in docs/later.md.
 - Core logic: failing test first. Screens: check at 360 px, dark theme and 200% text.
@@ -9,4 +10,4 @@
 - Short names in code. Short comments that say why.
 - Never open, print or commit `.env`. The Sarvam key is only for `tools/sarvam`, never for app code.
 - After changing content, run `python tools/content/check.py`.
-- Ask before merging, force pushing, deleting data, adding a paid service or adding a package over 20 KB.
+- The owner approved pushing, reviewing and merging green pull requests here (decision 11). Ask before force pushing, deleting data, adding a paid service or adding a package over 20 KB.

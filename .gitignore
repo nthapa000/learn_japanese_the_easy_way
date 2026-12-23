@@ -15,3 +15,5 @@ test-results/
 # trial output of the Sarvam tools
 tools/sarvam/out/
 __pycache__/
+
+n5-app-starter.zip
