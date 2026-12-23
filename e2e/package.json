@@ -2,6 +2,12 @@
   "name": "@n5/e2e",
   "private": true,
   "type": "module",
-  "exports": { ".": "./src/index.ts" },
-  "scripts": { "types": "tsc -p ." }
+  "scripts": {
+    "types": "tsc -p .",
+    "e2e": "playwright test"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.66.1",
+    "@axe-core/playwright": "^4.10.0"
+  }
 }

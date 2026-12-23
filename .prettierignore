@@ -1,0 +1,11 @@
+.claude
+content/audio
+content/pack
+content/*.json
+docs
+prototype
+app/public
+pnpm-lock.yaml
+*.md
+**/dist
+supabase
