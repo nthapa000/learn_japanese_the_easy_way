@@ -1,5 +1,6 @@
 # N5 app
 - Add every decision and prompt to decision.md, and update status.md in each pull request.
+- For each choice, also write in decision.md section 4: what was weighed, what was picked, why and what it costs. Include small choices made while building.
 - plan.md holds the work. Read section 6, the component section for the task, and the task itself. Do not read the rest.
 - One task per branch and pull request. Do nothing outside the task. Write new ideas under "Later" in docs/later.md.
 - Core logic: failing test first. Screens: check at 360 px, dark theme and 200% text.
