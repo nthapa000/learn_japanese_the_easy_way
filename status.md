@@ -1,0 +1,25 @@
+# Status
+
+Updated with every pull request. The task details are in `plan.md`, the reasons in `decision.md`.
+
+## Now
+
+| | |
+|---|---|
+| Phase | 0, setup |
+| Live site | None yet. F-09 needs a Cloudflare account |
+| Hindi | Waiting for the Sarvam key in `.env` |
+| Japanese sound | Starter voice, 2,075 clips |
+
+## Waiting for the owner
+
+- [ ] Put the Sarvam key in `.env` and run `python tools/sarvam/first_call.py` (C-12)
+- [ ] Cloudflare account and token, for a public preview (F-09)
+- [ ] Listen to a few clips and choose a better Japanese voice (C-04)
+
+## Tasks
+
+| Task | What | State |
+|---|---|---|
+| F-01 | Private repository | Done |
+| F-02 | Commit rules, decision log, status page | Done |
