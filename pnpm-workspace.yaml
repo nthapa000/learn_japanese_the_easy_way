@@ -1,0 +1,6 @@
+packages:
+  - content
+  - core
+  - platform
+  - app
+  - e2e
