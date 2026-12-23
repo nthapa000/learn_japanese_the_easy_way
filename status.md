@@ -23,3 +23,4 @@ Updated with every pull request. The task details are in `plan.md`, the reasons 
 |---|---|---|
 | F-01 | Private repository | Done |
 | F-02 | Commit rules, decision log, status page | Done |
+| F-03 | Workspace skeleton | Done |
