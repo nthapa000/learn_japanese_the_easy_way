@@ -200,3 +200,12 @@ Each entry gives what was weighed, what was picked and why, and what it costs. E
 - Picked: the same shape (independent reviewer, two severity groups, five serious findings a round, re-check), with this project's rules instead of the chatbot's.
 - Changed: no wait for a confirmation before posting, because the owner asked for the loop to run by itself. Comments are typed on the GitHub page, not sent with `gh pr review`, to avoid the credit stamp. Three rounds at most, so a loop cannot run for ever.
 
+**Review round 1 of the engine (PR 2).**
+- Long vowels: the first version dropped every long vowel when a word had ー, so びる passed for ビール. Now only the ー position itself may be written two ways.
+- Particles: わ for は and え for へ are forgiven only at the end of a word group, so かは no longer passes for かわ. The kana answer now keeps its word spaces to make this possible.
+- Reading reviews: a word written in kana asked "how is it read" and showed the answer. It now asks the meaning, without sound.
+- Skills: the plan says they open one at a time, and nothing did that. Replay now opens hearing after two right days of reading, then recall. Weighed: filtering in the lesson screen, or in replay. Replay, so that every device agrees. Words only: kana, kanji and sentences have no three-step order.
+- Wrong clock: replay is told today's date and skips answers dated after tomorrow.
+- A failed lesson earns no lesson points.
+- Left for later: the warm up, use and exit steps of a lesson (they come with the lesson screen, W-03), romaji with macrons, and the set of 300 hand-made answers in K-02.
+

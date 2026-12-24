@@ -58,3 +58,20 @@ describe('what comes next', () => {
   it('does not count a failed check', () =>
     expect(finished([ev('lesson', 0, { item: 'x', data: { pass: false } })]).size).toBe(0))
 })
+
+describe('a failed lesson', () => {
+  it('earns no lesson points until it is passed', () => {
+    const l = (pass: boolean, n: number): Ev => ({
+      id: String(n),
+      dev: 'a',
+      kind: 'lesson',
+      item: 'u01l01',
+      data: { pass },
+      at: '',
+      day: '2026-12-24',
+      cv: '1',
+    })
+    expect(points([l(false, 1)])).toBe(0)
+    expect(points([l(false, 1), l(true, 2)])).toBe(20)
+  })
+})

@@ -10,9 +10,7 @@
   },
   "dependencies": {
     "ts-fsrs": "6.0.1",
+    "@n5/content": "workspace:*",
     "wanakana": "5.3.1"
-  },
-  "devDependencies": {
-    "@n5/content": "workspace:*"
   }
 }

@@ -267,16 +267,15 @@ importers:
 
   core:
     dependencies:
+      '@n5/content':
+        specifier: workspace:*
+        version: link:../content
       ts-fsrs:
         specifier: 6.0.1
         version: 6.0.1
       wanakana:
         specifier: 5.3.1
         version: 5.3.1
-    devDependencies:
-      '@n5/content':
-        specifier: workspace:*
-        version: link:../content
 
   e2e:
     devDependencies:
