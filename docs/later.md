@@ -1,0 +1,1 @@
+- Scene sources panel: show the evidence for each key phrase (from PR 17 review).

@@ -1,3 +1,4 @@
+import AxeBuilder from '@axe-core/playwright'
 import { expect, test, type Page } from '@playwright/test'
 
 const FIVE = [
@@ -107,6 +108,101 @@ test('take 4 carries on when the microphone is refused', async ({ page }) => {
   await expect(page.getByRole('button', { name: 'Speak' })).toHaveCount(0)
   await page.getByRole('button', { name: 'Show my line' }).click()
   await expect(page.getByRole('button', { name: 'I had it' })).toBeVisible()
+})
+
+const main = (page: Page) => page.locator('footer .btn-main')
+const heading = (page: Page) => page.getByRole('heading', { level: 1 })
+const face = (page: Page, mark: string) => page.locator(`svg[role="img"] ${mark}`)
+const STAR = 'path[fill="#ffcf2b"][stroke="#1d1a4b"]'
+
+// walks until the named take, then stops on its first turn that is the learner's
+async function toTake(page: Page, n: number) {
+  const answers = page.locator('[data-answers] button')
+  for (let i = 0; i < 200; i++) {
+    await main(page).or(page.locator('main [data-opt]')).first().waitFor()
+    const h = await heading(page).innerText()
+    if (h.includes(`Take ${n}`) && (await answers.first().isVisible())) return
+    const opt = page.locator('main [data-opt]:enabled:not([aria-pressed="true"])').first()
+    const tile = page.locator('[data-row="bank"] button:enabled').first()
+    if (await opt.isVisible()) await opt.click()
+    else if (await tile.isVisible()) await tile.click()
+    else await main(page).click()
+  }
+  throw new Error(`take ${n} never came`)
+}
+
+test('a wrong answer to the question still leads on to take 2', async ({ page }) => {
+  await page.goto('/scene/c_s01')
+  const q = page.getByRole('group', { name: 'Answers' })
+  for (let i = 0; i < 20 && !(await q.isVisible()); i++) await main(page).click()
+  await q.getByRole('button', { name: /先生/ }).click()
+  await q.getByRole('button', { name: /バックエンド/ }).click()
+  await page.getByRole('button', { name: 'Start take 2' }).click()
+  await expect(heading(page)).toContainText('Take 2')
+})
+
+test('a wrong tense is not called clear', async ({ page }) => {
+  await hears(page, 'はい昨日はログイン画面のバグを直します')
+  await page.goto('/scene/c_s02')
+  await toMemory(page)
+  await page.getByRole('button', { name: 'Speak' }).click()
+  await expect(page.getByRole('status')).toContainText(/I heard/)
+  await expect(page.getByRole('status')).not.toContainText('clearly')
+})
+
+test('a play that cannot be saved still reaches the curtain', async ({ page }) => {
+  test.slow()
+  await page.addInitScript(() => {
+    const add = IDBObjectStore.prototype.add
+    IDBObjectStore.prototype.add = function (...a) {
+      if (this.name === 'evs') throw new DOMException('full', 'QuotaExceededError')
+      return add.apply(this, a)
+    }
+  })
+  await page.goto('/scene/c_s08')
+  await play(page)
+  await expect(page.getByText('could not be saved')).toBeVisible()
+})
+
+test('the partner looks pleased only when the line was got', async ({ page }) => {
+  test.slow()
+  await page.goto('/scene/c_s01')
+  await toTake(page, 2)
+  const opts = page.locator('main [data-opt]')
+  // two wrong tries: the answer is given, and nobody cheers
+  for (let i = 0; i < 3 && !(await main(page).isVisible()); i++) {
+    const texts = await opts.allInnerTexts()
+    const bad = texts.findIndex((t) => !t.includes('おはよう'))
+    let k = 0
+    for (let j = 0; j < texts.length; j++) if (!texts[j]!.includes('おはよう') && (await opts.nth(j).isEnabled())) k = j
+    expect(bad).toBeGreaterThanOrEqual(0)
+    await opts.nth(k).click()
+  }
+  await expect(face(page, 'text').first()).toBeVisible()
+  await expect(face(page, STAR)).toHaveCount(0)
+  await main(page).click()
+  await toTake(page, 3)
+  await page.getByRole('button', { name: 'Hint' }).click()
+  await expect(face(page, STAR)).toHaveCount(0)
+})
+
+test.describe('large text on a small phone', () => {
+  test.use({ viewport: { width: 360, height: 640 }, colorScheme: 'dark' })
+
+  test('leaves room for the turn, fits the width and passes axe', async ({ page }) => {
+    test.slow()
+    await page.goto('/scene/c_s01')
+    await toTake(page, 3)
+    await page.evaluate(() => (document.documentElement.style.fontSize = '200%'))
+    await page.locator('[data-row="bank"] button').first().click()
+    await main(page).click()
+    const said = page.getByRole('status')
+    await expect(said).toContainText('Not quite')
+    expect((await page.locator('footer').boundingBox())!.height).toBeLessThan(330)
+    await expect(said).toBeInViewport()
+    expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(0)
+    expect((await new AxeBuilder({ page }).analyze()).violations).toEqual([])
+  })
 })
 
 test('a scene that does not exist says so', async ({ page }) => {

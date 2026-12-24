@@ -10,10 +10,11 @@ interface Props {
   t: Talk
   missed: number
   due: string | null
+  lost: boolean // this play did not reach the device's storage
   again: () => void
 }
 
-export function Curtain({ t, missed, due, again }: Props) {
+export function Curtain({ t, missed, due, lost, again }: Props) {
   const [open, setOpen] = useState(false)
   const next = OPEN[(OPEN.indexOf(t.id) + 1) % OPEN.length]!
   return (
@@ -31,6 +32,7 @@ export function Curtain({ t, missed, due, again }: Props) {
             ? `${missed} ${missed === 1 ? 'turn' : 'turns'} came back until you had ${missed === 1 ? 'it' : 'them'}.`
             : 'No turn had to come back.'}
         </p>
+        {lost && <p role="alert">This play could not be saved on this device.</p>}
         {due && <p className="font-semibold">Play it again on {nice(due)}.</p>}
       </div>
       {t.change && (

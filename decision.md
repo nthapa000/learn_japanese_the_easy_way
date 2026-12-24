@@ -348,4 +348,5 @@ Each entry gives what was weighed, what was picked and why, and what it costs. E
 - A scene left half way starts again. Lessons resume, but a scene is a few minutes long.
 - Scene sound is saved for offline use together with the units.
 - The engine tests for speech closeness and one-sentence building were written first, and so was the small-phone test. The other browser tests were written with the screens.
+- Review round 1 (PR 17): the question is asked once, since its answer is shown before moving on. Only the whole line is "Heard you clearly". A play that cannot be saved still reaches the curtain and says so. The partner's face follows the result, not the message. The message sits in the page instead of the bottom bar, so large text leaves room. Left for later: the key phrase evidence in the sources panel, and Hint not counting as a try.
 

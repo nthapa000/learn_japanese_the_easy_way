@@ -113,7 +113,8 @@ export function step(s: SceneS, ok?: boolean): SceneS {
       n.tried++
       if (ok) n.right++
     }
-    if (!ok && (n.back[b.id] ?? 0) < 2) {
+    // the question shows its answer before moving on, so it is not asked again
+    if (!ok && b.k !== 'ask' && (n.back[b.id] ?? 0) < 2) {
       n.back[b.id] = (n.back[b.id] ?? 0) + 1
       n.again.push(b)
     }

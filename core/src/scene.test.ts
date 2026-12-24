@@ -67,6 +67,12 @@ describe('the takes', () => {
     const amit = takes(scenes.find((x) => x.id === 'c_s01')!)[2]!.beats.find((b) => b.k === 'build')!
     expect(amit.k === 'build' && plain(amit.rest)).toContain('___')
   })
+  it('asks the question once, even when the first answer was wrong', () => {
+    let s = startScene(scenes[0]!)
+    while (beat(s)!.k !== 'ask') s = step(s)
+    s = step(s, false)
+    expect([s.takes[s.t]!.name, s.tried, s.right]).toEqual(['choose', 1, 0])
+  })
   it('build each line from its own words', () => {
     for (const t of all)
       for (const b of takes(t)[2]!.beats)

@@ -31,3 +31,6 @@ export function closeness(heard: readonly string[], m: string): { score: number;
   }
   return best
 }
+
+// a long line with one slip still scores high, so only the whole line counts as clear
+export const verdict = (score: number) => (score === 1 ? 'clear' : score > 0.6 ? 'close' : 'other')

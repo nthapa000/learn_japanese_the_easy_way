@@ -1,6 +1,17 @@
 // the theatre: four takes, each with less help, then the key phrases alone
 import type { Talk } from '@n5/content'
-import { beat, closeness, plain, sceneDue, startScene, step, type Beat, type SceneS, type TakeName } from '@n5/core'
+import {
+  beat,
+  closeness,
+  plain,
+  sceneDue,
+  startScene,
+  step,
+  verdict,
+  type Beat,
+  type SceneS,
+  type TakeName,
+} from '@n5/core'
 import { useEffect, useRef, useState } from 'react'
 import { Link, useParams } from 'react-router'
 import { Tiles } from '../lesson/Ask.tsx'
@@ -23,6 +34,7 @@ const TAKE: Record<TakeName, string> = {
   encore: 'Encore. The key phrases',
 }
 const LISTEN = 8000
+const SAID = { clear: 'Heard you clearly', close: 'Close. I heard', other: 'I heard something else' }
 
 interface Ready {
   t: Talk
@@ -79,9 +91,10 @@ interface Turn {
   tiles: number[]
   shown: boolean // the line or answer is on screen
   msg: string
+  mood: 'good' | 'puzzled' | null
   listening: boolean
 }
-const FRESH: Turn = { tries: 0, bad: [], tiles: [], shown: false, msg: '', listening: false }
+const FRESH: Turn = { tries: 0, bad: [], tiles: [], shown: false, msg: '', mood: null, listening: false }
 
 const soundOf = (b: Beat, t: Talk) =>
   b.k === 'phrase'
@@ -95,11 +108,13 @@ function Theatre({ t, v, db, english: was }: Ready) {
   const [turn, setTurn] = useState<Turn>(FRESH)
   const [english, setEnglish] = useState(was)
   const [mic, setMic] = useState(false)
-  const [end, setEnd] = useState<{ due: string | null } | null>(null)
-  const [missed, setMissed] = useState(0)
+  const [end, setEnd] = useState<{ due: string | null; lost?: true } | null>(null)
+  const [missed, setMissed] = useState<ReadonlySet<string>>(new Set())
   const head = useRef<HTMLHeadingElement>(null)
   const main = useRef<HTMLButtonElement>(null)
   const answers = useRef<HTMLDivElement>(null)
+  const said = useRef<HTMLParagraphElement>(null)
+  const foot = useRef<HTMLElement>(null)
   // an answer that arrives after the turn has passed is dropped
   const at = useRef(0)
   const b = beat(s)
@@ -114,11 +129,22 @@ function Theatre({ t, v, db, english: was }: Ready) {
     // only a new turn starts a sound
   }, [key]) // eslint-disable-line react-hooks/exhaustive-deps
 
+  // scrolls only as far as needed to sit above the bottom bar
+  const reveal = (el: HTMLElement) => {
+    el.style.scrollMarginBottom = `${(foot.current?.offsetHeight ?? 0) + 8}px`
+    el.scrollIntoView({ block: 'nearest' })
+  }
+
   // a small screen moves just far enough to show what has to be answered
   useEffect(() => {
     scrollTo(0, 0)
-    if (answers.current?.childElementCount) answers.current.scrollIntoView({ block: 'nearest' })
+    if (answers.current?.childElementCount) reveal(answers.current)
   }, [key])
+
+  // what was just said about the answer is brought into view
+  useEffect(() => {
+    if (turn.msg && said.current) reveal(said.current)
+  }, [turn.msg])
 
   // the keyboard goes to the next thing to do
   useEffect(() => {
@@ -126,12 +152,20 @@ function Theatre({ t, v, db, english: was }: Ready) {
     if (main.current && !main.current.disabled) main.current.focus({ preventScroll: true })
     else if (free) head.current?.focus({ preventScroll: true })
   }, [key, turn.shown])
+  useEffect(() => {
+    if (turn.bad.length && document.activeElement === document.body)
+      answers.current?.querySelector<HTMLButtonElement>('button:enabled')?.focus({ preventScroll: true })
+  }, [turn.bad.length])
 
   const finish = async (n: SceneS) => {
     say('fx/scene')
-    if (!db) return setEnd({ due: null })
-    await db.add({ kind: 'scene', item: t.id, data: { pass: true, right: n.right, tried: n.tried } }, Date.now(), v)
-    setEnd({ due: sceneDue(await db.all(), t.id).due })
+    if (!db) return setEnd({ due: null, lost: true })
+    try {
+      await db.add({ kind: 'scene', item: t.id, data: { pass: true, right: n.right, tried: n.tried } }, Date.now(), v)
+      setEnd({ due: sceneDue(await db.all(), t.id).due })
+    } catch {
+      setEnd({ due: null, lost: true })
+    }
   }
 
   const next = (ok?: boolean) => {
@@ -139,7 +173,7 @@ function Theatre({ t, v, db, english: was }: Ready) {
     P.audio.stop()
     P.speech.stop()
     const n = step(s, ok)
-    if (ok === false) setMissed(missed + 1)
+    if (ok === false && b) setMissed(new Set(missed).add(b.id))
     setS(n)
     setTurn(FRESH)
     if (n.done) void finish(n)
@@ -148,14 +182,14 @@ function Theatre({ t, v, db, english: was }: Ready) {
   const again = () => {
     at.current++
     setEnd(null)
-    setMissed(0)
+    setMissed(new Set())
     setTurn(FRESH)
     setS(startScene(t))
   }
 
   if (!b)
     return end ? (
-      <Curtain t={t} missed={missed} due={end.due} again={again} />
+      <Curtain t={t} missed={missed.size} due={end.due} lost={!!end.lost} again={again} />
     ) : (
       <main className="page items-center justify-center">
         <p role="status">Saving</p>
@@ -167,14 +201,20 @@ function Theatre({ t, v, db, english: was }: Ready) {
     P.haptic('good')
     const x = soundOf(b, t)
     if (x) say(x.id, x.text)
-    set({ shown: true, msg })
+    set({ shown: true, msg, mood: b.k === 'ask' || b.k === 'choose' || b.k === 'build' ? 'good' : null })
   }
   // one wrong try gets a hint, the second gets the answer
   const wrong = (hint: string, more: Partial<Turn> = {}) => {
     P.haptic('miss')
     say('fx/wrong')
     const tries = turn.tries + 1
-    set({ ...more, tries, msg: tries === 1 ? hint : 'Here is the line. Say it once out loud.', shown: tries > 1 })
+    set({
+      ...more,
+      tries,
+      mood: 'puzzled',
+      msg: tries === 1 ? hint : 'Here is the line. Say it once out loud.',
+      shown: tries > 1,
+    })
   }
 
   const listen = async (line: string) => {
@@ -193,19 +233,12 @@ function Theatre({ t, v, db, english: was }: Ready) {
       })
     }
     const c = closeness(h.text, line)
-    const word = c.score > 0.8 ? 'Heard you clearly' : c.score > 0.6 ? 'Close. I heard' : 'I heard something else'
-    set({ listening: false, shown: true, msg: `${word}: ${c.text}` })
+    set({ listening: false, shown: true, msg: `${SAID[verdict(c.score)]}: ${c.text}` })
   }
 
   // the line the learner has to produce stays hidden until it is earned
   const secret = (b.k === 'choose' || b.k === 'build' || b.k === 'say') && !turn.shown
   const speaker = b.k === 'ask' ? null : b.k === 'phrase' ? t.me : b.line.who
-  const mood =
-    turn.msg && b.k !== 'ask' && b.k !== 'say' && b.k !== 'line'
-      ? turn.tries && !turn.shown
-        ? 'puzzled'
-        : 'good'
-      : null
   const sound = soundOf(b, t)
 
   const primary = (label: string, on: () => void, off = false) => (
@@ -244,7 +277,7 @@ function Theatre({ t, v, db, english: was }: Ready) {
             English
           </button>
         </div>
-        <Stage t={t} who={speaker} mood={mood} />
+        <Stage t={t} who={speaker} mood={turn.mood} />
 
         {b.k === 'ask' ? (
           <Bubble name="Did you catch it?" {...(sound && { sound })}>
@@ -303,7 +336,7 @@ function Theatre({ t, v, db, english: was }: Ready) {
           </details>
         )}
 
-        <div ref={answers} data-answers className="flex scroll-mb-44 flex-col gap-2">
+        <div ref={answers} data-answers className="flex flex-col gap-2">
           {b.k === 'ask' && (
             <div className="flex flex-col gap-2" role="group" aria-label="Answers">
               {b.opts.map((o, i) => (
@@ -366,12 +399,12 @@ function Theatre({ t, v, db, english: was }: Ready) {
             </p>
           )}
         </div>
-      </main>
-
-      <footer className="sticky bottom-0 -mx-4 flex flex-col gap-2 bg-bg px-4 pt-2 pb-4">
-        <p role="status" className="font-semibold">
+        <p ref={said} role="status" className="font-semibold">
           {turn.msg}
         </p>
+      </main>
+
+      <footer ref={foot} className="sticky bottom-0 -mx-4 flex flex-col gap-2 bg-bg px-4 pt-2 pb-4">
         {b.k === 'line' &&
           primary(take.name === 'watch' && take.beats[s.i + 1]?.k === 'ask' ? 'To the question' : 'Next line', () =>
             next(),
