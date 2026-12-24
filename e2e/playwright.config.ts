@@ -6,6 +6,8 @@ export default defineConfig({
   // stop by ourselves before the job is cut off, so the traces are still uploaded
   globalTimeout: process.env.CI ? 11 * 60_000 : 0,
   fullyParallel: true,
+  // GitHub's small machine would run one test at a time. Most of a test is waiting
+  ...(process.env.CI && { workers: 2 }),
   forbidOnly: !!process.env.CI,
   retries: process.env.CI ? 1 : 0,
   reporter: process.env.CI ? [['github'], ['list']] : 'list',
