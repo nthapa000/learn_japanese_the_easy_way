@@ -1,8 +1,9 @@
+import { pointOf, type Point } from '@n5/core'
 // one thing from the course on its own. Grammar points so far
 import { useEffect, useState } from 'react'
 import { Link, useParams } from 'react-router'
 import { loadUnits } from '../data.ts'
-import { Note, pointOf, type Point } from '../lesson/Note.tsx'
+import { Note } from '../lesson/Note.tsx'
 
 export function Component() {
   const { kind, id = '' } = useParams()

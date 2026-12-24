@@ -11,6 +11,7 @@ import {
   type Ask as Q,
   type Ev,
   type Play,
+  noteFor,
 } from '@n5/core'
 import { useEffect, useRef, useState, type FormEvent } from 'react'
 import { Link } from 'react-router'
@@ -18,7 +19,7 @@ import { loadUnits, unitOf } from '../data.ts'
 import { Ask, type Answer } from '../lesson/Ask.tsx'
 import { Feedback } from '../lesson/Feedback.tsx'
 import { useAuto } from '../lesson/auto.ts'
-import { NoteButton, noteFor } from '../lesson/Note.tsx'
+import { NoteButton } from '../lesson/Note.tsx'
 import { why } from '../lesson/why.ts'
 import { useStepFocus } from '../lesson/focus.ts'
 import { say } from '../lesson/Hear.tsx'
@@ -260,17 +261,14 @@ export function Component() {
           )}
           {back}
         </div>
-        {/* under the question, so the bottom bar stays low at large text */}
-        {note && <NoteButton key={s.id} {...note} />}
       </main>
       <footer className="sticky bottom-0 -mx-4 flex flex-col gap-2 bg-bg px-4 pt-2 pb-4">
         {/* capped, so large text cannot push the question off the screen */}
-        <div
-          aria-live="polite"
-          tabIndex={play.phase === 'ask' ? undefined : 0}
-          className="max-h-[40vh] overflow-y-auto"
-        >
-          <Feedback s={s} phase={play.phase} missed={missed} onDispute={dispute} />
+        <div tabIndex={play.phase === 'ask' ? undefined : 0} className="max-h-[40vh] overflow-y-auto">
+          {note && <NoteButton key={`note-${s.id}`} {...note} />}
+          <div aria-live="polite">
+            <Feedback s={s} phase={play.phase} missed={missed} onDispute={dispute} />
+          </div>
         </div>
         <button type="submit" className="btn btn-main w-full" disabled={open && (empty || val === missed)}>
           {open ? 'Check' : 'Continue'}

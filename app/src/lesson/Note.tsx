@@ -1,41 +1,10 @@
 // the half-minute card for one grammar point
-import type { Gram, Sent } from '@n5/content'
-import { bits, examples, type Play } from '@n5/core'
+import type { Sent } from '@n5/content'
+import { bits, type Point } from '@n5/core'
 import { useRef } from 'react'
 import { Ja } from '../parts/Ja.tsx'
 import { Meaning } from '../parts/Meaning.tsx'
 import { Hear } from './Hear.tsx'
-
-export interface Point {
-  g: Gram
-  ex: Sent[]
-}
-
-// the point and two sentences that use it, from the unit that teaches it
-export function pointOf(u: { gram: Gram[]; sents: Sent[] }, id: string, p?: Play): Point | null {
-  const g = u.gram.find((x) => x.id === id)
-  return g
-    ? {
-        g,
-        ex: examples(
-          u.sents.filter((x) => x.g === id),
-          p,
-        ),
-      }
-    : null
-}
-
-// the note for the question just answered. Before that it would give the answer away
-export function noteFor(units: { gram: Gram[]; sents: Sent[] }[], p: Play | null | undefined): Point | null {
-  if (p?.phase !== 'right' && p?.phase !== 'wrong') return null
-  const s = p.steps[p.at]
-  if (!s || s.t === 'meet') return null
-  for (const u of units) {
-    const found = pointOf(u, s.item, p)
-    if (found) return found
-  }
-  return null
-}
 
 const Example = ({ s }: { s: Sent }) => (
   <div data-example className="rounded-2xl bg-soft p-3">

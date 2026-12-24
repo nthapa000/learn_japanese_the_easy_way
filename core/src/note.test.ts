@@ -3,7 +3,7 @@ import { resolve } from 'node:path'
 import { describe, expect, it } from 'vitest'
 import { load, make } from '../../content/src/make.ts'
 import { checkLesson, type Step } from './lesson.ts'
-import { examples } from './note.ts'
+import { examples, noteFor } from './note.ts'
 import type { Play } from './player.ts'
 
 const { index, files } = make(load(resolve(import.meta.dirname, '../../content')))
@@ -35,5 +35,14 @@ describe('the sentences on a note', () => {
     const s = { id: 'a' } as never
     const step = { t: 'type', item: 'g', snd: 'a', q: {} } as unknown as Step
     expect(examples([s], { steps: [step, step], at: 0 } as unknown as Play)).toEqual([s])
+  })
+})
+
+describe('the note for an answered question', () => {
+  it('leaves out a sentence that is still to be asked', () => {
+    const u = { gram: [{ id: 'g' }], sents: ['a', 'b', 'c'].map((id) => ({ id, g: 'g' })) }
+    const step = (snd: string) => ({ t: 'type', item: 'g', snd, q: {} })
+    const p = { phase: 'right', at: 0, steps: [step('a'), step('b')] } as unknown as Play
+    expect(noteFor([u as never], p)!.ex.map((s) => s.id)).toEqual(['a', 'c'])
   })
 })

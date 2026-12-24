@@ -41,6 +41,7 @@ test('a point that is not there says so', async ({ page }) => {
 
 test('after a grammar question the note can be opened, and the lesson waits', async ({ page }) => {
   test.slow()
+  await page.setViewportSize({ width: 360, height: 640 })
   await page.goto('/lesson/u09l01')
   const open = page.getByRole('button', { name: 'Grammar note' })
   const seen = new Error('seen')
@@ -51,6 +52,14 @@ test('after a grammar question the note can be opened, and the lesson waits', as
   })
   const bar = page.getByRole('progressbar')
   const at = await bar.getAttribute('aria-valuenow')
+  // in sight as it is, without scrolling to it, and nothing over it
+  await expect(open).toBeInViewport({ ratio: 1 })
+  expect(
+    await open.evaluate((b) => {
+      const r = b.getBoundingClientRect()
+      return b.contains(document.elementFromPoint(r.x + r.width / 2, r.y + r.height / 2))
+    }),
+  ).toBe(true)
   await open.click()
   const box = page.getByRole('dialog')
   await expect(box.locator('[data-pattern]')).toBeVisible()
@@ -59,4 +68,8 @@ test('after a grammar question the note can be opened, and the lesson waits', as
   await page.keyboard.press('Escape')
   await expect(box).toBeHidden()
   await expect(bar).toHaveAttribute('aria-valuenow', at!)
+  // the old question goes when the next one comes
+  await page.getByRole('button', { name: 'Continue' }).click()
+  await expect(open).toBeHidden()
+  await expect(page.locator('form main > .rise')).toHaveCount(1)
 })

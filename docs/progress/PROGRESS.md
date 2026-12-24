@@ -218,6 +218,8 @@ Checks: 213 unit tests and 32 browser tests pass. Review of [#8](https://github.
 - Each of the 102 grammar points has a short card: a sentence, the pattern, how to build it, one trap and its sources.
 - The card can be opened again after answering a question about that point.
 - Not done: 21 points have only one example sentence.
+- Review round 1 found that the card could give away a later answer in a unit check, showed raw reading marks, and crowded large text. Fixed.
+- Review round 2 found that the fix left old questions on screen and hid the button behind the bottom bar. Fixed, with tests.
 
 <img src="img/w17-card.png" width="220" alt="grammar card">
 

@@ -10,6 +10,7 @@ import {
   type Act,
   type Play,
   type Step,
+  noteFor,
 } from '@n5/core'
 import { useEffect, useRef, useState, type FormEvent } from 'react'
 import { Link, useParams } from 'react-router'
@@ -22,7 +23,7 @@ import { Ask, type Answer } from '../lesson/Ask.tsx'
 import { say } from '../lesson/Hear.tsx'
 import { Match } from '../lesson/Match.tsx'
 import { Meet } from '../lesson/Meet.tsx'
-import { NoteButton, noteFor } from '../lesson/Note.tsx'
+import { NoteButton } from '../lesson/Note.tsx'
 import { Write } from '../lesson/Write.tsx'
 import { Chochi } from '../parts/Chochi.tsx'
 import { Icon } from '../parts/Icon.tsx'
@@ -204,19 +205,16 @@ function Lesson({ id }: { id: string }) {
             <Ask s={s} phase={play.phase} val={val} missed={missed} onVal={setVal} />
           )}
         </div>
-        {/* under the question, so the bottom bar stays low at large text */}
-        {note && <NoteButton key={s.id} {...note} />}
       </main>
       <footer className="sticky bottom-0 -mx-4 flex flex-col gap-2 bg-bg px-4 pt-2 pb-4">
         {/* capped, so large text cannot push the question off the screen */}
-        <div
-          aria-live="polite"
-          tabIndex={play.phase === 'ask' ? undefined : 0}
-          className="max-h-[40vh] overflow-y-auto"
-        >
-          {s.t !== 'meet' && s.t !== 'trace' && s.t !== 'match' && (
-            <Feedback s={s} phase={play.phase} missed={missed} onDispute={db ? dispute : undefined} />
-          )}
+        <div tabIndex={play.phase === 'ask' ? undefined : 0} className="max-h-[40vh] overflow-y-auto">
+          {note && <NoteButton key={`note-${s.id}`} {...note} />}
+          <div aria-live="polite">
+            {s.t !== 'meet' && s.t !== 'trace' && s.t !== 'match' && (
+              <Feedback s={s} phase={play.phase} missed={missed} onDispute={db ? dispute : undefined} />
+            )}
+          </div>
         </div>
         <button
           type="submit"

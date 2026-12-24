@@ -1,10 +1,10 @@
 // a new item, shown before anything is asked about it
 import type { UnitFile } from '@n5/content'
-import { wordMark, type Step } from '@n5/core'
+import { wordMark, type Step, pointOf } from '@n5/core'
 import { Ja } from '../parts/Ja.tsx'
 import { Meaning } from '../parts/Meaning.tsx'
 import { Hear } from './Hear.tsx'
-import { Note, pointOf } from './Note.tsx'
+import { Note } from './Note.tsx'
 
 export function Meet({ s, u }: { s: Extract<Step, { t: 'meet' }>; u: UnitFile }) {
   if (s.of === 'kana') {
