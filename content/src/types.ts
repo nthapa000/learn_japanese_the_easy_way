@@ -82,7 +82,10 @@ export interface Talk {
   phrases: Phrase[]
   tip: string
   change?: string
-  words: { m: string; en: string }[]
+  words: { id: string; m: string; en: string }[]
+  // what the scene rests on, shown after the curtain
+  goals?: { can: string; source: string; where: string; url: string }[]
+  gram?: Pick<Gram, 'pat' | 'en' | 'refs'>[]
 }
 export interface LessonRow {
   id: string

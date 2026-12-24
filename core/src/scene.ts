@@ -8,13 +8,22 @@ export type Beat =
   | { k: 'line'; id: string; line: Line }
   | { k: 'ask'; id: string; opts: string[]; ans: number }
   | { k: 'choose'; id: string; line: Line; opts: Line[]; ans: number }
-  | { k: 'build'; id: string; line: Line; tiles: string[]; ok: string }
+  | { k: 'build'; id: string; line: Line; tiles: string[]; ok: string; rest: string }
   | { k: 'say'; id: string; line: Line }
   | { k: 'phrase'; id: string; p: Phrase }
 export type TakeName = 'watch' | 'choose' | 'build' | 'memory' | 'encore'
 export interface Take {
   name: TakeName
   beats: Beat[]
+}
+
+const END = /[。？！?]/
+// one sentence is built. The one with the most words, and the rest of the line stays on show
+function cut(m: string) {
+  const all = m.match(/[^。？！?]+[。？！?]?/g)!.map((x) => x.trim())
+  const words = (x: string) => x.split(' ').length
+  const one = all.reduce((a, b) => (words(b) > words(a) ? b : a))
+  return { one, rest: all.length > 1 ? m.replace(one, ' ___ ').trim() : '' }
 }
 
 // four takes, each with less help than the one before, then the key phrases alone
@@ -54,12 +63,13 @@ export function takes(t: Talk, seed = t.id): Take[] {
       return { k: 'choose', id: `choose-${l.id}`, line: l, opts: o, ans: o.indexOf(l) }
     }),
     run('build', (l) => {
-      const tiles = tilesOf(l.m)
+      const { one, rest } = cut(l.m)
+      const tiles = tilesOf(one).map((x) => x.replace(END, ''))
       // one word has nothing to put in order, so it is said instead
       if (tiles.length < 2) return { k: 'say', id: `build-${l.id}`, line: l }
       let m = mix(tiles, r)
       if (m.join() === tiles.join()) m = [...tiles.slice(1), tiles[0]!]
-      return { k: 'build', id: `build-${l.id}`, line: l, tiles: m, ok: plain(l.m).replace(/[。、]/g, '') }
+      return { k: 'build', id: `build-${l.id}`, line: l, tiles: m, ok: plain(one).replace(/[。、？！?]/g, ''), rest }
     }),
     run('memory', (l) => ({ k: 'say', id: `memory-${l.id}`, line: l })),
   ]
