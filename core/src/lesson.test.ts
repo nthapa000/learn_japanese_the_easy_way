@@ -85,7 +85,10 @@ describe('no question has two right answers', () => {
         expect(q.opts.length, `${q.item} ${q.ask}`).toBeGreaterThanOrEqual(2)
         expect(q.opts[q.ans]!.id.length).toBeGreaterThan(0)
       }
-      if (q.t === 'part') expect(new Set(q.opts).size).toBe(3)
+      if (q.t === 'part') {
+        expect(new Set(q.opts).size).toBe(q.opts.length)
+        expect(q.opts.length).toBeGreaterThanOrEqual(3)
+      }
     }
   })
   it('never offers a word with the same meaning as a wrong option', () => {
@@ -106,8 +109,11 @@ it('accepts the shown answer of every typed question and tile set', () => {
   for (const q of everyAsk) {
     if (q.t === 'type') for (const o of q.ok) expect(check(o, q.ok).ok, o).toBe(true)
     if (q.t === 'tiles') {
-      expect(q.tiles.length).toBeLessThanOrEqual(8)
-      const have = [...plain(q.tiles.join(''))].sort().join('')
+      expect(q.tiles.length).toBeLessThanOrEqual(9)
+      // every letter of the answer is on the tiles, with at most one tile left over
+      const left = q.tiles.filter((t) => !q.show.replace(/[。、 ]/g, '').includes(t.replace(/ /g, '')))
+      expect(left.length, q.show).toBeLessThanOrEqual(1)
+      const have = [...plain(q.tiles.filter((t) => !left.includes(t)).join(''))].sort().join('')
       expect(have, q.show).toBe([...q.ok].sort().join(''))
       expect(plain(q.tiles.join('')), 'starts in the wrong order').not.toBe(q.ok)
     }
@@ -185,4 +191,33 @@ describe('what a lesson must not do', () => {
         if (s.t === 'pick' && s.item.startsWith('k_')) expect(s.opts, l.id).toHaveLength(3)
     }
   })
+})
+
+describe('tiles and particle blanks', () => {
+  const sets = everyAsk.filter((q) => q.t === 'tiles')
+  const spare = (q: (typeof sets)[number]) =>
+    q.tiles.filter((t) => !q.show.replace(/[。、 ]/g, '').includes(t.replace(/ /g, '')))
+  // a spare tile needs a particle that follows a kanji or katakana word, as the blank does
+  it('adds one tile that does not belong when the sentence has a particle to get wrong', () => {
+    const src = new Map(units.flatMap((u) => u.sents).map((x) => [x.m, x]))
+    const has = sets.filter((q) => gapOf(src.get(q.show)!, seeded('a')))
+    expect(has.length).toBeGreaterThan(100)
+    for (const q of has) expect(spare(q), q.show).toHaveLength(1)
+  })
+  it('never offers は or も beside に or で, which a topic can replace', () => {
+    for (const s of units.flatMap((u) => u.sents))
+      for (let i = 0; i < 20; i++) {
+        const g = gapOf(s, seeded(s.id + i))
+        const a = g?.opts[g.ans]
+        if (a === 'に' || a === 'で') expect(g!.opts, s.m).not.toEqual(expect.arrayContaining(['は']))
+        if (a === 'に' || a === 'で') expect(g!.opts, s.m).not.toContain('も')
+      }
+  })
+})
+
+describe('particle choices', () => {
+  const parts = everyAsk.filter((q) => q.t === 'part')
+  it('gives four where four can be fair', () =>
+    expect(parts.filter((q) => q.opts.length === 4).length / parts.length).toBeGreaterThan(0.6))
+  it('still asks about は', () => expect(parts.some((q) => q.opts[q.ans] === 'は')).toBe(true))
 })

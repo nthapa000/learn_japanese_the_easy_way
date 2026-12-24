@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import type { Step } from './lesson.ts'
-import { act, judge, restore, results, score, start, type Act } from './player.ts'
+import { act, judge, restore, results, score, start, type Act, drop } from './player.ts'
 
 const meet: Step = { t: 'meet', id: 'm_a', of: 'kana', item: 'a' }
 const q = (id: string, item = id): Step => ({
@@ -89,4 +89,12 @@ describe('what a finished lesson writes down', () => {
   it('passes a lesson with nothing to score', () => {
     expect(results(run([meet], ['next']), 'x').at(-1)?.data.pass).toBe(true)
   })
+})
+
+describe('moving a tile', () => {
+  it('puts it before the tile it was dropped on', () => expect(drop([1, 2, 3], 3, 1)).toEqual([3, 1, 2]))
+  it('adds a new one at the end', () => expect(drop([1, 2], 5, null)).toEqual([1, 2, 5]))
+  it('adds a new one in the middle', () => expect(drop([1, 2], 5, 2)).toEqual([1, 5, 2]))
+  it('moves one to the end', () => expect(drop([1, 2, 3], 1, null)).toEqual([2, 3, 1]))
+  it('leaves the order alone when dropped on itself', () => expect(drop([1, 2, 3], 2, 2)).toEqual([1, 2, 3]))
 })
