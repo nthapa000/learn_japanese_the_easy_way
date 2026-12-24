@@ -292,3 +292,11 @@ Each entry gives what was weighed, what was picked and why, and what it costs. E
 - The review logic and its tests were written together, not failing test first.
 - A browser test found that a lesson not passed left the review screen empty. Fixed before the pull request.
 - Review round 1 (PR 11): Undo now stops at the last skipped or known card, skip and know wake half a second after a card appears, and leaving every card says nothing is left for today. Weighed for the double tap: an "are you sure" box, which slows every use. Cost: a very fast learner waits half a second to skip.
+
+**Install and offline (W-15).**
+- vite-plugin-pwa 2.0.0, the one plan.md names, with workbox-build and workbox-window beside it. All three are build tools; only the small registration code reaches the app.
+- App files, fonts, effects and the course map are saved at install, about 2.3 MB. Unit files and their sound are saved when a lesson of that unit opens, plus the next unit. Weighed: saving all 49 MB of sound at install, which is too much for a phone on mobile data.
+- Content files are cache first because a changed file gets a new name. Sound keeps its name, so the saved copy plays at once and is refreshed when online.
+- The update notice is on the home screen only, so it never cuts into a lesson.
+- Browser tests block the service worker, except the two offline tests, so a saved answer cannot hide what another test sets up.
+- The sound list test was written first. The browser tests were written together with the code.

@@ -1,7 +1,7 @@
 import { act, checkLesson, judge, newLesson, restore, results, score, type Act, type Play, type Step } from '@n5/core'
 import { useEffect, useRef, useState, type FormEvent } from 'react'
 import { Link, useParams } from 'react-router'
-import { loadLesson } from '../data.ts'
+import { loadLesson, unitOf } from '../data.ts'
 import { Feedback } from '../lesson/Feedback.tsx'
 import { useStepFocus } from '../lesson/focus.ts'
 import { Ask, type Answer } from '../lesson/Ask.tsx'
@@ -10,6 +10,7 @@ import { Meet } from '../lesson/Meet.tsx'
 import { Chochi } from '../parts/Chochi.tsx'
 import { Icon } from '../parts/Icon.tsx'
 import { Lanterns } from '../parts/Lanterns.tsx'
+import { saveUnits } from '../offline.ts'
 import { P } from '../platform.ts'
 import { store, type Store } from '../store.ts'
 
@@ -41,6 +42,8 @@ function Lesson({ id }: { id: string }) {
     void (async () => {
       const d = await loadLesson(id).catch(() => 'fail' as const)
       if (!d || d === 'fail') return void (!off && setReady(d ?? 'none'))
+      // not awaited: the lesson starts while this unit and the next are saved
+      void saveUnits(unitOf(id)).catch(() => {})
       const db = await store()
       const old = await db?.get<Saved | null>(`play:${id}`, null)
       if (off) return

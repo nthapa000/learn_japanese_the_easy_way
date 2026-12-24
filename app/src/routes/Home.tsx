@@ -4,6 +4,7 @@ import { Link } from 'react-router'
 import { index } from '../data.ts'
 import { Chochi } from '../parts/Chochi.tsx'
 import { Icon } from '../parts/Icon.tsx'
+import { Update } from '../parts/Update.tsx'
 import { store } from '../store.ts'
 
 type Home = ReturnType<typeof home>
@@ -57,6 +58,8 @@ export function Component() {
           </p>
         )}
       </header>
+
+      <Update />
 
       <section className="card flex flex-col items-center gap-3 text-center" aria-label="What to do now">
         <Chochi pose={h.fresh ? 'hello' : 'happy'} size={120} sway />

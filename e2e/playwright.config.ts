@@ -11,6 +11,8 @@ export default defineConfig({
     baseURL: 'http://localhost:4173',
     viewport: { width: 360, height: 760 },
     trace: 'retain-on-failure',
+    // the offline tests turn this on; elsewhere it would answer before a test's own routes
+    serviceWorkers: 'block',
     // a machine that already has Chromium can point at it
     launchOptions: process.env.PW_CHROME ? { executablePath: process.env.PW_CHROME } : {},
   },
