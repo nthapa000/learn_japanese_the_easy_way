@@ -25,6 +25,7 @@ Review pull request **#$ARGUMENTS** as a strict, independent reviewer who did no
      fails a test or a machine-dependent test, or is costly to fix later. At most 5 per round, worst first.
    - **Nit:** anything else, one line each, last. Never blocks.
 5. End with a verdict: `Ready to merge` or `Fix first`.
-6. Post the review as a comment from the owner's signed-in GitHub page, never with `gh` or the API.
+6. Post every round as a comment from the owner's signed-in GitHub page, never with `gh` or the API.
+   Post it before changing any code, the clean round too.
 7. Fix every Blocking and Should fix with a failing test first, push, and review again.
    Merge only when a round finds none and the checks are green. After 3 rounds, stop and ask the owner.
