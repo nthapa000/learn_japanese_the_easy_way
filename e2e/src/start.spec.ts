@@ -194,3 +194,21 @@ test.describe('a lost network', () => {
     await expect(page.getByText('The kana lessons are marked done')).toBeVisible()
   })
 })
+
+test.describe('a slow network', () => {
+  test.use({ serviceWorkers: 'block' })
+  test('a second tap while the check loads does not leave it stuck', async ({ page }) => {
+    await toKanaQuestion(page)
+    await page.route('**/c/**', async (r) => {
+      await new Promise((ok) => setTimeout(ok, 3000))
+      await r.continue()
+    })
+    await press(page, 'Yes, check me')
+    await page.waitForTimeout(1500)
+    // the button may already refuse the tap, which is fine
+    await page.getByRole('button', { name: 'Yes, check me' }).click({ force: true })
+    // each load is two slow requests in a row, so the second ends about 8 seconds in
+    await page.waitForTimeout(8000)
+    await expect(page.getByRole('button', { name: 'I do not know' })).toBeEnabled()
+  })
+})

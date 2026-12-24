@@ -76,7 +76,11 @@ export function Component() {
     void go(FIRST)
   }
 
+  // one load at a time: a second one would start the check again under the learner
+  const busy = useRef(false)
   const check = async () => {
+    if (busy.current) return
+    busy.current = true
     setFail(false)
     try {
       const { units, v } = await loadUnits(KANA_UNITS)
@@ -86,6 +90,8 @@ export function Component() {
       setAt('check')
     } catch {
       setFail(true)
+    } finally {
+      busy.current = false
     }
   }
 

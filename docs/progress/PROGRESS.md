@@ -173,7 +173,7 @@ Checks: 213 unit tests and 32 browser tests pass. Review of [#8](https://github.
 <img src="img/w-14-kana.png" width="300"> <img src="img/w-14-check.png" width="300">
 
 - Checks: 266 unit tests. The browser tests for this screen include large text, dark theme and a browser that cannot save.
-- Review round 1 found that the chosen conversations could be lost by leaving at once, a double tap answered two signs or saved twice, and a dropped network threw away a passed check. The check on GitHub caught the first one too. All fixed.
+- Review round 1 found that the chosen conversations could be lost by leaving at once, a double tap answered two signs or saved twice, and a dropped network threw away a passed check. The check on GitHub caught the first one too. All fixed. Round 2 found that two taps on a slow network could leave the check stuck, also fixed.
 - Not done: the 60 seconds has not been timed with a real new person. The minutes chosen are saved but nothing uses them yet. No question about English or Hindi until that setting exists.
 
 ## Where the app stands
