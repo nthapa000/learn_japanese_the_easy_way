@@ -1,7 +1,7 @@
 import { resolve } from 'node:path'
 import { describe, expect, it } from 'vitest'
 import { load } from '../../content/src/make.ts'
-import { check, clean } from './check.ts'
+import { asKana, check, clean } from './check.ts'
 
 const d = load(resolve(import.meta.dirname, '../../content'))
 const miss = (got: string, ...ok: string[]) => {
@@ -116,4 +116,23 @@ describe('particles inside a group, and honest reasons', () => {
   ])('does not blame a long sound when %s is typed for %s', (got, want) =>
     expect(check(got, [want])).toMatchObject({ ok: false, miss: 'word' }),
   )
+})
+
+describe('kana shown while typing', () => {
+  it('turns romaji into kana', () => {
+    expect(asKana('kitte')).toBe('きって')
+    expect(asKana('Konnichiha')).toBe('こんにちは')
+    expect(asKana('onna')).toBe('おんな')
+    expect(asKana('hon')).toBe('ほん')
+    expect(asKana('honn')).toBe('ほん')
+  })
+  it('writes katakana for a katakana answer', () => expect(asKana('ko-hi-', true)).toBe('コーヒー'))
+  it('leaves a Japanese keyboard alone', () => expect(asKana('切手です')).toBe('切手です'))
+})
+
+describe('tch', () => {
+  it('reads as a small stop before ch', () => {
+    expect(asKana('kotchi')).toBe('こっち')
+    expect(clean('matcha')).toBe(clean('まっちゃ'))
+  })
 })

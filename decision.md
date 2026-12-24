@@ -263,3 +263,11 @@ Each entry gives what was weighed, what was picked and why, and what it costs. E
 - "N5 remembered" counts items that came back right after a week away. Review round 1 showed the old rule (next review a week ahead) counted an item after one day, so cards now record the longest wait survived. Forgetting resets it. It stays at 0 for at least the first week.
 - The three small sound marks (っ ッ ー) are only traced, so they cannot count until the writing pad exists.
 - Due reviews are counted but not linked until the review screen exists.
+
+**Typing in kana (W-06).**
+- The box keeps what was typed, and the kana it makes is shown underneath. Weighed: rewriting the box while typing (wanakana's bind). Rewriting fights a Japanese keyboard and moves the cursor, so it was not used.
+- The preview uses the same reading of romaji as the checker, so what is shown is what is marked. A katakana answer is previewed in katakana.
+- Enter does nothing while a Japanese keyboard is converting.
+- Cost: the learner sees latin letters in the box and kana below, not kana in the box.
+- Not done: trying it with a real Japanese keyboard on a phone. The test sends the same key event a browser would.
+- Review round 1 (PR 9): `tch` is read as `cch`, so `kotchi` gives こっち. Weighed: leaving it, since `kocchi` already worked. Picked because learners see it spelled `kotchi`. Cost: one more spelling rule before the conversion library. The `tch` test failed first.

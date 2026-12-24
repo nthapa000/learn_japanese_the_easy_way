@@ -14,7 +14,7 @@ async function walk(page: Page, key: boolean) {
     const box = page.getByRole('textbox')
     if (await box.isVisible()) {
       // the answer is the clip that the screen would play, typed in latin letters
-      const ja = page.locator('main [lang="ja"]')
+      const ja = page.locator('main [lang="ja"]:not([data-made])')
       const word = (await ja.count()) ? await ja.first().textContent() : null
       // a different wrong answer each time, as the same one cannot be checked twice
       await box.fill(word ?? `x${i}`)
@@ -35,12 +35,30 @@ for (const key of [false, true])
     expect(bad).toEqual([])
   })
 
+// how many acts of the lesson are on disk
+const saved = (page: Page) =>
+  page.evaluate(
+    () =>
+      new Promise<number>((done) => {
+        const open = indexedDB.open('n5')
+        open.onsuccess = () => {
+          const get = open.result.transaction('set').objectStore('set').get('play:u01l01')
+          get.onsuccess = () => {
+            open.result.close()
+            done((get.result as { v?: { acts: unknown[] }; acts?: unknown[] })?.v?.acts?.length ?? 0)
+          }
+        }
+      }),
+  )
+
 test('leaving and coming back opens the same question', async ({ page }) => {
   await page.goto('/lesson/u01l01')
   const go = page.getByRole('button', { name: 'Continue' })
   await go.click()
   const bar = page.getByRole('progressbar')
   await expect(bar).toHaveAttribute('aria-valuenow', '1')
+  // the save is not awaited by the screen, so wait until it is in the database
+  await expect.poll(() => saved(page)).toBeGreaterThan(0)
   await page.reload()
   await expect(bar).toHaveAttribute('aria-valuenow', '1')
 })
