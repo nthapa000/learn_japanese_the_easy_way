@@ -1,6 +1,6 @@
 // one question. It shows the choices and hands the answer up; judging is done outside
 import { asKana, kana, type Ask as Q, type Phase } from '@n5/core'
-import { useEffect, useRef } from 'react'
+import { useEffect, useRef, useId } from 'react'
 import { Ja } from '../parts/Ja.tsx'
 import { Opt, type Mark } from '../parts/Opt.tsx'
 import { Hear, say } from './Hear.tsx'
@@ -100,9 +100,10 @@ export function Ask({ s, phase, val, missed, onVal }: Props) {
 // romaji may be typed for a Japanese answer, and the kana it makes is shown underneath
 function Typing({ show, val, done, onVal }: { show: string; val: string; done: boolean; onVal: (v: string) => void }) {
   const want = kana(show)
+  const hint = useId()
   // "how does it sound" wants latin letters, so those stay as they are
   const ja = /[ぁ-ヿ一-龥]/.test(want)
-  const made = ja && /[a-z]/i.test(val) ? asKana(val, /^[ァ-ヿ]+$/.test(want)) : ''
+  const made = ja && /[a-z]/i.test(val.normalize('NFKC')) ? asKana(val, /^[ァ-ヿ]+$/.test(want)) : ''
   return (
     <div className="flex flex-col gap-2">
       <label className="flex flex-col gap-2">
@@ -117,13 +118,18 @@ function Typing({ show, val, done, onVal }: { show: string; val: string; done: b
           }
           readOnly={done}
           autoFocus
+          aria-describedby={ja ? hint : undefined}
           autoComplete="off"
           autoCapitalize="off"
           autoCorrect="off"
           spellCheck={false}
         />
       </label>
-      {ja && <p className="text-sm text-mute">Type in Japanese, or in latin letters.</p>}
+      {ja && (
+        <p id={hint} className="text-sm text-mute">
+          Type in Japanese, or in latin letters.
+        </p>
+      )}
       {/* the live region stays put, and the Japanese sits inside it */}
       <p aria-live="polite" className="min-h-10 text-2xl">
         {made && (
