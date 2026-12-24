@@ -276,3 +276,10 @@ Checks: 213 unit tests and 32 browser tests pass. Review of [#8](https://github.
 
 <img src="img/w22-look-up.png" width="660" alt="looking a word up">
 
+
+## 25 December: the server's table
+
+- The table that will hold your progress online, and the rules that let each person see only their own lines. Built and tested on a local database.
+- Found before it could bite: the planned table would have refused every line the app sends.
+- Checks: 23 rule tests, and the same tests fail when the protection is removed. No screen changed, so no screenshot.
+- Not done: no real Supabase project; you create it. The app does not send anything yet.

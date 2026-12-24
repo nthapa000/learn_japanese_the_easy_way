@@ -684,7 +684,7 @@ create table public.events (
   data    jsonb not null default '{}' check (octet_length(data::text) < 4000),
   at      timestamptz not null check (at < now() + interval '1 day'),
   day     date not null,
-  cv      integer not null,
+  cv      text not null,
   seq     bigint generated always as identity
 );
 create index events_pull on public.events (user_id, seq);
