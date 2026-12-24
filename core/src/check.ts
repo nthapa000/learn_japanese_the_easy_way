@@ -15,20 +15,24 @@ for (const [v, row] of Object.entries({
 
 const hira = (s: string) => s.replace(/[ァ-ヶ]/g, (c) => String.fromCharCode(c.charCodeAt(0) - 96))
 
-// same text, whatever the keyboard: width, spaces, marks, romaji and katakana all fold together
-export function clean(s: string): string {
+// width, spaces, marks, romaji and katakana fold together. A long mark ー is left as typed
+function flat(s: string): string {
   // romaji is read word by word, so "hon o" stays ほん お. The mark in kin'en keeps ん apart
-  const t = hira(
+  return hira(
     s
       .normalize('NFKC')
       .toLowerCase()
       .replaceAll('’', "'")
       .replace(/[a-z][a-z'-]*/g, (r) => toHiragana(r.replaceAll('-', 'ー').replace(/nn$/, 'n'))),
   ).replace(/[\s、。.,!?「」・~〜']/g, '')
+}
+// ー becomes the vowel it holds
+function long(s: string): string {
   let out = ''
-  for (const c of t) out += c === 'ー' ? (ROW[out.at(-1) ?? ''] ?? 'ー') : c
+  for (const c of s) out += c === 'ー' ? (ROW[out.at(-1) ?? ''] ?? 'ー') : c
   return out
 }
+export const clean = (s: string) => long(flat(s))
 
 // spelled by ear: は as wa, へ as e, を as o, づ as zu
 const ear = (s: string) => s.replace(/[はへをぢづ]/g, (c) => ({ は: 'わ', へ: 'え', を: 'お', ぢ: 'じ', づ: 'ず' })[c]!)
@@ -42,8 +46,34 @@ const short = (s: string) => {
   for (const c of s) if (!isLong(out.at(-1) ?? '', c)) out += c
   return out
 }
-// コーヒー may be typed koohii or kouhii: katakana has no right way in romaji
-const loose = (raw: string) => (raw.includes('ー') ? [short(ear(clean(raw)))] : [])
+// katakana has no right way in romaji: コーヒー may be typed koohii or kouhii
+const TWIN: Record<string, string> = { お: 'う', え: 'い' }
+const SAID: Record<string, string> = { は: 'わ', へ: 'え' }
+const SAME: Record<string, string> = { を: 'お', ぢ: 'じ', づ: 'ず' }
+
+// は and へ sound different only as particles, which end a word group. はは is mother
+function particles(raw: string): Set<number> {
+  const g = raw.trim().split(/\s+/).map(flat).filter(Boolean)
+  const out = new Set<number>()
+  let at = 0
+  for (const x of g) {
+    at += x.length
+    if (x !== 'はは' && (x.length > 1 || g.length > 1)) out.add(at - 1)
+  }
+  return out
+}
+
+// the same answer, letter for letter, allowing only what sounds alike
+function fits(got: string, raw: string): boolean {
+  const as = flat(raw)
+  const want = long(as)
+  if (got.length !== want.length) return false
+  const ends = particles(raw)
+  return [...want].every((w, i) => {
+    const g = got[i]!
+    return g === w || SAME[w] === g || (ends.has(i) && SAID[w] === g) || (as[i] === 'ー' && TWIN[w] === g)
+  })
+}
 
 const PARTS = ['から', 'まで', 'より', 'は', 'が', 'を', 'に', 'で', 'と', 'へ', 'も', 'の', 'や']
 const ENDS =
@@ -106,8 +136,7 @@ const SAY: Record<Miss, (near: string, got: string) => string> = {
 export function check(input: string, ok: readonly string[], name?: (kana: string) => string | undefined): Result {
   const got = clean(input)
   const all = ok.map((o) => ({ raw: o, c: clean(o) }))
-  if (all.some((a) => a.c === got || ear(a.c) === ear(got) || (got && loose(a.raw).includes(short(ear(got))))))
-    return { ok: true }
+  if (got && all.some((a) => fits(got, a.raw))) return { ok: true }
   const best = all.reduce((a, b) => (dist(got, b.c) < dist(got, a.c) ? b : a))
   const miss = got ? kindOf(got, best.c) : 'word'
   const other = miss === 'word' && got ? name?.(got) : undefined

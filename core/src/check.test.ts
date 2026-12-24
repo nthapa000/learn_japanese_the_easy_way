@@ -21,8 +21,8 @@ describe('kind about the keyboard', () => {
     ['hu', 'ふ'],
     ['konnichiha', 'こんにちは'],
     ['konnichiwa', 'こんにちは'],
-    ['watashi wa gakusei desu', 'わたしはがくせいです。'],
-    ['gakkou e ikimasu', 'がっこうへいきます'],
+    ['watashi wa gakusei desu', 'わたしは がくせいです。'],
+    ['gakkou e ikimasu', 'がっこうへ いきます'],
     ['hon o yomimasu', 'ほんをよみます'],
     ['hon wo yomimasu', 'ほんをよみます'],
     ['koohii', 'コーヒー'],
@@ -82,5 +82,23 @@ describe('over the whole course', () => {
         expect(a.v.kana, `${o.v.kana} taken for ${a.v.kana}`).toContain('ー')
       }
     expect(n).toBeLessThan(5)
+  })
+})
+
+describe('not too kind', () => {
+  it.each([
+    ['びる', 'ビール'],
+    ['biru', 'ビール'],
+    ['こひ', 'コーヒー'],
+    ['kohi', 'コーヒー'],
+    ['かは', 'かわ'],
+    ['はるい', 'わるい'],
+    ['へき', 'えき'],
+    ['wa', 'は'],
+    ['はわ', 'はは'],
+  ])('refuses %s for %s', (got, want) => expect(check(got, [want]).ok).toBe(false))
+  it('forgives a particle written by ear only at the end of its word group', () => {
+    expect(check('わたしわ がくせいです', ['わたしは がくせいです']).ok).toBe(true)
+    expect(check('がっこう え いきます', ['がっこう へ いきます']).ok).toBe(true)
   })
 })

@@ -22,5 +22,8 @@ export function bits(m: string): Bit[] {
 export const plain = (m: string) => m.replace(MARK, '$1').replaceAll(' ', '')
 export const kana = (m: string) => m.replace(MARK, '$2').replaceAll(' ', '')
 
+// the reading with its word spaces, which show where a particle ends
+export const spaced = (m: string) => m.replace(MARK, '$2')
+
 // word groups, each still with its marks
 export const groups = (m: string) => m.split(' ').filter(Boolean)
