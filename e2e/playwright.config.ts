@@ -3,6 +3,8 @@ import { defineConfig } from '@playwright/test'
 export default defineConfig({
   testDir: './src',
   timeout: 60_000,
+  // stop by ourselves before the job is cut off, so the traces are still uploaded
+  globalTimeout: process.env.CI ? 11 * 60_000 : 0,
   fullyParallel: true,
   forbidOnly: !!process.env.CI,
   retries: process.env.CI ? 1 : 0,

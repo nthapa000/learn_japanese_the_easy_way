@@ -17,6 +17,8 @@ async function play(page: Page) {
     // the curtain or the next turn, whichever comes
     await done.or(main.first()).or(page.locator('main [data-opt]')).first().waitFor()
     if (await done.isVisible()) return
+    if (process.env.CI)
+      console.log(n, await page.locator('h1').innerText(), await page.locator('footer').innerText({ timeout: 5000 }))
     const opt = page.locator('main [data-opt]:enabled:not([aria-pressed="true"])').first()
     if (await opt.isVisible()) {
       await opt.click()
