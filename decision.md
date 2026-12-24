@@ -318,3 +318,13 @@ Each entry gives what was weighed, what was picked and why, and what it costs. E
 - Logic tests were written first. Browser tests were written with the screen.
 - Review round 1 (PR 14): pairs now skip words that could answer for each other (the same rule as wrong choices) and words from later lessons; focus moves to the next sign after a pair. Left as they are: two older units ask a sound-alike before its partner is met, and the pairs screen has no number keys.
 
+**Stroke pad and judge (W-08).**
+- The judge checks direction, start, length and shape, then whether the stroke is a later one drawn too early. plan.md puts shape before length; length goes first so that a short stroke is told it is short.
+- Shaking is smoothed out before length is measured, or a shaky hand would count as a long stroke.
+- A tap is not a stroke. Two misses show the stroke again, whatever help was asked for.
+- The pad is an SVG over the stroke paths. Weighed: a canvas, which needs its own redraw code and cannot be read by tests.
+- The pad replaces the placeholder in lessons now, so it can be used. Tracing twice, the fading guide and writing in reviews are W-09.
+- The strictness numbers are a first guess and have not been tried with a real finger.
+- Review round 2 (PR 15): a ring is judged by its place, size and which way it goes, so it may be started anywhere.
+- Review round 1 (PR 15): strokes shorter than 35 units are also held to their slant (within 30 degrees); a ring is told "Go round the other way"; only one contact draws at a time; writing from memory names the script. Left as they are: swapped dakuten ticks pass, and the first strokes of ソ and ン lean too much alike to tell apart by hand (the second stroke does it).
+

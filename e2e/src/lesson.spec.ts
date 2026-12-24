@@ -6,9 +6,9 @@ import { solve } from './pairs.ts'
 async function walk(page: Page, key: boolean) {
   for (let i = 0; i < 200; i++) {
     if (await page.getByRole('heading', { name: /Lesson done|Nearly there/ }).isVisible()) return
-    const go = page.getByRole('button', { name: /^(Check|Continue)$/ })
+    const go = page.getByRole('button', { name: /^(Check|Continue|Skip writing)$/ })
     if (await page.getByRole('group', { name: 'Meanings' }).isVisible()) await solve(page)
-    if ((await go.textContent()) === 'Continue') {
+    if ((await go.textContent()) !== 'Check') {
       if (key) await go.press('Enter')
       else await go.click()
       continue
@@ -112,7 +112,7 @@ test('a hint after a miss does not give the answer away', async ({ page }) => {
 
 test('typing keeps the cursor in the box', async ({ page }) => {
   await page.goto('/lesson/u01l01')
-  const go = page.getByRole('button', { name: /^(Check|Continue)$/ })
+  const go = page.getByRole('button', { name: /^(Check|Continue|Skip writing)$/ })
   const box = page.getByRole('textbox')
   for (let i = 0; i < 60 && !(await box.isVisible()); i++) {
     if ((await go.textContent()) === 'Check') await page.locator('main button[aria-pressed]:enabled').first().click()

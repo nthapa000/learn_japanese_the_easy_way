@@ -7,7 +7,7 @@ async function reach(page: Page) {
   await page.goto('/lesson/u01l01')
   await expect(page.getByRole('progressbar')).toBeVisible()
   const title = page.getByRole('heading', { name: 'Match the pairs' })
-  const go = page.getByRole('button', { name: /^(Check|Continue)$/ })
+  const go = page.getByRole('button', { name: /^(Check|Continue|Skip writing)$/ })
   for (let i = 0; i < 100 && !(await title.isVisible()); i++) {
     const box = page.getByRole('textbox')
     if ((await go.textContent()) === 'Check') {

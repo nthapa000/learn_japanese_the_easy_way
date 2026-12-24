@@ -219,7 +219,8 @@ export function maker(u: UnitFile, pool: Pool, r: Rnd) {
       ask: guide ? 'Trace it' : 'Write it from memory',
       ch: k.ch,
       guide,
-      q: silent(k) ? { en: k.ro } : { snd: sound(k), en: k.ro },
+      // two scripts share every sound, so the question has to say which
+      q: { ...(!silent(k) && { snd: sound(k) }), en: `${k.ro}, in ${k.script}` },
     }),
   }
   const wq = {

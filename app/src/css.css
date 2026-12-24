@@ -169,6 +169,17 @@
   transition-duration: 0.01ms !important;
 }
 
+/* a stroke drawing itself */
+@keyframes draw {
+  from {
+    stroke-dashoffset: 1;
+    opacity: 1;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
 @keyframes pop {
   0% {
     transform: scale(0.9);
@@ -203,6 +214,11 @@
     transform: rotate(2.5deg);
   }
 }
+.draw {
+  stroke-dasharray: 1;
+  animation: draw 0.7s ease-in-out backwards;
+}
+
 .pop {
   animation: pop 220ms ease-out;
 }

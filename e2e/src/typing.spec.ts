@@ -4,7 +4,7 @@ import { solve } from './pairs.ts'
 // walk until a question that wants Japanese
 async function toTyping(page: Page) {
   await page.goto('/lesson/u01l01')
-  const go = page.getByRole('button', { name: /^(Check|Continue)$/ })
+  const go = page.getByRole('button', { name: /^(Check|Continue|Skip writing)$/ })
   const head = page.getByRole('heading', { name: 'Type it in Japanese' })
   for (let i = 0; i < 80 && !(await head.isVisible()); i++) {
     if ((await go.textContent()) === 'Check') {

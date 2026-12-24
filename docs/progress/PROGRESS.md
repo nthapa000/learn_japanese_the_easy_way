@@ -127,9 +127,20 @@ Checks: 213 unit tests and 32 browser tests pass. Review of [#8](https://github.
 - Checks: 238 unit tests, and the browser tests including dark theme and large text for this screen.
 - Not done: the sound has not been heard by a person, and the pair screen has not been tried with a screen reader.
 
+## 24 December: the writing pad
+
+- Trace and write kana and kanji with a finger, pen or mouse. Each stroke is judged: which way, where it starts, how long, what shape and in what order.
+- "Watch how it is drawn" plays the strokes. "Skip writing" is always there.
+
+![Second stroke of あ being traced](img/w-08-pad.png)
+
+- Review round 1 found that short strokes accepted almost any slant, that a resting palm could spoil a pen stroke, and that writing from memory did not say which script. All fixed.
+
+- Checks: 255 unit tests and 63 browser tests.
+- Not done: not tried with a real finger or pen, so the strictness may need tuning. Tracing twice, the fading guide and writing in reviews come next.
+
 ## Where the app stands
 
 - Works: the home map, lessons, unit checks and reviews.
-- Still plain: the writing pad is a placeholder.
 - Not built: scenes, exams, settings.
 - Not tried: a real screen reader, and sound heard by a person.

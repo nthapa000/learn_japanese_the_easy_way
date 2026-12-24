@@ -6,7 +6,7 @@ test.use({ viewport: { width: 360, height: 760 } })
 
 // answers by trying, until the heading is seen
 async function walk(page: Page, end: RegExp) {
-  const go = page.getByRole('button', { name: /^(Check|Continue)$/ })
+  const go = page.getByRole('button', { name: /^(Check|Continue|Skip writing)$/ })
   const bank = page.getByRole('group', { name: 'Words to use' }).getByRole('button')
   for (let i = 0; i < 300; i++) {
     if (await page.getByRole('heading', { name: end }).isVisible()) return
@@ -92,7 +92,7 @@ test('undo does not reach back past a skip', async ({ page }) => {
   // finish this card, then leave the next one for today
   const skip = page.getByRole('button', { name: 'Skip today' })
   for (let i = 0; i < 6 && !(await skip.isVisible()); i++) {
-    const go = page.getByRole('button', { name: /^(Check|Continue)$/ })
+    const go = page.getByRole('button', { name: /^(Check|Continue|Skip writing)$/ })
     if ((await go.textContent()) === 'Check') await page.locator('main button[aria-pressed]:enabled').first().click()
     if (await page.getByRole('group', { name: 'Meanings' }).isVisible()) await solve(page)
     await go.click()

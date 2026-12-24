@@ -6,7 +6,7 @@ test.use({ viewport: { width: 360, height: 760 } })
 // walk until a sentence has to be built
 async function toTiles(page: Page) {
   await page.goto('/lesson/u09l05')
-  const go = page.getByRole('button', { name: /^(Check|Continue)$/ })
+  const go = page.getByRole('button', { name: /^(Check|Continue|Skip writing)$/ })
   const head = page.getByRole('heading', { name: 'Build the sentence' })
   for (let i = 0; i < 120 && !(await head.isVisible()); i++) {
     if ((await go.textContent()) === 'Check') {
