@@ -13,10 +13,11 @@ import {
   type Play,
   noteFor,
   formsOf,
+  reach,
 } from '@n5/core'
 import { useEffect, useRef, useState, type FormEvent } from 'react'
 import { Link } from 'react-router'
-import { loadUnits, unitOf } from '../data.ts'
+import { loadUnits } from '../data.ts'
 import { Ask, type Answer } from '../lesson/Ask.tsx'
 import { Feedback } from '../lesson/Feedback.tsx'
 import { useAuto } from '../lesson/auto.ts'
@@ -47,9 +48,9 @@ async function load(): Promise<Ready | 'none'> {
   const evs: Ev[] = await db.all()
   const day = today()
   const { cards, done } = session(evs, day)
-  // a lesson that was not passed still made cards, so every lesson taken counts
+  // a lesson that was not passed still counts as taught
   const taken = new Set(evs.flatMap((e) => (e.kind === 'lesson' && e.item ? [e.item] : [])))
-  const { units, v } = await loadUnits(Math.max(0, ...[...taken].map(unitOf)))
+  const { units, v } = await loadUnits(reach(evs))
   const pool = {
     words: units.flatMap((u) => u.words),
     forms: formsOf(

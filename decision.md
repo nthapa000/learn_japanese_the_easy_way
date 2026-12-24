@@ -467,6 +467,14 @@ Each entry gives what was weighed, what was picked and why, and what it costs. E
 - "These work the same way" and "These two do not match" are said in words, not colour, since blue and orange already mean right and wrong.
 - The map's own example sentence is not shown; the card already has two.
 
+### Tap to look up, and search (W-22)
+
+- Tapped words are found by the longest match against the course's words and verb and adjective forms. Weighed: word ids in the content (conversation lines have none) or a tokenizer package (too big). Cost: only course words are tappable, and a word written in kana can be read as another that sounds the same.
+- Words cannot be tapped before a question is answered, or in a scene while the meaning is hidden, so answers are not given away.
+- "Add to my reviews" makes the word due the next day. Words and kanji are asked to read, grammar to produce. A review of a word from a later unit may ask kanji not yet taught.
+- Search reads all the unit files already saved on the device. Verb and adjective forms match from their start, never from the middle, or an ending like ます would match every verb.
+- The 50 ms limit is kept. After review the timed test runs alone, after the other browser tests, with no retries. It measures a test machine, not a phone.
+
 ### Working with several agents (from 25 December)
 
 - At most five agents at once (three at first, raised the same day), builders and reviewers together. Builders work on tasks that touch different screens, each in its own copy of the code and on its own test port. Pull requests, review posts and merges stay one at a time.
