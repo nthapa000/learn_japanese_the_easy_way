@@ -14,7 +14,7 @@ async function walk(page: Page, key: boolean) {
     const box = page.getByRole('textbox')
     if (await box.isVisible()) {
       // the answer is the clip that the screen would play, typed in latin letters
-      const ja = page.locator('main [lang="ja"]')
+      const ja = page.locator('main [lang="ja"]:not([data-made])')
       const word = (await ja.count()) ? await ja.first().textContent() : null
       // a different wrong answer each time, as the same one cannot be checked twice
       await box.fill(word ?? `x${i}`)
@@ -41,6 +41,8 @@ test('leaving and coming back opens the same question', async ({ page }) => {
   await go.click()
   const bar = page.getByRole('progressbar')
   await expect(bar).toHaveAttribute('aria-valuenow', '1')
+  // the save is not awaited by the screen, so give the write a moment before reloading
+  await page.waitForTimeout(300)
   await page.reload()
   await expect(bar).toHaveAttribute('aria-valuenow', '1')
 })

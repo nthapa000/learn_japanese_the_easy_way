@@ -1,5 +1,5 @@
 // one question. It shows the choices and hands the answer up; judging is done outside
-import { type Ask as Q, type Phase } from '@n5/core'
+import { asKana, kana, type Ask as Q, type Phase } from '@n5/core'
 import { useEffect, useRef } from 'react'
 import { Ja } from '../parts/Ja.tsx'
 import { Opt, type Mark } from '../parts/Opt.tsx'
@@ -90,24 +90,48 @@ export function Ask({ s, phase, val, missed, onVal }: Props) {
         </>
       )}
 
-      {s.t === 'type' && (
-        <label className="flex flex-col gap-2">
-          <span className="font-head font-semibold">Your answer</span>
-          <input
-            className="touch w-full bg-card px-4 text-2xl"
-            value={typeof val === 'string' ? val : ''}
-            onChange={(e) => onVal(e.target.value)}
-            readOnly={done}
-            autoFocus
-            autoComplete="off"
-            autoCapitalize="off"
-            autoCorrect="off"
-            spellCheck={false}
-          />
-        </label>
-      )}
+      {s.t === 'type' && <Typing show={s.show} val={typeof val === 'string' ? val : ''} done={done} onVal={onVal} />}
 
       {s.t === 'tiles' && <Tiles tiles={s.tiles} val={Array.isArray(val) ? val : []} done={done} onVal={onVal} />}
+    </div>
+  )
+}
+
+// romaji may be typed for a Japanese answer, and the kana it makes is shown underneath
+function Typing({ show, val, done, onVal }: { show: string; val: string; done: boolean; onVal: (v: string) => void }) {
+  const want = kana(show)
+  // "how does it sound" wants latin letters, so those stay as they are
+  const ja = /[ぁ-ヿ一-龥]/.test(want)
+  const made = ja && /[a-z]/i.test(val) ? asKana(val, /^[ァ-ヿ]+$/.test(want)) : ''
+  return (
+    <div className="flex flex-col gap-2">
+      <label className="flex flex-col gap-2">
+        <span className="font-head font-semibold">Your answer</span>
+        <input
+          className="touch w-full bg-card px-4 text-2xl"
+          value={val}
+          onChange={(e) => onVal(e.target.value)}
+          // Enter belongs to the Japanese keyboard while it is still converting. Safari says so with 229
+          onKeyDown={(e) =>
+            e.key === 'Enter' && (e.nativeEvent.isComposing || e.nativeEvent.keyCode === 229) && e.preventDefault()
+          }
+          readOnly={done}
+          autoFocus
+          autoComplete="off"
+          autoCapitalize="off"
+          autoCorrect="off"
+          spellCheck={false}
+        />
+      </label>
+      {ja && <p className="text-sm text-mute">Type in Japanese, or in latin letters.</p>}
+      {/* the live region stays put, and the Japanese sits inside it */}
+      <p aria-live="polite" className="min-h-10 text-2xl">
+        {made && (
+          <span lang="ja" data-made>
+            {made}
+          </span>
+        )}
+      </p>
     </div>
   )
 }
