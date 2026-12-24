@@ -1,3 +1,4 @@
+import type { UnitFile } from '@n5/content'
 import {
   given,
   act,
@@ -10,6 +11,7 @@ import {
   type Ask as Q,
   type Ev,
   type Play,
+  noteFor,
 } from '@n5/core'
 import { useEffect, useRef, useState, type FormEvent } from 'react'
 import { Link } from 'react-router'
@@ -17,6 +19,7 @@ import { loadUnits, unitOf } from '../data.ts'
 import { Ask, type Answer } from '../lesson/Ask.tsx'
 import { Feedback } from '../lesson/Feedback.tsx'
 import { useAuto } from '../lesson/auto.ts'
+import { NoteButton } from '../lesson/Note.tsx'
 import { why } from '../lesson/why.ts'
 import { useStepFocus } from '../lesson/focus.ts'
 import { say } from '../lesson/Hear.tsx'
@@ -28,6 +31,7 @@ import { store, type Store } from '../store.ts'
 
 type Asked = Exclude<Q, { t: 'trace' | 'match' }>
 interface Ready {
+  units: UnitFile[]
   steps: Asked[]
   done: number // answered earlier today
   db: Store
@@ -57,7 +61,7 @@ async function load(): Promise<Ready | 'none'> {
     const q = u && reviewAsk(c.item, c.skill, u, pool, `${c.key}:${day}`)
     return q && q.t !== 'trace' && q.t !== 'match' ? [q as Asked] : []
   })
-  return { steps, done, db, v }
+  return { steps, done, db, v, units }
 }
 
 export function Component() {
@@ -96,7 +100,8 @@ export function Component() {
     return () => clearTimeout(t)
   }, [at])
 
-  const stray = useAuto(play?.phase, play?.at, !!why(play), () => next.current())
+  const note = ready && typeof ready === 'object' ? noteFor(ready.units, play) : null
+  const stray = useAuto(play?.phase, play?.at, !!why(play) || !!note, () => next.current())
 
   if (ready === 'fail' || ready === 'none')
     return (
@@ -259,12 +264,11 @@ export function Component() {
       </main>
       <footer className="sticky bottom-0 -mx-4 flex flex-col gap-2 bg-bg px-4 pt-2 pb-4">
         {/* capped, so large text cannot push the question off the screen */}
-        <div
-          aria-live="polite"
-          tabIndex={play.phase === 'ask' ? undefined : 0}
-          className="max-h-[40vh] overflow-y-auto"
-        >
-          <Feedback s={s} phase={play.phase} missed={missed} onDispute={dispute} />
+        <div tabIndex={play.phase === 'ask' ? undefined : 0} className="max-h-[40vh] overflow-y-auto">
+          {note && <NoteButton key={`note-${s.id}`} {...note} />}
+          <div aria-live="polite">
+            <Feedback s={s} phase={play.phase} missed={missed} onDispute={dispute} />
+          </div>
         </div>
         <button type="submit" className="btn btn-main w-full" disabled={open && (empty || val === missed)}>
           {open ? 'Check' : 'Continue'}

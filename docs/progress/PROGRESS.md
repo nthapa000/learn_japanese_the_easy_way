@@ -213,6 +213,16 @@ Checks: 213 unit tests and 32 browser tests pass. Review of [#8](https://github.
 |---|---|---|
 | <img src="img/w45-settings.png" width="220" alt="settings"> | <img src="img/w45-scene.png" width="220" alt="conversation with Hindi"> | <img src="img/w45-word.png" width="220" alt="word with Hindi"> |
 
+## 24 December: grammar notes
+
+- Each of the 102 grammar points has a short card: a sentence, the pattern, how to build it, one trap and its sources.
+- The card can be opened again after answering a question about that point.
+- Not done: 21 points have only one example sentence.
+- Review round 1 found that the card could give away a later answer in a unit check, showed raw reading marks, and crowded large text. Fixed.
+- Review round 2 found that the fix left old questions on screen and hid the button behind the bottom bar. Fixed, with tests.
+
+<img src="img/w17-card.png" width="220" alt="grammar card">
+
 ## Where the app stands
 
 - Works: the first visit, the home map, lessons, unit checks, reviews and five conversations.

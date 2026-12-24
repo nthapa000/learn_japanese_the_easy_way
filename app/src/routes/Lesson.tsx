@@ -10,6 +10,7 @@ import {
   type Act,
   type Play,
   type Step,
+  noteFor,
 } from '@n5/core'
 import { useEffect, useRef, useState, type FormEvent } from 'react'
 import { Link, useParams } from 'react-router'
@@ -22,6 +23,7 @@ import { Ask, type Answer } from '../lesson/Ask.tsx'
 import { say } from '../lesson/Hear.tsx'
 import { Match } from '../lesson/Match.tsx'
 import { Meet } from '../lesson/Meet.tsx'
+import { NoteButton } from '../lesson/Note.tsx'
 import { Write } from '../lesson/Write.tsx'
 import { Chochi } from '../parts/Chochi.tsx'
 import { Icon } from '../parts/Icon.tsx'
@@ -79,7 +81,9 @@ function Lesson({ id }: { id: string }) {
   useStepFocus(form, head, at, phase)
   // `next` is made further down, once the lesson has loaded
   const next = useRef(() => {})
-  const stray = useAuto(phase, at, !!why(play), () => next.current())
+  // a grammar answer has a note to read, so it waits like any sheet with something on it
+  const note = ready && typeof ready === 'object' ? noteFor([ready.d.u], play) : null
+  const stray = useAuto(phase, at, !!why(play) || !!note, () => next.current())
 
   if (ready === 'fail')
     return (
@@ -204,14 +208,13 @@ function Lesson({ id }: { id: string }) {
       </main>
       <footer className="sticky bottom-0 -mx-4 flex flex-col gap-2 bg-bg px-4 pt-2 pb-4">
         {/* capped, so large text cannot push the question off the screen */}
-        <div
-          aria-live="polite"
-          tabIndex={play.phase === 'ask' ? undefined : 0}
-          className="max-h-[40vh] overflow-y-auto"
-        >
-          {s.t !== 'meet' && s.t !== 'trace' && s.t !== 'match' && (
-            <Feedback s={s} phase={play.phase} missed={missed} onDispute={db ? dispute : undefined} />
-          )}
+        <div tabIndex={play.phase === 'ask' ? undefined : 0} className="max-h-[40vh] overflow-y-auto">
+          {note && <NoteButton key={`note-${s.id}`} {...note} />}
+          <div aria-live="polite">
+            {s.t !== 'meet' && s.t !== 'trace' && s.t !== 'match' && (
+              <Feedback s={s} phase={play.phase} missed={missed} onDispute={db ? dispute : undefined} />
+            )}
+          </div>
         </div>
         <button
           type="submit"

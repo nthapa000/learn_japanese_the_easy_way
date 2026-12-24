@@ -1,9 +1,10 @@
 // a new item, shown before anything is asked about it
 import type { UnitFile } from '@n5/content'
-import { wordMark, type Step } from '@n5/core'
+import { wordMark, type Step, pointOf } from '@n5/core'
 import { Ja } from '../parts/Ja.tsx'
 import { Meaning } from '../parts/Meaning.tsx'
 import { Hear } from './Hear.tsx'
+import { Note } from './Note.tsx'
 
 export function Meet({ s, u }: { s: Extract<Step, { t: 'meet' }>; u: UnitFile }) {
   if (s.of === 'kana') {
@@ -43,25 +44,5 @@ export function Meet({ s, u }: { s: Extract<Step, { t: 'meet' }>; u: UnitFile })
       </div>
     )
   }
-  const g = u.gram.find((x) => x.id === s.item)!
-  const ex = u.sents.find((x) => x.g === s.item)
-  return (
-    <div className="card flex flex-col gap-3">
-      <p lang="ja" className="text-3xl">
-        {g.pat}
-      </p>
-      <p className="font-head text-xl font-bold">{g.en}</p>
-      <p>{g.form}</p>
-      <p className="text-mute">{g.tip}</p>
-      {ex && (
-        <div className="rounded-2xl bg-soft p-3">
-          <Ja m={ex.m} gap className="text-xl" />
-          <p>
-            <Meaning en={ex.en} {...(ex.hi && { hi: ex.hi, of: ex.id })} />
-          </p>
-          <Hear id={ex.id} text={ex.m} />
-        </div>
-      )}
-    </div>
-  )
+  return <Note {...pointOf(u, s.item)!} />
 }
