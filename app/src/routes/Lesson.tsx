@@ -1,4 +1,5 @@
 import {
+  dayOf,
   given,
   act,
   checkLesson,
@@ -8,6 +9,7 @@ import {
   restore,
   results,
   score,
+  streakUp,
   type Act,
   type Play,
   type Step,
@@ -27,6 +29,8 @@ import { Match } from '../lesson/Match.tsx'
 import { Meet } from '../lesson/Meet.tsx'
 import { NoteButton } from '../lesson/Note.tsx'
 import { Write } from '../lesson/Write.tsx'
+import { poseFor } from '../moment.ts'
+import { Buddy, Lit } from '../parts/Buddy.tsx'
 import { Chochi } from '../parts/Chochi.tsx'
 import { Icon } from '../parts/Icon.tsx'
 import { Lanterns } from '../parts/Lanterns.tsx'
@@ -56,6 +60,8 @@ function Lesson({ id }: { id: string }) {
   // the writing step the learner went on to do from memory
   const [unaided, setUnaided] = useState('')
   const [missed, setMissed] = useState<Answer>(null)
+  // the streak's new length if this lesson adds to it, 0 if not, null until known
+  const [up, setUp] = useState<number | null>(null)
   const head = useRef<HTMLHeadingElement>(null)
   const form = useRef<HTMLFormElement>(null)
 
@@ -134,6 +140,11 @@ function Lesson({ id }: { id: string }) {
     }
     if (!db) return
     if (p.phase !== 'done') return void db.set(`play:${id}`, { v: d.v, acts: next })
+    // read before the write, so this lesson is not yet counted
+    void db
+      .all()
+      .then((evs) => setUp(streakUp(evs, dayOf(Date.now(), new Date().getTimezoneOffset()))))
+      .catch(() => setUp(0))
     void db.finish(results(p, id), `play:${id}`, Date.now(), d.v)
   }
 
@@ -168,7 +179,7 @@ function Lesson({ id }: { id: string }) {
         </Link>
       </main>
     )
-  if (!s) return <Summary play={play} title={d.row.title} />
+  if (!s) return <Summary play={play} title={d.row.title} up={db ? up : 0} />
 
   const open = play.phase === 'ask' || play.phase === 'hint'
   // these two are practice and are never marked
@@ -199,9 +210,11 @@ function Lesson({ id }: { id: string }) {
         <Lanterns done={play.at} all={play.steps.length} label="Lesson progress" />
       </header>
       <main className="flex flex-1 flex-col gap-4">
-        <h1 ref={head} tabIndex={-1} className="text-2xl outline-none">
-          {s.t === 'meet' ? 'Something new' : unaided === s.id ? 'Write it' : s.ask}
-        </h1>
+        <Buddy pose={poseFor(s, play.phase)}>
+          <h1 ref={head} tabIndex={-1} className="text-2xl outline-none">
+            {s.t === 'meet' ? 'Something new' : unaided === s.id ? 'Write it' : s.ask}
+          </h1>
+        </Buddy>
         <div key={s.id} className="rise">
           {s.t === 'meet' ? (
             <Meet s={s} u={d.u} />
@@ -238,16 +251,21 @@ function Lesson({ id }: { id: string }) {
   )
 }
 
-function Summary({ play, title }: { play: Play; title: string }) {
+function Summary({ play, title, up }: { play: Play; title: string; up: number | null }) {
   const { right, all } = score(play)
   const pass = results(play, '').at(-1)!.data.pass
+  // one sound at the end: the streak's own, or else the lesson's
+  useEffect(() => {
+    if (pass && up === 0) say('fx/lesson')
+  }, [pass, up])
   return (
     <main className="page items-center justify-center text-center">
-      <Chochi pose={pass ? 'cheer' : 'think'} size={160} sway />
+      <Chochi pose={!pass ? 'think' : up ? 'streak' : 'cheer'} size={160} sway />
       <h1 ref={(h) => h?.focus()} tabIndex={-1} className="outline-none">
         {pass ? 'Lesson done' : 'Nearly there'}
       </h1>
       <p className="text-xl">{title}</p>
+      {!!pass && !!up && <Lit days={up} />}
       {all > 0 && (
         <p className="text-xl">
           {right} of {all} right on the first try

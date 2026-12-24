@@ -193,3 +193,31 @@ describe('listening', () => {
     expect(await web(env({ Rec: rec(() => {}) }).e).speech.listen(10)).toEqual({ err: 'none' })
   })
 })
+
+describe('the tap effect', () => {
+  it('plays when nothing else is sounding', () => {
+    const p = web(env().e)
+    void p.audio.play('fx/tap')
+    expect(last().src).toBe('/a/fx/tap.mp3')
+  })
+  it('never cuts off a voice', async () => {
+    const p = web(env().e)
+    void p.audio.play('v0101')
+    const voice = last()
+    await p.audio.play('fx/tap')
+    expect(last()).toBe(voice)
+    expect(voice.paused).toBe(false)
+    voice.onended!()
+    await tick()
+    void p.audio.play('fx/tap')
+    expect(last().src).toBe('/a/fx/tap.mp3')
+  })
+  it('gives way to a voice that starts after it', () => {
+    const p = web(env().e)
+    void p.audio.play('fx/tap')
+    const tap = last()
+    void p.audio.play('v0101')
+    expect(tap.paused).toBe(true)
+    expect(last().paused).toBe(false)
+  })
+})
