@@ -163,8 +163,21 @@ Checks: 213 unit tests and 32 browser tests pass. Review of [#8](https://github.
 - The check on GitHub failed at first: its browser offers speech recognition, and the test robot kept pressing "Speak" until time ran out. The tests now behave the same on every machine.
 - Not done: not tried with a real microphone or by ear. The other 38 scenes come with W-27.
 
+## 24 December: the first ten minutes
+
+- A new learner lands on one screen: hear あ, tap あ. Then how long, which conversations, and whether kana can already be read.
+- Passing a ten sign check marks the kana units done, so words come first.
+
+<img src="img/w-14-hear.png" width="300"> <img src="img/w-14-pace.png" width="300">
+
+<img src="img/w-14-kana.png" width="300"> <img src="img/w-14-check.png" width="300">
+
+- Checks: 266 unit tests. The browser tests for this screen include large text, dark theme and a browser that cannot save.
+- Review round 1 found that the chosen conversations could be lost by leaving at once, a double tap answered two signs or saved twice, and a dropped network threw away a passed check. The check on GitHub caught the first one too. All fixed. Round 2 found that two taps on a slow network could leave the check stuck, also fixed.
+- Not done: the 60 seconds has not been timed with a real new person. The minutes chosen are saved but nothing uses them yet. No question about English or Hindi until that setting exists.
+
 ## Where the app stands
 
-- Works: the home map, lessons, unit checks, reviews and five conversations.
+- Works: the first visit, the home map, lessons, unit checks, reviews and five conversations.
 - Not built: the other 38 conversations, exams, settings.
 - Not tried: a real screen reader, and sound heard by a person.

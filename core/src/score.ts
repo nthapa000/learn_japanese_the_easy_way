@@ -51,7 +51,7 @@ export function points(evs: readonly Ev[]): number {
   const seen = new Set<string>()
   for (const e of live(evs)) {
     if (e.kind === 'review' && (e.grade ?? 0) > 1) n += e.data.due ? 10 : 4
-    if ((e.kind === 'lesson' || e.kind === 'scene') && e.data.pass !== false) {
+    if ((e.kind === 'lesson' || e.kind === 'scene') && e.data.pass !== false && !e.data.out) {
       const first = !seen.has(`${e.kind}${e.item}`)
       seen.add(`${e.kind}${e.item}`)
       n += first ? 20 : 5

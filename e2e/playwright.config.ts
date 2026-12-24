@@ -12,6 +12,11 @@ export default defineConfig({
   use: {
     baseURL: 'http://localhost:4173',
     viewport: { width: 360, height: 760 },
+    // most tests are of somebody who has been here before. start.spec is the newcomer
+    storageState: {
+      cookies: [],
+      origins: [{ origin: 'http://localhost:4173', localStorage: [{ name: 'started', value: '1' }] }],
+    },
     trace: 'retain-on-failure',
     // the offline tests turn this on; elsewhere it would answer before a test's own routes
     serviceWorkers: 'block',
