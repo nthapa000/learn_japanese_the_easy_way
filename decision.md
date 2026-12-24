@@ -442,7 +442,7 @@ Each entry gives what was weighed, what was picked and why, and what it costs. E
 ### Write from memory (W-19)
 
 - After the guided rounds, "Try it from memory" is offered. Continue is already on, so it is a choice. Weighed: making it a fourth round for everyone, which lengthens every writing step.
-- No guide and no replay until the character is done. One hint, when asked. Two misses still bring the stroke back, so nobody is stuck.
-- Afterwards the learner's own lines sit on the model, one stroke at a time.
+- No guide and no replay until the character is done. One hint, when asked. Weighed: hints without limit, which turns it back into tracing. Two misses still bring the stroke back, so nobody is stuck.
+- Afterwards the learner's own lines sit on the model, one stroke at a time. Weighed: two pads side by side, too small on a phone. Cost: one tap for each stroke.
 - Writing is still not scored and makes no review card.
 

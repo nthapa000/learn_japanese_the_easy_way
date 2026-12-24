@@ -7,6 +7,7 @@ interface Props {
   s: Extract<Step, { t: 'trace' }>
   strokes: Record<string, string[]>
   onDone: () => void
+  onMemory?: () => void
 }
 
 // a new shape is traced twice and then with less to lean on
@@ -17,7 +18,7 @@ const ROUNDS: { help: Help; say: string; next: string }[] = [
 ]
 const MEMORY: typeof ROUNDS = [{ help: 'memory', say: '', next: '' }]
 
-export function Write({ s, strokes, onDone }: Props) {
+export function Write({ s, strokes, onDone, onMemory }: Props) {
   const rounds = s.guide ? ROUNDS : MEMORY
   const chars = [...s.ch].filter((c) => strokes[c])
   const guided = chars.flatMap((c) => rounds.map((r) => ({ ...r, c })))
@@ -70,7 +71,10 @@ export function Write({ s, strokes, onDone }: Props) {
           type="button"
           className="btn w-full scroll-mb-28"
           onClick={() => {
-            if (i + 1 >= turns.length) setExtra(true)
+            if (i + 1 >= turns.length) {
+              setExtra(true)
+              onMemory?.()
+            }
             setI(i + 1)
             setDrawn(false)
           }}

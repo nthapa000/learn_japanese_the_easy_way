@@ -52,6 +52,8 @@ function Lesson({ id }: { id: string }) {
   const [ready, setReady] = useState<Ready | 'none' | 'fail' | null>(null)
   const [acts, setActs] = useState<Act[]>([])
   const [val, setVal] = useState<Answer>(null)
+  // the writing step the learner went on to do from memory
+  const [unaided, setUnaided] = useState('')
   const [missed, setMissed] = useState<Answer>(null)
   const head = useRef<HTMLHeadingElement>(null)
   const form = useRef<HTMLFormElement>(null)
@@ -197,13 +199,13 @@ function Lesson({ id }: { id: string }) {
       </header>
       <main className="flex flex-1 flex-col gap-4">
         <h1 ref={head} tabIndex={-1} className="text-2xl outline-none">
-          {s.t === 'meet' ? 'Something new' : s.ask}
+          {s.t === 'meet' ? 'Something new' : unaided === s.id ? 'Write it' : s.ask}
         </h1>
         <div key={s.id} className="rise">
           {s.t === 'meet' ? (
             <Meet s={s} u={d.u} />
           ) : s.t === 'trace' ? (
-            <Write s={s} strokes={d.u.strokes} onDone={() => setVal('drawn')} />
+            <Write s={s} strokes={d.u.strokes} onDone={() => setVal('drawn')} onMemory={() => setUnaided(s.id)} />
           ) : s.t === 'match' ? (
             <Match s={s} val={Array.isArray(val) ? val : []} onVal={setVal} />
           ) : (

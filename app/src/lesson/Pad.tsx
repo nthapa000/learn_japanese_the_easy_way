@@ -22,6 +22,8 @@ export function Pad({ ch, paths, help, onDone }: Props) {
   const [asked, setAsked] = useState<number | null>(null)
   const [mine, setMine] = useState<Pt[][]>([])
   const [show, setShow] = useState(0)
+  const status = useRef<HTMLParagraphElement>(null)
+  const beside = useRef<HTMLDivElement>(null)
   // one contact draws at a time, so a palm cannot add to the line of a pen
   const pen = useRef<{ id: number; type: string; pts: Pt[] } | null>(null)
   // without the guide, the strokes shown by Watch are taken away again
@@ -34,6 +36,11 @@ export function Pad({ ch, paths, help, onDone }: Props) {
   // two misses bring the stroke back, however little help was asked for
   const hint = !all && (help === 'trace' || fails >= 2 || asked === done)
   const compare = all && help === 'memory'
+
+  // it opens low on a short screen, under the bar at the bottom
+  useEffect(() => {
+    if (compare) beside.current?.scrollIntoView({ block: 'nearest' })
+  }, [compare])
 
   const at = (e: PointerEvent<SVGSVGElement>): Pt => {
     const r = e.currentTarget.getBoundingClientRect()
@@ -125,18 +132,26 @@ export function Pad({ ch, paths, help, onDone }: Props) {
           ))}
         {line.length > 1 && <polyline points={line.join(' ')} {...LINE} className="stroke-ink" />}
       </svg>
-      <p aria-live="polite" className="min-h-7 text-center">
+      <p ref={status} tabIndex={-1} aria-live="polite" className="min-h-7 text-center outline-none">
         {say || `Stroke 1 of ${paths.length}`}
       </p>
       {help === 'memory' && !all && asked === null && (
-        <button type="button" className="btn-bare min-h-12 underline" onClick={() => setAsked(done)}>
+        <button
+          type="button"
+          className="btn-bare min-h-12 underline"
+          onClick={() => {
+            setAsked(done)
+            // the button goes, so the keyboard is given somewhere to be
+            status.current?.focus()
+          }}
+        >
           Show a hint
         </button>
       )}
       {compare && (
-        <div className="flex flex-col items-center gap-1 text-center">
+        <div ref={beside} className="flex scroll-mb-28 flex-col items-center gap-1 text-center">
           <p aria-live="polite">
-            Comparing stroke {show + 1} of {paths.length}. Dark is yours, red is the model.
+            Comparing stroke {show + 1} of {paths.length}. Yours is the thin line, the model is the wide red one.
           </p>
           {paths.length > 1 && (
             <button

@@ -242,6 +242,7 @@ Checks: 213 unit tests and 32 browser tests pass. Review of [#8](https://github.
 
 - After tracing a character you can try it with no guide, ask for one hint, and then see your strokes laid over the model, one at a time.
 - A test draws the model strokes of all 259 characters and each one passes.
+- The review found wrong colour wording in dark mode and the comparison hidden under the bottom bar. Both fixed.
 - Not done: not tried with a finger or a pen.
 
 <img src="img/w19-compare.png" width="220" alt="comparing strokes">

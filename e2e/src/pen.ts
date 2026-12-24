@@ -54,13 +54,8 @@ export async function drawFaint(page: Page) {
         return { x: q.x, y: q.y }
       })
     })
-  await page.mouse.move(pts[0]!.x, pts[0]!.y)
-  await page.mouse.down()
-  for (const p of pts.slice(1)) await page.mouse.move(p.x, p.y)
-  await page.mouse.up()
+  await trace(page, pts)
 }
-
-export const drawGuide = drawFaint
 
 // draws until the character is finished
 export async function finish(page: Page, one: () => Promise<void>) {
@@ -76,7 +71,9 @@ async function fromData(page: Page) {
   const pts = await page.evaluate(
     async ({ c, i }) => {
       const ix = (await (await fetch('/c/index.json')).json()) as { files: Record<string, string> }
-      const u = (await (await fetch(`/c/${ix.files['unit-1']}`)).json()) as { strokes: Record<string, string[]> }
+      const u = (await (
+        await fetch(`/c/${ix.files[`unit-${Number(/u(\d+)l/.exec(location.pathname)![1])}`]}`)
+      ).json()) as { strokes: Record<string, string[]> }
       const svg = document.querySelector('svg[data-ch]') as SVGSVGElement
       const p = document.createElementNS('http://www.w3.org/2000/svg', 'path')
       p.setAttribute('d', u.strokes[c]![i]!)
