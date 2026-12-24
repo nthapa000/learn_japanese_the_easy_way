@@ -292,3 +292,12 @@ Each entry gives what was weighed, what was picked and why, and what it costs. E
 - The review logic and its tests were written together, not failing test first.
 - A browser test found that a lesson not passed left the review screen empty. Fixed before the pull request.
 - Review round 1 (PR 11): Undo now stops at the last skipped or known card, skip and know wake half a second after a card appears, and leaving every card says nothing is left for today. Weighed for the double tap: an "are you sure" box, which slows every use. Cost: a very fast learner waits half a second to skip.
+
+**Install and offline (W-15).**
+- vite-plugin-pwa 2.0.0, the one plan.md names, with workbox-build and workbox-window beside it. All three are build tools; only the small registration code reaches the app.
+- App files, fonts and all the course text are saved at install, about 3.3 MB. Sound is saved from the home screen and when a lesson opens: every unit up to the one reached, the next one, and the effects. Weighed: saving unit files as they are reached (plan.md), which let an update applied offline empty the saved course; and all 49 MB of sound at install, which is too much on mobile data.
+- Each saved clip is marked with a hash of all recordings. When that changes, clips are fetched again one by one and the old copy stays until the new one arrives. Weighed: a new sound store per version, which lost all sound if the update landed offline. Cost: one changed recording fetches every saved clip again.
+- The update notice is on the home screen only, so it never cuts into a lesson.
+- Browser tests block the service worker, except the two offline tests, so a saved answer cannot hide what another test sets up.
+- The sound list test was written first. The first browser tests were written together with the code; those for the review findings failed first.
+- Review round 3 (PR 12): nothing deletes saved sound. An old copy is only ever replaced by a new one. Weighed: a sweep after each save, which removed clips the save had not replaced. Cost: clips later dropped from the course stay on the device. The owner approved this fix and merging without a fourth review.
