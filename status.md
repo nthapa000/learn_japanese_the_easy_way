@@ -42,3 +42,4 @@ Updated with every pull request. The task details are in `plan.md`, the reasons 
 | K-06 | Scene engine | Done |
 | K-07 | Streak, points and progress | Done |
 | K-08 | Doors to the device | Done |
+| W-01 | Save on the device | Done |
