@@ -1,5 +1,9 @@
 import { defineConfig } from '@playwright/test'
 
+// another working copy on the same machine takes its own port
+const port = process.env.PORT ?? '4173'
+const url = `http://localhost:${port}`
+
 export default defineConfig({
   testDir: './src',
   timeout: 60_000,
@@ -12,12 +16,12 @@ export default defineConfig({
   retries: process.env.CI ? 1 : 0,
   reporter: process.env.CI ? [['github'], ['list']] : 'list',
   use: {
-    baseURL: 'http://localhost:4173',
+    baseURL: url,
     viewport: { width: 360, height: 760 },
     // most tests are of somebody who has been here before. start.spec is the newcomer
     storageState: {
       cookies: [],
-      origins: [{ origin: 'http://localhost:4173', localStorage: [{ name: 'started', value: '1' }] }],
+      origins: [{ origin: url, localStorage: [{ name: 'started', value: '1' }] }],
     },
     // entrance animations only make each touch wait
     contextOptions: { reducedMotion: 'reduce' },
@@ -28,8 +32,8 @@ export default defineConfig({
     launchOptions: process.env.PW_CHROME ? { executablePath: process.env.PW_CHROME } : {},
   },
   webServer: {
-    command: 'pnpm --filter @n5/app preview',
-    url: 'http://localhost:4173',
+    command: `pnpm --filter @n5/app exec vite preview --port ${port} --strictPort`,
+    url,
     reuseExistingServer: !process.env.CI,
     cwd: '..',
   },

@@ -114,6 +114,18 @@ Answers to the follow-up questions:
 
 > also one more question if we running test on browser then should be run these long test on github too and these long test arent consuming any sarvam api na?? just need discussion from you first
 
+**P18, 25 December 2026**
+
+> how much is completed??
+
+**P19, 25 December 2026**
+
+> from now you multiagent together 3 at max / do independent task parallely
+
+**P20, 25 December 2026**
+
+> you can work upto 5 agents parallely its fine
+
 ## 2. Decisions
 
 | No. | Decision | Why | From |
@@ -445,4 +457,19 @@ Each entry gives what was weighed, what was picked and why, and what it costs. E
 - No guide and no replay until the character is done. One hint, when asked. Weighed: hints without limit, which turns it back into tracing. Two misses still bring the stroke back, so nobody is stuck.
 - Afterwards the learner's own lines sit on the model, one stroke at a time. Weighed: two pads side by side, too small on a phone. Cost: one tap for each stroke.
 - Writing is still not scored and makes no review card.
+
+### Working with several agents (from 25 December)
+
+- At most five agents at once (three at first, raised the same day), builders and reviewers together. Builders work on tasks that touch different screens, each in its own copy of the code and on its own test port. Pull requests, review posts and merges stay one at a time.
+- Cost: the machine has two processors, so browser tests run slower side by side, and a later merge may need conflicts sorted out.
+
+### Reply, repeat aloud, say why (W-20)
+
+- "Hear it and reply" uses the unit's own conversation: the answer is the next line, the other two choices are other lines of it. It sits in the unit check, two at most. Weighed: writing new reply lines, which would be Japanese with no source. Cost: now and then a wrong line could pass as a reply.
+- It counts in the score of the check but makes no review card, like the star question.
+- "Say it with the voice" comes once in each grammar lesson, after the sentence is met. It is never marked and nothing is recorded. Weighed: recording and playing back, which needs a microphone permission; that belongs to the speaking tasks. Lessons with no sentences (units 1 to 8) do not have it.
+- "Which rule was it?" follows the first miss on a grammar question in a lesson, after the question is finished. It is not scored and not asked again. Weighed: asking before the answer is shown, which gets in the way of the second try. Reviews do not ask it, so a review stays one question per card.
+- The conversation lines are now saved for offline use with the rest of a unit.
+- After review: "Which rule was it?" never offers a rule the sentence also uses, and is left out for a particle question whose counted rule does not mention that particle. Weighed: naming a rule for each particle, which the content does not hold. Cost: many particle questions have no follow-up.
+- A lesson left half done across this update may replay its saved answers slightly out of step. Left, as nobody is using the app yet.
 

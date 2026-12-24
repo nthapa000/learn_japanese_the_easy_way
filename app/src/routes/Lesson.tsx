@@ -21,6 +21,7 @@ import { useAuto } from '../lesson/auto.ts'
 import { why } from '../lesson/why.ts'
 import { useStepFocus } from '../lesson/focus.ts'
 import { Ask, type Answer } from '../lesson/Ask.tsx'
+import { Echo } from '../lesson/Echo.tsx'
 import { say } from '../lesson/Hear.tsx'
 import { Match } from '../lesson/Match.tsx'
 import { Meet } from '../lesson/Meet.tsx'
@@ -140,7 +141,7 @@ function Lesson({ id }: { id: string }) {
 
   // the answer is kept as the learner gave it, with what it was about
   const dispute = () => {
-    if (!db || !s || s.t === 'meet' || s.t === 'trace' || s.t === 'match' || missed === null) return
+    if (!db || !s || s.t === 'meet' || s.t === 'echo' || s.t === 'trace' || s.t === 'match' || missed === null) return
     const said = given(s, missed)
     void db.add(
       { kind: 'setting', item: s.item, skill: s.skill, data: { said, step: s.id, lesson: id } },
@@ -171,14 +172,14 @@ function Lesson({ id }: { id: string }) {
 
   const open = play.phase === 'ask' || play.phase === 'hint'
   // these two are practice and are never marked
-  const check = s.t !== 'meet' && s.t !== 'trace' && s.t !== 'match' && open
+  const check = s.t !== 'meet' && s.t !== 'echo' && s.t !== 'trace' && s.t !== 'match' && open
   const unjoined = s.t === 'match' && !(Array.isArray(val) && val.length === s.pairs.length)
   const empty = val === null || val === '' || (Array.isArray(val) && !val.length)
 
   const submit = (e: FormEvent) => {
     e.preventDefault()
     if (stray()) return
-    if (s.t === 'trace') return step('skip')
+    if (s.t === 'trace' || s.t === 'echo') return step('skip')
     if (s.t === 'match') return void (!unjoined && step('skip'))
     if (s.t === 'meet' || !open) return step('next')
     if (empty || val === missed) return
@@ -204,6 +205,8 @@ function Lesson({ id }: { id: string }) {
         <div key={s.id} className="rise">
           {s.t === 'meet' ? (
             <Meet s={s} u={d.u} />
+          ) : s.t === 'echo' ? (
+            <Echo s={s} />
           ) : s.t === 'trace' ? (
             <Write s={s} strokes={d.u.strokes} onDone={() => setVal('drawn')} onMemory={() => setUnaided(s.id)} />
           ) : s.t === 'match' ? (
@@ -218,7 +221,7 @@ function Lesson({ id }: { id: string }) {
         <div tabIndex={play.phase === 'ask' ? undefined : 0} className="max-h-[40vh] overflow-y-auto">
           {note && <NoteButton key={`note-${s.id}`} {...note} />}
           <div aria-live="polite">
-            {s.t !== 'meet' && s.t !== 'trace' && s.t !== 'match' && (
+            {s.t !== 'meet' && s.t !== 'echo' && s.t !== 'trace' && s.t !== 'match' && (
               <Feedback s={s} phase={play.phase} missed={missed} onDispute={db ? dispute : undefined} />
             )}
           </div>

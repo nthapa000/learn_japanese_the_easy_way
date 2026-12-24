@@ -11,6 +11,7 @@ export interface Opt {
   en?: string
   hi?: string
   snd?: string // a clip to play when it is touched
+  pat?: string // a Japanese pattern, shown before the meaning
 }
 export interface Q {
   m?: string
@@ -26,6 +27,9 @@ interface Base {
   skill: Skill
   recall: boolean // the learner must produce it, with nothing to copy
   why?: string
+  once?: true // scored, with no review card to follow
+  free?: true // never scored, never asked again
+  then?: Ask // asked next, only after a miss
 }
 export interface Pair {
   m: string
@@ -60,16 +64,19 @@ export type Step =
       ans: number
       show: string
     })
+  // say a sentence over the recording. Nothing to judge
+  | { t: 'echo'; id: string; item: string; ask: string; q: Q; snd: string }
   | (Base & { t: 'trace'; ask: string; ch: string; guide: boolean; q: Q })
   // practice only: it never counts for or against anyone
   | (Base & { t: 'match'; ask: string; q: Q; pairs: Pair[]; right: number[] })
-export type Ask = Exclude<Step, { t: 'meet' }>
+export type Ask = Exclude<Step, { t: 'meet' | 'echo' }>
 
 export interface Pool {
   words: readonly Word[] // everything taught up to here
   kana: ReadonlySet<string> // kana the learner can read
   kanji?: readonly KanjiC[] // taught up to here, for wrong choices
   forms?: readonly Forms[] // verbs and adjectives, to change the form of
+  gram?: readonly Gram[] // taught up to here, for wrong rules
 }
 
 const wm = (w: Word) => (w.w === w.k || !/[一-龥々]/.test(w.w) ? w.w : `{${w.w}|${w.k}}`)
@@ -474,7 +481,75 @@ export function maker(u: UnitFile, pool: Pool, r: Rnd) {
       }
     },
   }
-  return { kq, wq, jq, gq, produce, silent, twin }
+  const echo = (s: Sent, g: string): Step => ({
+    t: 'echo',
+    id: `echo_${s.id}`,
+    item: g,
+    ask: 'Say it with the voice',
+    q: { m: s.m, en: s.en, ...asked(s) },
+    snd: s.id,
+  })
+  return { kq, wq, jq, gq, produce, silent, twin, echo }
+}
+
+// hear a line of the unit's conversation and pick what comes next
+export function replies(u: UnitFile, r: Rnd): Ask[] {
+  const lines = u.talk?.lines ?? []
+  return lines.slice(0, -1).flatMap((a, i) => {
+    const b = lines[i + 1]!
+    if (a.who === b.who) return []
+    const seen = new Set([plain(a.m), plain(b.m)])
+    const bad = mix(lines, r)
+      .filter((x) => !seen.has(plain(x.m)) && seen.add(plain(x.m)))
+      .slice(0, 2)
+    if (bad.length < 2) return []
+    const { opts, ans } = place(b, bad, r)
+    return {
+      t: 'pick' as const,
+      id: `re_${a.id}`,
+      item: a.id,
+      skill: 'hear' as const,
+      recall: false,
+      once: true as const,
+      ask: 'Hear it. What would you reply?',
+      q: { m: a.m, snd: a.id },
+      opts: opts.map((o) => ({ id: o.id, m: o.m, snd: o.id })),
+      ans,
+    }
+  })
+}
+
+// the Japanese pieces a pattern is made of
+const pieces = (pat: string): string[] => pat.match(/[ぁ-ヿ一-龥]+/g) ?? []
+
+// after a missed grammar question: name the rule it was built on
+function ruled(q: Ask, g: Gram, all: readonly Gram[], r: Rnd): Ask {
+  if (q.t === 'match' || !('show' in q)) return q
+  // a particle that the rule does not mention was broken by another rule
+  if (q.t === 'part' && !pieces(g.pat).includes(q.opts[q.ans]!)) return q
+  const said = plain(q.show)
+  // a wrong choice must not be something the sentence also does
+  const bad = mix(
+    [...new Map(all.map((x) => [x.id, x])).values()].filter(
+      (x) => x.id !== g.id && x.en !== g.en && !pieces(x.pat).some((p) => said.includes(p)),
+    ),
+    r,
+  ).slice(0, 2)
+  if (bad.length < 2) return q
+  const { opts, ans } = place(g, bad, r)
+  const then: Ask = {
+    t: 'pick',
+    id: `${q.id}_rule`,
+    item: g.id,
+    skill: 'recall',
+    recall: false,
+    free: true,
+    ask: 'Which rule was it?',
+    q: { m: q.show },
+    opts: opts.map((o) => ({ id: o.id, pat: o.pat, en: o.en })),
+    ans,
+  }
+  return { ...q, then }
 }
 
 // a new item, with the questions about it in the order they get harder
@@ -534,14 +609,19 @@ export function newLesson(row: LessonRow, u: UnitFile, pool: Pool, seed = row.id
   }
   for (const g of row.gram) {
     const s = u.sents.filter((x) => x.g === g)
+    const rule = u.gram.find((x) => x.id === g)!
+    const all = [...u.gram, ...(pool.gram ?? [])]
+    const miss = (q: Ask) => ruled(q, rule, all, r)
     const qs = s.flatMap((x) => [m.gq.tiles(x), m.gq.part(x)].filter((q) => q !== null))
-    const a = qs[0] ?? m.gq.type(s[0]!)
+    const a = miss(qs[0] ?? m.gq.type(s[0]!))
+    // one sentence of the lesson is said aloud
+    const echo: Step[] = g === row.gram[0] ? [m.echo(s[0]!, g)] : []
     plans.push({
       meet: meet('gram', g),
-      notice: [m.gq.mean(s[0]!)],
+      notice: [m.gq.mean(s[0]!), ...echo],
       one: a,
-      two: qs[1] ?? m.gq.type(s.at(-1)!),
-      use: [...qs.slice(2, 3), ...formAsks(g, pool, r, 2)],
+      two: miss(qs[1] ?? m.gq.type(s.at(-1)!)),
+      use: [...qs.slice(2, 3).map(miss), ...formAsks(g, pool, r, 2)],
     })
   }
   // small groups: meet, notice, and only later recall
@@ -613,7 +693,9 @@ function spread(steps: Step[]): Step[] {
   const item = (s: Step) => s.item
   while (rest.length) {
     const near = out.slice(-2)
-    let k = rest.findIndex((s) => s.t === 'meet' || !s.recall || !near.some((n) => item(n) === item(s)))
+    let k = rest.findIndex(
+      (s) => s.t === 'meet' || s.t === 'echo' || !s.recall || !near.some((n) => item(n) === item(s)),
+    )
     // never ask before the item has been met
     if (k > 0 && rest.slice(0, k).some((s) => s.t === 'meet' && item(s) === item(rest[k]!))) k = 0
     out.push(...rest.splice(Math.max(0, k), 1))
@@ -640,7 +722,9 @@ export function checkLesson(u: UnitFile, pool: Pool, seed: string, count = 12): 
   // changing a form is grammar too
   gram.splice(1, 0, ...u.gram.flatMap((g) => formAsks(g.id, pool, r, 1)).slice(0, 2))
   // take turns, so each kind is in the check
-  const piles = [signs, words, gram, kanji].filter((p) => p.length)
+  // two replies from the unit's conversation are enough
+  const talk = mix(replies(u, r), r).slice(0, 2)
+  const piles = [signs, words, gram, kanji, talk].filter((p) => p.length)
   const out: Ask[] = []
   while (out.length < count && piles.some((p) => p.length))
     for (const p of piles) if (out.length < count && p.length) out.push(p.shift()!)

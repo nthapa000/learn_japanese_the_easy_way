@@ -8,7 +8,7 @@ const answerText = (t: string) =>
   /[ぁ-ヿ一-龥]/.test(t) ? <Ja m={t} furi="on" className="text-xl" /> : <span className="text-xl">{t}</span>
 
 interface Props {
-  s: Exclude<Step, { t: 'meet' | 'trace' | 'match' }>
+  s: Exclude<Step, { t: 'meet' | 'echo' | 'trace' | 'match' }>
   phase: Play['phase']
   // the last wrong answer
   missed: number | string | number[] | null

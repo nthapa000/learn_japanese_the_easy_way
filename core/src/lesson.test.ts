@@ -64,7 +64,7 @@ describe('all 188 new lessons', () => {
     let all = 0
     for (const { steps } of built)
       steps.forEach((s, i) => {
-        if (s.t === 'meet' || !s.recall) return
+        if (s.t === 'meet' || s.t === 'echo' || !s.recall) return
         all++
         if (steps.slice(Math.max(0, i - 2), i).some((x) => x.item === s.item)) near++
       })

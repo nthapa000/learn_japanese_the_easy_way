@@ -8,6 +8,8 @@ export const clipsOf = (u: UnitFile): string[] => [
     // the small marks have no sound of their own
     ...u.kana.filter((k) => k.kind !== 'mark').map((k) => `k_${k.ro}`),
     ...u.sents.map((s) => s.id),
+    // the unit's conversation is heard in its check
+    ...(u.talk?.lines.map((l) => l.id) ?? []),
   ]),
 ]
 

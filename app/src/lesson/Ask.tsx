@@ -109,7 +109,15 @@ export function Ask({ s, phase, val, missed, onVal }: Props) {
               onPick={() => pick(i)}
               {...(o.m && { lang: 'ja' })}
             >
-              {o.m ? <Ja m={o.m} className="text-2xl" /> : <Meaning en={o.en!} {...(o.hi && { hi: o.hi })} />}
+              {o.m ? (
+                <Ja m={o.m} className="text-2xl" />
+              ) : o.pat ? (
+                <span>
+                  <span lang="ja">{o.pat}</span>: {o.en}
+                </span>
+              ) : (
+                <Meaning en={o.en!} {...(o.hi && { hi: o.hi })} />
+              )}
             </Opt>
           ))}
         </div>

@@ -33,3 +33,7 @@ it('lists every sound of a scene, and each one has a file', () => {
     for (const id of ids) expect(existsSync(resolve(root, `content/audio/ja/${id}.mp3`)), id).toBe(true)
   }
 })
+
+it('saves the conversation of a unit, which its check plays', () => {
+  for (const u of units) expect(clipsOf(u)).toEqual(expect.arrayContaining(u.talk?.lines.map((l) => l.id) ?? []))
+})
