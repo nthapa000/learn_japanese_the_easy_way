@@ -49,3 +49,35 @@ test('the tiles fit a narrow screen', async ({ page }) => {
   await toTiles(page)
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(360)
 })
+
+// two tiles up on the line
+async function two(page: Page) {
+  await toTiles(page)
+  await bank(page).first().click()
+  await bank(page).first().click()
+  await expect(line(page)).toHaveCount(2)
+  return line(page).allTextContents()
+}
+
+test('a shaky tap is still a tap', async ({ page }) => {
+  const [first, second] = await two(page)
+  const a = (await line(page).first().boundingBox())!
+  await page.mouse.move(a.x + 20, a.y + a.height / 2)
+  await page.mouse.down()
+  await page.mouse.move(a.x + 32, a.y + a.height / 2, { steps: 3 })
+  await page.mouse.up()
+  // the first tile went back to the words, and nothing was reordered
+  await expect(line(page)).toHaveText([second!])
+  expect(first).not.toBe(second)
+})
+
+test('a tile dragged onto the right half of the next one swaps them', async ({ page }) => {
+  const [first, second] = await two(page)
+  const a = (await line(page).first().boundingBox())!
+  const b = (await line(page).nth(1).boundingBox())!
+  await page.mouse.move(a.x + a.width / 2, a.y + a.height / 2)
+  await page.mouse.down()
+  await page.mouse.move(b.x + b.width - 8, b.y + b.height / 2, { steps: 8 })
+  await page.mouse.up()
+  await expect(line(page)).toHaveText([second!, first!])
+})

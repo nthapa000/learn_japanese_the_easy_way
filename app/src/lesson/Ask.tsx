@@ -160,13 +160,17 @@ function Tiles({
     onVal(v)
   }
   // a drag starts after a few pixels, so a tap stays a tap
-  const grab = useRef<{ i: number; x: number; y: number; far: boolean } | null>(null)
+  const grab = useRef<{ i: number; id: number; box: DOMRect; x: number; y: number; far: boolean } | null>(null)
   const moved = useRef(false)
   const end = (e: PointerEvent<HTMLButtonElement>) => {
     const g = grab.current
+    if (g?.id !== e.pointerId) return
     grab.current = null
-    e.currentTarget.style.transform = ''
-    if (!g?.far) return
+    Object.assign(e.currentTarget.style, { transform: '', zIndex: '' })
+    if (!g.far) return
+    // let go where it was picked up: a shaky tap, so the click goes through
+    const { left, right, top, bottom } = g.box
+    if (e.clientX >= left && e.clientX <= right && e.clientY >= top && e.clientY <= bottom) return
     moved.current = true
     if (e.type === 'pointercancel') return
     // the tile under the finger, or the row it was let go on
@@ -176,8 +180,11 @@ function Tiles({
     const to = under[0]?.closest<HTMLElement>('[data-row]')
     if (to?.dataset.row === 'bank') return move(val.filter((x) => x !== g.i))
     if (!to) return
-    const at = under[0]!.closest<HTMLElement>('[data-at]')?.dataset.at
-    move(drop(val, g.i, at === undefined ? null : Number(at)))
+    const on = under[0]!.closest<HTMLElement>('[data-at]')
+    if (!on) return move(drop(val, g.i, null))
+    // the right half of a tile means behind it
+    const box = on.getBoundingClientRect()
+    move(drop(val, g.i, Number(on.dataset.at), e.clientX > box.left + box.width / 2))
   }
   const tile = (i: number, on: () => void, placed: boolean) => (
     <button
@@ -187,22 +194,27 @@ function Tiles({
       data-at={placed ? i : undefined}
       disabled={done}
       onPointerDown={(e) => {
+        // one finger at a time, and only the main button
+        if (grab.current || e.button !== 0) return
         moved.current = false
-        grab.current = { i, x: e.clientX, y: e.clientY, far: false }
+        const box = e.currentTarget.getBoundingClientRect()
+        grab.current = { i, id: e.pointerId, box, x: e.clientX, y: e.clientY, far: false }
         e.currentTarget.setPointerCapture(e.pointerId)
       }}
       onPointerMove={(e) => {
         const g = grab.current
-        if (!g) return
+        if (g?.id !== e.pointerId) return
         const [dx, dy] = [e.clientX - g.x, e.clientY - g.y]
         g.far ||= Math.hypot(dx, dy) > 8
-        if (g.far) e.currentTarget.style.transform = `translate(${dx}px, ${dy}px)`
+        if (g.far) Object.assign(e.currentTarget.style, { transform: `translate(${dx}px, ${dy}px)`, zIndex: '10' })
       }}
       onPointerUp={end}
       onPointerCancel={end}
       // the click that follows a drag is not a tap
       onClick={(e) => {
-        if (moved.current && e.detail) return
+        const after = moved.current && e.detail
+        moved.current = false
+        if (after) return
         on()
       }}
     >
