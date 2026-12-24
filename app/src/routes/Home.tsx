@@ -81,6 +81,9 @@ export function Component() {
             Review {h.due === 1 ? '1 card' : `${h.due} cards`}
           </Link>
         )}
+        <Link className="btn w-full" to="/scenes">
+          Conversations
+        </Link>
       </section>
 
       <section className="flex flex-col gap-1">
