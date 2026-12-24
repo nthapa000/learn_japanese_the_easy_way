@@ -1,0 +1,145 @@
+import AxeBuilder from '@axe-core/playwright'
+import { expect, test, type Page } from '@playwright/test'
+
+// a learner who knows kana answers by ear and by eye, so the clip that is played is noted
+async function listen(page: Page) {
+  await page.addInitScript(() => {
+    const w = window as unknown as { heard: string }
+    const from = new WeakMap<Blob, string>()
+    const held = new Map<string, string>()
+    const blob = Response.prototype.blob
+    Response.prototype.blob = async function () {
+      const b = await blob.call(this)
+      from.set(b, this.url)
+      return b
+    }
+    const make = URL.createObjectURL
+    URL.createObjectURL = (b) => {
+      const url = make(b)
+      held.set(url, from.get(b as Blob) ?? '')
+      return url
+    }
+    HTMLMediaElement.prototype.play = function () {
+      const src = held.get(this.src) ?? this.src
+      const ro = /\/ja\/k_([a-z]+)\.mp3/.exec(src)?.[1]
+      if (ro) w.heard = ro
+      return Promise.resolve()
+    }
+  })
+}
+
+// sign to sound, for the two kana worlds
+const signs = (page: Page) =>
+  page.evaluate(async () => {
+    const ix = await (await fetch('/c/index.json')).json()
+    const out: Record<string, string> = {}
+    for (let n = 1; n <= 8; n++)
+      for (const k of (await (await fetch(`/c/${ix.files[`unit-${n}`]}`)).json()).kana) out[k.ch] = k.ro
+    return out
+  })
+
+// sits a test to its end, right or wrong every time, and says what was asked
+async function sit(page: Page, ro: Record<string, string>, right: boolean) {
+  const asked: string[] = []
+  const bar = page.getByRole('progressbar', { name: 'Lesson progress' })
+  const end = page.getByRole('heading', { name: /You passed|Not yet/ })
+  const go = page.getByRole('button', { name: /^(Check|Continue)$/ })
+  const box = page.getByRole('textbox')
+  const opts = page.locator('main button[aria-pressed]')
+  await expect(bar).toBeVisible()
+  for (let i = 0; i < 80; i++) {
+    await expect(end.or(go)).toBeVisible()
+    if (await end.isVisible()) return asked
+    if ((await go.textContent()) === 'Continue') {
+      await go.click({ timeout: 1000 }).catch(() => {})
+      continue
+    }
+    if (await box.isVisible()) {
+      const ch = (await page.locator('main [lang="ja"]').first().innerText()).trim()
+      asked.push(ch)
+      await box.fill(right ? ro[ch]! : `x${i}`)
+    } else {
+      // the clip starts when the question shows
+      await page.waitForTimeout(150)
+      const said = await page.evaluate(() => (window as unknown as { heard: string }).heard)
+      const texts = (await opts.allInnerTexts()).map((t) => t.trim())
+      asked.push(said)
+      // a second wrong try has to be a different one, so the pressed one is left out
+      const free = await Promise.all(
+        texts.map(async (_, j) => (await opts.nth(j).getAttribute('aria-pressed')) === 'false'),
+      )
+      const k = texts.findIndex((t, j) => (ro[t] === said) === right && free[j])
+      await opts
+        .nth(k)
+        .click({ timeout: 1000 })
+        .catch(() => {})
+    }
+    await go.click({ timeout: 1000 }).catch(() => {})
+  }
+  throw new Error('the test did not end')
+}
+
+test('a learner who knows kana tests out of both kana worlds and is at unit 9', async ({ page }) => {
+  await listen(page)
+  await page.goto('/')
+  const ro = await signs(page)
+  for (const world of ['Kana Harbour', 'Katakana Market']) {
+    await page.getByRole('link', { name: `Test out of ${world}` }).click()
+    expect((await sit(page, ro, true)).length).toBe(10)
+    await expect(page.getByText('10 of 10 right on the first try')).toBeVisible()
+    await page.getByRole('link', { name: 'Go to the map' }).click()
+    await expect(page.getByRole('link', { name: `Test out of ${world}` })).toHaveCount(0)
+  }
+  await expect(
+    page.getByRole('region', { name: 'What to do now' }).getByRole('link', { name: 'Continue' }),
+  ).toHaveAttribute('href', '/lesson/u09l01')
+})
+
+test('a test that is not passed changes nothing, and the next try asks other questions', async ({ page }) => {
+  await listen(page)
+  await page.goto('/')
+  const ro = await signs(page)
+  await page.goto('/lesson/out-1-4')
+  const first = await sit(page, ro, false)
+  await expect(page.getByRole('heading', { name: 'Not yet' })).toBeVisible()
+  await expect(page.getByText('What you missed comes back in your reviews tomorrow.')).toBeVisible()
+  await page.getByRole('link', { name: 'Go to the map' }).click()
+  await expect(page.getByRole('link', { name: 'Test out of Kana Harbour' })).toBeVisible()
+  await page.getByRole('link', { name: 'Test out of Kana Harbour' }).click()
+  const second = await sit(page, ro, false)
+  expect(second.slice(0, 10)).not.toEqual(first.slice(0, 10))
+})
+
+test('any unit can be tested out of, even a locked one', async ({ page }) => {
+  await page.goto('/')
+  await page.getByText(/^12\. /).click()
+  await page.getByRole('link', { name: 'Test out of this unit' }).click()
+  await expect(page.getByRole('progressbar', { name: 'Lesson progress' })).toHaveAttribute('aria-valuemax', '10')
+})
+
+test('only a unit or a world can be tested out of', async ({ page }) => {
+  await page.goto('/lesson/out-1-32')
+  await expect(page.getByRole('heading', { name: 'That lesson is not here' })).toBeVisible()
+})
+
+test('the way in and the result are readable in the dark and fit at 200% text', async ({ page }) => {
+  await page.emulateMedia({ colorScheme: 'dark', reducedMotion: 'reduce' })
+  await listen(page)
+  await page.goto('/')
+  const ro = await signs(page)
+  const sound = async () => {
+    const r = await new AxeBuilder({ page }).analyze()
+    expect(r.violations.map((v) => `${v.id}: ${v.nodes.map((n) => n.target).join(' ')}`)).toEqual([])
+  }
+  const fits = () => page.evaluate(() => document.documentElement.scrollWidth - innerWidth)
+  await page.getByText('2. Second wave').click()
+  await expect(page.getByRole('link', { name: 'Test out of this unit' }).last()).toBeVisible()
+  await sound()
+  await page.addStyleTag({ content: 'html{font-size:200%}' })
+  expect(await fits()).toBeLessThanOrEqual(0)
+  await page.goto('/lesson/out-1-4')
+  await sit(page, ro, false)
+  await sound()
+  await page.addStyleTag({ content: 'html{font-size:200%}' })
+  expect(await fits()).toBeLessThanOrEqual(0)
+})
