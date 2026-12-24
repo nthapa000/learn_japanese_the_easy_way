@@ -9,6 +9,14 @@ const FIVE = [
   ['c_s08', 'Asking a teammate for help'],
 ] as const
 
+// whether a machine's browser can recognise speech differs, so no test depends on it.
+// A test that wants a recogniser puts in its own, further down
+test.beforeEach(async ({ page }) => {
+  await page.addInitScript(() =>
+    Object.assign(window, { SpeechRecognition: undefined, webkitSpeechRecognition: undefined }),
+  )
+})
+
 // plays whatever the screen asks, not always rightly, until the curtain
 async function play(page: Page) {
   const done = page.getByRole('heading', { name: /You got there|A clean run/ })
@@ -17,8 +25,6 @@ async function play(page: Page) {
     // the curtain or the next turn, whichever comes
     await done.or(main.first()).or(page.locator('main [data-opt]')).first().waitFor()
     if (await done.isVisible()) return
-    if (process.env.CI)
-      console.log(n, await page.locator('h1').innerText(), await page.locator('footer').innerText({ timeout: 5000 }))
     const opt = page.locator('main [data-opt]:enabled:not([aria-pressed="true"])').first()
     if (await opt.isVisible()) {
       await opt.click()
