@@ -82,9 +82,19 @@ Checks: 213 unit tests and 32 browser tests pass. Review of [#8](https://github.
 - Checks: 229 unit tests and 38 browser tests.
 - Not done: dragging with a real finger.
 
+## 24 December: reviews
+
+- What was learned comes back: the home screen shows how many cards are due.
+- A review can be undone, skipped for the day, or marked as known. It stops at 60 a day.
+
+![Home with reviews due, and a review card](img/w-12-review.png)
+
+- Checks: 234 unit tests and 41 browser tests. The browser tests caught an empty review screen after a lesson not passed.
+- Not done: "I know this" cannot be taken back. Writing cards wait for the pad.
+
 ## Where the app stands
 
-- Works: the home map, lessons and unit checks.
+- Works: the home map, lessons, unit checks and reviews.
 - Still plain: the writing pad is a placeholder.
-- Not built: reviews, scenes, exams, settings.
+- Not built: scenes, exams, settings.
 - Not tried: a real screen reader, and sound heard by a person.
