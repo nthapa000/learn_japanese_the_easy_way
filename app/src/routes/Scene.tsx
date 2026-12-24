@@ -146,10 +146,10 @@ function Theatre({ t, v, db, english: was }: Ready) {
     grown.observe(el.parentElement!)
     const touched = ['pointerdown', 'keydown', 'wheel'] as const
     const stop = () => grown.disconnect()
-    for (const t of touched) addEventListener(t, stop, { once: true })
+    for (const e of touched) addEventListener(e, stop, { once: true })
     return () => {
       stop()
-      for (const t of touched) removeEventListener(t, stop)
+      for (const e of touched) removeEventListener(e, stop)
     }
   }, [key])
 

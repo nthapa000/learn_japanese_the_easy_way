@@ -266,6 +266,21 @@ test.describe('on a small phone', () => {
             return a.y + a.height - f.y
           })
           .toBeLessThanOrEqual(1)
+        // and again if the page grows afterwards, as it can when something loads late
+        await answers.evaluate((el) => {
+          const d = document.createElement('div')
+          d.style.cssText = 'height:200px;flex:none'
+          d.dataset.late = ''
+          el.before(d)
+        })
+        await expect
+          .poll(async () => {
+            const a = (await answers.boundingBox())!
+            const f = (await page.locator('footer').boundingBox())!
+            return a.y + a.height - f.y
+          })
+          .toBeLessThanOrEqual(1)
+        await page.evaluate(() => document.querySelector('[data-late]')!.remove())
       }
       if (await opt.isVisible()) await opt.click()
       else if (await tile.isVisible()) await tile.click()

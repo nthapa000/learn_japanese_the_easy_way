@@ -197,6 +197,7 @@ Checks: 213 unit tests and 32 browser tests pass. Review of [#8](https://github.
 
 - Six paths through the app are now tested on a phone size and a laptop size.
 - They found that with animations off, a conversation's answers could sit partly under the bottom button. Fixed.
+- Checks: all passed. Review round 1 found nothing that had to change; a test was added so the scroll fix cannot be lost unnoticed.
 - Not done: three passing runs in a row on GitHub are counted over several pushes, not one run.
 
 ## Where the app stands
