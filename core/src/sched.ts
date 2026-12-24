@@ -17,6 +17,7 @@ export interface CardS {
   lapses: number
   ok: number // days it was right
   c: Card
+  added?: true // put in by the learner and not yet asked
 }
 export const keyOf = (item: string, skill: Skill) => `${item}:${skill}`
 
@@ -35,7 +36,8 @@ export function review(old: CardS | undefined, item: string, skill: Skill, grade
     last: day,
     first: old?.first ?? day,
     gap: gapDays(day, due),
-    held: grade > 1 && old ? Math.max(old.held, gapDays(old.last, day)) : 0,
+    // a word put in by hand was never learned, so its first wait proves nothing
+    held: grade > 1 && old && !old.added ? Math.max(old.held, gapDays(old.last, day)) : 0,
     reps: c.reps,
     lapses: c.lapses,
     ok: (old?.ok ?? 0) + (grade > 1 ? 1 : 0),
@@ -44,7 +46,8 @@ export function review(old: CardS | undefined, item: string, skill: Skill, grade
 }
 
 export type Cards = Map<string, CardS>
-const NEVER = '9999-12-31'
+// the due day of a card that will not be asked again
+export const NEVER = '9999-12-31'
 
 // for words, skills open in turn: otherwise daily reviews grow four times as fast
 const NEXT: Partial<Record<Skill, Skill>> = { read: 'hear', hear: 'recall' }
@@ -80,6 +83,15 @@ export function replay(evs: readonly Ev[], today: string, from: Cards = new Map(
   const known = new Set<string>()
   for (const e of sortEvs(live(evs))) {
     if (e.kind === 'setting' && e.item && e.data.known) known.add(e.item)
+    // asked for by the learner: a card from tomorrow, unless one is there already
+    if (e.kind === 'setting' && e.item && e.data.add && e.day <= last) {
+      const item = e.item
+      known.delete(item)
+      // words and kanji are read first, grammar is produced, as in lessons
+      const skill = /^(v\d|k_)/.test(item) ? 'read' : 'recall'
+      if (![...out.values()].some((c) => c.item === item))
+        out.set(keyOf(item, skill), { ...opened(item, skill, e.day), added: true })
+    }
     // skipped: the same card, a day later
     if (e.kind === 'setting' && e.item && e.data.later) {
       const next = addDays(e.day, 1)

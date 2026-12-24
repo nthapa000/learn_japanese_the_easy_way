@@ -7,6 +7,7 @@ export interface Word {
   u: number
   w: string // how it is written in N5 texts
   k: string // kana
+  h?: string // the dictionary's spelling, where the course writes it another way
   en: string
   hi?: string
   pos: string
