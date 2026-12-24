@@ -20,7 +20,8 @@ export function Tap({ m, gap = false, furi, className }: Props) {
   const [ids, setIds] = useState<string[] | null>(null)
   if (!c || c === 'fail') return <Ja m={m} gap={gap} {...(furi && { furi })} {...(className && { className })} />
   // a word is a button already, so readings shown on a tap stay hidden: the card gives them
-  const inner = (furi ?? set) === 'on' ? 'on' : 'off'
+  const mode = furi ?? set
+  const inner = mode === 'on' ? 'on' : 'off'
   return (
     <span lang="ja" className={className}>
       {c.split(m).map((g, i) => (
@@ -31,7 +32,8 @@ export function Tap({ m, gap = false, furi, className }: Props) {
                 <Ja m={p.m} furi={inner} />
               </button>
             ) : (
-              <Ja key={j} m={p.m} furi={inner} />
+              // outside the words, a reading can still be asked for with a tap
+              <Ja key={j} m={p.m} furi={mode} />
             ),
           )}
         </span>

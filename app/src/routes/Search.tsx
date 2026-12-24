@@ -1,6 +1,6 @@
 // search the course in kana, kanji, romaji or English. All of it is on the device
 import { finder, type Found } from '@n5/core'
-import { useEffect, useMemo } from 'react'
+import { useEffect, useMemo, useState } from 'react'
 import { Link, useSearchParams } from 'react-router'
 import { useCourse } from '../look/course.ts'
 import { Top } from '../look/Top.tsx'
@@ -14,7 +14,8 @@ export function Component() {
   const c = useCourse()
   // kept in the address, so "back" from a page returns to the same list
   const [at, setAt] = useSearchParams()
-  const q = at.get('q') ?? ''
+  // the box keeps its own text: the address follows a moment later, which broke a Japanese keyboard
+  const [q, setQ] = useState(at.get('q') ?? '')
   const find = useMemo(() => {
     if (!c || c === 'fail') return null
     const made = finder(c.units)
@@ -38,7 +39,11 @@ export function Component() {
           type="search"
           className="touch w-full bg-card px-4 text-xl"
           value={q}
-          onChange={(e) => setAt(e.target.value ? { q: e.target.value } : {}, { replace: true })}
+          onChange={(e) => {
+            const v = e.target.value
+            setQ(v)
+            setAt(v ? { q: v } : {}, { replace: true })
+          }}
           autoFocus
           enterKeyHint="search"
           autoComplete="off"

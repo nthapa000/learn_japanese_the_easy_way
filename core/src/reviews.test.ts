@@ -34,6 +34,14 @@ describe('a word added to reviews', () => {
     const evs = [ev('setting', '2026-03-01', { item: 'v0001', data: { known: true } }), add('v0001', '2026-03-02')]
     expect(session(evs, '2026-03-03').cards).toHaveLength(1)
   })
+  it('comes up tomorrow when it had a card before being marked as known', () => {
+    const evs = [
+      ev('review', '2026-03-01', { item: 'v0001', skill: 'read', grade: 3 }),
+      ev('setting', '2026-03-02', { item: 'v0001', data: { known: true } }),
+      add('v0001', '2026-03-20'),
+    ]
+    expect(replay(evs, '2026-03-20').get('v0001:read')!.due).toBe('2026-03-21')
+  })
   it('is not called remembered at its first answer, however late', () => {
     const evs = [add('v0001', '2026-03-01'), ev('review', '2026-03-20', { item: 'v0001', skill: 'read', grade: 3 })]
     expect(replay(evs, '2026-03-20').get('v0001:read')!.held).toBe(0)

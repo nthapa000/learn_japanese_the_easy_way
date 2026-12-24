@@ -36,6 +36,20 @@ describe('search', () => {
         q,
       ).toContain(id)
   })
+  it('finds a verb or adjective by another of its forms', () => {
+    for (const q of ['食べます', 'tabemasu', 'たべて', 'tabemas']) expect(top(q), q).toContain('食べる')
+    expect(top('nomimasu', 1)).toEqual(['飲む'])
+    expect(top('おおきかった', 1)).toEqual(['大きい'])
+    // the word itself comes before a form that is spelled the same: した is "under" and "did"
+    expect(top('した', 1)).toEqual(['下'])
+    // an ending alone is not a search for every verb
+    expect(find('ました').length).toBeLessThan(10)
+  })
+  it('takes a question mark, and m before b as people type it', () => {
+    expect(top('to eat?', 1)).toEqual(['食べる'])
+    expect(top('water.', 1)).toEqual(top('water', 1))
+    expect(top('shimbun', 1)).toEqual(['新聞'])
+  })
   it('finds by English, the closest meaning first', () => {
     expect(top('to eat', 1)).toEqual(['食べる'])
     expect(find('Eat').map((x) => x.title)).toContain('食べる')

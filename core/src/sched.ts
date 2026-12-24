@@ -86,7 +86,9 @@ export function replay(evs: readonly Ev[], today: string, from: Cards = new Map(
     // asked for by the learner: a card from tomorrow, unless one is there already
     if (e.kind === 'setting' && e.item && e.data.add && e.day <= last) {
       const item = e.item
-      known.delete(item)
+      // after "I know this" its old day has mostly passed, so it is given tomorrow
+      if (known.delete(item))
+        for (const [k, c] of out) if (c.item === item) out.set(k, { ...c, due: addDays(e.day, 1) })
       // words and kanji are read first, grammar is produced, as in lessons
       const skill = /^(v\d|k_)/.test(item) ? 'read' : 'recall'
       if (![...out.values()].some((c) => c.item === item))

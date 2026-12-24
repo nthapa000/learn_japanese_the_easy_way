@@ -15,6 +15,7 @@ export interface Found {
 interface Entry extends Found {
   keys: string[] // Japanese, folded
   thin: string[] // the same with long sounds cut, for "kohi"
+  forms: string[] // other forms of a verb or adjective, matched from the start only
   senses: string[] // each meaning on its own
   said: string // the words of the meanings, with a space round each
 }
@@ -22,8 +23,10 @@ interface Entry extends Found {
 const JA = /[ぁ-ヿ一-鿿々]/
 const KANA = /^[ぁ-ゖー]+$/
 
-function entry(f: Omit<Found, 'gloss'>, ja: (string | undefined)[]): Entry {
-  const keys = [...new Set(ja.flatMap((x) => (x ? [clean(x)] : [])).filter(Boolean))]
+const fold = (ja: (string | undefined)[]) => [...new Set(ja.flatMap((x) => (x ? [clean(x)] : [])).filter(Boolean))]
+
+function entry(f: Omit<Found, 'gloss'>, ja: (string | undefined)[], other: string[] = []): Entry {
+  const keys = fold(ja)
   const en = f.en.toLowerCase()
   const senses = en
     .replace(/\([^)]*\)/g, '')
@@ -32,7 +35,7 @@ function entry(f: Omit<Found, 'gloss'>, ja: (string | undefined)[]): Entry {
   const gloss = f.hi ? `${en} ${f.hi}` : en
   // cut into words once, not at every letter typed
   const said = ` ${gloss.split(/[^\p{L}\p{M}\p{N}]+/u).join(' ')} `
-  return { ...f, gloss, keys, thin: keys.map(short), senses, said }
+  return { ...f, gloss, keys, thin: keys.map(short), forms: fold(other), senses, said }
 }
 
 function entries(units: readonly UnitFile[]): Entry[] {
@@ -40,7 +43,8 @@ function entries(units: readonly UnitFile[]): Entry[] {
     ...u.words.map((w) => {
       const hi = w.hi && { hi: w.hi }
       const read = w.w === w.k ? '' : w.k
-      return entry({ kind: 'word', id: w.id, u: u.n, title: w.w, read, en: w.en, ...hi }, [w.w, w.k, w.h])
+      const other = Object.values(u.forms.find((f) => f.id === w.id)?.f ?? {}).flat()
+      return entry({ kind: 'word', id: w.id, u: u.n, title: w.w, read, en: w.en, ...hi }, [w.w, w.k, w.h], other)
     }),
     ...u.kanji.map((k) => {
       // "い.きる" and "-り" are searched without their marks
@@ -67,10 +71,14 @@ const best = (keys: string[], test: (k: string) => boolean) => keys.some(test)
 
 function byKana(e: Entry, k: string, half: boolean): number {
   if (!half && best(e.keys, (x) => x === k)) return 95
+  // just under the word itself: した is "under" before it is "did"
+  if (!half && best(e.forms, (x) => x === k)) return 92
   // one letter of kana is inside half the course, one kanji is not
   const long = k.length > 1
   if (best(e.keys, (x) => x.startsWith(k))) return long ? 65 : 30
   if (long && best(e.keys, (x) => x.includes(k))) return 40
+  // never from the middle, or every verb would answer to "ます"
+  if (k.length > 2 && best(e.forms, (x) => x.startsWith(k))) return 50
   const t = short(k)
   if (!half && t.length > 1 && best(e.thin, (x) => x === t)) return 55
   return !long && /[一-鿿]/.test(k) && best(e.keys, (x) => x.includes(k)) ? 25 : 0
@@ -87,7 +95,12 @@ function byMeaning(e: Entry, q: string): number {
 export function finder(units: readonly UnitFile[]) {
   const all = entries(units)
   return (typed: string): Found[] => {
-    const q = typed.normalize('NFKC').trim().toLowerCase()
+    // a full stop or question mark at the end is not part of what is looked for
+    const q = typed
+      .normalize('NFKC')
+      .toLowerCase()
+      .replace(/[\s.,?!。、]+$/, '')
+      .trim()
     if (!clean(q)) return []
     let score: (e: Entry) => number
     if (JA.test(q)) {
@@ -95,8 +108,10 @@ export function finder(units: readonly UnitFile[]) {
       score = (e) => byKana(e, k, false)
     } else {
       // "tab" is half of "taberu": the letter left over takes each vowel in turn
-      const half = /[a-z]$/.test(clean(q))
-      const reads = (half ? [...'aiueo'].map((v) => clean(q + v)) : [clean(q)]).filter((k) => KANA.test(k))
+      // "shimbun" is how しんぶん is often written
+      const r = q.replace(/m(?=[bp])/g, 'n')
+      const half = /[a-z]$/.test(clean(r))
+      const reads = (half ? [...'aiueo'].map((v) => clean(r + v)) : [clean(r)]).filter((k) => KANA.test(k))
       score = (e) => Math.max(byMeaning(e, q), ...reads.map((k) => byKana(e, k, half)))
     }
     return all

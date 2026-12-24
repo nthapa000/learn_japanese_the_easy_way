@@ -25,8 +25,34 @@ test('search takes kana, kanji, romaji and English, and keeps the list on the wa
   await expect(page.getByText('Nothing found')).toBeVisible()
 })
 
-test.describe('with no network', () => {
+test('the search box takes a Japanese keyboard, which builds a word in steps', async ({ page }) => {
+  await open(page)
+  await box(page).focus()
+  const cdp = await page.context().newCDPSession(page)
+  for (const text of ['た', 'たべ', 'たべる'])
+    await cdp.send('Input.imeSetComposition', { text, selectionStart: text.length, selectionEnd: text.length })
+  // the learner picks the kanji spelling
+  await cdp.send('Input.insertText', { text: '食べる' })
+  await expect(box(page)).toHaveValue('食べる')
+  await expect(page).toHaveURL(`/search?q=${encodeURIComponent('食べる')}`)
+  await expect(results(page).first()).toContainText('食べる')
+})
+
+test('a letter can be put into the middle of a search', async ({ page }) => {
+  await open(page)
+  await box(page).pressSequentially('tberu')
+  await box(page).press('Home')
+  await box(page).press('ArrowRight')
+  await box(page).press('a')
+  await expect(box(page)).toHaveValue('taberu')
+  await expect.poll(() => box(page).evaluate((el: HTMLInputElement) => el.selectionStart)).toBe(2)
+})
+
+// a time limit means nothing beside other browsers, so this one is run alone, after the rest
+test.describe('with no network', { tag: '@timing' }, () => {
   test.use({ serviceWorkers: 'allow' })
+  // a slow answer is a failure, not bad luck
+  test.describe.configure({ retries: 0 })
   test('search answers within 50 ms', async ({ page, context }) => {
     await page.goto('/')
     await page.waitForFunction(() => !!navigator.serviceWorker.controller)
@@ -56,10 +82,11 @@ test.describe('with no network', () => {
       )
     }
     for (const q of ['a', 'ta', 'taberu', 'to', 'い', '日', 'water', 'kohi']) {
-      const runs = [await time(q), await time(q), await time(q)]
+      const runs: number[] = []
+      for (let i = 0; i < 5; i++) runs.push(await time(q))
       console.log(`search "${q}" ms`, runs.map(Math.round).join(' '))
-      // the middle of three, so one pause of the test machine does not decide
-      expect(runs.sort((a, b) => a - b)[1], q).toBeLessThan(50)
+      // the middle of five, so one pause of the test machine does not decide
+      expect(runs.sort((a, b) => a - b)[2], q).toBeLessThan(50)
     }
     // and a result opens, still offline
     await box(page).fill('water')
