@@ -122,6 +122,10 @@ Answers to the follow-up questions:
 
 > from now you multiagent together 3 at max / do independent task parallely
 
+**P20, 25 December 2026**
+
+> you can work upto 5 agents parallely its fine
+
 ## 2. Decisions
 
 | No. | Decision | Why | From |
@@ -456,7 +460,7 @@ Each entry gives what was weighed, what was picked and why, and what it costs. E
 
 ### Working with several agents (from 25 December)
 
-- At most three agents at once, builders and reviewers together. Builders work on tasks that touch different screens, each in its own copy of the code and on its own test port. Pull requests, review posts and merges stay one at a time.
+- At most five agents at once (three at first, raised the same day), builders and reviewers together. Builders work on tasks that touch different screens, each in its own copy of the code and on its own test port. Pull requests, review posts and merges stay one at a time.
 - Cost: the machine has two processors, so browser tests run slower side by side, and a later merge may need conflicts sorted out.
 
 ### Reply, repeat aloud, say why (W-20)
