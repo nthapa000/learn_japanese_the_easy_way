@@ -173,3 +173,16 @@ describe('a review never shows its own answer', () => {
     expect(new Set(seen.map((a) => a.skill))).toEqual(new Set(['read']))
   })
 })
+
+describe('what a lesson must not do', () => {
+  it('never asks for a clip for a sound mark, which has none', () => {
+    for (const { steps } of built) for (const s of asks(steps)) expect(s.q.snd ?? '', s.id).not.toMatch(/mark|small/)
+  })
+  it('offers three kanji even in a unit with few', () => {
+    for (const { l, u } of rows.filter((x) => x.l.kanji.length)) {
+      const pool = { ...poolOf(u.n), kanji: units.slice(0, u.n).flatMap((x) => x.kanji) }
+      for (const s of asks(newLesson(l, u, pool)))
+        if (s.t === 'pick' && s.item.startsWith('k_')) expect(s.opts, l.id).toHaveLength(3)
+    }
+  })
+})

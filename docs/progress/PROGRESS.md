@@ -50,6 +50,8 @@ Base parts, light and dark:
 
 From left: a new letter, a question, after a wrong answer, the end; then the dark theme. The browser test answered by guessing, which is why it ends at "Nearly there".
 
+Review of [#7](https://github.com/nthapa000/learn_japanese_the_easy_way/pull/7), round 1: the hint gave the answer away, a shown answer lost its reading, keyboard focus got lost, a unit check said "Lesson done" without asking anything, and a failed load looked like a missing lesson. All fixed, each with a test that failed first. Unit checks now ask their 12 questions; scene lessons say "Not built yet".
+
 ## Where the app stands
 
 - Works: lessons, opened by address (for example `/lesson/u01l01`).

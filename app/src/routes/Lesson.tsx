@@ -1,9 +1,10 @@
-import { act, judge, newLesson, restore, results, score, type Act, type Play, type Step } from '@n5/core'
+import { act, checkLesson, judge, newLesson, restore, results, score, type Act, type Play, type Step } from '@n5/core'
 import { useEffect, useRef, useState, type FormEvent } from 'react'
 import { Link, useParams } from 'react-router'
 import { loadLesson } from '../data.ts'
 import { Ask, type Answer } from '../lesson/Ask.tsx'
 import { say } from '../lesson/Hear.tsx'
+import { Ja } from '../parts/Ja.tsx'
 import { Meet } from '../lesson/Meet.tsx'
 import { Chochi } from '../parts/Chochi.tsx'
 import { Icon } from '../parts/Icon.tsx'
@@ -27,22 +28,24 @@ export function Component() {
 }
 
 function Lesson({ id }: { id: string }) {
-  const [ready, setReady] = useState<Ready | 'none' | null>(null)
+  const [ready, setReady] = useState<Ready | 'none' | 'fail' | null>(null)
   const [acts, setActs] = useState<Act[]>([])
   const [val, setVal] = useState<Answer>(null)
   const [missed, setMissed] = useState<Answer>(null)
   const head = useRef<HTMLHeadingElement>(null)
+  const form = useRef<HTMLFormElement>(null)
 
   useEffect(() => {
     let off = false
     void (async () => {
-      const d = await loadLesson(id).catch(() => null)
-      if (!d) return void (!off && setReady('none'))
+      const d = await loadLesson(id).catch(() => 'fail' as const)
+      if (!d || d === 'fail') return void (!off && setReady(d ?? 'none'))
       const db = await store()
       const old = await db?.get<Saved | null>(`play:${id}`, null)
       if (off) return
       setActs(old && old.v === d.v ? old.acts : [])
-      setReady({ d, steps: newLesson(d.row, d.u, d.pool), db })
+      const steps = d.row.kind === 'check' ? checkLesson(d.u, d.pool, d.row.id) : newLesson(d.row, d.u, d.pool)
+      setReady({ d, steps, db })
     })()
     return () => {
       off = true
@@ -50,10 +53,32 @@ function Lesson({ id }: { id: string }) {
     }
   }, [id])
 
-  const play = ready && ready !== 'none' ? restore(ready.steps, acts) : null
+  const play = ready && typeof ready === 'object' ? restore(ready.steps, acts) : null
   const at = play?.at
-  useEffect(() => head.current?.focus(), [at])
+  const phase = play?.phase
+  // the keyboard goes where the next thing to do is
+  useEffect(() => {
+    const f = form.current
+    if (!f) return
+    const to =
+      phase === 'right' || phase === 'wrong'
+        ? f.querySelector<HTMLElement>('button[type=submit]')
+        : (f.querySelector<HTMLElement>('input') ??
+          (phase === 'hint' ? f.querySelector<HTMLElement>('main button[aria-pressed]:enabled') : null) ??
+          head.current)
+    to?.focus()
+  }, [at, phase])
 
+  if (ready === 'fail')
+    return (
+      <main className="page justify-center text-center">
+        <h1>The lesson did not load</h1>
+        <p>Check the connection.</p>
+        <button type="button" className="btn btn-main" onClick={() => location.reload()}>
+          Try again
+        </button>
+      </main>
+    )
   if (ready === 'none')
     return (
       <main className="page justify-center text-center">
@@ -88,6 +113,18 @@ function Lesson({ id }: { id: string }) {
     void db.finish(results(p, id), `play:${id}`, Date.now(), d.v)
   }
 
+  // scenes and games are not built, so there is nothing to finish yet
+  if (!ready.steps.length)
+    return (
+      <main className="page items-center justify-center text-center">
+        <Chochi pose="sleep" size={160} />
+        <h1>Not built yet</h1>
+        <p>This scene and game part is coming.</p>
+        <Link className="btn btn-main w-full" to="/">
+          Go home
+        </Link>
+      </main>
+    )
   if (!s) return <Summary play={play} title={d.row.title} />
 
   const open = play.phase === 'ask' || play.phase === 'hint'
@@ -107,7 +144,7 @@ function Lesson({ id }: { id: string }) {
   }
 
   return (
-    <form className="page" onSubmit={submit}>
+    <form ref={form} className="page" onSubmit={submit}>
       <header className="flex items-center gap-3">
         <Link to="/" className="btn-bare" aria-label="Leave the lesson">
           <Icon n="close" />
@@ -123,9 +160,13 @@ function Lesson({ id }: { id: string }) {
             <Meet s={s} u={d.u} />
           ) : s.t === 'trace' ? (
             <div className="card flex flex-col items-center gap-2 text-center">
-              <span lang="ja" className="text-8xl" style={{ fontFamily: 'var(--font-klee)' }}>
-                {s.ch}
-              </span>
+              {s.guide ? (
+                <span lang="ja" className="text-8xl" style={{ fontFamily: 'var(--font-klee)' }}>
+                  {s.ch}
+                </span>
+              ) : (
+                <p className="text-2xl">{s.q.en}</p>
+              )}
               <p>The writing pad is not built yet. Draw it with a finger in the air, then continue.</p>
             </div>
           ) : (
@@ -143,21 +184,22 @@ function Lesson({ id }: { id: string }) {
   )
 }
 
+// Japanese keeps its reading above it and is read in a Japanese voice; the rest is plain
+const answerText = (t: string) =>
+  /[ぁ-ヿ一-龥]/.test(t) ? <Ja m={t} furi="on" className="text-xl" /> : <span className="text-xl">{t}</span>
+
 function Feedback({ s, phase }: { s: Exclude<Step, { t: 'meet' | 'trace' }>; phase: Play['phase'] }) {
   if (phase === 'ask') return null
-  const answer = s.t === 'pick' ? (s.opts[s.ans]!.en ?? s.opts[s.ans]!.m!) : s.t === 'part' ? s.show : s.show
+  const answer = s.t === 'pick' ? (s.opts[s.ans]!.m ?? s.opts[s.ans]!.en!) : s.show
   const tone = phase === 'right' ? 'bg-good-bg text-good' : 'bg-miss-bg text-miss'
   return (
     <div className={`rounded-2xl p-3 ${tone}`}>
       <p className="font-head text-lg font-bold">
         {phase === 'right' ? 'Right' : phase === 'hint' ? 'Not quite. Try once more.' : 'Here is the answer'}
       </p>
-      {phase === 'wrong' && (
-        <p lang="ja" className="text-xl">
-          {answer.replace(/\{([^|]+)\|[^}]+\}/g, '$1')}
-        </p>
-      )}
-      {s.why && <p>{s.why}</p>}
+      {phase === 'wrong' && <p>{answerText(answer)}</p>}
+      {/* the memory aid names the answer, so it waits until the question is over */}
+      {phase !== 'hint' && s.why && <p>{s.why}</p>}
     </div>
   )
 }
@@ -168,7 +210,9 @@ function Summary({ play, title }: { play: Play; title: string }) {
   return (
     <main className="page items-center justify-center text-center">
       <Chochi pose={pass ? 'cheer' : 'think'} size={160} sway />
-      <h1>{pass ? 'Lesson done' : 'Nearly there'}</h1>
+      <h1 ref={(h) => h?.focus()} tabIndex={-1} className="outline-none">
+        {pass ? 'Lesson done' : 'Nearly there'}
+      </h1>
       <p className="text-xl">{title}</p>
       {all > 0 && (
         <p className="text-xl">

@@ -19,7 +19,11 @@ export function lessonData(units: UnitFile[], id: string): LessonData | null {
   return {
     row: u.lessons[at]!,
     u,
-    pool: { words: units.flatMap((x) => x.words), kana: new Set(before.flatMap((l) => l.kana)) },
+    pool: {
+      words: units.flatMap((x) => x.words),
+      kana: new Set(before.flatMap((l) => l.kana)),
+      kanji: units.flatMap((x) => x.kanji),
+    },
   }
 }
 

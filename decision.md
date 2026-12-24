@@ -254,3 +254,5 @@ Each entry gives what was weighed, what was picked and why, and what it costs. E
 - The finished lesson and its review lines are written in one transaction on one shared connection. Writing line by line could keep half a lesson if the tab closed.
 - Cost: time taken is not measured yet, so a right answer is always graded 3.
 - The tests for the state machine and saving failed first. The browser tests for the screen were written after it.
+- Review round 1 (PR 7): the memory aid now waits until a question is over, because it names the answer. Weighed: writing a separate hint for every item. Cost: after the first miss there is no extra help.
+- Unit checks use the existing 12 question check. Scene and game lessons say they are not built, instead of passing with nothing done.

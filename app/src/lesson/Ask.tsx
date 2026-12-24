@@ -1,5 +1,6 @@
 // one question. It shows the choices and hands the answer up; judging is done outside
 import { type Ask as Q, type Phase } from '@n5/core'
+import { useEffect, useRef } from 'react'
 import { Ja } from '../parts/Ja.tsx'
 import { Opt, type Mark } from '../parts/Opt.tsx'
 import { Hear, say } from './Hear.tsx'
@@ -129,6 +130,13 @@ function Tiles({
       <Ja m={bare(tiles[i]!)} />
     </button>
   )
+  const bank = useRef<HTMLDivElement>(null)
+  // the tile that was pressed has gone, so hand the keyboard to the next one
+  useEffect(() => {
+    if (!val.length || document.activeElement !== document.body) return
+    const next = bank.current?.querySelector('button')
+    ;(next ?? document.querySelector<HTMLButtonElement>('button[type=submit]'))?.focus()
+  }, [val])
   return (
     <>
       <div
@@ -138,7 +146,7 @@ function Tiles({
       >
         {val.map((i) => tile(i, () => onVal(val.filter((x) => x !== i))))}
       </div>
-      <div aria-label="Words to use" role="group" className="flex flex-wrap gap-2">
+      <div ref={bank} aria-label="Words to use" role="group" className="flex flex-wrap gap-2">
         {tiles.map((_, i) => (val.includes(i) ? null : tile(i, () => onVal([...val, i]))))}
       </div>
     </>

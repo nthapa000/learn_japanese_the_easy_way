@@ -13,7 +13,7 @@ export function Meet({ s, u }: { s: Extract<Step, { t: 'meet' }>; u: UnitFile })
           {k.ch}
         </span>
         <p className="font-head text-2xl font-bold">{k.ro}</p>
-        <Hear id={`k_${k.ro}`} text={k.ch} />
+        {k.kind !== 'mark' && <Hear id={`k_${k.ro}`} text={k.ch} />}
         <p className="text-mute">{k.hint}</p>
       </div>
     )

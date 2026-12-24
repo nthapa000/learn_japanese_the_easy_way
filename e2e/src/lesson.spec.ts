@@ -75,3 +75,44 @@ test('a finished lesson is kept even when left at once', async ({ page }) => {
   )
   expect(kinds.filter((k) => k === 'lesson')).toHaveLength(1)
 })
+
+test('a hint after a miss does not give the answer away', async ({ page }) => {
+  await page.goto('/lesson/u01l01')
+  await page.getByRole('button', { name: 'Continue' }).click()
+  const opts = page.locator('main button[aria-pressed]')
+  // try choices until one is wrong
+  await opts.first().click()
+  await page.getByRole('button', { name: 'Check' }).click()
+  if (await page.getByText('Right', { exact: true }).isVisible()) return
+  await expect(page.getByText('Not quite. Try once more.')).toBeVisible()
+  await expect(page.locator('footer')).not.toContainText('Say')
+  // the keyboard stays in the question
+  await expect(page.locator('main button[aria-pressed]:focus')).toHaveCount(1)
+})
+
+test('typing keeps the cursor in the box', async ({ page }) => {
+  await page.goto('/lesson/u01l01')
+  const go = page.getByRole('button', { name: /^(Check|Continue)$/ })
+  const box = page.getByRole('textbox')
+  for (let i = 0; i < 60 && !(await box.isVisible()); i++) {
+    if ((await go.textContent()) === 'Check') await page.locator('main button[aria-pressed]:enabled').first().click()
+    await go.click()
+  }
+  await expect(box).toBeFocused()
+})
+
+test('a unit check asks questions', async ({ page }) => {
+  await page.goto('/lesson/u01l05')
+  await expect(page.getByRole('progressbar')).toHaveAttribute('aria-valuemax', /[1-9]/)
+})
+
+test('a story lesson says it is not built yet', async ({ page }) => {
+  await page.goto('/lesson/u01l04')
+  await expect(page.getByRole('heading', { name: 'Not built yet' })).toBeVisible()
+})
+
+test('a failed load offers to try again', async ({ page }) => {
+  await page.route('**/c/**', (r) => r.abort())
+  await page.goto('/lesson/u01l01')
+  await expect(page.getByRole('button', { name: 'Try again' })).toBeVisible()
+})
