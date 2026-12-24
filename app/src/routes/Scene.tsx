@@ -138,7 +138,19 @@ function Theatre({ t, v, db, english: was }: Ready) {
   // a small screen moves just far enough to show what has to be answered
   useEffect(() => {
     scrollTo(0, 0)
-    if (answers.current?.childElementCount) reveal(answers.current)
+    const el = answers.current
+    if (!el?.childElementCount) return
+    reveal(el)
+    // the page can still grow after this, so it is done again until the learner touches the screen
+    const grown = new ResizeObserver(() => reveal(el))
+    grown.observe(el.parentElement!)
+    const touched = ['pointerdown', 'keydown', 'wheel'] as const
+    const stop = () => grown.disconnect()
+    for (const e of touched) addEventListener(e, stop, { once: true })
+    return () => {
+      stop()
+      for (const e of touched) removeEventListener(e, stop)
+    }
   }, [key])
 
   // what was just said about the answer is brought into view

@@ -399,3 +399,13 @@ Each entry gives what was weighed, what was picked and why, and what it costs. E
 - Review round 2 (PR 20): only a typed sentence can be told its particle is wrong; in a single word the same difference is a typo and gets no line. The area read aloud is always on the page.
 
 **When browser tests run on GitHub (not decided).** Asked on 24 December. Suggested: a quick check on every push, the full browser tests once when a pull request is ready to merge. Waiting for the owner; nothing changed.
+
+**Whole-flow tests (W-16).**
+- Six flows, each at phone (360) and laptop (1280) size: first visit and lesson, wrong answers, offline lesson, leave and resume, one conversation, one review.
+- Two older tests that walked the same paths are removed rather than run twice.
+- All browser tests now ask for reduced motion, so a touch does not wait for an entrance animation. Weighed: animations on, which is slower. Cost: the animated path is not tested.
+- That change found a real fault: with reduced motion the answers of a conversation turn ended up 8 pixels under the bottom bar, because the page grew after the scroll. The screen now scrolls again if it grows, until the learner touches it.
+- "Three times in a row in CI" is not yet met in one go: repeating the run three times spends about 25 GitHub minutes. It is counted over the pull request's runs and the run on main.
+- The scroll fix has its own check: the test adds height under a finished turn and expects the answers to stay above the bar. It fails without the fix.
+- Left as they are: the shared walker keeps ignoring a missed touch (a button that never works still fails), and the conversation flow repeats a few lines of the conversation test.
+

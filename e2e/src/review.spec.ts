@@ -1,26 +1,9 @@
 import AxeBuilder from '@axe-core/playwright'
 import { expect, test, type Page } from '@playwright/test'
 import { solve } from './pairs.ts'
+import { walk } from './walk.ts'
 
 test.use({ viewport: { width: 360, height: 760 } })
-
-// answers by trying, until the heading is seen
-async function walk(page: Page, end: RegExp) {
-  const go = page.getByRole('button', { name: /^(Check|Continue|Skip writing)$/ })
-  const bank = page.getByRole('group', { name: 'Words to use' }).getByRole('button')
-  for (let i = 0; i < 300; i++) {
-    if (await page.getByRole('heading', { name: end }).isVisible()) return
-    if ((await go.textContent()) === 'Check') {
-      const box = page.getByRole('textbox')
-      if (await box.isVisible()) await box.fill(`x${i}`)
-      else if (await bank.count()) await bank.first().click()
-      else await page.locator('main button[aria-pressed]:enabled').first().click()
-    }
-    if (await page.getByRole('group', { name: 'Meanings' }).isVisible()) await solve(page)
-    await go.click()
-  }
-  throw new Error('it did not end')
-}
 
 // a lesson on one day, its reviews two days later
 async function withReviews(page: Page) {
@@ -35,13 +18,6 @@ async function withReviews(page: Page) {
   await page.getByRole('link', { name: /^Review \d+ cards?$/ }).click()
   await expect(page.getByRole('progressbar', { name: 'Review progress' })).toBeVisible()
 }
-
-test('due cards are reviewed until the day is done', async ({ page }) => {
-  await withReviews(page)
-  await walk(page, /You are done for today/)
-  await page.getByRole('link', { name: 'Go home' }).click()
-  await expect(page.getByRole('link', { name: /^Review \d/ })).toHaveCount(0)
-})
 
 test('an answer can be undone, and a card skipped', async ({ page }) => {
   await withReviews(page)

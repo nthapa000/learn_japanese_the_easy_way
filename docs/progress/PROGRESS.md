@@ -193,6 +193,13 @@ Checks: 213 unit tests and 32 browser tests pass. Review of [#8](https://github.
 - Choices with no memory aid show only the answer after two misses.
 - Not done: nobody reads the noted answers yet, and the one second has not been tried by a person.
 
+## 24 December: whole-app tests
+
+- Six paths through the app are now tested on a phone size and a laptop size.
+- They found that with animations off, a conversation's answers could sit partly under the bottom button. Fixed.
+- Checks: all passed. Review round 1 found nothing that had to change; a test was added so the scroll fix cannot be lost unnoticed.
+- Not done: three passing runs in a row on GitHub are counted over several pushes, not one run.
+
 ## Where the app stands
 
 - Works: the first visit, the home map, lessons, unit checks, reviews and five conversations.
