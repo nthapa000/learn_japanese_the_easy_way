@@ -1,6 +1,7 @@
 // one question. It shows the choices and hands the answer up; judging is done outside
 import { asKana, kana, type Ask as Q, type Phase, drop } from '@n5/core'
 import { useEffect, useRef, useId, type PointerEvent } from 'react'
+import { flushSync } from 'react-dom'
 import { Ja } from '../parts/Ja.tsx'
 import { Opt, type Mark } from '../parts/Opt.tsx'
 import { Hear, say } from './Hear.tsx'
@@ -25,6 +26,13 @@ export function Ask({ s, phase, val, missed, onVal }: Props) {
     if (done) return 'dim'
     return i === val ? 'pick' : 'none'
   }
+  const pick = (i: number) => {
+    if (s.t !== 'pick') return
+    const o = s.opts[i]!
+    if (o.snd) say(o.snd)
+    onVal(i)
+  }
+  useNumbers(s.t === 'pick' && !done ? s.opts.length : 0, missed, pick)
   return (
     <div className="flex flex-col gap-4">
       <div className="card flex flex-col items-center gap-2 text-center">
@@ -54,10 +62,7 @@ export function Ask({ s, phase, val, missed, onVal }: Props) {
               num={i + 1}
               mark={mark(i, s.ans)}
               disabled={done || i === missed}
-              onPick={() => {
-                if (o.snd) say(o.snd)
-                onVal(i)
-              }}
+              onPick={() => pick(i)}
               {...(o.m && { lang: 'ja' })}
             >
               {o.m ? <Ja m={o.m} className="text-2xl" /> : o.en}
@@ -95,6 +100,22 @@ export function Ask({ s, phase, val, missed, onVal }: Props) {
       {s.t === 'tiles' && <Tiles tiles={s.tiles} val={Array.isArray(val) ? val : []} done={done} onVal={onVal} />}
     </div>
   )
+}
+
+// keys 1 to 4 pick a choice. Focus then goes to Check, so Enter finishes the job
+function useNumbers(count: number, missed: Answer, pick: (i: number) => void) {
+  useEffect(() => {
+    const on = (e: KeyboardEvent) => {
+      const i = Number(e.key) - 1
+      if (e.ctrlKey || e.metaKey || e.altKey || e.repeat || !Number.isInteger(i)) return
+      if (i < 0 || i >= count || i === missed) return
+      // drawn at once, as Check is off until something is picked
+      flushSync(() => pick(i))
+      document.querySelector<HTMLButtonElement>('button[type=submit]')?.focus()
+    }
+    addEventListener('keydown', on)
+    return () => removeEventListener('keydown', on)
+  })
 }
 
 // romaji may be typed for a Japanese answer, and the kana it makes is shown underneath

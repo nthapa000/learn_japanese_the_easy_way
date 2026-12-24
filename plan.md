@@ -1213,7 +1213,7 @@ Size S. Needs: A-02, A-03, A-04, A-05.
 
 **Gate:** A tester plays units 1 to 32 with no open problem.
 
-**Order:** W-17 + W-18 + W-19 + W-20 + W-21 + W-22 + W-26 + W-27 + W-29 + W-32, then W-23 + W-28, then W-24, then W-25, then W-30 + W-31.
+**Order:** W-17 + W-18 + W-19 + W-20 + W-21 + W-22 + W-26 + W-27 + W-29 + W-32, then W-23 + W-28, then W-24, then W-25, then W-30 + W-31, then W-46 + W-47 + W-48.
 
 #### W-17 Grammar notes
 
@@ -1224,6 +1224,32 @@ Size M. Needs: W-03.
 - [ ] Sources open on tap.
 
 **Done when:** All 102 cards render, and each opens from any exercise that uses it.
+
+#### W-46 Hindi beside each grammar point
+
+Size S. Needs: W-03. Asked for by the owner on 24 December, after a study-method video.
+
+- [ ] The new grammar card shows the Japanese and Hindi patterns side by side, from `content/hindi_bridge.json` (already built into the unit files).
+- [ ] It says plainly when the two do not match, using the note.
+
+**Done when:** Every grammar point with a Hindi map shows it. The Hindi still needs a second reader.
+
+#### W-47 Why, and My doubts
+
+Size M. Needs: W-12, W-17.
+
+- [ ] A wrong answer offers "Why?", which shows the note for that word, kana or pattern. No new Japanese is written for it.
+- [ ] "Keep as a doubt" adds it to a list the learner can open and clear.
+
+**Done when:** A doubt kept in a lesson is in the list after a restart, and clearing it is a new log line.
+
+#### W-48 This one is hard
+
+Size S. Needs: W-12, K-03.
+
+- [ ] A button on a card brings it back more often for a while, without counting it as wrong. "Skip today" only moves it to tomorrow and changes nothing after that.
+
+**Done when:** A marked card comes back sooner than an unmarked one with the same history.
 
 #### W-18 Change the form, find the star
 
