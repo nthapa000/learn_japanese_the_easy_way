@@ -86,6 +86,10 @@ Answers to the follow-up questions:
 
 > also check if you can have some pr review command after each pr something use in https://github.com/nthapa000/iitj_chatbot , and post it inside each pr and iterate yourself
 
+**P11, 24 December 2026**
+
+> keep on building the application --> try to build it fully and testing and everthing end to end.. also use chrome to add some screenshot of the application or work done so that i can understand how you worked step by step * also remember if the usage gets over or fully consumed it will be refilled in 6:40 AM so then once it is refilled start working on the project again * lets assume if you completed building the web app fully end to end * i did translation my free credit to sarvam are over so , and hindi trnaslaition was almost finished, remainign you can do it ohkay ( i have putten 100 credits in sarvam) so you can start transalting remaingin * [output of the run: 1375 of 1434, then "Sarvam said no (402, no credits left)"] * and remainig keep on building the app , i am sleeping now
+
 ## 2. Decisions
 
 | No. | Decision | Why | From |
@@ -225,3 +229,14 @@ Each entry gives what was weighed, what was picked and why, and what it costs. E
 - The export file leaves out the device id, so two devices are still two after a copy. Importing adds only new lines and never changes one. A broken file is refused before anything is written.
 - Review round 1 (PR 4): every field of an imported line is checked, not only that it is there, because a bad line in a log that is never edited would stay for good.
 
+
+**Finishing the Hindi (C-12, C-13).**
+- Found: the run stopped at 1,396 of 1,434 lines when the credit ran out. The build machine cannot reach Sarvam.
+- Picked: write the last 38 lines by hand, and proofread the rest. Weighed: leave them for a second run.
+- Why proofread: word meanings were translated from one English word with no context, so several were wrong ("fine; no thank you" came out as a penalty, "right" answers as English words). 331 lines were corrected or added.
+- Cost: the old sound of a corrected line is removed, so it is never played against new text. The owner runs the tool once more to make about 331 clips.
+- Review round 1 (PR 5): meanings, speaker forms and lines that drifted from the Japanese were corrected. Notes in brackets stay on screen but are left out of the sound. Cost: 382 clips to make instead of 331.
+
+**Progress log.**
+- Asked: a file with screenshots that shows the build step by step.
+- Picked: `docs/progress/PROGRESS.md`. Screenshots come from a headless Chrome in the build workspace, because the Chrome extension is not connected and the desktop browser cannot open a local build.
