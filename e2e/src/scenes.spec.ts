@@ -50,6 +50,20 @@ for (let part = 0; part < PARTS; part++)
     expect(bad).toEqual([])
   })
 
+test('a log that cannot be read is not shown as a shut scene', async ({ page }) => {
+  await page.addInitScript(() => {
+    for (const k of ['getAll', 'openCursor'] as const) {
+      const real = IDBObjectStore.prototype[k] as (...a: unknown[]) => IDBRequest
+      IDBObjectStore.prototype[k] = function (this: IDBObjectStore, ...a: unknown[]) {
+        if (this.name === 'evs') throw new DOMException('broken', 'UnknownError')
+        return real.apply(this, a)
+      } as never
+    }
+  })
+  await page.goto('/scene/c_s01')
+  await expect(page.getByRole('heading', { name: 'The scene did not load' })).toBeVisible()
+})
+
 const wide = (page: Page) => page.evaluate(() => document.documentElement.scrollWidth - innerWidth)
 const big = (page: Page) => page.evaluate(() => (document.documentElement.style.fontSize = '200%'))
 const axe = async (page: Page) => (await new AxeBuilder({ page }).analyze()).violations

@@ -1,4 +1,4 @@
-import { dayOf, findScenes, groupOf, sceneDue, type Ev, type Group } from '@n5/core'
+import { dayOf, findScenes, firstSet, groupOf, sceneDue, type Ev, type Group } from '@n5/core'
 import { useEffect, useState } from 'react'
 import { Link } from 'react-router'
 import { Icon } from '../parts/Icon.tsx'
@@ -46,7 +46,7 @@ export function Component() {
       // the set asked for in the first ten minutes leads
       const track = await db?.get<string>('track', '')
       if (off) return
-      if (!last && track) setSet(groupOf(track))
+      if (!last) setSet(firstSet(list, track ?? ''))
       setD({ list, evs })
     })().catch(() => !off && setD('fail'))
     return () => void (off = true)

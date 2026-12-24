@@ -36,7 +36,7 @@ const sound = (g: string) =>
 // reading help for the first scenes, worked out from the kana
 export const romaji = (m: string) =>
   groups(m)
-    .map((g) => toRomaji(sound(g)).replace(/([.,!?])(?=\w)/g, '$1 '))
+    .map((g) => toRomaji(sound(g)).replace(/([.,!?])(?=[\w‘“])/g, '$1 '))
     .join(' ')
 
 // word groups, each still with its marks

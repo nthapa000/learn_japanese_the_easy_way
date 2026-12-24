@@ -61,8 +61,8 @@ function Loader({ id }: { id: string }) {
     let off = false
     void (async () => {
       const db = await store()
-      const evs = (await db?.all().catch(() => [])) ?? []
-      const d = await loadScene(id, evs).catch(() => 'fail' as const)
+      // a log that cannot be read is a failure: taken as empty, it would shut scenes wrongly
+      const d = await (async () => loadScene(id, (await db?.all()) ?? []))().catch(() => 'fail' as const)
       if (!d || d === 'fail' || d.shut) return void (!off && setReady(d ?? 'none'))
       const english = (await db?.get('english', true)) ?? true
       if (!off) setReady({ ...d, db, english })

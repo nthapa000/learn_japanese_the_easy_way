@@ -16,6 +16,12 @@ export function gateOf(s: Row, unit: number, evs: readonly Ev[]): Gate {
   return s.easy ? 'two' : 'shut'
 }
 
+// the chosen set leads only if something in it can be played
+export function firstSet(list: readonly { field: string; gate: Gate }[], track: string): Group {
+  const open = list.some((s) => s.gate !== 'shut' && groupOf(s.field) === groupOf(track))
+  return track && open ? groupOf(track) : 'daily'
+}
+
 export function findScenes<T extends Row>(list: readonly T[], q: string): T[] {
   const words = q.toLowerCase().split(/\s+/).filter(Boolean)
   return list.filter((s) => {

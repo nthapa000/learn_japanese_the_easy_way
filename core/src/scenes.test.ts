@@ -6,7 +6,8 @@ import type { Ev } from './events.ts'
 import { reached } from './home.ts'
 import { romaji } from './ja.ts'
 import { beat, sceneDue, startScene, step } from './scene.ts'
-import { findScenes, gateOf, groupOf } from './scenes.ts'
+import { points } from './score.ts'
+import { findScenes, firstSet, gateOf, groupOf } from './scenes.ts'
 
 const { index, files } = make(load(resolve(import.meta.dirname, '../../content')))
 const talk = (id: string) => JSON.parse(files[index.files[id]!]!) as Talk
@@ -67,7 +68,25 @@ describe('what is open', () => {
   })
 })
 
+describe('the set the list opens on', () => {
+  const at = (unit: number) => index.scenes.map((s) => ({ ...s, gate: gateOf(s, unit, []) }))
+  it('is the chosen one when something in it can be played', () => {
+    expect(firstSet(at(9), 'software')).toBe('software')
+    expect(firstSet(at(31), 'jobs')).toBe('jobs')
+  })
+  it('is daily life when the chosen one is all shut, or none was chosen', () => {
+    expect(firstSet(at(1), 'software')).toBe('daily')
+    expect(firstSet(at(1), 'jobs')).toBe('daily')
+    expect(firstSet(at(31), '')).toBe('daily')
+  })
+})
+
 describe('the short play', () => {
+  it('leaves the first-play points for the full play', () => {
+    const short = ev('scene', 'c_d03', { pass: true, short: true })
+    expect(points([short])).toBe(5)
+    expect(points([short, ev('scene', 'c_d03', { pass: true })])).toBe(25)
+  })
   it('is takes 1 and 2 only, and ends', () => {
     for (const s of index.scenes.filter((x) => x.easy)) {
       let p = startScene(talk(s.id), s.id, 2)
@@ -123,6 +142,9 @@ describe('romaji help', () => {
   it('spaces what follows a mark, and keeps English words', () => {
     expect(romaji('はい。あ、かさ!')).toBe('hai. a, kasa!')
     expect(romaji('Python と Go が')).toBe('Python to Go ga')
+  })
+  it('spaces an opening quote after a stop', () => {
+    expect(romaji('ます。「{改札|かいさつ}」は')).toBe('masu. ‘kaisatsu’wa')
   })
   it('leaves no kana in any line of a survival scene', () => {
     for (const s of index.scenes.filter((x) => x.easy)) {
