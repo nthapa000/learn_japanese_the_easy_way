@@ -98,6 +98,9 @@ const canRead = (s: string, known: ReadonlySet<string>) => {
 }
 
 const PARTICLES = ['は', 'が', 'を', 'に', 'で', 'と', 'も', 'の', 'へ', 'から', 'まで']
+const RARE = ['へ', 'から', 'まで']
+// one way only: a topic は or も can stand where に was, but not the other way for a person or thing
+const ALSO: Record<string, string[]> = { に: ['は', 'も'], へ: ['は', 'も', 'が'] }
 // へ and に can both be right after a place, so they are never offered together
 const RIVAL: Record<string, string[]> = {
   へ: ['に', 'まで'],
@@ -122,19 +125,32 @@ export function gapOf(s: Sent, r: Rnd): { before: string; after: string; opts: s
     // a group that is only kana may just end in that letter, such as とても
     if (p && x.length > p.length && /[}ァ-ヶー一-龥]$/.test(x.slice(0, -p.length))) spots.push({ i, p })
   })
-  if (!spots.length) return null
-  const at = spots[Math.floor(r() * spots.length)]!
-  const bad = mix(
-    PARTICLES.filter((p) => p !== at.p && !RIVAL[at.p]?.includes(p) && !RIVAL[p]?.includes(at.p)),
-    r,
-  ).slice(0, 2)
-  if (bad.length < 2) return null
-  const { opts, ans } = place(at.p, bad, r)
-  const own = g[at.i]!.slice(0, -at.p.length)
-  return { before: [...g.slice(0, at.i), own].join(' '), after: g.slice(at.i + 1).join(' '), opts, ans }
+  // a spot without enough fair wrong answers is passed over for another
+  for (const at of mix(spots, r)) {
+    const fair = PARTICLES.filter(
+      (p) => p !== at.p && !ALSO[at.p]?.includes(p) && !RIVAL[at.p]?.includes(p) && !RIVAL[p]?.includes(at.p),
+    )
+    // the ones met most come first, as those are the likeliest mix ups
+    const often = mix(
+      fair.filter((p) => !RARE.includes(p)),
+      r,
+    )
+    const bad = [
+      ...often,
+      ...mix(
+        fair.filter((p) => RARE.includes(p)),
+        r,
+      ),
+    ].slice(0, 3)
+    if (bad.length < 2) continue
+    const { opts, ans } = place(at.p, bad, r)
+    const own = g[at.i]!.slice(0, -at.p.length)
+    return { before: [...g.slice(0, at.i), own].join(' '), after: g.slice(at.i + 1).join(' '), opts, ans }
+  }
+  return null
 }
 
-// at most eight tiles, or the screen turns into a puzzle about fingers
+// at most eight tiles of the sentence, and one spare, or the screen turns into a puzzle about fingers
 export function tilesOf(m: string, max = 8): string[] {
   const g = groups(m).map((x) => x.replace(/[。、]/g, ''))
   while (g.length > max) {
@@ -361,8 +377,12 @@ export function maker(u: UnitFile, pool: Pool, r: Rnd) {
     tiles: (s: Sent): Ask | null => {
       const t = tilesOf(s.m)
       if (t.length < 2) return null
-      let m = mix(t, r)
-      if (m.join() === t.join()) m = [...t.slice(1), t[0]!]
+      // one extra tile: a word of this sentence with a particle that cannot go there
+      const g = gapOf(s, r)
+      const extra = g && `${g.before.split(' ').at(-1)}${g.opts[(g.ans + 1) % g.opts.length]}`
+      const all = extra && !t.join(' ').split(' ').includes(extra) ? [...t, extra] : t
+      let m = mix(all, r)
+      if (m.join() === all.join()) m = [...all.slice(1), all[0]!]
       return {
         t: 'tiles',
         id: id(),

@@ -71,6 +71,17 @@ Checks: 213 unit tests and 32 browser tests pass. Review of [#8](https://github.
 - Checks: 217 unit tests and 34 browser tests.
 - Not done: not tried with a real Japanese keyboard.
 
+## 24 December: tiles and particles
+
+- Sentence tiles can be tapped or dragged, and one tile does not belong.
+- A particle blank offers three or four choices.
+
+![Building a sentence, and a particle blank](img/w-07-tiles.png)
+
+- Review round 1 found two drag faults: a shaky tap moved a tile, and two tiles could not be swapped by dragging rightwards. Both are fixed.
+- Checks: 229 unit tests and 38 browser tests.
+- Not done: dragging with a real finger.
+
 ## Where the app stands
 
 - Works: the home map, lessons and unit checks.

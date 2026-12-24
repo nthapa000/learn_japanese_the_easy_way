@@ -1,6 +1,6 @@
 // one question. It shows the choices and hands the answer up; judging is done outside
-import { asKana, kana, type Ask as Q, type Phase } from '@n5/core'
-import { useEffect, useRef, useId } from 'react'
+import { asKana, kana, type Ask as Q, type Phase, drop } from '@n5/core'
+import { useEffect, useRef, useId, type PointerEvent } from 'react'
 import { Ja } from '../parts/Ja.tsx'
 import { Opt, type Mark } from '../parts/Opt.tsx'
 import { Hear, say } from './Hear.tsx'
@@ -80,7 +80,7 @@ export function Ask({ s, phase, val, missed, onVal }: Props) {
             </span>{' '}
             <Ja m={s.after} gap />
           </p>
-          <div className="grid grid-cols-3 gap-3">
+          <div className="grid grid-cols-2 gap-3">
             {s.opts.map((o, i) => (
               <Opt key={o} mark={mark(i, s.ans)} disabled={done || i === missed} onPick={() => onVal(i)} lang="ja">
                 {o}
@@ -159,8 +159,65 @@ function Tiles({
     used.current = true
     onVal(v)
   }
-  const tile = (i: number, on: () => void) => (
-    <button key={i} type="button" className="touch bg-card px-4 text-xl" disabled={done} onClick={on}>
+  // a drag starts after a few pixels, so a tap stays a tap
+  const grab = useRef<{ i: number; id: number; box: DOMRect; x: number; y: number; far: boolean } | null>(null)
+  const moved = useRef(false)
+  const end = (e: PointerEvent<HTMLButtonElement>) => {
+    const g = grab.current
+    if (g?.id !== e.pointerId) return
+    grab.current = null
+    Object.assign(e.currentTarget.style, { transform: '', zIndex: '' })
+    if (!g.far) return
+    // let go where it was picked up: a shaky tap, so the click goes through
+    const { left, right, top, bottom } = g.box
+    if (e.clientX >= left && e.clientX <= right && e.clientY >= top && e.clientY <= bottom) return
+    moved.current = true
+    if (e.type === 'pointercancel') return
+    // the tile under the finger, or the row it was let go on
+    const under = document
+      .elementsFromPoint(e.clientX, e.clientY)
+      .filter((n) => n !== e.currentTarget && !e.currentTarget.contains(n))
+    const to = under[0]?.closest<HTMLElement>('[data-row]')
+    if (to?.dataset.row === 'bank') return move(val.filter((x) => x !== g.i))
+    if (!to) return
+    const on = under[0]!.closest<HTMLElement>('[data-at]')
+    if (!on) return move(drop(val, g.i, null))
+    // the right half of a tile means behind it
+    const box = on.getBoundingClientRect()
+    move(drop(val, g.i, Number(on.dataset.at), e.clientX > box.left + box.width / 2))
+  }
+  const tile = (i: number, on: () => void, placed: boolean) => (
+    <button
+      key={i}
+      type="button"
+      className="touch relative max-w-full touch-none bg-card px-4 text-xl break-words select-none"
+      data-at={placed ? i : undefined}
+      disabled={done}
+      onPointerDown={(e) => {
+        // one finger at a time, and only the main button
+        if (grab.current || e.button !== 0) return
+        moved.current = false
+        const box = e.currentTarget.getBoundingClientRect()
+        grab.current = { i, id: e.pointerId, box, x: e.clientX, y: e.clientY, far: false }
+        e.currentTarget.setPointerCapture(e.pointerId)
+      }}
+      onPointerMove={(e) => {
+        const g = grab.current
+        if (g?.id !== e.pointerId) return
+        const [dx, dy] = [e.clientX - g.x, e.clientY - g.y]
+        g.far ||= Math.hypot(dx, dy) > 8
+        if (g.far) Object.assign(e.currentTarget.style, { transform: `translate(${dx}px, ${dy}px)`, zIndex: '10' })
+      }}
+      onPointerUp={end}
+      onPointerCancel={end}
+      // the click that follows a drag is not a tap
+      onClick={(e) => {
+        const after = moved.current && e.detail
+        moved.current = false
+        if (after) return
+        on()
+      }}
+    >
       <Ja m={bare(tiles[i]!)} />
     </button>
   )
@@ -177,12 +234,13 @@ function Tiles({
       <div
         aria-label="Your sentence"
         role="group"
+        data-row="line"
         className="flex min-h-16 flex-wrap gap-2 border-b-2 border-line pb-2"
       >
-        {val.map((i) => tile(i, () => move(val.filter((x) => x !== i))))}
+        {val.map((i) => tile(i, () => move(val.filter((x) => x !== i)), true))}
       </div>
-      <div ref={bank} aria-label="Words to use" role="group" className="flex flex-wrap gap-2">
-        {tiles.map((_, i) => (val.includes(i) ? null : tile(i, () => move([...val, i]))))}
+      <div ref={bank} aria-label="Words to use" role="group" data-row="bank" className="flex min-h-16 flex-wrap gap-2">
+        {tiles.map((_, i) => (val.includes(i) ? null : tile(i, () => move([...val, i]), false)))}
       </div>
     </>
   )

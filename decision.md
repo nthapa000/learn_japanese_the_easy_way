@@ -271,3 +271,13 @@ Each entry gives what was weighed, what was picked and why, and what it costs. E
 - Cost: the learner sees latin letters in the box and kana below, not kana in the box.
 - Not done: trying it with a real Japanese keyboard on a phone. The test sends the same key event a browser would.
 - Review round 1 (PR 9): `tch` is read as `cch`, so `kotchi` gives こっち. Weighed: leaving it, since `kocchi` already worked. Picked because learners see it spelled `kotchi`. Cost: one more spelling rule before the conversion library. The `tch` test failed first.
+
+**Tiles and particles (W-07).**
+- The spare tile is a word from the same sentence with a particle that cannot go there. Weighed: a word borrowed from another sentence. A borrowed word such as わたしは could make a second right sentence. Cost: a sentence with no such particle gets no spare tile.
+- A blank offers up to four particles, never fewer than three. Fair ones only, the common ones first. Where fewer than four are fair it shows three, and some blanks offer rarer particles that are easy to rule out.
+- は and も are not offered where に or へ is the answer, because a topic can stand there.
+- Dragging uses pointer events, so it works with a finger. Weighed: the browser's drag and drop, which is unreliable on phones, and a drag library, which adds weight. Cost: about 40 lines of our own, and a page cannot be scrolled by starting on a tile.
+- Every drag has a tap way. Dragging is tested with a mouse in the browser, not yet with a finger.
+- The "except in the exam format" rule waits for the exams.
+- Lessons changed, so a lesson left half done before this update may replay its answers against new questions.
+- Review round 1 (PR 10): a drag let go inside its own box counts as a tap, and letting go on the right half of a tile puts it behind that tile. が is not offered where へ is the answer. Weighed for the shaky tap: a larger drag threshold, which would still lose some taps. Cost: a drag shorter than the tile does nothing.
