@@ -15,8 +15,11 @@ test('every grammar point has a card with a pattern, a trap, an example and sour
     await page.goto(`/look/grammar/${id}`)
     const card = page.locator('[data-note]')
     await card.waitFor()
-    const ok = await card.evaluate((c) =>
-      ['[data-pattern]', '[data-trap]', '[data-example]', 'details a[href^="http"]'].every((q) => c.querySelector(q)),
+    const ok = await card.evaluate(
+      (c) =>
+        ['[data-pattern]', '[data-trap]', '[data-example]', 'details a[href^="http"]'].every((q) =>
+          c.querySelector(q),
+        ) && !c.textContent!.includes('{'),
     )
     if (!ok) bad.push(id)
   }

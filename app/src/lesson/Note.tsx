@@ -1,6 +1,6 @@
 // the half-minute card for one grammar point
 import type { Gram, Sent } from '@n5/content'
-import type { Play } from '@n5/core'
+import { bits, examples, type Play } from '@n5/core'
 import { useRef } from 'react'
 import { Ja } from '../parts/Ja.tsx'
 import { Meaning } from '../parts/Meaning.tsx'
@@ -12,9 +12,17 @@ export interface Point {
 }
 
 // the point and two sentences that use it, from the unit that teaches it
-export function pointOf(u: { gram: Gram[]; sents: Sent[] }, id: string): Point | null {
+export function pointOf(u: { gram: Gram[]; sents: Sent[] }, id: string, p?: Play): Point | null {
   const g = u.gram.find((x) => x.id === id)
-  return g ? { g, ex: u.sents.filter((x) => x.g === id).slice(0, 2) } : null
+  return g
+    ? {
+        g,
+        ex: examples(
+          u.sents.filter((x) => x.g === id),
+          p,
+        ),
+      }
+    : null
 }
 
 // the note for the question just answered. Before that it would give the answer away
@@ -23,7 +31,7 @@ export function noteFor(units: { gram: Gram[]; sents: Sent[] }[], p: Play | null
   const s = p.steps[p.at]
   if (!s || s.t === 'meet') return null
   for (const u of units) {
-    const found = pointOf(u, s.item)
+    const found = pointOf(u, s.item, p)
     if (found) return found
   }
   return null
@@ -52,7 +60,19 @@ export function Note({ g, ex }: Point) {
       <p>{g.form}</p>
       <p data-trap>
         <span className="font-head font-semibold">Watch out: </span>
-        {g.tip}
+        {/* readings above, and the English left to wrap as English */}
+        {bits(g.tip).map((b, i) =>
+          b.r ? (
+            <ruby key={i} lang="ja">
+              {b.t}
+              <rp>(</rp>
+              <rt>{b.r}</rt>
+              <rp>)</rp>
+            </ruby>
+          ) : (
+            b.t
+          ),
+        )}
       </p>
       {more.map((s) => (
         <Example key={s.id} s={s} />
@@ -85,9 +105,9 @@ export function NoteButton(p: Point) {
       <dialog
         ref={box}
         aria-label="Grammar note"
-        className="m-auto max-h-[90dvh] w-[min(32rem,94vw)] overflow-y-auto rounded-2xl bg-bg p-3 text-ink backdrop:bg-black/60"
+        className="m-auto max-h-[90dvh] w-[min(32rem,100%)] max-w-[calc(100%-0.5rem)] overflow-y-auto rounded-2xl bg-bg p-1 text-ink backdrop:bg-black/60"
       >
-        <div className="flex justify-end">
+        <div className="sticky top-0 flex justify-end bg-bg py-1">
           <button type="button" className="btn" onClick={() => box.current?.close()}>
             Close
           </button>

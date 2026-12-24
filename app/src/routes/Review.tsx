@@ -260,6 +260,8 @@ export function Component() {
           )}
           {back}
         </div>
+        {/* under the question, so the bottom bar stays low at large text */}
+        {note && <NoteButton key={s.id} {...note} />}
       </main>
       <footer className="sticky bottom-0 -mx-4 flex flex-col gap-2 bg-bg px-4 pt-2 pb-4">
         {/* capped, so large text cannot push the question off the screen */}
@@ -270,7 +272,6 @@ export function Component() {
         >
           <Feedback s={s} phase={play.phase} missed={missed} onDispute={dispute} />
         </div>
-        {note && <NoteButton key={s.id} {...note} />}
         <button type="submit" className="btn btn-main w-full" disabled={open && (empty || val === missed)}>
           {open ? 'Check' : 'Continue'}
         </button>

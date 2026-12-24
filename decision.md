@@ -426,4 +426,6 @@ Each entry gives what was weighed, what was picked and why, and what it costs. E
 - A right answer to a grammar question no longer moves on by itself, so there is time to open the note.
 - 21 points have one example sentence, not two. No new Japanese was written to fill them.
 - Each card is also a page of its own, at /look/grammar/ and the point's name.
+- Waiting on a right grammar answer costs one tap each time. Weighed: keeping the automatic move and losing the chance to open the note.
+- After review: in checks and reviews the note leaves out any sentence that a later question asks about, so it can show one sentence or none.
 

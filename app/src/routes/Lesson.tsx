@@ -204,6 +204,8 @@ function Lesson({ id }: { id: string }) {
             <Ask s={s} phase={play.phase} val={val} missed={missed} onVal={setVal} />
           )}
         </div>
+        {/* under the question, so the bottom bar stays low at large text */}
+        {note && <NoteButton key={s.id} {...note} />}
       </main>
       <footer className="sticky bottom-0 -mx-4 flex flex-col gap-2 bg-bg px-4 pt-2 pb-4">
         {/* capped, so large text cannot push the question off the screen */}
@@ -216,7 +218,6 @@ function Lesson({ id }: { id: string }) {
             <Feedback s={s} phase={play.phase} missed={missed} onDispute={db ? dispute : undefined} />
           )}
         </div>
-        {note && <NoteButton key={s.id} {...note} />}
         <button
           type="submit"
           className="btn btn-main w-full"
