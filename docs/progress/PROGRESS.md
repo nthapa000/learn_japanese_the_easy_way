@@ -257,3 +257,13 @@ Checks: 213 unit tests and 32 browser tests pass. Review of [#8](https://github.
 - Not done: no listening by a person, so whether every wrong reply is clearly wrong is untested.
 
 ![say it, which rule, reply](img/w20-talk.png)
+
+## 25 December: Hindi beside grammar
+
+- Built by a second agent working in parallel. The grammar card compares the Japanese and Hindi patterns and says whether they match.
+- 32 points have a Hindi map; 11 are marked as different.
+- Checks: `pnpm check` and the grammar browser tests. The review asked for these notes and found no code problem.
+- Not done: the Hindi still has no second reader.
+
+<img src="img/w46-card.png" width="220" alt="Hindi beside a grammar point">
+
