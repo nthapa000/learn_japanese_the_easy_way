@@ -49,6 +49,17 @@ export function judge(s: Ask, a: number | string | number[]): boolean {
   return plain(a.map((i) => s.tiles[i]).join(' ')).replace(/[。、]/g, '') === s.ok
 }
 
+// the answer as words, to keep or to explain
+export const given = (s: Ask, a: number | string | number[]) =>
+  s.t === 'tiles' && Array.isArray(a) ? a.map((i) => s.tiles[i]).join(' ') : String(a)
+
+// one line on what went wrong, when there is more to say than the answer itself
+export function whyWrong(s: Ask, a: number | string | number[]): string | undefined {
+  if (s.t !== 'type' && s.t !== 'tiles') return
+  const r = check(given(s, a), s.t === 'type' ? s.ok : [s.ok])
+  return r.ok || r.miss === 'word' ? undefined : r.say
+}
+
 export function results(p: Play, lesson: string): Pick<Ev, 'kind' | 'item' | 'skill' | 'grade' | 'data'>[] {
   // one review line for each item and skill, from the first time it was asked
   const first = new Map<string, Play['log'][number]>()

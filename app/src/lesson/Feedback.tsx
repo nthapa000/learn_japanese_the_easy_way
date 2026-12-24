@@ -1,4 +1,4 @@
-import type { Play, Step } from '@n5/core'
+import { given, whyWrong, type Play, type Step } from '@n5/core'
 import { useState } from 'react'
 import { Ja } from '../parts/Ja.tsx'
 
@@ -9,18 +9,22 @@ const answerText = (t: string) =>
 interface Props {
   s: Exclude<Step, { t: 'meet' | 'trace' | 'match' }>
   phase: Play['phase']
+  // the last wrong answer
+  missed: number | string | number[] | null
   // for an answer the learner made: keep it for a second look
   onDispute?: () => void
 }
 
-export function Feedback({ s, phase, onDispute }: Props) {
+export function Feedback({ s, phase, missed, onDispute }: Props) {
   const [noted, setNoted] = useState('')
   if (phase === 'ask') return null
   const answer = s.t === 'pick' ? (s.opts[s.ans]!.m ?? s.opts[s.ans]!.en!) : s.show
   const right = phase === 'right'
   const tone = right ? 'bg-good-bg text-good' : 'bg-miss-bg text-miss'
   // the memory aid names the answer, so it waits until the question is over
-  const why = phase !== 'hint' && s.why
+  const why = phase !== 'hint' && (s.why ?? (phase === 'wrong' && missed !== null ? whyWrong(s, missed) : undefined))
+  // each different answer can be noted
+  const key = missed === null ? '' : `${s.id}:${given(s, missed)}`
   return (
     <div className={`rounded-2xl p-3 ${tone}`} data-waits={!!why}>
       <p className="font-head text-lg font-bold">
@@ -28,16 +32,16 @@ export function Feedback({ s, phase, onDispute }: Props) {
       </p>
       {phase !== 'hint' && <p>{answerText(answer)}</p>}
       {why && <p>{why}</p>}
-      {!right && onDispute && (s.t === 'type' || s.t === 'tiles') && (
+      {!right && onDispute && key && (s.t === 'type' || s.t === 'tiles') && (
         <p>
-          {noted === s.id ? (
+          {noted === key ? (
             'Noted on this device.'
           ) : (
             <button
               type="button"
               className="btn-bare min-h-12 underline"
               onClick={() => {
-                setNoted(s.id)
+                setNoted(key)
                 onDispute()
               }}
             >

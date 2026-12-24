@@ -189,7 +189,8 @@ Checks: 213 unit tests and 32 browser tests pass. Review of [#8](https://github.
 
 <img src="img/w-10-miss.png" width="300">
 
-- Checks: 266 unit tests, 100 browser tests including large text in the dark theme.
+- Review round 1 found that noted answers could not be traced or were saved as the wrong text, the line saying why was missing, and large text let the sheet cover the question. All fixed.
+- Choices with no memory aid show only the answer after two misses.
 - Not done: nobody reads the noted answers yet, and the one second has not been tried by a person.
 
 ## Where the app stands

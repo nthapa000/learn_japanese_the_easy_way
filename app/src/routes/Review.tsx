@@ -1,4 +1,16 @@
-import { act, dayOf, judge, restore, reviewAsk, session, type Act, type Ask as Q, type Ev, type Play } from '@n5/core'
+import {
+  given,
+  act,
+  dayOf,
+  judge,
+  restore,
+  reviewAsk,
+  session,
+  type Act,
+  type Ask as Q,
+  type Ev,
+  type Play,
+} from '@n5/core'
 import { useEffect, useRef, useState, type FormEvent } from 'react'
 import { Link } from 'react-router'
 import { loadUnits, unitOf } from '../data.ts'
@@ -132,12 +144,17 @@ export function Component() {
 
   next.current = () => step('next')
 
-  // the answer is kept as the learner gave it
+  // the answer is kept as the learner gave it, with what it was about
   const dispute = () => {
-    if (!s) return
-    const said = Array.isArray(missed) ? missed.join(' ') : String(missed)
-    void db.add({ kind: 'setting', data: { said, step: s.id } }, Date.now(), v)
-    form.current?.querySelector('input')?.focus()
+    if (!s || missed === null) return
+    const said = given(s, missed)
+    void db.add({ kind: 'setting', item: s.item, skill: s.skill, data: { said, step: s.id } }, Date.now(), v)
+    const f = form.current
+    ;(
+      f?.querySelector('input') ??
+      f?.querySelector<HTMLElement>('button[type=submit]:enabled') ??
+      head.current
+    )?.focus()
   }
 
   const undo = () => {
@@ -241,8 +258,9 @@ export function Component() {
         </div>
       </main>
       <footer className="sticky bottom-0 -mx-4 flex flex-col gap-2 bg-bg px-4 pt-2 pb-4">
-        <div aria-live="polite">
-          <Feedback s={s} phase={play.phase} onDispute={dispute} />
+        {/* capped, so large text cannot push the question off the screen */}
+        <div aria-live="polite" tabIndex={0} className="max-h-[40vh] overflow-y-auto empty:hidden">
+          <Feedback s={s} phase={play.phase} missed={missed} onDispute={dispute} />
         </div>
         <button type="submit" className="btn btn-main w-full" disabled={open && (empty || val === missed)}>
           {open ? 'Check' : 'Continue'}

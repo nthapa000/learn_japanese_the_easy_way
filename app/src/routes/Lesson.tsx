@@ -1,4 +1,16 @@
-import { act, checkLesson, judge, newLesson, restore, results, score, type Act, type Play, type Step } from '@n5/core'
+import {
+  given,
+  act,
+  checkLesson,
+  judge,
+  newLesson,
+  restore,
+  results,
+  score,
+  type Act,
+  type Play,
+  type Step,
+} from '@n5/core'
 import { useEffect, useRef, useState, type FormEvent } from 'react'
 import { Link, useParams } from 'react-router'
 import { loadLesson, unitOf } from '../data.ts'
@@ -115,12 +127,21 @@ function Lesson({ id }: { id: string }) {
 
   next.current = () => step('next')
 
-  // the answer is kept as the learner gave it
+  // the answer is kept as the learner gave it, with what it was about
   const dispute = () => {
-    if (!db || s?.t === 'meet' || !s) return
-    const said = Array.isArray(missed) ? missed.join(' ') : String(missed)
-    void db.add({ kind: 'setting', data: { said, step: s.id } }, Date.now(), d.v)
-    form.current?.querySelector('input')?.focus()
+    if (!db || !s || s.t === 'meet' || s.t === 'trace' || s.t === 'match' || missed === null) return
+    const said = given(s, missed)
+    void db.add(
+      { kind: 'setting', item: s.item, skill: s.skill, data: { said, step: s.id, lesson: id } },
+      Date.now(),
+      d.v,
+    )
+    const f = form.current
+    ;(
+      f?.querySelector('input') ??
+      f?.querySelector<HTMLElement>('button[type=submit]:enabled') ??
+      head.current
+    )?.focus()
   }
 
   // scenes and games are not built, so there is nothing to finish yet
@@ -182,9 +203,10 @@ function Lesson({ id }: { id: string }) {
         </div>
       </main>
       <footer className="sticky bottom-0 -mx-4 flex flex-col gap-2 bg-bg px-4 pt-2 pb-4">
-        <div aria-live="polite">
+        {/* capped, so large text cannot push the question off the screen */}
+        <div aria-live="polite" tabIndex={0} className="max-h-[40vh] overflow-y-auto empty:hidden">
           {s.t !== 'meet' && s.t !== 'trace' && s.t !== 'match' && (
-            <Feedback s={s} phase={play.phase} onDispute={db ? dispute : undefined} />
+            <Feedback s={s} phase={play.phase} missed={missed} onDispute={db ? dispute : undefined} />
           )}
         </div>
         <button

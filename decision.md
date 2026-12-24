@@ -397,4 +397,4 @@ Each entry gives what was weighed, what was picked and why, and what it costs. E
 - The same sheet and rules are used in reviews.
 
 **When browser tests run on GitHub (not decided).** Asked on 24 December. Suggested: a quick check on every push, the full browser tests once when a pull request is ready to merge. Waiting for the owner; nothing changed.
-
+- Review round 1 (PR 20): a noted answer is logged with its item, skill and lesson, in words. After a second miss on a typed or built answer the line that says why comes from the answer checker; choices without a memory aid show only the answer. The sheet is at most 40% of the screen and scrolls, so large text cannot hide the question.

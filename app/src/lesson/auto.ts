@@ -8,17 +8,18 @@ const LATE = 400
 
 export function useAuto(phase: Play['phase'] | undefined, at: number | undefined, read: boolean, next: () => void) {
   const run = useRef(next)
-  const moved = useRef(0)
+  // a clock that only goes forward, whatever the device's time is set to
+  const moved = useRef(-LATE)
   useEffect(() => {
     run.current = next
   })
   useEffect(() => {
     if (phase !== 'right' || read) return
     const t = setTimeout(() => {
-      moved.current = Date.now()
+      moved.current = performance.now()
       run.current()
     }, WAIT)
     return () => clearTimeout(t)
   }, [phase, at, read])
-  return () => Date.now() - moved.current < LATE
+  return () => performance.now() - moved.current < LATE
 }

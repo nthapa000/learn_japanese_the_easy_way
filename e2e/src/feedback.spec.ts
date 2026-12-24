@@ -63,12 +63,21 @@ async function typed(page: Page) {
 const disputes = (page: Page) =>
   page.evaluate(
     () =>
-      new Promise<string[]>((done) => {
+      new Promise<object[]>((done) => {
         indexedDB.open('n5').onsuccess = (e) => {
           const db = (e.target as IDBOpenDBRequest).result
           const q = db.transaction('evs').objectStore('evs').getAll()
           q.onsuccess = () =>
-            done(q.result.flatMap((x: { data: { said?: string } }) => (x.data.said ? [x.data.said] : [])))
+            done(
+              q.result
+                .filter((x: { data: { said?: string } }) => x.data.said)
+                .map((x: { item?: string; skill?: string; data: { said: string; lesson?: string } }) => ({
+                  said: x.data.said,
+                  lesson: x.data.lesson,
+                  item: !!x.item,
+                  skill: !!x.skill,
+                })),
+            )
         }
       }),
   )
@@ -82,8 +91,13 @@ test('a miss stays, and the learner can say their answer should count', async ({
   await expect(page.getByText('Not quite')).toBeVisible()
   await page.getByRole('button', { name: 'My answer should count' }).click()
   await expect(page.getByText('Noted on this device')).toBeVisible()
-  await expect.poll(() => disputes(page)).toEqual(['zzz'])
+  await expect.poll(() => disputes(page)).toEqual([{ said: 'zzz', lesson: 'u01l01', item: true, skill: true }])
   await expect(box).toBeFocused()
+  // another try is another answer, and can be noted too
+  await box.fill('qqq')
+  await page.getByRole('button', { name: 'Check' }).click()
+  await page.getByRole('button', { name: 'My answer should count' }).click()
+  await expect.poll(async () => (await disputes(page)).length).toBe(2)
 })
 
 test.describe('large text, dark', () => {
@@ -95,6 +109,12 @@ test.describe('large text, dark', () => {
     await box.fill('zzz')
     await page.getByRole('button', { name: 'Check' }).click()
     await page.addStyleTag({ content: 'html{font-size:200%}' })
+    // after the second miss the sheet is at its tallest, and the question must still be seen
+    await box.fill('qqq')
+    await page.getByRole('button', { name: 'Check' }).click()
+    await page.getByText('Here is the answer').waitFor()
+    const room = await page.evaluate(() => innerHeight - document.querySelector('footer')!.clientHeight)
+    expect(room).toBeGreaterThan(150)
     expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(0)
     expect((await new AxeBuilder({ page }).analyze()).violations).toEqual([])
   })
