@@ -235,3 +235,8 @@ Each entry gives what was weighed, what was picked and why, and what it costs. E
 - Picked: write the last 38 lines by hand, and proofread the rest. Weighed: leave them for a second run.
 - Why proofread: word meanings were translated from one English word with no context, so several were wrong ("fine; no thank you" came out as a penalty, "right" answers as English words). 331 lines were corrected or added.
 - Cost: the old sound of a corrected line is removed, so it is never played against new text. The owner runs the tool once more to make about 331 clips.
+- Review round 1 (PR 5): meanings, speaker forms and lines that drifted from the Japanese were corrected. Notes in brackets stay on screen but are left out of the sound. Cost: 382 clips to make instead of 331.
+
+**Progress log.**
+- Asked: a file with screenshots that shows the build step by step.
+- Picked: `docs/progress/PROGRESS.md`. Screenshots come from a headless Chrome in the build workspace, because the Chrome extension is not connected and the desktop browser cannot open a local build.

@@ -8,13 +8,13 @@ Updated with every pull request. The task details are in `plan.md`, the reasons 
 |---|---|
 | Phase | 2, first usable web app |
 | Live site | None yet. F-09 needs a Cloudflare account |
-| Hindi | Text for all 1,434 lines. 331 clips still to make |
+| Hindi | Text for all 1,434 lines. 382 clips still to make |
 | Japanese sound | Starter voice, 2,075 clips |
 
 ## Waiting for the owner
 
 - [x] Put the Sarvam key in `.env`
-- [ ] Run `python tools/sarvam/make_hindi.py` once more, to make the sound of the 331 corrected lines (C-13)
+- [ ] Run `python tools/sarvam/make_hindi.py` once more, to make the sound of the 382 corrected lines (C-13)
 - [ ] Cloudflare account and token, for a public preview (F-09)
 - [ ] Listen to a few clips and choose a better Japanese voice (C-04)
 
@@ -44,4 +44,4 @@ Updated with every pull request. The task details are in `plan.md`, the reasons 
 | K-08 | Doors to the device | Done |
 | W-01 | Save on the device | Done |
 | C-12 | First Hindi call | Done |
-| C-13 | Hindi for the whole course | Text done, 331 clips to make |
+| C-13 | Hindi for the whole course | Text done, 382 clips to make |
