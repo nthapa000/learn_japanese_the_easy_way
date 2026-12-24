@@ -100,9 +100,20 @@ test('undo does not reach back past a skip', async ({ page }) => {
 
 test('a double tap marks one item as known, and skipping all says the day is done', async ({ page }) => {
   await withReviews(page)
-  await page.getByRole('button', { name: 'I know this' }).dblclick()
-  await expect.poll(() => marks(page)).toBe(1)
   const skip = page.getByRole('button', { name: 'Skip today' })
+  const bar = page.getByRole('progressbar')
+  // by the ninth card two cards in a row are the same height, so both taps land on a button
+  for (let i = 0; i < 8; i++) await skip.click()
+  await expect(bar).toHaveAttribute('aria-valuenow', '8')
+  const know = page.getByRole('button', { name: 'I know this' })
+  await expect(know).toBeEnabled()
+  const b = (await know.boundingBox())!
+  const [x, y] = [b.x + b.width / 2, b.y + b.height / 2]
+  await page.mouse.click(x, y)
+  await page.waitForTimeout(150)
+  await page.mouse.click(x, y)
+  await page.waitForTimeout(300)
+  expect(await marks(page)).toBe(1)
   const end = page.getByRole('heading', { name: /for today|to review/ })
   for (let i = 0; i < 40 && !(await end.isVisible()); i++) await skip.click()
   await expect(page.getByRole('heading', { name: 'Nothing left for today' })).toBeVisible()

@@ -159,7 +159,7 @@ export function Component() {
           {n
             ? `${n === 1 ? '1 card' : `${n} cards`} reviewed today.`
             : play.steps.length
-              ? 'Skipped cards come back tomorrow.'
+              ? 'What you skipped comes back tomorrow.'
               : 'Cards come back the day after a lesson.'}
         </p>
         <Link className="btn btn-main w-full" to="/">
