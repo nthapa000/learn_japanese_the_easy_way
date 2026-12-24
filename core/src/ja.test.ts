@@ -28,3 +28,25 @@ it('gives latin help for words, never for one sign or an unread kanji', () => {
   expect(latin('学生')).toBe('')
   expect(latin('A')).toBe('')
 })
+
+// wanakana reads a small vowel as a sound of its own, so ファ came out as "fua"
+it.each([
+  ['ウェブアプリ', 'webuapuri'],
+  ['パーティー', 'paatii'],
+  ['フォーク', 'fooku'],
+  ['フィルム', 'firumu'],
+  ['ファイル', 'fairu'],
+  ['カフェ', 'kafe'],
+  ['ミーティング', 'miitingu'],
+  ['ビルディング', 'birudingu'],
+  ['ウィンドウォ', 'windowo'],
+  ['ヴァヴィヴヴェヴォ', 'vavivuvevo'],
+  ['デュ テュ フュ', 'dyu tyu fyu'],
+  ['トゥ ドゥ', 'tu du'],
+  ['ツァ ツィ ツェ ツォ', 'tsa tsi tse tso'],
+  ['イェ', 'ye'],
+  ['スタッフィ', 'sutaffi'],
+  ['チェックイン', 'chekkuin'],
+  ['アミット・シャルマ', 'amitto sharuma'],
+  ['ええと・・・', 'eeto…'],
+])('reads the loanword %s', (m, ro) => expect(romaji(m)).toBe(ro))

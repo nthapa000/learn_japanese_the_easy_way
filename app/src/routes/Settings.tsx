@@ -124,8 +124,15 @@ export function Component() {
       </div>
 
       <h2>Study and screen</h2>
-      {/* with no choice made, the limit in use is the ten minute one */}
-      <Radios title="Each day" name="pace" opts={PACE} value={kept?.pace || 10} onPick={(n) => keep('pace', n)} />
+      {/* nothing is picked until the saved value is read. With no choice, the limit is the ten minute one */}
+      <Radios
+        title="Each day"
+        name="pace"
+        opts={PACE}
+        value={kept ? kept.pace || 10 : 0}
+        off={!kept}
+        onPick={(n) => keep('pace', n)}
+      />
       <div className="card">
         <Check
           label="Calm mode"
@@ -144,16 +151,18 @@ function Radios<T extends string | number>({
   name,
   opts,
   value,
+  off,
   onPick,
 }: {
   title: string
   name: string
   opts: readonly (readonly [T, string])[]
   value: T
+  off?: boolean
   onPick: (v: T) => void
 }) {
   return (
-    <fieldset className="card flex min-w-0 flex-col gap-2">
+    <fieldset className="card flex min-w-0 flex-col gap-2" disabled={off}>
       <legend className="float-left w-full font-head font-semibold">{title}</legend>
       {opts.map(([k, label]) => (
         <label key={k} className="flex min-h-12 items-center gap-3">

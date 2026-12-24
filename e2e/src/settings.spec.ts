@@ -74,6 +74,52 @@ test('theme and calm mode change the page at once and stay', async ({ page }) =>
   await expect.poll(bg).toBe(light)
 })
 
+test('a chosen theme is there before the app has loaded', async ({ page }) => {
+  await page.emulateMedia({ colorScheme: 'light' })
+  await page.addInitScript(() => localStorage.setItem('prefs', '{"theme":"dark"}'))
+  // the app never arrives, so only the page itself can have set it
+  await page.route('**/assets/*.js', (r) => r.abort())
+  await page.goto('/settings')
+  await expect(root(page)).toHaveAttribute('data-theme', 'dark')
+})
+
+test('without sound, the first screen asks by the sound written down', async ({ page }) => {
+  await page.goto('/start')
+  await page.getByRole('button', { name: "I can't listen now" }).click()
+  await expect(page.getByRole('heading', { name: 'Which one says "a"?' })).toBeFocused()
+  await expect(page.getByRole('button', { name: 'Play the sound' })).toHaveCount(0)
+  await sound(page, 'start')
+  await page.getByRole('button', { name: 'い' }).click()
+  await expect(page.getByRole('status')).toContainText('Try again')
+  await page.getByRole('button', { name: 'あ' }).click()
+  await expect(page.getByRole('button', { name: 'Continue' })).toBeFocused()
+})
+
+test('after an undo in a review, listening stays off', async ({ page }) => {
+  test.slow()
+  await page.clock.setFixedTime(new Date('2026-01-10T10:00:00Z'))
+  await page.goto('/lesson/u01l01')
+  await walk(page, /Lesson done|Nearly there/)
+  await page.getByRole('link', { name: 'Continue' }).click()
+  await page.getByRole('heading', { name: 'Learn Japanese' }).waitFor()
+  await page.clock.setFixedTime(new Date('2026-01-12T10:00:00Z'))
+  await page.goto('/review')
+  const b = page.getByRole('button', { name: "I can't listen now" })
+  const undo = page.getByRole('button', { name: 'Undo last answer' })
+  const seen = new Error('seen')
+  // one answer written, then a listening card
+  await walk(page, /You are done|Done for now/, async () => {
+    if ((await b.isVisible()) && (await undo.isVisible())) throw seen
+  }).catch((e: unknown) => {
+    if (e !== seen) throw e
+  })
+  await b.click()
+  await undo.click()
+  await walk(page, /Done for now/, async () => {
+    await expect(page.getByRole('heading', { name: /hear/i })).toHaveCount(0)
+  })
+})
+
 test('voice speed and sound effects reach the sound', async ({ page }) => {
   await listenIn(page)
   await set(page)

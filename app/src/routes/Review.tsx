@@ -8,6 +8,7 @@ import {
   restore,
   reviewAsk,
   session,
+  undone,
   type Act,
   type Ask as Q,
   type Ev,
@@ -176,7 +177,7 @@ export function Component() {
     const last = written.at(-1)
     if (!last) return
     setWritten(written.slice(0, -1))
-    setActs(acts.slice(0, last.from))
+    setActs(undone(acts, last.from))
     fresh()
     void last.ev.then((e) => db.add({ kind: 'setting', data: { undo: e.id } }, Date.now(), v))
   }

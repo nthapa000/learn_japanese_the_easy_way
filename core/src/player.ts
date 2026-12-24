@@ -17,6 +17,12 @@ export interface Play {
 export const start = (steps: Step[]): Play => ({ steps, at: 0, phase: steps.length ? 'ask' : 'done', log: [] })
 const again = (s: Step) => s.id.endsWith('~')
 
+// taking answers back keeps the swaps: the learner still cannot listen
+export const undone = (acts: readonly Act[], from: number) => [
+  ...acts.slice(0, from),
+  ...acts.slice(from).filter((a) => a === 'noEar' || a === 'noVoice'),
+]
+
 // an act that does not fit the moment changes nothing, so a double tap is harmless
 export function act(p: Play, a: Act): Play {
   const s = p.steps[p.at]
@@ -25,7 +31,8 @@ export function act(p: Play, a: Act): Play {
   if (a === 'noEar' || a === 'noVoice') {
     const other = (x: Step) =>
       a === 'noEar' ? ('noEar' in x ? x.noEar : undefined) : 'noVoice' in x ? x.noVoice : undefined
-    if (p.phase !== 'ask' || !other(s)) return p
+    // the one on screen may need no ears, as after an undo, while later ones do
+    if (p.phase !== 'ask' || !p.steps.slice(p.at).some(other)) return p
     const swap = (x: Step): Step => {
       const o = other(x)
       // a repeat stays a repeat, so it is not scored twice

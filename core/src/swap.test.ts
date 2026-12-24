@@ -2,7 +2,7 @@
 import type { KanaC, Sent, Talk, UnitFile, Word } from '@n5/content'
 import { describe, expect, it } from 'vitest'
 import { checkLesson, newLesson, reviewAsk, type Ask, type Pool, type Step } from './lesson.ts'
-import { act, restore, start } from './player.ts'
+import { act, restore, start, undone } from './player.ts'
 
 const sign = (ro: string, ch: string): KanaC => ({
   id: `h_${ro}`,
@@ -100,9 +100,18 @@ describe('the swap', () => {
     expect(p.steps.slice(at).some(heard)).toBe(false)
     expect(p.steps).toHaveLength(steps.length)
   })
+  it('reaches later questions from one that needs no ears, as after an undo', () => {
+    const p = act(start(steps), 'noEar')
+    expect(p.steps.some(heard)).toBe(false)
+    expect(p.at).toBe(0)
+  })
+  it('is not taken back with the answers before it', () => {
+    expect(undone(['ok', 'next', 'bad', 'noEar', 'ok'], 2)).toEqual(['ok', 'next', 'noEar'])
+    expect(undone(['ok', 'next'], 0)).toEqual([])
+  })
   it('does nothing where there is nothing to swap, or after an answer', () => {
-    const first = start(steps)
-    expect(act(first, 'noEar')).toBe(first)
+    const spoken = start(steps.filter((s) => !heard(s)))
+    expect(act(spoken, 'noEar')).toBe(spoken)
     const done = act(to(), steps[at]!.t === 'echo' ? 'skip' : 'ok')
     expect(act(done, 'noEar')).toBe(done)
   })
