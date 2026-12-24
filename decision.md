@@ -458,6 +458,15 @@ Each entry gives what was weighed, what was picked and why, and what it costs. E
 - Afterwards the learner's own lines sit on the model, one stroke at a time. Weighed: two pads side by side, too small on a phone. Cost: one tap for each stroke.
 - Writing is still not scored and makes no review card.
 
+### Hindi beside each grammar point (W-46)
+
+- The Hindi comparison is open for people who chose Hindi or both, and closed but one tap away for English only. Weighed: always open, or hidden for English only. Cost: closing it is not remembered.
+- Headings, the "same or not" line and the note stay in English even for Hindi only, because the map has no Hindi note and none may be written.
+- Two boxes side by side that wrap when text is large. Weighed: a two-column grid, too narrow at 200% text.
+- Each Japanese or Hindi run gets its own language tag by script, for the right font and screen reader voice. Weighed: one tag for each box, wrong for mixed lines.
+- "These work the same way" and "These two do not match" are said in words, not colour, since blue and orange already mean right and wrong.
+- The map's own example sentence is not shown; the card already has two.
+
 ### Working with several agents (from 25 December)
 
 - At most five agents at once (three at first, raised the same day), builders and reviewers together. Builders work on tasks that touch different screens, each in its own copy of the code and on its own test port. Pull requests, review posts and merges stay one at a time.
