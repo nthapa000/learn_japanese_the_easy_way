@@ -1,0 +1,8606 @@
+{
+ "v0001": {
+  "ja": "おはようございます",
+  "en": "good morning",
+  "hi": "शुभ प्रभात",
+  "by": "sarvam"
+ },
+ "v0002": {
+  "ja": "こんにちは",
+  "en": "hello, good afternoon",
+  "hi": "नमस्ते, शुभ दोपहर",
+  "by": "sarvam"
+ },
+ "v0003": {
+  "ja": "こんばんは",
+  "en": "good evening",
+  "hi": "शुभ संध्या",
+  "by": "sarvam"
+ },
+ "v0004": {
+  "ja": "おやすみなさい",
+  "en": "good night",
+  "hi": "शुभ रात्रि",
+  "by": "sarvam"
+ },
+ "v0005": {
+  "ja": "さようなら",
+  "en": "goodbye",
+  "hi": "अलविदा",
+  "by": "sarvam"
+ },
+ "v0006": {
+  "ja": "ありがとうございます",
+  "en": "thank you",
+  "hi": "धन्यवाद",
+  "by": "sarvam"
+ },
+ "v0007": {
+  "ja": "すみません",
+  "en": "excuse me, sorry",
+  "hi": "माफ़ कीजिए; सुनिए",
+  "by": "hand"
+ },
+ "v0008": {
+  "ja": "ごめんなさい",
+  "en": "I am sorry",
+  "hi": "मुझे माफ़ कीजिए",
+  "by": "hand"
+ },
+ "v0009": {
+  "ja": "はい",
+  "en": "yes",
+  "hi": "हाँ",
+  "by": "sarvam"
+ },
+ "v0010": {
+  "ja": "いいえ",
+  "en": "no",
+  "hi": "नहीं",
+  "by": "hand"
+ },
+ "v0011": {
+  "ja": "ええ",
+  "en": "yes (softer)",
+  "hi": "हाँ",
+  "by": "sarvam"
+ },
+ "v0012": {
+  "ja": "いらっしゃいませ",
+  "en": "welcome (said by shop staff)",
+  "hi": "आइए, स्वागत है (दुकान में)",
+  "by": "hand"
+ },
+ "v0013": {
+  "ja": "お願いします",
+  "en": "please (asking for something)",
+  "hi": "...दीजिए, कृपया (कुछ माँगते समय)",
+  "by": "hand"
+ },
+ "v0014": {
+  "ja": "いただきます",
+  "en": "said before eating",
+  "hi": "खाने से पहले कहते हैं",
+  "by": "hand"
+ },
+ "v0015": {
+  "ja": "ごちそうさまでした",
+  "en": "said after eating",
+  "hi": "खाने के बाद कहते हैं",
+  "by": "hand"
+ },
+ "v0016": {
+  "ja": "失礼します",
+  "en": "excuse me (entering or leaving)",
+  "hi": "माफ़ कीजिए (अंदर आते या जाते समय)",
+  "by": "hand"
+ },
+ "v0017": {
+  "ja": "どういたしまして",
+  "en": "you are welcome",
+  "hi": "कोई बात नहीं।",
+  "by": "sarvam"
+ },
+ "v0018": {
+  "ja": "どうぞ",
+  "en": "please, go ahead",
+  "hi": "कृपया, आगे बढ़ें।",
+  "by": "sarvam"
+ },
+ "v0019": {
+  "ja": "どうも",
+  "en": "thanks (casual)",
+  "hi": "धन्यवाद",
+  "by": "sarvam"
+ },
+ "v0020": {
+  "ja": "一",
+  "en": "one",
+  "hi": "एक",
+  "by": "sarvam"
+ },
+ "v0021": {
+  "ja": "二",
+  "en": "two",
+  "hi": "दो",
+  "by": "sarvam"
+ },
+ "v0022": {
+  "ja": "三",
+  "en": "three",
+  "hi": "तीन",
+  "by": "sarvam"
+ },
+ "v0023": {
+  "ja": "四",
+  "en": "four",
+  "hi": "चार",
+  "by": "sarvam"
+ },
+ "v0024": {
+  "ja": "四",
+  "en": "four",
+  "hi": "चार",
+  "by": "sarvam"
+ },
+ "v0025": {
+  "ja": "五",
+  "en": "five",
+  "hi": "पाँच",
+  "by": "sarvam"
+ },
+ "v0026": {
+  "ja": "六",
+  "en": "six",
+  "hi": "छह",
+  "by": "sarvam"
+ },
+ "v0027": {
+  "ja": "七",
+  "en": "seven",
+  "hi": "सात",
+  "by": "sarvam"
+ },
+ "v0028": {
+  "ja": "七",
+  "en": "seven",
+  "hi": "सात",
+  "by": "sarvam"
+ },
+ "v0029": {
+  "ja": "八",
+  "en": "eight",
+  "hi": "आठ",
+  "by": "sarvam"
+ },
+ "v0030": {
+  "ja": "九",
+  "en": "nine",
+  "hi": "नौ",
+  "by": "sarvam"
+ },
+ "v0031": {
+  "ja": "九",
+  "en": "nine",
+  "hi": "नौ",
+  "by": "sarvam"
+ },
+ "v0032": {
+  "ja": "十",
+  "en": "ten",
+  "hi": "दस",
+  "by": "sarvam"
+ },
+ "v0033": {
+  "ja": "零",
+  "en": "zero",
+  "hi": "शून्य",
+  "by": "sarvam"
+ },
+ "v0034": {
+  "ja": "ゼロ",
+  "en": "zero",
+  "hi": "शून्य",
+  "by": "sarvam"
+ },
+ "v0035": {
+  "ja": "犬",
+  "en": "dog",
+  "hi": "कुत्ता",
+  "by": "sarvam"
+ },
+ "v0036": {
+  "ja": "猫",
+  "en": "cat",
+  "hi": "बिल्ली",
+  "by": "sarvam"
+ },
+ "v0037": {
+  "ja": "家",
+  "en": "house, home",
+  "hi": "घर",
+  "by": "sarvam"
+ },
+ "v0038": {
+  "ja": "海",
+  "en": "sea",
+  "hi": "समुद्र",
+  "by": "sarvam"
+ },
+ "v0039": {
+  "ja": "山",
+  "en": "mountain",
+  "hi": "पहाड़",
+  "by": "hand"
+ },
+ "v0040": {
+  "ja": "川",
+  "en": "river",
+  "hi": "नदी",
+  "by": "sarvam"
+ },
+ "v0041": {
+  "ja": "河",
+  "en": "river (large)",
+  "hi": "बड़ी नदी",
+  "by": "sarvam"
+ },
+ "v0042": {
+  "ja": "花",
+  "en": "flower",
+  "hi": "फूल",
+  "by": "sarvam"
+ },
+ "v0043": {
+  "ja": "空",
+  "en": "sky",
+  "hi": "आकाश",
+  "by": "sarvam"
+ },
+ "v0044": {
+  "ja": "池",
+  "en": "pond",
+  "hi": "तालाब",
+  "by": "sarvam"
+ },
+ "v0045": {
+  "ja": "木",
+  "en": "tree, wood",
+  "hi": "पेड़, लकड़ी",
+  "by": "hand"
+ },
+ "v0046": {
+  "ja": "鳥",
+  "en": "bird",
+  "hi": "पक्षी",
+  "by": "sarvam"
+ },
+ "v0047": {
+  "ja": "動物",
+  "en": "animal",
+  "hi": "पशु",
+  "by": "sarvam"
+ },
+ "v0048": {
+  "ja": "村",
+  "en": "village",
+  "hi": "गाँव",
+  "by": "sarvam"
+ },
+ "v0049": {
+  "ja": "町",
+  "en": "town",
+  "hi": "नगर",
+  "by": "sarvam"
+ },
+ "v0050": {
+  "ja": "橋",
+  "en": "bridge",
+  "hi": "पुल",
+  "by": "sarvam"
+ },
+ "v0051": {
+  "ja": "パン",
+  "en": "bread",
+  "hi": "ब्रेड",
+  "by": "hand"
+ },
+ "v0052": {
+  "ja": "バター",
+  "en": "butter",
+  "hi": "मक्खन",
+  "by": "sarvam"
+ },
+ "v0053": {
+  "ja": "カレー",
+  "en": "curry",
+  "hi": "करी",
+  "by": "sarvam"
+ },
+ "v0054": {
+  "ja": "コーヒー",
+  "en": "coffee",
+  "hi": "कॉफी",
+  "by": "sarvam"
+ },
+ "v0055": {
+  "ja": "ケーキ",
+  "en": "cake",
+  "hi": "केक",
+  "by": "sarvam"
+ },
+ "v0056": {
+  "ja": "ジュース",
+  "en": "juice",
+  "hi": "रस",
+  "by": "sarvam"
+ },
+ "v0057": {
+  "ja": "ビール",
+  "en": "beer",
+  "hi": "बियर",
+  "by": "sarvam"
+ },
+ "v0058": {
+  "ja": "レストラン",
+  "en": "restaurant",
+  "hi": "रेस्टोरेंट",
+  "by": "sarvam"
+ },
+ "v0059": {
+  "ja": "ナイフ",
+  "en": "knife",
+  "hi": "चाकू",
+  "by": "sarvam"
+ },
+ "v0060": {
+  "ja": "フォーク",
+  "en": "fork",
+  "hi": "काँटा",
+  "by": "hand"
+ },
+ "v0061": {
+  "ja": "スプーン",
+  "en": "spoon",
+  "hi": "चम्मच",
+  "by": "sarvam"
+ },
+ "v0062": {
+  "ja": "カップ",
+  "en": "cup",
+  "hi": "कप",
+  "by": "sarvam"
+ },
+ "v0063": {
+  "ja": "コップ",
+  "en": "drinking glass",
+  "hi": "गिलास",
+  "by": "sarvam"
+ },
+ "v0064": {
+  "ja": "テーブル",
+  "en": "table",
+  "hi": "मेज़",
+  "by": "hand"
+ },
+ "v0065": {
+  "ja": "シャツ",
+  "en": "shirt",
+  "hi": "कमीज़",
+  "by": "sarvam"
+ },
+ "v0066": {
+  "ja": "ワイシャツ",
+  "en": "dress shirt",
+  "hi": "ड्रेस शर्ट",
+  "by": "sarvam"
+ },
+ "v0067": {
+  "ja": "セーター",
+  "en": "sweater",
+  "hi": "स्वेटर",
+  "by": "sarvam"
+ },
+ "v0068": {
+  "ja": "スカート",
+  "en": "skirt",
+  "hi": "स्कर्ट",
+  "by": "sarvam"
+ },
+ "v0069": {
+  "ja": "ズボン",
+  "en": "trousers",
+  "hi": "पतलून",
+  "by": "sarvam"
+ },
+ "v0070": {
+  "ja": "コート",
+  "en": "coat",
+  "hi": "कोट",
+  "by": "sarvam"
+ },
+ "v0071": {
+  "ja": "ネクタイ",
+  "en": "tie",
+  "hi": "टाई",
+  "by": "hand"
+ },
+ "v0072": {
+  "ja": "ハンカチ",
+  "en": "handkerchief",
+  "hi": "रुमाल",
+  "by": "sarvam"
+ },
+ "v0073": {
+  "ja": "ボタン",
+  "en": "button",
+  "hi": "बटन",
+  "by": "sarvam"
+ },
+ "v0074": {
+  "ja": "ポケット",
+  "en": "pocket",
+  "hi": "जेब",
+  "by": "sarvam"
+ },
+ "v0075": {
+  "ja": "スリッパ",
+  "en": "slippers",
+  "hi": "चप्पल",
+  "by": "sarvam"
+ },
+ "v0076": {
+  "ja": "ドア",
+  "en": "door (western style)",
+  "hi": "दरवाज़ा",
+  "by": "sarvam"
+ },
+ "v0077": {
+  "ja": "ベッド",
+  "en": "bed",
+  "hi": "बिस्तर",
+  "by": "hand"
+ },
+ "v0078": {
+  "ja": "シャワー",
+  "en": "shower",
+  "hi": "शावर",
+  "by": "hand"
+ },
+ "v0079": {
+  "ja": "ストーブ",
+  "en": "heater",
+  "hi": "हीटर",
+  "by": "hand"
+ },
+ "v0080": {
+  "ja": "ノート",
+  "en": "notebook",
+  "hi": "नोटबुक",
+  "by": "sarvam"
+ },
+ "v0081": {
+  "ja": "ペン",
+  "en": "pen",
+  "hi": "कलम",
+  "by": "sarvam"
+ },
+ "v0082": {
+  "ja": "ボールペン",
+  "en": "ballpoint pen",
+  "hi": "बॉलपॉइंट पेन",
+  "by": "sarvam"
+ },
+ "v0083": {
+  "ja": "テスト",
+  "en": "test",
+  "hi": "परीक्षा",
+  "by": "hand"
+ },
+ "v0084": {
+  "ja": "クラス",
+  "en": "class",
+  "hi": "कक्षा, क्लास",
+  "by": "hand"
+ },
+ "v0085": {
+  "ja": "ページ",
+  "en": "page",
+  "hi": "पृष्ठ",
+  "by": "sarvam"
+ },
+ "v0086": {
+  "ja": "マッチ",
+  "en": "match (for lighting)",
+  "hi": "माचिस",
+  "by": "hand"
+ },
+ "v0087": {
+  "ja": "バス",
+  "en": "bus",
+  "hi": "बस",
+  "by": "sarvam"
+ },
+ "v0088": {
+  "ja": "タクシー",
+  "en": "taxi",
+  "hi": "टैक्सी",
+  "by": "sarvam"
+ },
+ "v0089": {
+  "ja": "ホテル",
+  "en": "hotel",
+  "hi": "होटल",
+  "by": "sarvam"
+ },
+ "v0090": {
+  "ja": "デパート",
+  "en": "department store",
+  "hi": "डिपार्टमेंटल स्टोर",
+  "by": "sarvam"
+ },
+ "v0091": {
+  "ja": "スーパー",
+  "en": "supermarket",
+  "hi": "सुपर मार्केट",
+  "by": "sarvam"
+ },
+ "v0092": {
+  "ja": "コンビニ",
+  "en": "convenience store",
+  "hi": "सुविधा स्टोर",
+  "by": "sarvam"
+ },
+ "v0093": {
+  "ja": "アパート",
+  "en": "apartment",
+  "hi": "फ्लैट",
+  "by": "sarvam"
+ },
+ "v0094": {
+  "ja": "エレベーター",
+  "en": "elevator",
+  "hi": "लिफ्ट",
+  "by": "sarvam"
+ },
+ "v0095": {
+  "ja": "プール",
+  "en": "swimming pool",
+  "hi": "स्विमिंग पूल",
+  "by": "sarvam"
+ },
+ "v0096": {
+  "ja": "トイレ",
+  "en": "toilet",
+  "hi": "शौचालय",
+  "by": "sarvam"
+ },
+ "v0097": {
+  "ja": "ポスト",
+  "en": "postbox",
+  "hi": "डाक-पेटी",
+  "by": "sarvam"
+ },
+ "v0098": {
+  "ja": "テレビ",
+  "en": "television",
+  "hi": "दूरदर्शन",
+  "by": "sarvam"
+ },
+ "v0099": {
+  "ja": "ラジオ",
+  "en": "radio",
+  "hi": "रेडियो",
+  "by": "sarvam"
+ },
+ "v0100": {
+  "ja": "ニュース",
+  "en": "news",
+  "hi": "समाचार",
+  "by": "sarvam"
+ },
+ "v0101": {
+  "ja": "カメラ",
+  "en": "camera",
+  "hi": "कैमरा",
+  "by": "sarvam"
+ },
+ "v0102": {
+  "ja": "フィルム",
+  "en": "film (for a camera)",
+  "hi": "फ़िल्म (कैमरे की)",
+  "by": "hand"
+ },
+ "v0103": {
+  "ja": "テープ",
+  "en": "tape",
+  "hi": "टेप",
+  "by": "sarvam"
+ },
+ "v0104": {
+  "ja": "テープレコーダー",
+  "en": "tape recorder",
+  "hi": "टेप रिकॉर्डर",
+  "by": "sarvam"
+ },
+ "v0105": {
+  "ja": "ラジカセ",
+  "en": "radio cassette player",
+  "hi": "रेडियो कैसेट प्लेयर",
+  "by": "hand"
+ },
+ "v0106": {
+  "ja": "ラジオカセット",
+  "en": "radio cassette player",
+  "hi": "रेडियो कैसेट प्लेयर",
+  "by": "hand"
+ },
+ "v0107": {
+  "ja": "レコード",
+  "en": "record (music)",
+  "hi": "रिकॉर्ड",
+  "by": "sarvam"
+ },
+ "v0108": {
+  "ja": "パソコン",
+  "en": "computer",
+  "hi": "कंप्यूटर",
+  "by": "sarvam"
+ },
+ "v0109": {
+  "ja": "スマホ",
+  "en": "smartphone",
+  "hi": "स्मार्टफोन",
+  "by": "sarvam"
+ },
+ "v0110": {
+  "ja": "メール",
+  "en": "email, message",
+  "hi": "ईमेल, संदेश",
+  "by": "sarvam"
+ },
+ "v0111": {
+  "ja": "インターネット",
+  "en": "internet",
+  "hi": "इंटरनेट",
+  "by": "sarvam"
+ },
+ "v0112": {
+  "ja": "コピー",
+  "en": "copy (with する: to copy)",
+  "hi": "कॉपी, नकल",
+  "by": "hand"
+ },
+ "v0113": {
+  "ja": "カレンダー",
+  "en": "calendar",
+  "hi": "कैलेंडर",
+  "by": "sarvam"
+ },
+ "v0114": {
+  "ja": "スポーツ",
+  "en": "sport",
+  "hi": "खेल",
+  "by": "sarvam"
+ },
+ "v0115": {
+  "ja": "ギター",
+  "en": "guitar",
+  "hi": "गिटार",
+  "by": "sarvam"
+ },
+ "v0116": {
+  "ja": "パーティー",
+  "en": "party",
+  "hi": "पार्टी",
+  "by": "sarvam"
+ },
+ "v0117": {
+  "ja": "ペット",
+  "en": "pet",
+  "hi": "पालतू जानवर",
+  "by": "hand"
+ },
+ "v0118": {
+  "ja": "キロ",
+  "en": "kilogram or kilometre",
+  "hi": "किलोग्राम या किलोमीटर",
+  "by": "sarvam"
+ },
+ "v0119": {
+  "ja": "キログラム",
+  "en": "kilogram",
+  "hi": "किलोग्राम",
+  "by": "sarvam"
+ },
+ "v0120": {
+  "ja": "キロメートル",
+  "en": "kilometre",
+  "hi": "किलोमीटर",
+  "by": "sarvam"
+ },
+ "v0121": {
+  "ja": "グラム",
+  "en": "gram",
+  "hi": "ग्राम",
+  "by": "sarvam"
+ },
+ "v0122": {
+  "ja": "メートル",
+  "en": "metre",
+  "hi": "मीटर",
+  "by": "sarvam"
+ },
+ "v0123": {
+  "ja": "はじめまして",
+  "en": "nice to meet you",
+  "hi": "आपसे मिलकर प्रसन्नता हुई।",
+  "by": "sarvam"
+ },
+ "v0124": {
+  "ja": "私",
+  "en": "I, me",
+  "hi": "मैं",
+  "by": "sarvam"
+ },
+ "v0125": {
+  "ja": "私",
+  "en": "I, me (very formal)",
+  "hi": "मैं (बहुत औपचारिक)",
+  "by": "hand"
+ },
+ "v0126": {
+  "ja": "あなた",
+  "en": "you (use the person's name when you can)",
+  "hi": "आप (जब संभव हो तो व्यक्ति का नाम प्रयोग करें)",
+  "by": "sarvam"
+ },
+ "v0127": {
+  "ja": "人",
+  "en": "person",
+  "hi": "व्यक्ति",
+  "by": "sarvam"
+ },
+ "v0128": {
+  "ja": "名前",
+  "en": "name",
+  "hi": "नाम",
+  "by": "sarvam"
+ },
+ "v0129": {
+  "ja": "学生",
+  "en": "student",
+  "hi": "छात्र",
+  "by": "sarvam"
+ },
+ "v0130": {
+  "ja": "生徒",
+  "en": "pupil",
+  "hi": "विद्यार्थी, शिष्य",
+  "by": "hand"
+ },
+ "v0131": {
+  "ja": "留学生",
+  "en": "overseas student",
+  "hi": "विदेशी छात्र",
+  "by": "sarvam"
+ },
+ "v0132": {
+  "ja": "先生",
+  "en": "teacher; doctor (as a title)",
+  "hi": "शिक्षक; डॉक्टर (शीर्षक के रूप में)",
+  "by": "sarvam"
+ },
+ "v0133": {
+  "ja": "医者",
+  "en": "doctor",
+  "hi": "चिकित्सक",
+  "by": "sarvam"
+ },
+ "v0134": {
+  "ja": "会社員",
+  "en": "company employee",
+  "hi": "कर्मचारी",
+  "by": "sarvam"
+ },
+ "v0135": {
+  "ja": "日本",
+  "en": "Japan",
+  "hi": "जापान",
+  "by": "sarvam"
+ },
+ "v0136": {
+  "ja": "日本人",
+  "en": "Japanese person",
+  "hi": "जापानी",
+  "by": "sarvam"
+ },
+ "v0137": {
+  "ja": "日本語",
+  "en": "Japanese language",
+  "hi": "जापानी",
+  "by": "sarvam"
+ },
+ "v0138": {
+  "ja": "インド",
+  "en": "India",
+  "hi": "भारत",
+  "by": "sarvam"
+ },
+ "v0139": {
+  "ja": "インド人",
+  "en": "Indian person",
+  "hi": "भारतीय",
+  "by": "sarvam"
+ },
+ "v0140": {
+  "ja": "国",
+  "en": "country",
+  "hi": "देश",
+  "by": "sarvam"
+ },
+ "v0141": {
+  "ja": "外国",
+  "en": "foreign country",
+  "hi": "विदेशी देश",
+  "by": "sarvam"
+ },
+ "v0142": {
+  "ja": "外国人",
+  "en": "foreigner",
+  "hi": "विदेशी",
+  "by": "hand"
+ },
+ "v0143": {
+  "ja": "大学",
+  "en": "university",
+  "hi": "विश्वविद्यालय",
+  "by": "sarvam"
+ },
+ "v0144": {
+  "ja": "学校",
+  "en": "school",
+  "hi": "विद्यालय",
+  "by": "sarvam"
+ },
+ "v0145": {
+  "ja": "会社",
+  "en": "company",
+  "hi": "कंपनी",
+  "by": "sarvam"
+ },
+ "v0146": {
+  "ja": "友達",
+  "en": "friend",
+  "hi": "मित्र",
+  "by": "sarvam"
+ },
+ "v0147": {
+  "ja": "あの人",
+  "en": "that person",
+  "hi": "वह",
+  "by": "sarvam"
+ },
+ "v0148": {
+  "ja": "方",
+  "en": "person (polite)",
+  "hi": "व्यक्ति",
+  "by": "sarvam"
+ },
+ "v0149": {
+  "ja": "誰",
+  "en": "who",
+  "hi": "कौन",
+  "by": "sarvam"
+ },
+ "v0150": {
+  "ja": "どなた",
+  "en": "who (polite)",
+  "hi": "कौन",
+  "by": "sarvam"
+ },
+ "v0151": {
+  "ja": "英語",
+  "en": "English language",
+  "hi": "अंग्रेज़ी",
+  "by": "sarvam"
+ },
+ "v0152": {
+  "ja": "これ",
+  "en": "this (near me)",
+  "hi": "यह (मेरे पास)",
+  "by": "sarvam"
+ },
+ "v0153": {
+  "ja": "それ",
+  "en": "that (near you)",
+  "hi": "वह (आपके पास)",
+  "by": "sarvam"
+ },
+ "v0154": {
+  "ja": "あれ",
+  "en": "that (over there)",
+  "hi": "वह (वहाँ वाला)",
+  "by": "hand"
+ },
+ "v0155": {
+  "ja": "どれ",
+  "en": "which one (of three or more)",
+  "hi": "कौन सा?",
+  "by": "sarvam"
+ },
+ "v0156": {
+  "ja": "この",
+  "en": "this ... (before a noun)",
+  "hi": "यह... (किसी संज्ञा से पहले)",
+  "by": "sarvam"
+ },
+ "v0157": {
+  "ja": "その",
+  "en": "that ... (before a noun)",
+  "hi": "वह ... (संज्ञा से पहले)",
+  "by": "hand"
+ },
+ "v0158": {
+  "ja": "あの",
+  "en": "that ... over there (before a noun)",
+  "hi": "वह ... वहाँ वाला (संज्ञा से पहले)",
+  "by": "hand"
+ },
+ "v0159": {
+  "ja": "どの",
+  "en": "which ... (before a noun)",
+  "hi": "कौन-सा ... (संज्ञा से पहले)",
+  "by": "hand"
+ },
+ "v0160": {
+  "ja": "ここ",
+  "en": "here",
+  "hi": "यहाँ",
+  "by": "sarvam"
+ },
+ "v0161": {
+  "ja": "そこ",
+  "en": "there (near you)",
+  "hi": "वहाँ (आपके पास)",
+  "by": "sarvam"
+ },
+ "v0162": {
+  "ja": "あそこ",
+  "en": "over there",
+  "hi": "वहाँ",
+  "by": "sarvam"
+ },
+ "v0163": {
+  "ja": "どこ",
+  "en": "where",
+  "hi": "कहाँ",
+  "by": "sarvam"
+ },
+ "v0164": {
+  "ja": "こちら",
+  "en": "this way; this person (polite)",
+  "hi": "इधर; ये (विनम्र)",
+  "by": "hand"
+ },
+ "v0165": {
+  "ja": "そちら",
+  "en": "that way (polite)",
+  "hi": "उधर (विनम्र)",
+  "by": "hand"
+ },
+ "v0166": {
+  "ja": "あちら",
+  "en": "over that way (polite)",
+  "hi": "उस तरफ़ (विनम्र)",
+  "by": "hand"
+ },
+ "v0167": {
+  "ja": "どちら",
+  "en": "which way; which of two",
+  "hi": "किस ओर; दो में से किस",
+  "by": "sarvam"
+ },
+ "v0168": {
+  "ja": "こっち",
+  "en": "this way (casual)",
+  "hi": "इधर (अनौपचारिक)",
+  "by": "hand"
+ },
+ "v0169": {
+  "ja": "そっち",
+  "en": "that way (casual)",
+  "hi": "उधर (अनौपचारिक)",
+  "by": "hand"
+ },
+ "v0170": {
+  "ja": "あっち",
+  "en": "over that way (casual)",
+  "hi": "उस तरफ़ (अनौपचारिक)",
+  "by": "hand"
+ },
+ "v0171": {
+  "ja": "どっち",
+  "en": "which of two (casual)",
+  "hi": "दो में से कौन सा?",
+  "by": "sarvam"
+ },
+ "v0172": {
+  "ja": "何",
+  "en": "what",
+  "hi": "क्या",
+  "by": "sarvam"
+ },
+ "v0173": {
+  "ja": "何",
+  "en": "what (before です, の and counters)",
+  "hi": "क्या (です, の और गिनती के शब्दों से पहले)",
+  "by": "hand"
+ },
+ "v0174": {
+  "ja": "本",
+  "en": "book",
+  "hi": "पुस्तक",
+  "by": "sarvam"
+ },
+ "v0175": {
+  "ja": "辞書",
+  "en": "dictionary",
+  "hi": "शब्दकोश",
+  "by": "sarvam"
+ },
+ "v0176": {
+  "ja": "字引",
+  "en": "dictionary (old word)",
+  "hi": "शब्दकोश",
+  "by": "sarvam"
+ },
+ "v0177": {
+  "ja": "雑誌",
+  "en": "magazine",
+  "hi": "पत्रिका",
+  "by": "sarvam"
+ },
+ "v0178": {
+  "ja": "新聞",
+  "en": "newspaper",
+  "hi": "समाचार पत्र",
+  "by": "sarvam"
+ },
+ "v0179": {
+  "ja": "鉛筆",
+  "en": "pencil",
+  "hi": "पेंसिल",
+  "by": "sarvam"
+ },
+ "v0180": {
+  "ja": "万年筆",
+  "en": "fountain pen",
+  "hi": "फाउंटेन पेन",
+  "by": "sarvam"
+ },
+ "v0181": {
+  "ja": "鞄",
+  "en": "bag",
+  "hi": "थैली",
+  "by": "sarvam"
+ },
+ "v0182": {
+  "ja": "傘",
+  "en": "umbrella",
+  "hi": "छाता",
+  "by": "hand"
+ },
+ "v0183": {
+  "ja": "鍵",
+  "en": "key",
+  "hi": "चाबी",
+  "by": "hand"
+ },
+ "v0184": {
+  "ja": "時計",
+  "en": "clock, watch",
+  "hi": "घड़ी",
+  "by": "sarvam"
+ },
+ "v0185": {
+  "ja": "眼鏡",
+  "en": "glasses",
+  "hi": "चश्मा",
+  "by": "sarvam"
+ },
+ "v0186": {
+  "ja": "財布",
+  "en": "wallet",
+  "hi": "बटुआ",
+  "by": "sarvam"
+ },
+ "v0187": {
+  "ja": "机",
+  "en": "desk",
+  "hi": "मेज",
+  "by": "sarvam"
+ },
+ "v0188": {
+  "ja": "椅子",
+  "en": "chair",
+  "hi": "कुर्सी",
+  "by": "sarvam"
+ },
+ "v0189": {
+  "ja": "紙",
+  "en": "paper",
+  "hi": "कागज",
+  "by": "sarvam"
+ },
+ "v0190": {
+  "ja": "今",
+  "en": "now",
+  "hi": "अभी",
+  "by": "hand"
+ },
+ "v0191": {
+  "ja": "時間",
+  "en": "time; hour",
+  "hi": "समय; घंटा",
+  "by": "sarvam"
+ },
+ "v0192": {
+  "ja": "午前",
+  "en": "morning, a.m.",
+  "hi": "सुबह, पूर्वाह्न",
+  "by": "hand"
+ },
+ "v0193": {
+  "ja": "午後",
+  "en": "afternoon, p.m.",
+  "hi": "दोपहर बाद, अपराह्न",
+  "by": "hand"
+ },
+ "v0194": {
+  "ja": "半",
+  "en": "half; half past",
+  "hi": "आधा; साढ़े",
+  "by": "hand"
+ },
+ "v0195": {
+  "ja": "朝",
+  "en": "morning",
+  "hi": "प्रातःकाल",
+  "by": "sarvam"
+ },
+ "v0196": {
+  "ja": "昼",
+  "en": "midday, daytime",
+  "hi": "दोपहर, दिन का समय",
+  "by": "sarvam"
+ },
+ "v0197": {
+  "ja": "夕方",
+  "en": "early evening",
+  "hi": "शाम",
+  "by": "sarvam"
+ },
+ "v0198": {
+  "ja": "晩",
+  "en": "evening",
+  "hi": "शाम",
+  "by": "sarvam"
+ },
+ "v0199": {
+  "ja": "夜",
+  "en": "night",
+  "hi": "रात्रि",
+  "by": "sarvam"
+ },
+ "v0200": {
+  "ja": "百",
+  "en": "hundred",
+  "hi": "सौ",
+  "by": "sarvam"
+ },
+ "v0201": {
+  "ja": "千",
+  "en": "thousand",
+  "hi": "हज़ार",
+  "by": "sarvam"
+ },
+ "v0202": {
+  "ja": "万",
+  "en": "ten thousand",
+  "hi": "दस हज़ार",
+  "by": "sarvam"
+ },
+ "v0203": {
+  "ja": "お金",
+  "en": "money",
+  "hi": "धन",
+  "by": "sarvam"
+ },
+ "v0204": {
+  "ja": "円",
+  "en": "yen",
+  "hi": "येन",
+  "by": "sarvam"
+ },
+ "v0205": {
+  "ja": "いくら",
+  "en": "how much",
+  "hi": "कितना",
+  "by": "sarvam"
+ },
+ "v0206": {
+  "ja": "時",
+  "en": "o'clock",
+  "hi": "बजे",
+  "by": "hand"
+ },
+ "v0207": {
+  "ja": "分",
+  "en": "minute",
+  "hi": "मिनट",
+  "by": "sarvam"
+ },
+ "v0208": {
+  "ja": "番号",
+  "en": "number (label)",
+  "hi": "संख्या (लेबल)",
+  "by": "sarvam"
+ },
+ "v0209": {
+  "ja": "電話",
+  "en": "telephone",
+  "hi": "फ़ोन",
+  "by": "sarvam"
+ },
+ "v0210": {
+  "ja": "月曜日",
+  "en": "Monday",
+  "hi": "सोमवार",
+  "by": "sarvam"
+ },
+ "v0211": {
+  "ja": "火曜日",
+  "en": "Tuesday",
+  "hi": "मंगलवार",
+  "by": "sarvam"
+ },
+ "v0212": {
+  "ja": "水曜日",
+  "en": "Wednesday",
+  "hi": "बुधवार",
+  "by": "sarvam"
+ },
+ "v0213": {
+  "ja": "木曜日",
+  "en": "Thursday",
+  "hi": "गुरुवार",
+  "by": "sarvam"
+ },
+ "v0214": {
+  "ja": "金曜日",
+  "en": "Friday",
+  "hi": "शुक्रवार",
+  "by": "sarvam"
+ },
+ "v0215": {
+  "ja": "土曜日",
+  "en": "Saturday",
+  "hi": "शनिवार",
+  "by": "sarvam"
+ },
+ "v0216": {
+  "ja": "日曜日",
+  "en": "Sunday",
+  "hi": "रविवार",
+  "by": "sarvam"
+ },
+ "v0217": {
+  "ja": "何曜日",
+  "en": "what day of the week",
+  "hi": "हफ़्ते का कौन-सा दिन",
+  "by": "hand"
+ },
+ "v0218": {
+  "ja": "起きる",
+  "en": "to get up",
+  "hi": "उठना",
+  "by": "sarvam"
+ },
+ "v0219": {
+  "ja": "寝る",
+  "en": "to go to bed, to sleep",
+  "hi": "सोना, सोने जाना",
+  "by": "hand"
+ },
+ "v0220": {
+  "ja": "食べる",
+  "en": "to eat",
+  "hi": "खाना",
+  "by": "sarvam"
+ },
+ "v0221": {
+  "ja": "飲む",
+  "en": "to drink",
+  "hi": "पीना",
+  "by": "hand"
+ },
+ "v0222": {
+  "ja": "見る",
+  "en": "to see, to watch",
+  "hi": "देखना",
+  "by": "hand"
+ },
+ "v0223": {
+  "ja": "観る",
+  "en": "to watch (a film or show)",
+  "hi": "(फ़िल्म या कार्यक्रम) देखना",
+  "by": "hand"
+ },
+ "v0224": {
+  "ja": "聞く",
+  "en": "to hear, to listen; to ask",
+  "hi": "सुनना, पूछना",
+  "by": "sarvam"
+ },
+ "v0225": {
+  "ja": "読む",
+  "en": "to read",
+  "hi": "पढ़ना",
+  "by": "hand"
+ },
+ "v0226": {
+  "ja": "書く",
+  "en": "to write",
+  "hi": "लिखना",
+  "by": "sarvam"
+ },
+ "v0227": {
+  "ja": "働く",
+  "en": "to work",
+  "hi": "काम करना",
+  "by": "sarvam"
+ },
+ "v0228": {
+  "ja": "勉強",
+  "en": "study",
+  "hi": "पढ़ाई",
+  "by": "hand"
+ },
+ "v0229": {
+  "ja": "始まる",
+  "en": "to begin",
+  "hi": "शुरू करना",
+  "by": "hand"
+ },
+ "v0230": {
+  "ja": "終わる",
+  "en": "to finish",
+  "hi": "ख़त्म करना",
+  "by": "hand"
+ },
+ "v0231": {
+  "ja": "浴びる",
+  "en": "to take (a shower)",
+  "hi": "नहाना (शावर लेना)",
+  "by": "hand"
+ },
+ "v0232": {
+  "ja": "洗う",
+  "en": "to wash",
+  "hi": "धोना",
+  "by": "sarvam"
+ },
+ "v0233": {
+  "ja": "磨く",
+  "en": "to brush, to polish",
+  "hi": "(दाँत) साफ़ करना, चमकाना",
+  "by": "hand"
+ },
+ "v0234": {
+  "ja": "ご飯",
+  "en": "cooked rice; a meal",
+  "hi": "पका हुआ चावल; भोजन",
+  "by": "hand"
+ },
+ "v0235": {
+  "ja": "朝ご飯",
+  "en": "breakfast",
+  "hi": "नाश्ता",
+  "by": "sarvam"
+ },
+ "v0236": {
+  "ja": "昼ご飯",
+  "en": "lunch",
+  "hi": "दोपहर का भोजन",
+  "by": "sarvam"
+ },
+ "v0237": {
+  "ja": "晩ご飯",
+  "en": "dinner",
+  "hi": "रात का खाना",
+  "by": "hand"
+ },
+ "v0238": {
+  "ja": "夕飯",
+  "en": "dinner",
+  "hi": "रात का खाना",
+  "by": "hand"
+ },
+ "v0239": {
+  "ja": "毎日",
+  "en": "every day",
+  "hi": "प्रतिदिन",
+  "by": "sarvam"
+ },
+ "v0240": {
+  "ja": "毎朝",
+  "en": "every morning",
+  "hi": "हर सुबह",
+  "by": "sarvam"
+ },
+ "v0241": {
+  "ja": "毎晩",
+  "en": "every evening",
+  "hi": "हर शाम",
+  "by": "hand"
+ },
+ "v0242": {
+  "ja": "いつも",
+  "en": "always",
+  "hi": "हमेशा",
+  "by": "sarvam"
+ },
+ "v0243": {
+  "ja": "よく",
+  "en": "often; well",
+  "hi": "अक्सर",
+  "by": "sarvam"
+ },
+ "v0244": {
+  "ja": "時々",
+  "en": "sometimes",
+  "hi": "कभी-कभी",
+  "by": "sarvam"
+ },
+ "v0245": {
+  "ja": "あまり",
+  "en": "not very (with a negative)",
+  "hi": "बहुत ज़्यादा नहीं (नकारात्मक के साथ)",
+  "by": "sarvam"
+ },
+ "v0246": {
+  "ja": "仕事",
+  "en": "work, job",
+  "hi": "कार्य",
+  "by": "sarvam"
+ },
+ "v0247": {
+  "ja": "音楽",
+  "en": "music",
+  "hi": "संगीत",
+  "by": "sarvam"
+ },
+ "v0248": {
+  "ja": "歯",
+  "en": "tooth",
+  "hi": "दाँत",
+  "by": "sarvam"
+ },
+ "v0249": {
+  "ja": "お風呂",
+  "en": "bath",
+  "hi": "स्नान",
+  "by": "sarvam"
+ },
+ "v0250": {
+  "ja": "風呂",
+  "en": "bath",
+  "hi": "स्नान",
+  "by": "sarvam"
+ },
+ "v0251": {
+  "ja": "行く",
+  "en": "to go",
+  "hi": "जाना",
+  "by": "sarvam"
+ },
+ "v0252": {
+  "ja": "行く",
+  "en": "to go (formal reading)",
+  "hi": "जाना",
+  "by": "sarvam"
+ },
+ "v0253": {
+  "ja": "来る",
+  "en": "to come",
+  "hi": "आना",
+  "by": "hand"
+ },
+ "v0254": {
+  "ja": "帰る",
+  "en": "to go home, to return",
+  "hi": "घर जाना, वापस आना",
+  "by": "sarvam"
+ },
+ "v0255": {
+  "ja": "出かける",
+  "en": "to go out",
+  "hi": "बाहर जाना",
+  "by": "sarvam"
+ },
+ "v0256": {
+  "ja": "電車",
+  "en": "train",
+  "hi": "रेलगाड़ी",
+  "by": "sarvam"
+ },
+ "v0257": {
+  "ja": "地下鉄",
+  "en": "subway",
+  "hi": "मेट्रो",
+  "by": "sarvam"
+ },
+ "v0258": {
+  "ja": "車",
+  "en": "car",
+  "hi": "गाड़ी",
+  "by": "sarvam"
+ },
+ "v0259": {
+  "ja": "自動車",
+  "en": "automobile",
+  "hi": "मोटरगाड़ी",
+  "by": "hand"
+ },
+ "v0260": {
+  "ja": "自転車",
+  "en": "bicycle",
+  "hi": "साइकिल",
+  "by": "sarvam"
+ },
+ "v0261": {
+  "ja": "飛行機",
+  "en": "aeroplane",
+  "hi": "हवाई जहाज",
+  "by": "sarvam"
+ },
+ "v0262": {
+  "ja": "駅",
+  "en": "station",
+  "hi": "स्टेशन",
+  "by": "sarvam"
+ },
+ "v0263": {
+  "ja": "切符",
+  "en": "ticket",
+  "hi": "टिकट",
+  "by": "sarvam"
+ },
+ "v0264": {
+  "ja": "歩く",
+  "en": "to walk",
+  "hi": "चलना",
+  "by": "sarvam"
+ },
+ "v0265": {
+  "ja": "旅行",
+  "en": "trip, travel",
+  "hi": "यात्रा",
+  "by": "sarvam"
+ },
+ "v0266": {
+  "ja": "今日",
+  "en": "today",
+  "hi": "आज",
+  "by": "sarvam"
+ },
+ "v0267": {
+  "ja": "昨日",
+  "en": "yesterday",
+  "hi": "(बीता हुआ) कल",
+  "by": "hand"
+ },
+ "v0268": {
+  "ja": "明日",
+  "en": "tomorrow",
+  "hi": "(आने वाला) कल",
+  "by": "hand"
+ },
+ "v0269": {
+  "ja": "明後日",
+  "en": "day after tomorrow",
+  "hi": "परसों (आने वाला)",
+  "by": "hand"
+ },
+ "v0270": {
+  "ja": "一昨日",
+  "en": "day before yesterday",
+  "hi": "परसों (बीता हुआ)",
+  "by": "hand"
+ },
+ "v0271": {
+  "ja": "今週",
+  "en": "this week",
+  "hi": "इस सप्ताह",
+  "by": "sarvam"
+ },
+ "v0272": {
+  "ja": "先週",
+  "en": "last week",
+  "hi": "पिछले सप्ताह",
+  "by": "sarvam"
+ },
+ "v0273": {
+  "ja": "来週",
+  "en": "next week",
+  "hi": "अगले सप्ताह",
+  "by": "sarvam"
+ },
+ "v0274": {
+  "ja": "毎週",
+  "en": "every week",
+  "hi": "हर सप्ताह",
+  "by": "sarvam"
+ },
+ "v0275": {
+  "ja": "今月",
+  "en": "this month",
+  "hi": "इस महीने",
+  "by": "sarvam"
+ },
+ "v0276": {
+  "ja": "先月",
+  "en": "last month",
+  "hi": "पिछले महीने",
+  "by": "sarvam"
+ },
+ "v0277": {
+  "ja": "来月",
+  "en": "next month",
+  "hi": "अगले महीने",
+  "by": "sarvam"
+ },
+ "v0278": {
+  "ja": "毎月",
+  "en": "every month",
+  "hi": "हर महीने",
+  "by": "sarvam"
+ },
+ "v0279": {
+  "ja": "毎月",
+  "en": "every month",
+  "hi": "हर महीने",
+  "by": "sarvam"
+ },
+ "v0280": {
+  "ja": "今年",
+  "en": "this year",
+  "hi": "इस वर्ष",
+  "by": "sarvam"
+ },
+ "v0281": {
+  "ja": "去年",
+  "en": "last year",
+  "hi": "पिछले वर्ष",
+  "by": "sarvam"
+ },
+ "v0282": {
+  "ja": "来年",
+  "en": "next year",
+  "hi": "अगले वर्ष",
+  "by": "sarvam"
+ },
+ "v0283": {
+  "ja": "再来年",
+  "en": "year after next",
+  "hi": "अगले साल के बाद वाला साल",
+  "by": "hand"
+ },
+ "v0284": {
+  "ja": "一昨年",
+  "en": "year before last",
+  "hi": "पिछले साल से पहले वाला साल",
+  "by": "hand"
+ },
+ "v0285": {
+  "ja": "毎年",
+  "en": "every year",
+  "hi": "प्रति वर्ष",
+  "by": "sarvam"
+ },
+ "v0286": {
+  "ja": "毎年",
+  "en": "every year",
+  "hi": "प्रति वर्ष",
+  "by": "sarvam"
+ },
+ "v0287": {
+  "ja": "有る",
+  "en": "to be, to exist (things)",
+  "hi": "होना (निर्जीव चीज़ें)",
+  "by": "hand"
+ },
+ "v0288": {
+  "ja": "居る",
+  "en": "to be, to exist (people, animals)",
+  "hi": "होना (लोग और जानवर)",
+  "by": "hand"
+ },
+ "v0289": {
+  "ja": "上",
+  "en": "on, above",
+  "hi": "ऊपर",
+  "by": "hand"
+ },
+ "v0290": {
+  "ja": "下",
+  "en": "under, below",
+  "hi": "नीचे",
+  "by": "hand"
+ },
+ "v0291": {
+  "ja": "中",
+  "en": "inside",
+  "hi": "अंदर",
+  "by": "sarvam"
+ },
+ "v0292": {
+  "ja": "外",
+  "en": "outside",
+  "hi": "बाहर",
+  "by": "sarvam"
+ },
+ "v0293": {
+  "ja": "前",
+  "en": "in front; before",
+  "hi": "सामने",
+  "by": "sarvam"
+ },
+ "v0294": {
+  "ja": "後ろ",
+  "en": "behind",
+  "hi": "पीछे",
+  "by": "sarvam"
+ },
+ "v0295": {
+  "ja": "右",
+  "en": "right",
+  "hi": "दायाँ",
+  "by": "sarvam"
+ },
+ "v0296": {
+  "ja": "左",
+  "en": "left",
+  "hi": "बायाँ",
+  "by": "sarvam"
+ },
+ "v0297": {
+  "ja": "隣",
+  "en": "next to; next door",
+  "hi": "बगल में; पड़ोस",
+  "by": "hand"
+ },
+ "v0298": {
+  "ja": "側",
+  "en": "beside",
+  "hi": "बगल में",
+  "by": "sarvam"
+ },
+ "v0299": {
+  "ja": "横",
+  "en": "side, beside",
+  "hi": "पास",
+  "by": "sarvam"
+ },
+ "v0300": {
+  "ja": "近く",
+  "en": "nearby",
+  "hi": "निकटवर्ती",
+  "by": "sarvam"
+ },
+ "v0301": {
+  "ja": "向こう",
+  "en": "over there, the other side",
+  "hi": "उधर, दूसरी तरफ़",
+  "by": "hand"
+ },
+ "v0302": {
+  "ja": "辺",
+  "en": "area, around",
+  "hi": "आसपास का इलाका",
+  "by": "hand"
+ },
+ "v0303": {
+  "ja": "部屋",
+  "en": "room",
+  "hi": "कमरा",
+  "by": "sarvam"
+ },
+ "v0304": {
+  "ja": "台所",
+  "en": "kitchen",
+  "hi": "रसोईघर",
+  "by": "sarvam"
+ },
+ "v0305": {
+  "ja": "お手洗い",
+  "en": "restroom",
+  "hi": "शौचालय",
+  "by": "sarvam"
+ },
+ "v0306": {
+  "ja": "玄関",
+  "en": "entrance hall",
+  "hi": "प्रवेश-कक्ष",
+  "by": "hand"
+ },
+ "v0307": {
+  "ja": "庭",
+  "en": "garden",
+  "hi": "उद्यान",
+  "by": "sarvam"
+ },
+ "v0308": {
+  "ja": "窓",
+  "en": "window",
+  "hi": "खिड़की",
+  "by": "sarvam"
+ },
+ "v0309": {
+  "ja": "戸",
+  "en": "door (sliding)",
+  "hi": "सरकने वाला दरवाज़ा",
+  "by": "hand"
+ },
+ "v0310": {
+  "ja": "門",
+  "en": "gate",
+  "hi": "द्वार",
+  "by": "sarvam"
+ },
+ "v0311": {
+  "ja": "階段",
+  "en": "stairs",
+  "hi": "सीढ़ियाँ",
+  "by": "sarvam"
+ },
+ "v0312": {
+  "ja": "廊下",
+  "en": "corridor",
+  "hi": "गलियारा",
+  "by": "sarvam"
+ },
+ "v0313": {
+  "ja": "本棚",
+  "en": "bookshelf",
+  "hi": "अलमारी",
+  "by": "sarvam"
+ },
+ "v0314": {
+  "ja": "冷蔵庫",
+  "en": "refrigerator",
+  "hi": "रेफ्रिजरेटर",
+  "by": "sarvam"
+ },
+ "v0315": {
+  "ja": "箱",
+  "en": "box",
+  "hi": "डिब्बा",
+  "by": "sarvam"
+ },
+ "v0316": {
+  "ja": "灰皿",
+  "en": "ashtray",
+  "hi": "ऐशट्रे (राखदानी)",
+  "by": "hand"
+ },
+ "v0317": {
+  "ja": "電気",
+  "en": "electricity; electric light",
+  "hi": "बिजली",
+  "by": "sarvam"
+ },
+ "v0318": {
+  "ja": "物",
+  "en": "thing",
+  "hi": "वस्तु",
+  "by": "sarvam"
+ },
+ "v0319": {
+  "ja": "所",
+  "en": "place",
+  "hi": "स्थान",
+  "by": "sarvam"
+ },
+ "v0320": {
+  "ja": "大きい",
+  "en": "big",
+  "hi": "बड़ा",
+  "by": "sarvam"
+ },
+ "v0321": {
+  "ja": "大きな",
+  "en": "big (before a noun)",
+  "hi": "बड़ा (किसी संज्ञा से पहले)",
+  "by": "sarvam"
+ },
+ "v0322": {
+  "ja": "小さい",
+  "en": "small",
+  "hi": "छोटा",
+  "by": "sarvam"
+ },
+ "v0323": {
+  "ja": "小さな",
+  "en": "small (before a noun)",
+  "hi": "छोटा (किसी संज्ञा से पहले)",
+  "by": "sarvam"
+ },
+ "v0324": {
+  "ja": "新しい",
+  "en": "new",
+  "hi": "नया",
+  "by": "sarvam"
+ },
+ "v0325": {
+  "ja": "古い",
+  "en": "old (things)",
+  "hi": "पुराना (चीज़ें)",
+  "by": "hand"
+ },
+ "v0326": {
+  "ja": "高い",
+  "en": "high; expensive",
+  "hi": "ऊँचा; महँगा",
+  "by": "hand"
+ },
+ "v0327": {
+  "ja": "安い",
+  "en": "cheap",
+  "hi": "सस्ता",
+  "by": "sarvam"
+ },
+ "v0328": {
+  "ja": "低い",
+  "en": "low",
+  "hi": "नीचा",
+  "by": "sarvam"
+ },
+ "v0329": {
+  "ja": "いい",
+  "en": "good",
+  "hi": "अच्छा",
+  "by": "sarvam"
+ },
+ "v0330": {
+  "ja": "良い",
+  "en": "good",
+  "hi": "अच्छा",
+  "by": "sarvam"
+ },
+ "v0331": {
+  "ja": "悪い",
+  "en": "bad",
+  "hi": "बुरा",
+  "by": "sarvam"
+ },
+ "v0332": {
+  "ja": "長い",
+  "en": "long",
+  "hi": "लम्बा",
+  "by": "sarvam"
+ },
+ "v0333": {
+  "ja": "短い",
+  "en": "short",
+  "hi": "लघु",
+  "by": "sarvam"
+ },
+ "v0334": {
+  "ja": "広い",
+  "en": "wide, spacious",
+  "hi": "चौड़ा",
+  "by": "sarvam"
+ },
+ "v0335": {
+  "ja": "狭い",
+  "en": "narrow, cramped",
+  "hi": "तंग",
+  "by": "sarvam"
+ },
+ "v0336": {
+  "ja": "明るい",
+  "en": "bright",
+  "hi": "चमकीला",
+  "by": "sarvam"
+ },
+ "v0337": {
+  "ja": "暗い",
+  "en": "dark",
+  "hi": "अंधकारपूर्ण",
+  "by": "sarvam"
+ },
+ "v0338": {
+  "ja": "丸い",
+  "en": "round",
+  "hi": "गोल",
+  "by": "hand"
+ },
+ "v0339": {
+  "ja": "円い",
+  "en": "circular",
+  "hi": "गोलाकार",
+  "by": "hand"
+ },
+ "v0340": {
+  "ja": "きれい",
+  "en": "pretty; clean",
+  "hi": "सुंदर; साफ़",
+  "by": "hand"
+ },
+ "v0341": {
+  "ja": "静か",
+  "en": "quiet",
+  "hi": "शांत",
+  "by": "sarvam"
+ },
+ "v0342": {
+  "ja": "賑やか",
+  "en": "lively",
+  "hi": "जीवंत",
+  "by": "sarvam"
+ },
+ "v0343": {
+  "ja": "有名",
+  "en": "famous",
+  "hi": "प्रसिद्ध",
+  "by": "sarvam"
+ },
+ "v0344": {
+  "ja": "便利",
+  "en": "convenient",
+  "hi": "सुविधाजनक",
+  "by": "sarvam"
+ },
+ "v0345": {
+  "ja": "丈夫",
+  "en": "sturdy, strong",
+  "hi": "मजबूत",
+  "by": "sarvam"
+ },
+ "v0346": {
+  "ja": "立派",
+  "en": "splendid",
+  "hi": "उत्कृष्ट",
+  "by": "sarvam"
+ },
+ "v0347": {
+  "ja": "かわいい",
+  "en": "cute",
+  "hi": "प्यारा",
+  "by": "sarvam"
+ },
+ "v0348": {
+  "ja": "とても",
+  "en": "very",
+  "hi": "बहुत",
+  "by": "sarvam"
+ },
+ "v0349": {
+  "ja": "建物",
+  "en": "building",
+  "hi": "भवन",
+  "by": "sarvam"
+ },
+ "v0350": {
+  "ja": "ちょっと",
+  "en": "a little",
+  "hi": "थोड़ा",
+  "by": "sarvam"
+ },
+ "v0351": {
+  "ja": "天気",
+  "en": "weather",
+  "hi": "मौसम",
+  "by": "sarvam"
+ },
+ "v0352": {
+  "ja": "雨",
+  "en": "rain",
+  "hi": "वर्षा",
+  "by": "sarvam"
+ },
+ "v0353": {
+  "ja": "雪",
+  "en": "snow",
+  "hi": "बर्फ़",
+  "by": "sarvam"
+ },
+ "v0354": {
+  "ja": "風",
+  "en": "wind",
+  "hi": "हवा",
+  "by": "sarvam"
+ },
+ "v0355": {
+  "ja": "晴れ",
+  "en": "clear weather",
+  "hi": "साफ़ मौसम",
+  "by": "hand"
+ },
+ "v0356": {
+  "ja": "晴れる",
+  "en": "to be sunny, to clear up",
+  "hi": "धूप निकलना, आसमान साफ़ होना",
+  "by": "hand"
+ },
+ "v0357": {
+  "ja": "曇り",
+  "en": "cloudy weather",
+  "hi": "बादल",
+  "by": "sarvam"
+ },
+ "v0358": {
+  "ja": "曇る",
+  "en": "to become cloudy",
+  "hi": "बादल छा जाना",
+  "by": "sarvam"
+ },
+ "v0359": {
+  "ja": "降る",
+  "en": "to fall (rain, snow)",
+  "hi": "(बारिश या बर्फ़) गिरना",
+  "by": "hand"
+ },
+ "v0360": {
+  "ja": "吹く",
+  "en": "to blow",
+  "hi": "(हवा) चलना",
+  "by": "hand"
+ },
+ "v0361": {
+  "ja": "暑い",
+  "en": "hot (weather)",
+  "hi": "गर्म (मौसम)",
+  "by": "hand"
+ },
+ "v0362": {
+  "ja": "寒い",
+  "en": "cold (weather)",
+  "hi": "ठण्डा",
+  "by": "sarvam"
+ },
+ "v0363": {
+  "ja": "暖かい",
+  "en": "warm",
+  "hi": "गर्म",
+  "by": "sarvam"
+ },
+ "v0364": {
+  "ja": "涼しい",
+  "en": "cool",
+  "hi": "ठंडा",
+  "by": "sarvam"
+ },
+ "v0365": {
+  "ja": "春",
+  "en": "spring",
+  "hi": "वसंत",
+  "by": "sarvam"
+ },
+ "v0366": {
+  "ja": "夏",
+  "en": "summer",
+  "hi": "ग्रीष्म ऋतु",
+  "by": "sarvam"
+ },
+ "v0367": {
+  "ja": "秋",
+  "en": "autumn",
+  "hi": "शरद ऋतु",
+  "by": "sarvam"
+ },
+ "v0368": {
+  "ja": "冬",
+  "en": "winter",
+  "hi": "सर्दी",
+  "by": "sarvam"
+ },
+ "v0369": {
+  "ja": "夏休み",
+  "en": "summer holiday",
+  "hi": "ग्रीष्म अवकाश",
+  "by": "sarvam"
+ },
+ "v0370": {
+  "ja": "面白い",
+  "en": "interesting, funny",
+  "hi": "रोचक, मज़ेदार",
+  "by": "sarvam"
+ },
+ "v0371": {
+  "ja": "楽しい",
+  "en": "fun, enjoyable",
+  "hi": "आनंददायक",
+  "by": "sarvam"
+ },
+ "v0372": {
+  "ja": "つまらない",
+  "en": "boring",
+  "hi": "उबाऊ",
+  "by": "sarvam"
+ },
+ "v0373": {
+  "ja": "忙しい",
+  "en": "busy",
+  "hi": "व्यस्त",
+  "by": "sarvam"
+ },
+ "v0374": {
+  "ja": "難しい",
+  "en": "difficult",
+  "hi": "कठिन",
+  "by": "sarvam"
+ },
+ "v0375": {
+  "ja": "易しい",
+  "en": "easy",
+  "hi": "आसान",
+  "by": "sarvam"
+ },
+ "v0376": {
+  "ja": "大変",
+  "en": "tough, hard going",
+  "hi": "कठिन, मुश्किल भरा",
+  "by": "hand"
+ },
+ "v0377": {
+  "ja": "どう",
+  "en": "how",
+  "hi": "कैसे",
+  "by": "sarvam"
+ },
+ "v0378": {
+  "ja": "どんな",
+  "en": "what kind of",
+  "hi": "किस प्रकार का",
+  "by": "sarvam"
+ },
+ "v0379": {
+  "ja": "こんな",
+  "en": "this kind of",
+  "hi": "इस प्रकार",
+  "by": "sarvam"
+ },
+ "v0380": {
+  "ja": "好き",
+  "en": "to like (な-adjective)",
+  "hi": "पसंद (な विशेषण)",
+  "by": "hand"
+ },
+ "v0381": {
+  "ja": "大好き",
+  "en": "to love (な-adjective)",
+  "hi": "बहुत पसंद (な विशेषण)",
+  "by": "hand"
+ },
+ "v0382": {
+  "ja": "嫌い",
+  "en": "to dislike (な-adjective)",
+  "hi": "नापसंद (な विशेषण)",
+  "by": "hand"
+ },
+ "v0383": {
+  "ja": "嫌",
+  "en": "unpleasant, unwanted",
+  "hi": "अप्रिय, अवांछित",
+  "by": "sarvam"
+ },
+ "v0384": {
+  "ja": "上手",
+  "en": "good at",
+  "hi": "कुशल, माहिर",
+  "by": "hand"
+ },
+ "v0385": {
+  "ja": "下手",
+  "en": "bad at",
+  "hi": "कमज़ोर, कच्चा (किसी काम में)",
+  "by": "hand"
+ },
+ "v0386": {
+  "ja": "分かる",
+  "en": "to understand",
+  "hi": "समझना",
+  "by": "hand"
+ },
+ "v0387": {
+  "ja": "歌",
+  "en": "song",
+  "hi": "गीत",
+  "by": "sarvam"
+ },
+ "v0388": {
+  "ja": "歌う",
+  "en": "to sing",
+  "hi": "गाना (क्रिया)",
+  "by": "hand"
+ },
+ "v0389": {
+  "ja": "弾く",
+  "en": "to play (strings, piano)",
+  "hi": "बजाना (तार वाले वाद्य, पियानो)",
+  "by": "hand"
+ },
+ "v0390": {
+  "ja": "映画",
+  "en": "film",
+  "hi": "चलचित्र",
+  "by": "sarvam"
+ },
+ "v0391": {
+  "ja": "絵",
+  "en": "picture, drawing",
+  "hi": "चित्र, रेखाचित्र",
+  "by": "sarvam"
+ },
+ "v0392": {
+  "ja": "料理",
+  "en": "cooking, dish",
+  "hi": "भोजन, व्यंजन",
+  "by": "sarvam"
+ },
+ "v0393": {
+  "ja": "漢字",
+  "en": "kanji",
+  "hi": "कांजी",
+  "by": "sarvam"
+ },
+ "v0394": {
+  "ja": "言葉",
+  "en": "word, language",
+  "hi": "शब्द, भाषा",
+  "by": "sarvam"
+ },
+ "v0395": {
+  "ja": "意味",
+  "en": "meaning",
+  "hi": "अर्थ",
+  "by": "sarvam"
+ },
+ "v0396": {
+  "ja": "肉",
+  "en": "meat",
+  "hi": "मांस",
+  "by": "sarvam"
+ },
+ "v0397": {
+  "ja": "牛肉",
+  "en": "beef",
+  "hi": "गोमांस",
+  "by": "sarvam"
+ },
+ "v0398": {
+  "ja": "豚肉",
+  "en": "pork",
+  "hi": "सूअर का मांस",
+  "by": "hand"
+ },
+ "v0399": {
+  "ja": "鶏肉",
+  "en": "chicken",
+  "hi": "चिकन",
+  "by": "hand"
+ },
+ "v0400": {
+  "ja": "魚",
+  "en": "fish",
+  "hi": "मछली",
+  "by": "sarvam"
+ },
+ "v0401": {
+  "ja": "野菜",
+  "en": "vegetable",
+  "hi": "सब्ज़ी",
+  "by": "sarvam"
+ },
+ "v0402": {
+  "ja": "果物",
+  "en": "fruit",
+  "hi": "फल",
+  "by": "sarvam"
+ },
+ "v0403": {
+  "ja": "卵",
+  "en": "egg",
+  "hi": "अंडा",
+  "by": "sarvam"
+ },
+ "v0404": {
+  "ja": "美味しい",
+  "en": "delicious",
+  "hi": "स्वादिष्ट",
+  "by": "sarvam"
+ },
+ "v0405": {
+  "ja": "不味い",
+  "en": "bad tasting",
+  "hi": "बेस्वाद",
+  "by": "hand"
+ },
+ "v0406": {
+  "ja": "甘い",
+  "en": "sweet",
+  "hi": "मीठा",
+  "by": "hand"
+ },
+ "v0407": {
+  "ja": "辛い",
+  "en": "spicy",
+  "hi": "मसालेदार",
+  "by": "sarvam"
+ },
+ "v0408": {
+  "ja": "塩",
+  "en": "salt",
+  "hi": "नमक",
+  "by": "sarvam"
+ },
+ "v0409": {
+  "ja": "砂糖",
+  "en": "sugar",
+  "hi": "चीनी",
+  "by": "sarvam"
+ },
+ "v0410": {
+  "ja": "醤油",
+  "en": "soy sauce",
+  "hi": "सोया सॉस",
+  "by": "sarvam"
+ },
+ "v0411": {
+  "ja": "どうして",
+  "en": "why",
+  "hi": "क्यों",
+  "by": "hand"
+ },
+ "v0412": {
+  "ja": "何故",
+  "en": "why",
+  "hi": "क्यों",
+  "by": "hand"
+ },
+ "v0413": {
+  "ja": "一緒",
+  "en": "together (used as 一緒に)",
+  "hi": "साथ में (一緒に)",
+  "by": "hand"
+ },
+ "v0414": {
+  "ja": "会う",
+  "en": "to meet",
+  "hi": "मिलना",
+  "by": "hand"
+ },
+ "v0415": {
+  "ja": "遊ぶ",
+  "en": "to play, to hang out",
+  "hi": "घूमना-फिरना, खेलना",
+  "by": "hand"
+ },
+ "v0416": {
+  "ja": "散歩",
+  "en": "a walk",
+  "hi": "सैर",
+  "by": "sarvam"
+ },
+ "v0417": {
+  "ja": "公園",
+  "en": "park",
+  "hi": "पार्क",
+  "by": "sarvam"
+ },
+ "v0418": {
+  "ja": "喫茶店",
+  "en": "cafe",
+  "hi": "कैफ़े",
+  "by": "sarvam"
+ },
+ "v0419": {
+  "ja": "映画館",
+  "en": "cinema",
+  "hi": "सिनेमाघर",
+  "by": "sarvam"
+ },
+ "v0420": {
+  "ja": "誕生日",
+  "en": "birthday",
+  "hi": "जन्मदिन",
+  "by": "sarvam"
+ },
+ "v0421": {
+  "ja": "食べ物",
+  "en": "food",
+  "hi": "भोजन",
+  "by": "sarvam"
+ },
+ "v0422": {
+  "ja": "飲み物",
+  "en": "drink",
+  "hi": "पेय",
+  "by": "hand"
+ },
+ "v0423": {
+  "ja": "水",
+  "en": "water",
+  "hi": "पानी",
+  "by": "sarvam"
+ },
+ "v0424": {
+  "ja": "お茶",
+  "en": "tea",
+  "hi": "चाय",
+  "by": "sarvam"
+ },
+ "v0425": {
+  "ja": "紅茶",
+  "en": "black tea",
+  "hi": "काली चाय",
+  "by": "sarvam"
+ },
+ "v0426": {
+  "ja": "牛乳",
+  "en": "milk",
+  "hi": "दूध",
+  "by": "sarvam"
+ },
+ "v0427": {
+  "ja": "お酒",
+  "en": "alcohol, sake",
+  "hi": "शराब, साके",
+  "by": "hand"
+ },
+ "v0428": {
+  "ja": "お菓子",
+  "en": "sweets, snacks",
+  "hi": "मिठाई, नाश्ता",
+  "by": "sarvam"
+ },
+ "v0429": {
+  "ja": "飴",
+  "en": "candy",
+  "hi": "कैंडी",
+  "by": "sarvam"
+ },
+ "v0430": {
+  "ja": "お弁当",
+  "en": "boxed lunch",
+  "hi": "डिब्बाबंद भोजन (बेंतो)",
+  "by": "hand"
+ },
+ "v0431": {
+  "ja": "暇",
+  "en": "free, not busy",
+  "hi": "फ़ुर्सत में, खाली",
+  "by": "hand"
+ },
+ "v0432": {
+  "ja": "如何",
+  "en": "how about (polite)",
+  "hi": "कैसा रहेगा (विनम्र)",
+  "by": "hand"
+ },
+ "v0433": {
+  "ja": "結構",
+  "en": "fine; no thank you",
+  "hi": "ठीक है; नहीं, धन्यवाद",
+  "by": "hand"
+ },
+ "v0434": {
+  "ja": "大丈夫",
+  "en": "all right",
+  "hi": "ठीक है",
+  "by": "sarvam"
+ },
+ "v0435": {
+  "ja": "約束",
+  "en": "promise, appointment",
+  "hi": "वादा, मुलाक़ात का समय",
+  "by": "hand"
+ },
+ "v0436": {
+  "ja": "何時",
+  "en": "when",
+  "hi": "कब",
+  "by": "sarvam"
+ },
+ "v0437": {
+  "ja": "さあ",
+  "en": "come on; well",
+  "hi": "चलो; अच्छा",
+  "by": "hand"
+ },
+ "v0438": {
+  "ja": "欲しい",
+  "en": "to want (a thing)",
+  "hi": "चाहना",
+  "by": "sarvam"
+ },
+ "v0439": {
+  "ja": "買う",
+  "en": "to buy",
+  "hi": "ख़रीदना",
+  "by": "hand"
+ },
+ "v0440": {
+  "ja": "買い物",
+  "en": "shopping",
+  "hi": "खरीदारी",
+  "by": "sarvam"
+ },
+ "v0441": {
+  "ja": "売る",
+  "en": "to sell",
+  "hi": "बेचना",
+  "by": "hand"
+ },
+ "v0442": {
+  "ja": "店",
+  "en": "shop",
+  "hi": "दुकान",
+  "by": "sarvam"
+ },
+ "v0443": {
+  "ja": "八百屋",
+  "en": "greengrocer",
+  "hi": "फल-सब्ज़ी विक्रेता",
+  "by": "sarvam"
+ },
+ "v0444": {
+  "ja": "服",
+  "en": "clothes",
+  "hi": "कपड़े",
+  "by": "sarvam"
+ },
+ "v0445": {
+  "ja": "洋服",
+  "en": "western clothes",
+  "hi": "पश्चिमी कपड़े",
+  "by": "hand"
+ },
+ "v0446": {
+  "ja": "上着",
+  "en": "jacket",
+  "hi": "जैकेट",
+  "by": "sarvam"
+ },
+ "v0447": {
+  "ja": "背広",
+  "en": "business suit",
+  "hi": "सूट",
+  "by": "sarvam"
+ },
+ "v0448": {
+  "ja": "靴",
+  "en": "shoes",
+  "hi": "जूते",
+  "by": "sarvam"
+ },
+ "v0449": {
+  "ja": "靴下",
+  "en": "socks",
+  "hi": "मोज़े",
+  "by": "sarvam"
+ },
+ "v0450": {
+  "ja": "帽子",
+  "en": "hat",
+  "hi": "टोपी",
+  "by": "sarvam"
+ },
+ "v0451": {
+  "ja": "着る",
+  "en": "to wear (upper body)",
+  "hi": "पहनना (शरीर के ऊपरी हिस्से पर)",
+  "by": "hand"
+ },
+ "v0452": {
+  "ja": "履く",
+  "en": "to wear (lower body, shoes)",
+  "hi": "पहनना (निचले हिस्से पर, जूते)",
+  "by": "hand"
+ },
+ "v0453": {
+  "ja": "脱ぐ",
+  "en": "to take off (clothes)",
+  "hi": "उतारना",
+  "by": "sarvam"
+ },
+ "v0454": {
+  "ja": "掛ける",
+  "en": "to put on (glasses); to make (a call)",
+  "hi": "(चश्मा) लगाना; (फ़ोन) करना",
+  "by": "hand"
+ },
+ "v0455": {
+  "ja": "締める",
+  "en": "to fasten, to tie",
+  "hi": "बाँधना",
+  "by": "sarvam"
+ },
+ "v0456": {
+  "ja": "要る",
+  "en": "to need",
+  "hi": "ज़रूरत होना",
+  "by": "hand"
+ },
+ "v0457": {
+  "ja": "これから",
+  "en": "from now on",
+  "hi": "अब से",
+  "by": "sarvam"
+ },
+ "v0458": {
+  "ja": "一つ",
+  "en": "one (thing)",
+  "hi": "एक (चीज़)",
+  "by": "hand"
+ },
+ "v0459": {
+  "ja": "二つ",
+  "en": "two (things)",
+  "hi": "दो (चीज़ें)",
+  "by": "hand"
+ },
+ "v0460": {
+  "ja": "三つ",
+  "en": "three (things)",
+  "hi": "तीन चीज़ें",
+  "by": "sarvam"
+ },
+ "v0461": {
+  "ja": "四つ",
+  "en": "four (things)",
+  "hi": "चार चीज़ें",
+  "by": "sarvam"
+ },
+ "v0462": {
+  "ja": "五つ",
+  "en": "five (things)",
+  "hi": "पाँच (चीज़ें)",
+  "by": "hand"
+ },
+ "v0463": {
+  "ja": "六つ",
+  "en": "six (things)",
+  "hi": "छह चीज़ें",
+  "by": "sarvam"
+ },
+ "v0464": {
+  "ja": "七つ",
+  "en": "seven (things)",
+  "hi": "सात (चीज़ें)",
+  "by": "hand"
+ },
+ "v0465": {
+  "ja": "八つ",
+  "en": "eight (things)",
+  "hi": "आठ (चीज़ें)",
+  "by": "hand"
+ },
+ "v0466": {
+  "ja": "九つ",
+  "en": "nine (things)",
+  "hi": "नौ (चीज़ें)",
+  "by": "hand"
+ },
+ "v0467": {
+  "ja": "十",
+  "en": "ten (things)",
+  "hi": "दस (चीज़ें)",
+  "by": "hand"
+ },
+ "v0468": {
+  "ja": "いくつ",
+  "en": "how many; how old",
+  "hi": "कितने; कितने साल का",
+  "by": "hand"
+ },
+ "v0469": {
+  "ja": "一人",
+  "en": "one person",
+  "hi": "एक व्यक्ति",
+  "by": "sarvam"
+ },
+ "v0470": {
+  "ja": "二人",
+  "en": "two people",
+  "hi": "दो लोग",
+  "by": "hand"
+ },
+ "v0471": {
+  "ja": "大勢",
+  "en": "many people",
+  "hi": "बहुत लोग",
+  "by": "sarvam"
+ },
+ "v0472": {
+  "ja": "全部",
+  "en": "all",
+  "hi": "सब",
+  "by": "hand"
+ },
+ "v0473": {
+  "ja": "半分",
+  "en": "half",
+  "hi": "आधा",
+  "by": "hand"
+ },
+ "v0474": {
+  "ja": "沢山",
+  "en": "many, a lot",
+  "hi": "बहुत सारा",
+  "by": "hand"
+ },
+ "v0475": {
+  "ja": "少し",
+  "en": "a little",
+  "hi": "थोड़ा",
+  "by": "sarvam"
+ },
+ "v0476": {
+  "ja": "もっと",
+  "en": "more",
+  "hi": "और",
+  "by": "sarvam"
+ },
+ "v0477": {
+  "ja": "切手",
+  "en": "postage stamp",
+  "hi": "डाक टिकट",
+  "by": "sarvam"
+ },
+ "v0478": {
+  "ja": "葉書",
+  "en": "postcard",
+  "hi": "पोस्टकार्ड",
+  "by": "sarvam"
+ },
+ "v0479": {
+  "ja": "手紙",
+  "en": "letter",
+  "hi": "पत्र",
+  "by": "sarvam"
+ },
+ "v0480": {
+  "ja": "封筒",
+  "en": "envelope",
+  "hi": "लिफाफा",
+  "by": "sarvam"
+ },
+ "v0481": {
+  "ja": "郵便局",
+  "en": "post office",
+  "hi": "डाकघर",
+  "by": "sarvam"
+ },
+ "v0482": {
+  "ja": "荷物",
+  "en": "luggage, parcel",
+  "hi": "सामान",
+  "by": "sarvam"
+ },
+ "v0483": {
+  "ja": "花瓶",
+  "en": "vase",
+  "hi": "फूलदान",
+  "by": "sarvam"
+ },
+ "v0484": {
+  "ja": "お皿",
+  "en": "plate",
+  "hi": "थाली",
+  "by": "sarvam"
+ },
+ "v0485": {
+  "ja": "茶碗",
+  "en": "rice bowl",
+  "hi": "चावल का कटोरा",
+  "by": "sarvam"
+ },
+ "v0486": {
+  "ja": "箸",
+  "en": "chopsticks",
+  "hi": "चॉपस्टिक",
+  "by": "sarvam"
+ },
+ "v0487": {
+  "ja": "上げる",
+  "en": "to give",
+  "hi": "देना",
+  "by": "hand"
+ },
+ "v0488": {
+  "ja": "貰う",
+  "en": "to receive",
+  "hi": "पाना, लेना",
+  "by": "hand"
+ },
+ "v0489": {
+  "ja": "呉れる",
+  "en": "to give (to me)",
+  "hi": "(मुझे) देना",
+  "by": "hand"
+ },
+ "v0490": {
+  "ja": "貸す",
+  "en": "to lend",
+  "hi": "उधार देना",
+  "by": "hand"
+ },
+ "v0491": {
+  "ja": "借りる",
+  "en": "to borrow",
+  "hi": "उधार लेना",
+  "by": "hand"
+ },
+ "v0492": {
+  "ja": "教室",
+  "en": "classroom",
+  "hi": "कक्षा",
+  "by": "sarvam"
+ },
+ "v0493": {
+  "ja": "授業",
+  "en": "lesson, class",
+  "hi": "पाठ, कक्षा",
+  "by": "sarvam"
+ },
+ "v0494": {
+  "ja": "宿題",
+  "en": "homework",
+  "hi": "गृहकार्य",
+  "by": "sarvam"
+ },
+ "v0495": {
+  "ja": "質問",
+  "en": "question",
+  "hi": "प्रश्न",
+  "by": "sarvam"
+ },
+ "v0496": {
+  "ja": "答える",
+  "en": "to answer",
+  "hi": "जवाब देना",
+  "by": "hand"
+ },
+ "v0497": {
+  "ja": "問題",
+  "en": "problem, question",
+  "hi": "समस्या, प्रश्न",
+  "by": "sarvam"
+ },
+ "v0498": {
+  "ja": "練習",
+  "en": "practice",
+  "hi": "अभ्यास",
+  "by": "sarvam"
+ },
+ "v0499": {
+  "ja": "作文",
+  "en": "composition, essay",
+  "hi": "रचना, निबंध",
+  "by": "sarvam"
+ },
+ "v0500": {
+  "ja": "文章",
+  "en": "text, piece of writing",
+  "hi": "पाठ, लेख",
+  "by": "sarvam"
+ },
+ "v0501": {
+  "ja": "言う",
+  "en": "to say",
+  "hi": "कहना",
+  "by": "sarvam"
+ },
+ "v0502": {
+  "ja": "話す",
+  "en": "to speak",
+  "hi": "बोलना",
+  "by": "hand"
+ },
+ "v0503": {
+  "ja": "話",
+  "en": "talk, story",
+  "hi": "बातचीत, कहानी",
+  "by": "sarvam"
+ },
+ "v0504": {
+  "ja": "教える",
+  "en": "to teach, to tell",
+  "hi": "सिखाना, बताना",
+  "by": "sarvam"
+ },
+ "v0505": {
+  "ja": "覚える",
+  "en": "to memorise, to remember",
+  "hi": "मनन करना, याद करना",
+  "by": "sarvam"
+ },
+ "v0506": {
+  "ja": "見せる",
+  "en": "to show",
+  "hi": "दिखाना",
+  "by": "hand"
+ },
+ "v0507": {
+  "ja": "待つ",
+  "en": "to wait",
+  "hi": "इंतज़ार करना",
+  "by": "hand"
+ },
+ "v0508": {
+  "ja": "立つ",
+  "en": "to stand",
+  "hi": "खड़ा होना",
+  "by": "sarvam"
+ },
+ "v0509": {
+  "ja": "座る",
+  "en": "to sit",
+  "hi": "बैठना",
+  "by": "sarvam"
+ },
+ "v0510": {
+  "ja": "開ける",
+  "en": "to open (something)",
+  "hi": "खोलना",
+  "by": "sarvam"
+ },
+ "v0511": {
+  "ja": "閉める",
+  "en": "to close (something)",
+  "hi": "बंद करना",
+  "by": "sarvam"
+ },
+ "v0512": {
+  "ja": "入れる",
+  "en": "to put in",
+  "hi": "डालना",
+  "by": "sarvam"
+ },
+ "v0513": {
+  "ja": "出す",
+  "en": "to take out; to hand in",
+  "hi": "बाहर निकालना; जमा करना",
+  "by": "hand"
+ },
+ "v0514": {
+  "ja": "押す",
+  "en": "to push",
+  "hi": "धकेलना",
+  "by": "hand"
+ },
+ "v0515": {
+  "ja": "引く",
+  "en": "to pull",
+  "hi": "खींचना",
+  "by": "sarvam"
+ },
+ "v0516": {
+  "ja": "取る",
+  "en": "to take, to pick up",
+  "hi": "लेना, उठाना",
+  "by": "hand"
+ },
+ "v0517": {
+  "ja": "下さい",
+  "en": "please give me; please do",
+  "hi": "कृपया मुझे दें; कृपया करें।",
+  "by": "sarvam"
+ },
+ "v0518": {
+  "ja": "ゆっくり",
+  "en": "slowly",
+  "hi": "धीरे",
+  "by": "sarvam"
+ },
+ "v0519": {
+  "ja": "もう一度",
+  "en": "once more",
+  "hi": "एक बार फिर",
+  "by": "sarvam"
+ },
+ "v0520": {
+  "ja": "頼む",
+  "en": "to ask, to order",
+  "hi": "पूछना; ऑर्डर करना",
+  "by": "hand"
+ },
+ "v0521": {
+  "ja": "呼ぶ",
+  "en": "to call",
+  "hi": "बुलाना; फ़ोन करना",
+  "by": "hand"
+ },
+ "v0522": {
+  "ja": "家族",
+  "en": "family",
+  "hi": "परिवार",
+  "by": "sarvam"
+ },
+ "v0523": {
+  "ja": "両親",
+  "en": "parents",
+  "hi": "माता-पिता",
+  "by": "sarvam"
+ },
+ "v0524": {
+  "ja": "父",
+  "en": "(my) father",
+  "hi": "(मेरे) पिता",
+  "by": "hand"
+ },
+ "v0525": {
+  "ja": "母",
+  "en": "(my) mother",
+  "hi": "(मेरी) माँ",
+  "by": "hand"
+ },
+ "v0526": {
+  "ja": "お父さん",
+  "en": "father",
+  "hi": "पिता",
+  "by": "sarvam"
+ },
+ "v0527": {
+  "ja": "お母さん",
+  "en": "mother",
+  "hi": "माँ",
+  "by": "sarvam"
+ },
+ "v0528": {
+  "ja": "兄弟",
+  "en": "siblings",
+  "hi": "भाई-बहन",
+  "by": "sarvam"
+ },
+ "v0529": {
+  "ja": "兄",
+  "en": "(my) older brother",
+  "hi": "(मेरा) बड़ा भाई",
+  "by": "hand"
+ },
+ "v0530": {
+  "ja": "姉",
+  "en": "(my) older sister",
+  "hi": "(मेरी) बड़ी बहन",
+  "by": "hand"
+ },
+ "v0531": {
+  "ja": "弟",
+  "en": "younger brother",
+  "hi": "छोटा भाई",
+  "by": "sarvam"
+ },
+ "v0532": {
+  "ja": "妹",
+  "en": "younger sister",
+  "hi": "छोटी बहन",
+  "by": "sarvam"
+ },
+ "v0533": {
+  "ja": "お兄さん",
+  "en": "older brother",
+  "hi": "बड़ा भाई",
+  "by": "sarvam"
+ },
+ "v0534": {
+  "ja": "お姉さん",
+  "en": "older sister",
+  "hi": "बड़ी बहन",
+  "by": "sarvam"
+ },
+ "v0535": {
+  "ja": "お祖父さん",
+  "en": "grandfather; old man",
+  "hi": "दादा",
+  "by": "sarvam"
+ },
+ "v0536": {
+  "ja": "お祖母さん",
+  "en": "grandmother; old woman",
+  "hi": "दादी",
+  "by": "sarvam"
+ },
+ "v0537": {
+  "ja": "叔父さん",
+  "en": "uncle; middle-aged man",
+  "hi": "चाचा; अधेड़ आदमी",
+  "by": "hand"
+ },
+ "v0538": {
+  "ja": "伯母さん",
+  "en": "aunt; middle-aged woman",
+  "hi": "चाची; अधेड़ औरत",
+  "by": "hand"
+ },
+ "v0539": {
+  "ja": "奥さん",
+  "en": "wife (someone else's)",
+  "hi": "(किसी और की) पत्नी",
+  "by": "hand"
+ },
+ "v0540": {
+  "ja": "子供",
+  "en": "child",
+  "hi": "बच्चा",
+  "by": "sarvam"
+ },
+ "v0541": {
+  "ja": "結婚",
+  "en": "marriage",
+  "hi": "विवाह",
+  "by": "sarvam"
+ },
+ "v0542": {
+  "ja": "家庭",
+  "en": "household",
+  "hi": "परिवार",
+  "by": "sarvam"
+ },
+ "v0543": {
+  "ja": "住む",
+  "en": "to live (somewhere)",
+  "hi": "रहना (कहीं)",
+  "by": "hand"
+ },
+ "v0544": {
+  "ja": "勤める",
+  "en": "to work for (a company)",
+  "hi": "कार्य करना",
+  "by": "sarvam"
+ },
+ "v0545": {
+  "ja": "知る",
+  "en": "to get to know",
+  "hi": "जान-पहचान होना",
+  "by": "hand"
+ },
+ "v0546": {
+  "ja": "持つ",
+  "en": "to hold, to have",
+  "hi": "पकड़ना, पास रखना",
+  "by": "hand"
+ },
+ "v0547": {
+  "ja": "作る",
+  "en": "to make",
+  "hi": "बनाना",
+  "by": "hand"
+ },
+ "v0548": {
+  "ja": "使う",
+  "en": "to use",
+  "hi": "इस्तेमाल करना",
+  "by": "hand"
+ },
+ "v0549": {
+  "ja": "掃除",
+  "en": "cleaning",
+  "hi": "सफाई",
+  "by": "sarvam"
+ },
+ "v0550": {
+  "ja": "洗濯",
+  "en": "laundry",
+  "hi": "कपड़े धोने का काम",
+  "by": "hand"
+ },
+ "v0551": {
+  "ja": "置く",
+  "en": "to put, to place",
+  "hi": "रखना",
+  "by": "hand"
+ },
+ "v0552": {
+  "ja": "点ける",
+  "en": "to turn on",
+  "hi": "चालू करना",
+  "by": "sarvam"
+ },
+ "v0553": {
+  "ja": "消す",
+  "en": "to turn off; to erase",
+  "hi": "बंद करना (बत्ती); मिटाना",
+  "by": "hand"
+ },
+ "v0554": {
+  "ja": "咲く",
+  "en": "to bloom",
+  "hi": "खिलना",
+  "by": "sarvam"
+ },
+ "v0555": {
+  "ja": "図書館",
+  "en": "library",
+  "hi": "पुस्तकालय",
+  "by": "sarvam"
+ },
+ "v0556": {
+  "ja": "病院",
+  "en": "hospital",
+  "hi": "अस्पताल",
+  "by": "sarvam"
+ },
+ "v0557": {
+  "ja": "銀行",
+  "en": "bank",
+  "hi": "बैंक",
+  "by": "sarvam"
+ },
+ "v0558": {
+  "ja": "大使館",
+  "en": "embassy",
+  "hi": "दूतावास",
+  "by": "sarvam"
+ },
+ "v0559": {
+  "ja": "食堂",
+  "en": "dining hall",
+  "hi": "भोजन कक्ष, कैंटीन",
+  "by": "hand"
+ },
+ "v0560": {
+  "ja": "交番",
+  "en": "police box",
+  "hi": "पुलिस चौकी",
+  "by": "hand"
+ },
+ "v0561": {
+  "ja": "警官",
+  "en": "police officer",
+  "hi": "पुलिसकर्मी",
+  "by": "sarvam"
+ },
+ "v0562": {
+  "ja": "お巡りさん",
+  "en": "police officer (friendly)",
+  "hi": "पुलिस वाले (प्यार से)",
+  "by": "hand"
+ },
+ "v0563": {
+  "ja": "交差点",
+  "en": "crossroads",
+  "hi": "चौराहा",
+  "by": "sarvam"
+ },
+ "v0564": {
+  "ja": "角",
+  "en": "corner",
+  "hi": "कोना",
+  "by": "sarvam"
+ },
+ "v0565": {
+  "ja": "道",
+  "en": "road, way",
+  "hi": "सड़क",
+  "by": "sarvam"
+ },
+ "v0566": {
+  "ja": "真っ直ぐ",
+  "en": "straight ahead",
+  "hi": "सीधे आगे",
+  "by": "hand"
+ },
+ "v0567": {
+  "ja": "曲がる",
+  "en": "to turn",
+  "hi": "मुड़ना",
+  "by": "sarvam"
+ },
+ "v0568": {
+  "ja": "渡る",
+  "en": "to cross",
+  "hi": "पार करना",
+  "by": "hand"
+ },
+ "v0569": {
+  "ja": "渡す",
+  "en": "to hand over",
+  "hi": "सौंपना",
+  "by": "sarvam"
+ },
+ "v0570": {
+  "ja": "止まる",
+  "en": "to stop",
+  "hi": "रोकना",
+  "by": "sarvam"
+ },
+ "v0571": {
+  "ja": "入口",
+  "en": "entrance",
+  "hi": "प्रवेश द्वार",
+  "by": "hand"
+ },
+ "v0572": {
+  "ja": "出口",
+  "en": "exit",
+  "hi": "निकास",
+  "by": "hand"
+ },
+ "v0573": {
+  "ja": "入る",
+  "en": "to enter",
+  "hi": "अंदर जाना",
+  "by": "hand"
+ },
+ "v0574": {
+  "ja": "出る",
+  "en": "to go out, to leave",
+  "hi": "बाहर निकलना",
+  "by": "hand"
+ },
+ "v0575": {
+  "ja": "着く",
+  "en": "to arrive",
+  "hi": "पहुँचना",
+  "by": "hand"
+ },
+ "v0576": {
+  "ja": "乗る",
+  "en": "to get on, to ride",
+  "hi": "चढ़ना",
+  "by": "sarvam"
+ },
+ "v0577": {
+  "ja": "降りる",
+  "en": "to get off",
+  "hi": "उतरना",
+  "by": "sarvam"
+ },
+ "v0578": {
+  "ja": "写真",
+  "en": "photograph",
+  "hi": "तस्वीर",
+  "by": "sarvam"
+ },
+ "v0579": {
+  "ja": "撮る",
+  "en": "to take (a photo)",
+  "hi": "फोटो लेना",
+  "by": "sarvam"
+ },
+ "v0580": {
+  "ja": "煙草",
+  "en": "cigarette",
+  "hi": "सिगरेट",
+  "by": "sarvam"
+ },
+ "v0581": {
+  "ja": "吸う",
+  "en": "to smoke, to breathe in",
+  "hi": "(सिगरेट) पीना, साँस खींचना",
+  "by": "hand"
+ },
+ "v0582": {
+  "ja": "泳ぐ",
+  "en": "to swim",
+  "hi": "तैरना",
+  "by": "sarvam"
+ },
+ "v0583": {
+  "ja": "石鹸",
+  "en": "soap",
+  "hi": "साबुन",
+  "by": "sarvam"
+ },
+ "v0584": {
+  "ja": "頭",
+  "en": "head",
+  "hi": "सिर",
+  "by": "hand"
+ },
+ "v0585": {
+  "ja": "顔",
+  "en": "face",
+  "hi": "चेहरा",
+  "by": "sarvam"
+ },
+ "v0586": {
+  "ja": "体",
+  "en": "body",
+  "hi": "शरीर",
+  "by": "hand"
+ },
+ "v0587": {
+  "ja": "目",
+  "en": "eye",
+  "hi": "आँख",
+  "by": "sarvam"
+ },
+ "v0588": {
+  "ja": "耳",
+  "en": "ear",
+  "hi": "कान",
+  "by": "sarvam"
+ },
+ "v0589": {
+  "ja": "鼻",
+  "en": "nose",
+  "hi": "नाक",
+  "by": "sarvam"
+ },
+ "v0590": {
+  "ja": "口",
+  "en": "mouth",
+  "hi": "मुँह",
+  "by": "sarvam"
+ },
+ "v0591": {
+  "ja": "手",
+  "en": "hand",
+  "hi": "हाथ",
+  "by": "sarvam"
+ },
+ "v0592": {
+  "ja": "足",
+  "en": "foot, leg",
+  "hi": "पैर",
+  "by": "sarvam"
+ },
+ "v0593": {
+  "ja": "お腹",
+  "en": "stomach",
+  "hi": "पेट",
+  "by": "sarvam"
+ },
+ "v0594": {
+  "ja": "背",
+  "en": "height; back",
+  "hi": "ऊँचाई; पीठ",
+  "by": "sarvam"
+ },
+ "v0595": {
+  "ja": "声",
+  "en": "voice",
+  "hi": "आवाज़",
+  "by": "hand"
+ },
+ "v0596": {
+  "ja": "病気",
+  "en": "illness",
+  "hi": "बीमारी",
+  "by": "sarvam"
+ },
+ "v0597": {
+  "ja": "風邪",
+  "en": "a cold",
+  "hi": "ज़ुकाम",
+  "by": "hand"
+ },
+ "v0598": {
+  "ja": "薬",
+  "en": "medicine",
+  "hi": "दवा",
+  "by": "hand"
+ },
+ "v0599": {
+  "ja": "痛い",
+  "en": "painful",
+  "hi": "पीड़ादायक",
+  "by": "sarvam"
+ },
+ "v0600": {
+  "ja": "元気",
+  "en": "healthy, lively",
+  "hi": "स्वस्थ, जीवंत",
+  "by": "sarvam"
+ },
+ "v0601": {
+  "ja": "疲れる",
+  "en": "to get tired",
+  "hi": "थक जाना",
+  "by": "sarvam"
+ },
+ "v0602": {
+  "ja": "休む",
+  "en": "to rest; to be absent",
+  "hi": "आराम करना; छुट्टी पर होना",
+  "by": "hand"
+ },
+ "v0603": {
+  "ja": "休み",
+  "en": "rest, holiday",
+  "hi": "विश्राम, अवकाश",
+  "by": "sarvam"
+ },
+ "v0604": {
+  "ja": "困る",
+  "en": "to be in trouble",
+  "hi": "मुसीबत में पड़ना",
+  "by": "sarvam"
+ },
+ "v0605": {
+  "ja": "忘れる",
+  "en": "to forget",
+  "hi": "भूलना",
+  "by": "hand"
+ },
+ "v0606": {
+  "ja": "無くす",
+  "en": "to lose (something)",
+  "hi": "खोना",
+  "by": "sarvam"
+ },
+ "v0607": {
+  "ja": "返す",
+  "en": "to give back",
+  "hi": "लौटा देना",
+  "by": "sarvam"
+ },
+ "v0608": {
+  "ja": "大切",
+  "en": "important",
+  "hi": "महत्वपूर्ण",
+  "by": "sarvam"
+ },
+ "v0609": {
+  "ja": "危ない",
+  "en": "dangerous",
+  "hi": "खतरनाक",
+  "by": "sarvam"
+ },
+ "v0610": {
+  "ja": "死ぬ",
+  "en": "to die",
+  "hi": "मरना",
+  "by": "sarvam"
+ },
+ "v0611": {
+  "ja": "生まれる",
+  "en": "to be born",
+  "hi": "पैदा होना",
+  "by": "hand"
+ },
+ "v0612": {
+  "ja": "出来る",
+  "en": "to be able to",
+  "hi": "कर पाना",
+  "by": "hand"
+ },
+ "v0613": {
+  "ja": "為る",
+  "en": "to do",
+  "hi": "करना",
+  "by": "hand"
+ },
+ "v0614": {
+  "ja": "遣る",
+  "en": "to do (casual)",
+  "hi": "करना (अनौपचारिक)",
+  "by": "hand"
+ },
+ "v0615": {
+  "ja": "走る",
+  "en": "to run",
+  "hi": "दौड़ना",
+  "by": "sarvam"
+ },
+ "v0616": {
+  "ja": "飛ぶ",
+  "en": "to fly, to jump",
+  "hi": "उड़ना, कूदना",
+  "by": "sarvam"
+ },
+ "v0617": {
+  "ja": "登る",
+  "en": "to climb",
+  "hi": "चढ़ना",
+  "by": "hand"
+ },
+ "v0618": {
+  "ja": "習う",
+  "en": "to learn (from someone)",
+  "hi": "सीखना",
+  "by": "sarvam"
+ },
+ "v0619": {
+  "ja": "鳴く",
+  "en": "to chirp, bark, meow",
+  "hi": "(पक्षी या जानवर का) बोलना",
+  "by": "hand"
+ },
+ "v0620": {
+  "ja": "並ぶ",
+  "en": "to line up",
+  "hi": "कतार में लगना",
+  "by": "hand"
+ },
+ "v0621": {
+  "ja": "並べる",
+  "en": "to arrange in a line",
+  "hi": "कतार में लगाना",
+  "by": "hand"
+ },
+ "v0622": {
+  "ja": "貼る",
+  "en": "to stick, to paste",
+  "hi": "चिपकाना",
+  "by": "sarvam"
+ },
+ "v0623": {
+  "ja": "切る",
+  "en": "to cut",
+  "hi": "काटना",
+  "by": "hand"
+ },
+ "v0624": {
+  "ja": "差す",
+  "en": "to put up (an umbrella)",
+  "hi": "(छाता) लगाना",
+  "by": "hand"
+ },
+ "v0625": {
+  "ja": "趣味",
+  "en": "hobby",
+  "hi": "शौक",
+  "by": "sarvam"
+ },
+ "v0626": {
+  "ja": "アニメ",
+  "en": "anime",
+  "hi": "एनीमेशन",
+  "by": "sarvam"
+ },
+ "v0627": {
+  "ja": "ゲーム",
+  "en": "game",
+  "hi": "खेल",
+  "by": "sarvam"
+ },
+ "v0628": {
+  "ja": "後",
+  "en": "after, later",
+  "hi": "बाद में",
+  "by": "hand"
+ },
+ "v0629": {
+  "ja": "初めて",
+  "en": "for the first time",
+  "hi": "पहली बार",
+  "by": "sarvam"
+ },
+ "v0630": {
+  "ja": "初め",
+  "en": "beginning",
+  "hi": "शुरुआत",
+  "by": "hand"
+ },
+ "v0631": {
+  "ja": "始め",
+  "en": "beginning, start",
+  "hi": "शुरू, शुरुआत",
+  "by": "hand"
+ },
+ "v0632": {
+  "ja": "次",
+  "en": "next",
+  "hi": "अगला",
+  "by": "sarvam"
+ },
+ "v0633": {
+  "ja": "先",
+  "en": "ahead; first",
+  "hi": "आगे; पहले",
+  "by": "hand"
+ },
+ "v0634": {
+  "ja": "また",
+  "en": "again",
+  "hi": "पुनः",
+  "by": "sarvam"
+ },
+ "v0635": {
+  "ja": "地図",
+  "en": "map",
+  "hi": "मानचित्र",
+  "by": "sarvam"
+ },
+ "v0636": {
+  "ja": "外",
+  "en": "other",
+  "hi": "अन्य",
+  "by": "sarvam"
+ },
+ "v0637": {
+  "ja": "お寺",
+  "en": "temple",
+  "hi": "मंदिर",
+  "by": "sarvam"
+ },
+ "v0638": {
+  "ja": "神社",
+  "en": "shrine",
+  "hi": "तीर्थस्थल",
+  "by": "sarvam"
+ },
+ "v0639": {
+  "ja": "京都",
+  "en": "Kyoto",
+  "hi": "क्योटो",
+  "by": "sarvam"
+ },
+ "v0640": {
+  "ja": "東京",
+  "en": "Tokyo",
+  "hi": "टोक्यो",
+  "by": "sarvam"
+ },
+ "v0641": {
+  "ja": "温泉",
+  "en": "hot spring",
+  "hi": "गर्म पानी का झरना",
+  "by": "hand"
+ },
+ "v0642": {
+  "ja": "富士山",
+  "en": "Mount Fuji",
+  "hi": "माउंट फ़ूजी",
+  "by": "hand"
+ },
+ "v0643": {
+  "ja": "色々",
+  "en": "various",
+  "hi": "विविध",
+  "by": "sarvam"
+ },
+ "v0644": {
+  "ja": "二十歳",
+  "en": "20 years old",
+  "hi": "बीस साल का",
+  "by": "sarvam"
+ },
+ "v0645": {
+  "ja": "一日",
+  "en": "one day, all day",
+  "hi": "एक दिन, पूरा दिन",
+  "by": "sarvam"
+ },
+ "v0646": {
+  "ja": "一月",
+  "en": "one month",
+  "hi": "एक महीना",
+  "by": "hand"
+ },
+ "v0647": {
+  "ja": "一番",
+  "en": "number one, most",
+  "hi": "सबसे; नंबर एक",
+  "by": "hand"
+ },
+ "v0648": {
+  "ja": "より",
+  "en": "than",
+  "hi": "से (तुलना में)",
+  "by": "hand"
+ },
+ "v0649": {
+  "ja": "方",
+  "en": "side; the one that is more",
+  "hi": "तरफ़; जो ज़्यादा हो",
+  "by": "hand"
+ },
+ "v0650": {
+  "ja": "多い",
+  "en": "many",
+  "hi": "बहुत",
+  "by": "sarvam"
+ },
+ "v0651": {
+  "ja": "少ない",
+  "en": "few",
+  "hi": "कुछ",
+  "by": "sarvam"
+ },
+ "v0652": {
+  "ja": "速い",
+  "en": "fast",
+  "hi": "तेज़",
+  "by": "hand"
+ },
+ "v0653": {
+  "ja": "早い",
+  "en": "early",
+  "hi": "जल्दी (समय से पहले)",
+  "by": "hand"
+ },
+ "v0654": {
+  "ja": "遅い",
+  "en": "slow; late",
+  "hi": "धीमा; देर से",
+  "by": "hand"
+ },
+ "v0655": {
+  "ja": "強い",
+  "en": "strong",
+  "hi": "मज़बूत",
+  "by": "sarvam"
+ },
+ "v0656": {
+  "ja": "弱い",
+  "en": "weak",
+  "hi": "क्षीण",
+  "by": "sarvam"
+ },
+ "v0657": {
+  "ja": "重い",
+  "en": "heavy",
+  "hi": "भारी",
+  "by": "sarvam"
+ },
+ "v0658": {
+  "ja": "軽い",
+  "en": "light (weight)",
+  "hi": "हल्का",
+  "by": "hand"
+ },
+ "v0659": {
+  "ja": "太い",
+  "en": "thick (round things)",
+  "hi": "मोटा",
+  "by": "sarvam"
+ },
+ "v0660": {
+  "ja": "細い",
+  "en": "thin, slender",
+  "hi": "पतला",
+  "by": "hand"
+ },
+ "v0661": {
+  "ja": "厚い",
+  "en": "thick (flat things)",
+  "hi": "मोटा",
+  "by": "sarvam"
+ },
+ "v0662": {
+  "ja": "薄い",
+  "en": "thin (flat things); weak (taste)",
+  "hi": "पतला (सपाट चीज़ें); कमजोर (स्वाद)",
+  "by": "sarvam"
+ },
+ "v0663": {
+  "ja": "熱い",
+  "en": "hot (to touch)",
+  "hi": "गर्म",
+  "by": "sarvam"
+ },
+ "v0664": {
+  "ja": "冷たい",
+  "en": "cold (to touch)",
+  "hi": "ठण्डा",
+  "by": "sarvam"
+ },
+ "v0665": {
+  "ja": "温い",
+  "en": "lukewarm",
+  "hi": "नीरस",
+  "by": "sarvam"
+ },
+ "v0666": {
+  "ja": "近い",
+  "en": "near",
+  "hi": "समीपस्थ",
+  "by": "sarvam"
+ },
+ "v0667": {
+  "ja": "遠い",
+  "en": "far",
+  "hi": "दूर",
+  "by": "sarvam"
+ },
+ "v0668": {
+  "ja": "同じ",
+  "en": "same (no な before a noun)",
+  "hi": "वही, एक जैसा (संज्ञा से पहले な नहीं)",
+  "by": "hand"
+ },
+ "v0669": {
+  "ja": "色",
+  "en": "colour",
+  "hi": "रंग",
+  "by": "sarvam"
+ },
+ "v0670": {
+  "ja": "赤",
+  "en": "red (noun)",
+  "hi": "लाल (रंग)",
+  "by": "hand"
+ },
+ "v0671": {
+  "ja": "赤い",
+  "en": "red",
+  "hi": "लाल",
+  "by": "sarvam"
+ },
+ "v0672": {
+  "ja": "青",
+  "en": "blue (noun)",
+  "hi": "नीला (रंग)",
+  "by": "hand"
+ },
+ "v0673": {
+  "ja": "青い",
+  "en": "blue",
+  "hi": "नीला",
+  "by": "hand"
+ },
+ "v0674": {
+  "ja": "白",
+  "en": "white (noun)",
+  "hi": "सफ़ेद (रंग)",
+  "by": "hand"
+ },
+ "v0675": {
+  "ja": "白い",
+  "en": "white",
+  "hi": "सफ़ेद",
+  "by": "sarvam"
+ },
+ "v0676": {
+  "ja": "黒",
+  "en": "black (noun)",
+  "hi": "काला",
+  "by": "sarvam"
+ },
+ "v0677": {
+  "ja": "黒い",
+  "en": "black",
+  "hi": "काला",
+  "by": "hand"
+ },
+ "v0678": {
+  "ja": "黄色",
+  "en": "yellow (noun)",
+  "hi": "पीला",
+  "by": "sarvam"
+ },
+ "v0679": {
+  "ja": "黄色い",
+  "en": "yellow",
+  "hi": "पीला",
+  "by": "sarvam"
+ },
+ "v0680": {
+  "ja": "緑",
+  "en": "green",
+  "hi": "हरा",
+  "by": "sarvam"
+ },
+ "v0681": {
+  "ja": "茶色",
+  "en": "brown",
+  "hi": "भूरा",
+  "by": "sarvam"
+ },
+ "v0682": {
+  "ja": "東",
+  "en": "east",
+  "hi": "पूर्व",
+  "by": "sarvam"
+ },
+ "v0683": {
+  "ja": "西",
+  "en": "west",
+  "hi": "पश्चिम",
+  "by": "sarvam"
+ },
+ "v0684": {
+  "ja": "南",
+  "en": "south",
+  "hi": "दक्षिण",
+  "by": "sarvam"
+ },
+ "v0685": {
+  "ja": "北",
+  "en": "north",
+  "hi": "उत्तर",
+  "by": "sarvam"
+ },
+ "v0686": {
+  "ja": "一日",
+  "en": "1st of the month",
+  "hi": "महीने की 1 तारीख़",
+  "by": "hand"
+ },
+ "v0687": {
+  "ja": "二日",
+  "en": "2nd; two days",
+  "hi": "2 तारीख़; दो दिन",
+  "by": "hand"
+ },
+ "v0688": {
+  "ja": "三日",
+  "en": "3rd; three days",
+  "hi": "तीसरा दिन; तीन दिन",
+  "by": "sarvam"
+ },
+ "v0689": {
+  "ja": "四日",
+  "en": "4th; four days",
+  "hi": "चौथा; चार दिन",
+  "by": "sarvam"
+ },
+ "v0690": {
+  "ja": "五日",
+  "en": "5th; five days",
+  "hi": "पाँचवाँ दिन; पाँच दिन",
+  "by": "sarvam"
+ },
+ "v0691": {
+  "ja": "六日",
+  "en": "6th; six days",
+  "hi": "छठवाँ; छह दिन",
+  "by": "sarvam"
+ },
+ "v0692": {
+  "ja": "七日",
+  "en": "7th; seven days",
+  "hi": "सातवाँ; सात दिन",
+  "by": "sarvam"
+ },
+ "v0693": {
+  "ja": "八日",
+  "en": "8th; eight days",
+  "hi": "आठवाँ; आठ दिन",
+  "by": "sarvam"
+ },
+ "v0694": {
+  "ja": "九日",
+  "en": "9th; nine days",
+  "hi": "नौवाँ; नौ दिन",
+  "by": "sarvam"
+ },
+ "v0695": {
+  "ja": "十日",
+  "en": "10th; ten days",
+  "hi": "दसवाँ; दस दिन",
+  "by": "sarvam"
+ },
+ "v0696": {
+  "ja": "二十日",
+  "en": "20th; twenty days",
+  "hi": "20 तारीख; बीस दिन",
+  "by": "sarvam"
+ },
+ "v0697": {
+  "ja": "時",
+  "en": "time, when",
+  "hi": "समय, जब",
+  "by": "sarvam"
+ },
+ "v0698": {
+  "ja": "年",
+  "en": "year; age",
+  "hi": "वर्ष; आयु",
+  "by": "sarvam"
+ },
+ "v0699": {
+  "ja": "若い",
+  "en": "young",
+  "hi": "जवान",
+  "by": "sarvam"
+ },
+ "v0700": {
+  "ja": "大人",
+  "en": "adult",
+  "hi": "वयस्क",
+  "by": "sarvam"
+ },
+ "v0701": {
+  "ja": "男",
+  "en": "man",
+  "hi": "पुरुष",
+  "by": "sarvam"
+ },
+ "v0702": {
+  "ja": "女",
+  "en": "woman",
+  "hi": "महिला",
+  "by": "sarvam"
+ },
+ "v0703": {
+  "ja": "男の子",
+  "en": "boy",
+  "hi": "लड़का",
+  "by": "sarvam"
+ },
+ "v0704": {
+  "ja": "女の子",
+  "en": "girl",
+  "hi": "लड़की",
+  "by": "sarvam"
+ },
+ "v0705": {
+  "ja": "自分",
+  "en": "oneself",
+  "hi": "स्वयं",
+  "by": "sarvam"
+ },
+ "v0706": {
+  "ja": "今朝",
+  "en": "this morning",
+  "hi": "आज सुबह",
+  "by": "sarvam"
+ },
+ "v0707": {
+  "ja": "今晩",
+  "en": "this evening",
+  "hi": "आज शाम",
+  "by": "sarvam"
+ },
+ "v0708": {
+  "ja": "昨夜",
+  "en": "last night",
+  "hi": "पिछली रात",
+  "by": "sarvam"
+ },
+ "v0709": {
+  "ja": "なる",
+  "en": "to become",
+  "hi": "बनना",
+  "by": "sarvam"
+ },
+ "v0710": {
+  "ja": "段々",
+  "en": "gradually",
+  "hi": "धीरे-धीरे",
+  "by": "sarvam"
+ },
+ "v0711": {
+  "ja": "もう",
+  "en": "already",
+  "hi": "पहले ही",
+  "by": "hand"
+ },
+ "v0712": {
+  "ja": "まだ",
+  "en": "still, not yet",
+  "hi": "अभी तक (नहीं); अभी भी",
+  "by": "hand"
+ },
+ "v0713": {
+  "ja": "直ぐに",
+  "en": "at once",
+  "hi": "तुरंत",
+  "by": "hand"
+ },
+ "v0714": {
+  "ja": "丁度",
+  "en": "exactly, just",
+  "hi": "बिल्कुल, बस",
+  "by": "sarvam"
+ },
+ "v0715": {
+  "ja": "消える",
+  "en": "to go out, to vanish",
+  "hi": "(बाहर) जाना; (बत्ती) बुझना",
+  "by": "hand"
+ },
+ "v0716": {
+  "ja": "開く",
+  "en": "to open (by itself)",
+  "hi": "खुलना",
+  "by": "sarvam"
+ },
+ "v0717": {
+  "ja": "閉まる",
+  "en": "to close (by itself)",
+  "hi": "बंद होना (अपने आप)",
+  "by": "hand"
+ },
+ "v0718": {
+  "ja": "掛かる",
+  "en": "to take (time, money)",
+  "hi": "(समय या पैसा) लगना",
+  "by": "hand"
+ },
+ "v0719": {
+  "ja": "汚い",
+  "en": "dirty",
+  "hi": "गंदा",
+  "by": "sarvam"
+ },
+ "v0720": {
+  "ja": "煩い",
+  "en": "noisy, annoying",
+  "hi": "शोरगुल",
+  "by": "sarvam"
+ },
+ "v0721": {
+  "ja": "多分",
+  "en": "probably",
+  "hi": "संभवतः",
+  "by": "sarvam"
+ },
+ "v0722": {
+  "ja": "本当",
+  "en": "truth, really",
+  "hi": "सच; सचमुच",
+  "by": "hand"
+ },
+ "v0723": {
+  "ja": "違う",
+  "en": "to be different, to be wrong",
+  "hi": "अलग होना, गलत होना",
+  "by": "sarvam"
+ },
+ "v0724": {
+  "ja": "然し",
+  "en": "however",
+  "hi": "परन्तु",
+  "by": "sarvam"
+ },
+ "v0725": {
+  "ja": "でも",
+  "en": "but",
+  "hi": "परन्तु",
+  "by": "sarvam"
+ },
+ "v0726": {
+  "ja": "では",
+  "en": "well then",
+  "hi": "अच्छा तो",
+  "by": "sarvam"
+ },
+ "v0727": {
+  "ja": "じゃあ",
+  "en": "well then (casual)",
+  "hi": "अच्छा तो (साधारण)",
+  "by": "sarvam"
+ },
+ "v0728": {
+  "ja": "じゃ",
+  "en": "well then (casual)",
+  "hi": "अच्छा तो (साधारण)",
+  "by": "sarvam"
+ },
+ "v0729": {
+  "ja": "それでは",
+  "en": "well then",
+  "hi": "अच्छा तो",
+  "by": "sarvam"
+ },
+ "v0730": {
+  "ja": "だから",
+  "en": "so, therefore",
+  "hi": "इसलिए",
+  "by": "sarvam"
+ },
+ "v0731": {
+  "ja": "縦",
+  "en": "length, height",
+  "hi": "लम्बाई, ऊँचाई",
+  "by": "sarvam"
+ },
+ "v0732": {
+  "ja": "作り方",
+  "en": "how to make",
+  "hi": "कैसे बनाना है",
+  "by": "sarvam"
+ },
+ "v0733": {
+  "ja": "使い方",
+  "en": "how to use",
+  "hi": "प्रयोग कैसे करना है",
+  "by": "sarvam"
+ },
+ "v0734": {
+  "ja": "読み方",
+  "en": "how to read",
+  "hi": "पढ़ने का तरीका",
+  "by": "hand"
+ },
+ "v0735": {
+  "ja": "切り方",
+  "en": "how to cut",
+  "hi": "काटने का तरीका",
+  "by": "hand"
+ },
+ "v0736": {
+  "ja": "そして",
+  "en": "and then",
+  "hi": "और फिर",
+  "by": "sarvam"
+ },
+ "v0737": {
+  "ja": "そうして",
+  "en": "and then",
+  "hi": "और फिर",
+  "by": "sarvam"
+ },
+ "v0738": {
+  "ja": "それから",
+  "en": "after that",
+  "hi": "उसके बाद",
+  "by": "sarvam"
+ },
+ "v0739": {
+  "ja": "など",
+  "en": "and so on",
+  "hi": "और इसी तरह",
+  "by": "sarvam"
+ },
+ "v0740": {
+  "ja": "皆さん",
+  "en": "everyone (polite)",
+  "hi": "सभी (विनम्र)",
+  "by": "sarvam"
+ },
+ "v0741": {
+  "ja": "皆",
+  "en": "everyone",
+  "hi": "सभी",
+  "by": "sarvam"
+ },
+ "v0742": {
+  "ja": "誰か",
+  "en": "somebody",
+  "hi": "कोई",
+  "by": "sarvam"
+ },
+ "v0743": {
+  "ja": "何か",
+  "en": "something",
+  "hi": "चीज़",
+  "by": "sarvam"
+ },
+ "v0744": {
+  "ja": "どこか",
+  "en": "somewhere",
+  "hi": "कहीं",
+  "by": "sarvam"
+ },
+ "s0001": {
+  "ja": "私は学生です。",
+  "en": "I am a student.",
+  "hi": "मैं एक छात्र हूँ।",
+  "by": "sarvam"
+ },
+ "s0002": {
+  "ja": "父は医者です。",
+  "en": "My father is a doctor.",
+  "hi": "मेरे पिताजी डॉक्टर हैं।",
+  "by": "sarvam"
+ },
+ "s0003": {
+  "ja": "はじめまして。リナです。",
+  "en": "Nice to meet you. I'm Rina.",
+  "hi": "आपसे मिलकर प्रसन्नता हुई। मैं रीना हूँ।",
+  "by": "sarvam"
+ },
+ "s0004": {
+  "ja": "私は先生じゃありません。",
+  "en": "I am not a teacher.",
+  "hi": "मैं कोई शिक्षक नहीं हूँ।",
+  "by": "sarvam"
+ },
+ "s0005": {
+  "ja": "今日は日曜日ではありません。",
+  "en": "Today is not Sunday.",
+  "hi": "आज रविवार नहीं है।",
+  "by": "sarvam"
+ },
+ "s0006": {
+  "ja": "学生ですか。",
+  "en": "Are you a student?",
+  "hi": "क्या आप छात्र हैं?",
+  "by": "sarvam"
+ },
+ "s0007": {
+  "ja": "あの人は誰ですか。",
+  "en": "Who is that person?",
+  "hi": "वह व्यक्ति कौन है?",
+  "by": "sarvam"
+ },
+ "s0008": {
+  "ja": "私もインド人です。",
+  "en": "I am Indian too.",
+  "hi": "मैं भी भारतीय हूँ।",
+  "by": "sarvam"
+ },
+ "s0009": {
+  "ja": "明日も休みです。",
+  "en": "Tomorrow is a holiday too.",
+  "hi": "कल भी छुट्टी है।",
+  "by": "sarvam"
+ },
+ "s0010": {
+  "ja": "私の名前はアミットです。",
+  "en": "My name is Amit.",
+  "hi": "मेरा नाम अमित है।",
+  "by": "sarvam"
+ },
+ "s0011": {
+  "ja": "日本語の先生です。",
+  "en": "This is a teacher of Japanese.",
+  "hi": "यह जापानी भाषा का शिक्षक है।",
+  "by": "sarvam"
+ },
+ "s0012": {
+  "ja": "これは何ですか。",
+  "en": "What is this?",
+  "hi": "यह क्या है?",
+  "by": "sarvam"
+ },
+ "s0013": {
+  "ja": "それは私の鍵です。",
+  "en": "That (near you) is my key.",
+  "hi": "वह (आपके पास) मेरी चाबी है।",
+  "by": "sarvam"
+ },
+ "s0014": {
+  "ja": "あれは学校です。",
+  "en": "That over there is a school.",
+  "hi": "वह वहाँ एक विद्यालय है।",
+  "by": "sarvam"
+ },
+ "s0015": {
+  "ja": "この傘は誰のですか。",
+  "en": "Whose is this umbrella?",
+  "hi": "यह छत्र किसका है?",
+  "by": "sarvam"
+ },
+ "s0016": {
+  "ja": "あの人は先生です。",
+  "en": "That person over there is a teacher.",
+  "hi": "वहाँ पर वह व्यक्ति एक शिक्षक हैं।",
+  "by": "sarvam"
+ },
+ "s0017": {
+  "ja": "トイレはどこですか。",
+  "en": "Where is the toilet?",
+  "hi": "शौचालय कहाँ है?",
+  "by": "sarvam"
+ },
+ "s0018": {
+  "ja": "駅はあそこです。",
+  "en": "The station is over there.",
+  "hi": "स्टेशन वहाँ पर है।",
+  "by": "sarvam"
+ },
+ "s0019": {
+  "ja": "どれが先生の本ですか。",
+  "en": "Which one is the teacher's book?",
+  "hi": "शिक्षक की किताब कौन-सी है?",
+  "by": "hand"
+ },
+ "s0020": {
+  "ja": "どのかばんですか。",
+  "en": "Which bag is it?",
+  "hi": "यह कौन सी थैली है?",
+  "by": "sarvam"
+ },
+ "s0021": {
+  "ja": "いい天気ですね。",
+  "en": "Nice weather, isn't it?",
+  "hi": "अच्छा मौसम है, है न?",
+  "by": "sarvam"
+ },
+ "s0022": {
+  "ja": "鍵はここですよ。",
+  "en": "The key is here, you know.",
+  "hi": "चाबी यहीं है, आप जानते हैं।",
+  "by": "sarvam"
+ },
+ "s0023": {
+  "ja": "今、四時半です。",
+  "en": "It is half past four now.",
+  "hi": "अभी साढ़े चार बजे हैं।",
+  "by": "hand"
+ },
+ "s0024": {
+  "ja": "授業は九時十分からです。",
+  "en": "Class is from 9:10.",
+  "hi": "कक्षा 9:10 से है।",
+  "by": "sarvam"
+ },
+ "s0025": {
+  "ja": "銀行は九時から三時までです。",
+  "en": "The bank is open from nine to three.",
+  "hi": "बैंक नौ बजे से तीन बजे तक खुला रहता है।",
+  "by": "sarvam"
+ },
+ "s0026": {
+  "ja": "月曜日から金曜日まで働きます。",
+  "en": "I work from Monday to Friday.",
+  "hi": "मैं सोमवार से शुक्रवार तक काम करती हूँ।",
+  "by": "sarvam"
+ },
+ "s0027": {
+  "ja": "この本はいくらですか。",
+  "en": "How much is this book?",
+  "hi": "यह पुस्तक कितनी की है?",
+  "by": "sarvam"
+ },
+ "s0028": {
+  "ja": "全部で八百円です。",
+  "en": "It is 800 yen altogether.",
+  "hi": "कुल मिलाकर 800 येन हैं।",
+  "by": "sarvam"
+ },
+ "s0029": {
+  "ja": "コーヒーとケーキをください。",
+  "en": "Coffee and cake, please.",
+  "hi": "कॉफी और केक, कृपया।",
+  "by": "sarvam"
+ },
+ "s0030": {
+  "ja": "休みは土曜日と日曜日です。",
+  "en": "The days off are Saturday and Sunday.",
+  "hi": "छुट्टियाँ शनिवार और रविवार को होती हैं।",
+  "by": "sarvam"
+ },
+ "s0031": {
+  "ja": "コーヒーを一つください。",
+  "en": "One coffee, please.",
+  "hi": "एक कॉफी, कृपया।",
+  "by": "sarvam"
+ },
+ "s0032": {
+  "ja": "毎朝六時に起きます。",
+  "en": "I get up at six every morning.",
+  "hi": "मैं हर सुबह छह बजे उठती हूँ।",
+  "by": "sarvam"
+ },
+ "s0033": {
+  "ja": "肉を食べません。",
+  "en": "I do not eat meat.",
+  "hi": "मैं मांस नहीं खाती हूँ।",
+  "by": "sarvam"
+ },
+ "s0034": {
+  "ja": "水を飲みます。",
+  "en": "I drink water.",
+  "hi": "मैं पानी पीती हूँ।",
+  "by": "sarvam"
+ },
+ "s0035": {
+  "ja": "音楽を聞きます。",
+  "en": "I listen to music.",
+  "hi": "मैं संगीत सुनती हूँ।",
+  "by": "sarvam"
+ },
+ "s0036": {
+  "ja": "七時に朝ご飯を食べます。",
+  "en": "I eat breakfast at seven.",
+  "hi": "मैं सात बजे नाश्ता करती हूँ।",
+  "by": "hand"
+ },
+ "s0037": {
+  "ja": "日曜日に映画を見ます。",
+  "en": "I watch a film on Sunday.",
+  "hi": "मैं रविवार को एक फिल्म देखती हूँ।",
+  "by": "sarvam"
+ },
+ "s0038": {
+  "ja": "時々本を読みます。",
+  "en": "I sometimes read books.",
+  "hi": "मैं कभी-कभी किताबें पढ़ती हूँ।",
+  "by": "sarvam"
+ },
+ "s0039": {
+  "ja": "テレビはあまり見ません。",
+  "en": "I do not watch much television.",
+  "hi": "मैं ज़्यादा टेलीविजन नहीं देखती हूँ।",
+  "by": "sarvam"
+ },
+ "s0040": {
+  "ja": "明日東京へ行きます。",
+  "en": "I am going to Tokyo tomorrow.",
+  "hi": "मैं कल टोक्यो जा रही हूँ।",
+  "by": "sarvam"
+ },
+ "s0041": {
+  "ja": "八時に家に帰ります。",
+  "en": "I go home at eight.",
+  "hi": "मैं आठ बजे घर जाती हूँ।",
+  "by": "sarvam"
+ },
+ "s0042": {
+  "ja": "バスで学校へ行きます。",
+  "en": "I go to school by bus.",
+  "hi": "मैं बस से स्कूल जाती हूँ।",
+  "by": "sarvam"
+ },
+ "s0043": {
+  "ja": "箸で食べます。",
+  "en": "I eat with chopsticks.",
+  "hi": "मैं चॉपस्टिक से खाती हूँ।",
+  "by": "sarvam"
+ },
+ "s0044": {
+  "ja": "日本語で話します。",
+  "en": "I speak in Japanese.",
+  "hi": "मैं जापानी भाषा में बात करती हूँ।",
+  "by": "sarvam"
+ },
+ "s0045": {
+  "ja": "友達と駅へ行きます。",
+  "en": "I go to the station with a friend.",
+  "hi": "मैं एक मित्र के साथ स्टेशन जाती हूँ।",
+  "by": "sarvam"
+ },
+ "s0046": {
+  "ja": "母と一緒に料理を作ります。",
+  "en": "I cook together with my mother.",
+  "hi": "मैं अपनी माँ के साथ खाना बनाती हूँ।",
+  "by": "hand"
+ },
+ "s0047": {
+  "ja": "昨日友達に会いました。",
+  "en": "I met a friend yesterday.",
+  "hi": "कल मैं एक मित्र से मिली।",
+  "by": "sarvam"
+ },
+ "s0048": {
+  "ja": "昨日は勉強しませんでした。",
+  "en": "I did not study yesterday.",
+  "hi": "मैंने कल अध्ययन नहीं किया था।",
+  "by": "sarvam"
+ },
+ "s0049": {
+  "ja": "バスか電車で行きます。",
+  "en": "I will go by bus or train.",
+  "hi": "मैं बस या ट्रेन से जाऊँगी।",
+  "by": "sarvam"
+ },
+ "s0050": {
+  "ja": "机の上に本があります。",
+  "en": "There is a book on the desk.",
+  "hi": "मेज पर एक पुस्तक है।",
+  "by": "sarvam"
+ },
+ "s0051": {
+  "ja": "庭に猫がいます。",
+  "en": "There is a cat in the garden.",
+  "hi": "बगीचे में एक बिल्ली है।",
+  "by": "sarvam"
+ },
+ "s0052": {
+  "ja": "弟が二人います。",
+  "en": "I have two younger brothers.",
+  "hi": "मेरे दो छोटे भाई हैं।",
+  "by": "sarvam"
+ },
+ "s0053": {
+  "ja": "先生は教室にいます。",
+  "en": "The teacher is in the classroom.",
+  "hi": "शिक्षक कक्षा में हैं।",
+  "by": "sarvam"
+ },
+ "s0054": {
+  "ja": "冷蔵庫に牛乳があります。",
+  "en": "There is milk in the fridge.",
+  "hi": "फ्रिज में दूध है।",
+  "by": "sarvam"
+ },
+ "s0055": {
+  "ja": "図書館で勉強します。",
+  "en": "I study at the library.",
+  "hi": "मैं पुस्तकालय में पढ़ती हूँ।",
+  "by": "sarvam"
+ },
+ "s0056": {
+  "ja": "台所でご飯を作ります。",
+  "en": "I cook in the kitchen.",
+  "hi": "मैं रसोई में खाना बनाती हूँ।",
+  "by": "sarvam"
+ },
+ "s0057": {
+  "ja": "銀行は駅の前です。",
+  "en": "The bank is in front of the station.",
+  "hi": "बैंक स्टेशन के सामने है।",
+  "by": "sarvam"
+ },
+ "s0058": {
+  "ja": "かばんの中に財布があります。",
+  "en": "There is a wallet in the bag.",
+  "hi": "बैग में एक वॉलेट है।",
+  "by": "sarvam"
+ },
+ "s0059": {
+  "ja": "この部屋は広いです。",
+  "en": "This room is spacious.",
+  "hi": "यह कमरा विशाल है।",
+  "by": "sarvam"
+ },
+ "s0060": {
+  "ja": "その靴は高くないです。",
+  "en": "Those shoes are not expensive.",
+  "hi": "वे जूते महँगे नहीं हैं।",
+  "by": "sarvam"
+ },
+ "s0061": {
+  "ja": "天気がよくないです。",
+  "en": "The weather is not good.",
+  "hi": "मौसम अच्छा नहीं है।",
+  "by": "sarvam"
+ },
+ "s0062": {
+  "ja": "この町は静かです。",
+  "en": "This town is quiet.",
+  "hi": "यह शहर शांत है।",
+  "by": "sarvam"
+ },
+ "s0063": {
+  "ja": "この店は有名じゃありません。",
+  "en": "This shop is not famous.",
+  "hi": "यह दुकान प्रसिद्ध नहीं है।",
+  "by": "sarvam"
+ },
+ "s0064": {
+  "ja": "新しい車を買いました。",
+  "en": "I bought a new car.",
+  "hi": "मैंने एक नई कार खरीदी है।",
+  "by": "sarvam"
+ },
+ "s0065": {
+  "ja": "静かな部屋が好きです。",
+  "en": "I like quiet rooms.",
+  "hi": "मुझे शांत कमरे पसंद हैं।",
+  "by": "sarvam"
+ },
+ "s0066": {
+  "ja": "日本語はとても面白いです。",
+  "en": "Japanese is very interesting.",
+  "hi": "जापानी बहुत दिलचस्प है।",
+  "by": "sarvam"
+ },
+ "s0067": {
+  "ja": "この本はあまり難しくないです。",
+  "en": "This book is not very difficult.",
+  "hi": "यह पुस्तक बहुत कठिन नहीं है।",
+  "by": "sarvam"
+ },
+ "s0068": {
+  "ja": "昨日は暑かったです。",
+  "en": "It was hot yesterday.",
+  "hi": "कल बहुत गर्मी थी।",
+  "by": "sarvam"
+ },
+ "s0069": {
+  "ja": "映画は面白くなかったです。",
+  "en": "The film was not interesting.",
+  "hi": "फिल्म दिलचस्प नहीं थी।",
+  "by": "sarvam"
+ },
+ "s0070": {
+  "ja": "昨日は雨でした。",
+  "en": "It was rainy yesterday.",
+  "hi": "कल वर्षा थी।",
+  "by": "sarvam"
+ },
+ "s0071": {
+  "ja": "去年、私は学生でした。",
+  "en": "Last year I was a student.",
+  "hi": "पिछले वर्ष मैं एक छात्र थी।",
+  "by": "sarvam"
+ },
+ "s0072": {
+  "ja": "日本語は難しいですが、面白いです。",
+  "en": "Japanese is difficult, but interesting.",
+  "hi": "जापानी कठिन है, लेकिन दिलचस्प है।",
+  "by": "sarvam"
+ },
+ "s0073": {
+  "ja": "安いですが、丈夫です。",
+  "en": "It is cheap but sturdy.",
+  "hi": "यह सस्ता लेकिन मजबूत है।",
+  "by": "sarvam"
+ },
+ "s0074": {
+  "ja": "旅行はどうでしたか。",
+  "en": "How was the trip?",
+  "hi": "यात्रा कैसी रही?",
+  "by": "sarvam"
+ },
+ "s0075": {
+  "ja": "インドはどんな国ですか。",
+  "en": "What kind of country is India?",
+  "hi": "भारत किस प्रकार का देश है?",
+  "by": "sarvam"
+ },
+ "s0076": {
+  "ja": "少し高いけど、おいしいです。",
+  "en": "It is a little expensive, but tasty.",
+  "hi": "यह थोड़ा महंगा है, लेकिन स्वादिष्ट है।",
+  "by": "sarvam"
+ },
+ "s0077": {
+  "ja": "私は魚が好きです。",
+  "en": "I like fish.",
+  "hi": "मुझे मछली पसंद है।",
+  "by": "sarvam"
+ },
+ "s0078": {
+  "ja": "妹は野菜が嫌いです。",
+  "en": "My younger sister dislikes vegetables.",
+  "hi": "मेरी छोटी बहन को सब्ज़ियाँ पसंद नहीं हैं।",
+  "by": "sarvam"
+ },
+ "s0079": {
+  "ja": "姉は歌が上手です。",
+  "en": "My older sister is good at singing.",
+  "hi": "मेरी बड़ी बहन गायन में अच्छी है।",
+  "by": "sarvam"
+ },
+ "s0080": {
+  "ja": "私は料理が下手です。",
+  "en": "I am bad at cooking.",
+  "hi": "मुझे खाना बनाना ठीक से नहीं आता।",
+  "by": "hand"
+ },
+ "s0081": {
+  "ja": "漢字が少し分かります。",
+  "en": "I understand a little kanji.",
+  "hi": "मुझे कुछ कांजी समझ आती है।",
+  "by": "sarvam"
+ },
+ "s0082": {
+  "ja": "意味が分かりません。",
+  "en": "I do not understand the meaning.",
+  "hi": "मुझे इसका अर्थ समझ नहीं आया।",
+  "by": "sarvam"
+ },
+ "s0083": {
+  "ja": "忙しいですから、行きません。",
+  "en": "I am busy, so I will not go.",
+  "hi": "मैं व्यस्त हूँ, इसलिए मैं नहीं जा पाऊँगी।",
+  "by": "sarvam"
+ },
+ "s0084": {
+  "ja": "どうして食べませんか。嫌いだからです。",
+  "en": "Why do you not eat it? Because I dislike it.",
+  "hi": "आप इसे क्यों नहीं खाते? मुझे यह पसंद नहीं है।",
+  "by": "sarvam"
+ },
+ "s0085": {
+  "ja": "誰が来ましたか。",
+  "en": "Who came?",
+  "hi": "कौन आए?",
+  "by": "sarvam"
+ },
+ "s0086": {
+  "ja": "雨が降ります。",
+  "en": "It will rain.",
+  "hi": "बारिश होगी।",
+  "by": "sarvam"
+ },
+ "s0087": {
+  "ja": "一緒に映画を見ませんか。",
+  "en": "Would you like to watch a film together?",
+  "hi": "क्या आप एक साथ फिल्म देखना चाहेंगे?",
+  "by": "sarvam"
+ },
+ "s0088": {
+  "ja": "お茶を飲みませんか。",
+  "en": "Would you like some tea?",
+  "hi": "क्या आपको चाय चाहिए?",
+  "by": "sarvam"
+ },
+ "s0089": {
+  "ja": "公園で会いましょう。",
+  "en": "Let's meet at the park.",
+  "hi": "चलिए, पार्क में मिलते हैं।",
+  "by": "sarvam"
+ },
+ "s0090": {
+  "ja": "少し休みましょう。",
+  "en": "Let's rest a little.",
+  "hi": "चलिए थोड़ा विश्राम करते हैं।",
+  "by": "sarvam"
+ },
+ "s0091": {
+  "ja": "窓を開けましょうか。",
+  "en": "Shall I open the window?",
+  "hi": "खिड़की खोल दूँ?",
+  "by": "sarvam"
+ },
+ "s0092": {
+  "ja": "何時に会いましょうか。",
+  "en": "What time shall we meet?",
+  "hi": "हम कब मिलेंगे?",
+  "by": "sarvam"
+ },
+ "s0093": {
+  "ja": "私はカレーにします。",
+  "en": "I will have the curry.",
+  "hi": "मैं करी ले लूँगी।",
+  "by": "sarvam"
+ },
+ "s0094": {
+  "ja": "新しい靴がほしいです。",
+  "en": "I want new shoes.",
+  "hi": "मुझे नए जूते चाहिए।",
+  "by": "sarvam"
+ },
+ "s0095": {
+  "ja": "今何がほしいですか。",
+  "en": "What do you want now?",
+  "hi": "अभी आपको क्या चाहिए?",
+  "by": "sarvam"
+ },
+ "s0096": {
+  "ja": "日本へ行きたいです。",
+  "en": "I want to go to Japan.",
+  "hi": "मुझे जापान जाना है।",
+  "by": "sarvam"
+ },
+ "s0097": {
+  "ja": "今日は何も食べたくないです。",
+  "en": "I do not want to eat anything today.",
+  "hi": "मुझे आज कुछ भी खाने का मन नहीं कर रहा है।",
+  "by": "sarvam"
+ },
+ "s0098": {
+  "ja": "服を買いに行きます。",
+  "en": "I am going to buy clothes.",
+  "hi": "मैं कपड़े खरीदने जा रही हूँ।",
+  "by": "sarvam"
+ },
+ "s0099": {
+  "ja": "友達が遊びに来ました。",
+  "en": "A friend came over to hang out.",
+  "hi": "एक दोस्त मिलने आया था।",
+  "by": "sarvam"
+ },
+ "s0100": {
+  "ja": "赤いのをください。",
+  "en": "The red one, please.",
+  "hi": "कृपया लाल वाला।",
+  "by": "sarvam"
+ },
+ "s0101": {
+  "ja": "切手を三枚ください。",
+  "en": "Three stamps, please.",
+  "hi": "तीन टिकट, कृपया।",
+  "by": "sarvam"
+ },
+ "s0102": {
+  "ja": "りんごを五つ買いました。",
+  "en": "I bought five apples.",
+  "hi": "मैंने पाँच सेब खरीदे।",
+  "by": "sarvam"
+ },
+ "s0103": {
+  "ja": "猫が二匹います。",
+  "en": "There are two cats.",
+  "hi": "दो बिल्लियाँ हैं।",
+  "by": "sarvam"
+ },
+ "s0104": {
+  "ja": "一つだけください。",
+  "en": "Just one, please.",
+  "hi": "बस एक ही, कृपया।",
+  "by": "sarvam"
+ },
+ "s0105": {
+  "ja": "日曜日だけ休みます。",
+  "en": "I rest only on Sundays.",
+  "hi": "मैं केवल रविवार को ही विश्राम करती हूँ।",
+  "by": "sarvam"
+ },
+ "s0106": {
+  "ja": "駅まで十分ぐらいです。",
+  "en": "It is about ten minutes to the station.",
+  "hi": "यह स्टेशन से दस मिनट की दूरी पर है।",
+  "by": "sarvam"
+ },
+ "s0107": {
+  "ja": "二時間ぐらい勉強しました。",
+  "en": "I studied for about two hours.",
+  "hi": "मैंने लगभग दो घंटे तक अध्ययन किया।",
+  "by": "sarvam"
+ },
+ "s0108": {
+  "ja": "母に花をあげました。",
+  "en": "I gave my mother flowers.",
+  "hi": "मैंने अपनी माँ को फूल दिए थे।",
+  "by": "sarvam"
+ },
+ "s0109": {
+  "ja": "友達に本をもらいました。",
+  "en": "I got a book from a friend.",
+  "hi": "मुझे एक मित्र से पुस्तक मिली है।",
+  "by": "sarvam"
+ },
+ "s0110": {
+  "ja": "友達が私に本をくれました。",
+  "en": "A friend gave me a book.",
+  "hi": "एक मित्र ने मुझे एक पुस्तक दी थी।",
+  "by": "sarvam"
+ },
+ "s0111": {
+  "ja": "百円しかありません。",
+  "en": "I only have 100 yen.",
+  "hi": "मेरे पास केवल 100 येन हैं।",
+  "by": "sarvam"
+ },
+ "s0112": {
+  "ja": "ゆっくり話してください。",
+  "en": "Please speak slowly.",
+  "hi": "कृपया धीरे से बोलिए।",
+  "by": "sarvam"
+ },
+ "s0113": {
+  "ja": "もう一度言ってください。",
+  "en": "Please say it once more.",
+  "hi": "कृपया एक बार और कह दीजिए।",
+  "by": "sarvam"
+ },
+ "s0114": {
+  "ja": "写真を撮ってくださいませんか。",
+  "en": "Could you please take a photo?",
+  "hi": "क्या आप कृपया एक तस्वीर ले सकते हैं?",
+  "by": "sarvam"
+ },
+ "s0115": {
+  "ja": "朝起きて、シャワーを浴びます。",
+  "en": "In the morning I get up and take a shower.",
+  "hi": "सुबह मैं उठती हूँ और नहाती हूँ।",
+  "by": "sarvam"
+ },
+ "s0116": {
+  "ja": "家に帰って、ご飯を食べて、寝ました。",
+  "en": "I went home, ate and went to bed.",
+  "hi": "मैं घर गई, खाना खाया और सोने चली गई।",
+  "by": "sarvam"
+ },
+ "s0117": {
+  "ja": "手を洗ってから、食べます。",
+  "en": "I eat after washing my hands.",
+  "hi": "मैं हाथ धोने के बाद ही भोजन करती हूँ।",
+  "by": "sarvam"
+ },
+ "s0118": {
+  "ja": "今ご飯を食べています。",
+  "en": "I am eating now.",
+  "hi": "मैं अभी भोजन कर रही हूँ।",
+  "by": "sarvam"
+ },
+ "s0119": {
+  "ja": "父は新聞を読んでいます。",
+  "en": "My father is reading the newspaper.",
+  "hi": "मेरे पिताजी अख़बार पढ़ रहे हैं।",
+  "by": "sarvam"
+ },
+ "s0120": {
+  "ja": "兄は東京に住んでいます。",
+  "en": "My older brother lives in Tokyo.",
+  "hi": "मेरा बड़ा भाई तोक्यो में रहता है।",
+  "by": "sarvam"
+ },
+ "s0121": {
+  "ja": "姉は結婚しています。",
+  "en": "My older sister is married.",
+  "hi": "मेरी बड़ी बहन की शादी हो गई है।",
+  "by": "sarvam"
+ },
+ "s0122": {
+  "ja": "写真を撮ってもいいですか。",
+  "en": "May I take a photo?",
+  "hi": "क्या मैं फ़ोटो ले सकती हूँ?",
+  "by": "sarvam"
+ },
+ "s0123": {
+  "ja": "ここに座ってもいいです。",
+  "en": "You may sit here.",
+  "hi": "आप यहाँ बैठ सकते हैं।",
+  "by": "sarvam"
+ },
+ "s0124": {
+  "ja": "ここでたばこを吸ってはいけません。",
+  "en": "You must not smoke here.",
+  "hi": "आपको यहाँ धूम्रपान नहीं करना चाहिए।",
+  "by": "sarvam"
+ },
+ "s0125": {
+  "ja": "図書館で食べてはいけません。",
+  "en": "You must not eat in the library.",
+  "hi": "आपको पुस्तकालय में भोजन नहीं करना चाहिए।",
+  "by": "sarvam"
+ },
+ "s0126": {
+  "ja": "窓を開けないでください。",
+  "en": "Please do not open the window.",
+  "hi": "कृपया खिड़की न खोलें।",
+  "by": "sarvam"
+ },
+ "s0127": {
+  "ja": "忘れないでください。",
+  "en": "Please do not forget.",
+  "hi": "कृपया भूलना मत।",
+  "by": "sarvam"
+ },
+ "s0128": {
+  "ja": "薬を飲まなければなりません。",
+  "en": "I have to take medicine.",
+  "hi": "मुझे दवा लेनी पड़ती है।",
+  "by": "sarvam"
+ },
+ "s0129": {
+  "ja": "明日早く起きなくてはいけません。",
+  "en": "I have to get up early tomorrow.",
+  "hi": "मुझे कल जल्दी उठना होगा।",
+  "by": "sarvam"
+ },
+ "s0130": {
+  "ja": "今日は学校へ行かなくてもいいです。",
+  "en": "You do not have to go to school today.",
+  "hi": "आपको आज विद्यालय नहीं जाना होगा।",
+  "by": "sarvam"
+ },
+ "s0131": {
+  "ja": "母は目が大きいです。",
+  "en": "My mother has big eyes.",
+  "hi": "मेरी माँ की आँखें बड़ी हैं।",
+  "by": "sarvam"
+ },
+ "s0132": {
+  "ja": "私は歯が痛いです。",
+  "en": "I have a toothache.",
+  "hi": "मुझे दाँत में दर्द हो रहा है।",
+  "by": "sarvam"
+ },
+ "s0133": {
+  "ja": "朝ご飯を食べないで学校へ行きました。",
+  "en": "I went to school without eating breakfast.",
+  "hi": "मैं नाश्ता किए बिना स्कूल गई।",
+  "by": "sarvam"
+ },
+ "s0134": {
+  "ja": "毎日日本語を勉強する。",
+  "en": "I study Japanese every day. (diary style)",
+  "hi": "मैं हर दिन जापानी पढ़ती हूँ। (डायरी शैली)",
+  "by": "hand"
+ },
+ "s0135": {
+  "ja": "妹は泳ぐことができます。",
+  "en": "My younger sister can swim.",
+  "hi": "मेरी छोटी बहन तैर सकती है।",
+  "by": "sarvam"
+ },
+ "s0136": {
+  "ja": "日本語ができますか。",
+  "en": "Can you speak Japanese?",
+  "hi": "क्या आप जापानी भाषा में बात कर सकते हैं?",
+  "by": "sarvam"
+ },
+ "s0137": {
+  "ja": "歌を歌うのが好きです。",
+  "en": "I like singing songs.",
+  "hi": "मुझे गाने गाना पसंद है।",
+  "by": "sarvam"
+ },
+ "s0138": {
+  "ja": "兄は絵を描くのが上手です。",
+  "en": "My older brother is good at drawing.",
+  "hi": "मेरे बड़े भाई चित्रकारी में कुशल हैं।",
+  "by": "sarvam"
+ },
+ "s0139": {
+  "ja": "寝る前に歯を磨きます。",
+  "en": "I brush my teeth before going to bed.",
+  "hi": "मैं सोने से पहले अपने दांत साफ़ करती हूँ।",
+  "by": "sarvam"
+ },
+ "s0140": {
+  "ja": "仕事の前にコーヒーを飲みます。",
+  "en": "I drink coffee before work.",
+  "hi": "मैं काम से पहले कॉफी पीती हूँ।",
+  "by": "sarvam"
+ },
+ "s0141": {
+  "ja": "来年日本へ行くつもりです。",
+  "en": "I plan to go to Japan next year.",
+  "hi": "मैं अगले वर्ष जापान जाने की योजना बना रही हूँ।",
+  "by": "sarvam"
+ },
+ "s0142": {
+  "ja": "昨日友達と映画を見た。",
+  "en": "I watched a film with a friend yesterday. (diary style)",
+  "hi": "मैंने कल एक दोस्त के साथ एक फिल्म देखी थी। डायरी शैली में",
+  "by": "sarvam"
+ },
+ "s0143": {
+  "ja": "日本へ行ったことがあります。",
+  "en": "I have been to Japan.",
+  "hi": "मैं जापान गई हूँ।",
+  "by": "sarvam"
+ },
+ "s0144": {
+  "ja": "馬に乗ったことがありません。",
+  "en": "I have never ridden a horse.",
+  "hi": "मैंने कभी घुड़सवारी नहीं की है।",
+  "by": "hand"
+ },
+ "s0145": {
+  "ja": "日曜日は本を読んだり、散歩したりします。",
+  "en": "On Sundays I read, take walks and so on.",
+  "hi": "रविवार को मैं पढ़ती हूँ, टहलती हूँ और इसी तरह।",
+  "by": "sarvam"
+ },
+ "s0146": {
+  "ja": "授業の後で友達に会います。",
+  "en": "I will meet a friend after class.",
+  "hi": "मैं कक्षा के बाद एक मित्र से मिलूँगी।",
+  "by": "sarvam"
+ },
+ "s0147": {
+  "ja": "ご飯を食べた後で、薬を飲みます。",
+  "en": "I take medicine after eating.",
+  "hi": "मैं खाना खाने के बाद दवा लेती हूँ।",
+  "by": "sarvam"
+ },
+ "s0148": {
+  "ja": "早く寝た方がいいです。",
+  "en": "You should go to bed early.",
+  "hi": "आपको जल्दी सोने जाना चाहिए।",
+  "by": "sarvam"
+ },
+ "s0149": {
+  "ja": "今日は出かけない方がいいです。",
+  "en": "It would be better not to go out today.",
+  "hi": "आज बाहर न जाना ही बेहतर होगा।",
+  "by": "sarvam"
+ },
+ "s0150": {
+  "ja": "電車はバスより速いです。",
+  "en": "The train is faster than the bus.",
+  "hi": "ट्रेन बस से ज़्यादा तेज़ है।",
+  "by": "sarvam"
+ },
+ "s0151": {
+  "ja": "今日は昨日より寒いです。",
+  "en": "Today is colder than yesterday.",
+  "hi": "आज कल से ज़्यादा ठंड है।",
+  "by": "hand"
+ },
+ "s0152": {
+  "ja": "犬と猫とどちらが好きですか。",
+  "en": "Which do you like more, dogs or cats?",
+  "hi": "आपको कुत्ते या बिल्लियाँ ज़्यादा पसंद हैं?",
+  "by": "sarvam"
+ },
+ "s0153": {
+  "ja": "猫の方が好きです。",
+  "en": "I like cats more.",
+  "hi": "मुझे बिल्लियाँ ज़्यादा पसंद हैं।",
+  "by": "sarvam"
+ },
+ "s0154": {
+  "ja": "季節の中で春が一番好きです。",
+  "en": "Of the seasons, I like spring the most.",
+  "hi": "ऋतुओं में से मुझे वसंत सर्वाधिक प्रिय है।",
+  "by": "sarvam"
+ },
+ "s0155": {
+  "ja": "クラスで誰が一番背が高いですか。",
+  "en": "Who is the tallest in the class?",
+  "hi": "कक्षा में सबसे लंबा कौन है?",
+  "by": "sarvam"
+ },
+ "s0156": {
+  "ja": "明日は休みだ。",
+  "en": "Tomorrow is a holiday.",
+  "hi": "कल छुट्टी है।",
+  "by": "sarvam"
+ },
+ "s0157": {
+  "ja": "昨日はどこへも行かなかった。",
+  "en": "I did not go anywhere yesterday.",
+  "hi": "कल मैं कहीं नहीं गई थी।",
+  "by": "sarvam"
+ },
+ "s0158": {
+  "ja": "子供の時、この町に住んでいました。",
+  "en": "I lived in this town when I was a child.",
+  "hi": "मैं बचपन में इस शहर में रहती थी।",
+  "by": "sarvam"
+ },
+ "s0159": {
+  "ja": "暇な時、音楽を聞きます。",
+  "en": "I listen to music when I am free.",
+  "hi": "जब समय मिलता है, तो मैं संगीत सुनती हूँ।",
+  "by": "sarvam"
+ },
+ "s0160": {
+  "ja": "誕生日は七月五日です。",
+  "en": "My birthday is July 5th.",
+  "hi": "मेरा जन्मदिन 5 जुलाई को है।",
+  "by": "sarvam"
+ },
+ "s0161": {
+  "ja": "試験は十二月六日です。",
+  "en": "The exam is on December 6th.",
+  "hi": "परीक्षा 6 दिसंबर को है।",
+  "by": "sarvam"
+ },
+ "s0162": {
+  "ja": "寒くなりました。",
+  "en": "It has got cold.",
+  "hi": "ठंड हो गई है।",
+  "by": "sarvam"
+ },
+ "s0163": {
+  "ja": "医者になりたいです。",
+  "en": "I want to become a doctor.",
+  "hi": "मैं डॉक्टर बनना चाहती हूँ।",
+  "by": "sarvam"
+ },
+ "s0164": {
+  "ja": "もう宿題をしましたか。",
+  "en": "Have you done the homework already?",
+  "hi": "क्या आपने गृहकार्य पहले ही कर लिया है?",
+  "by": "sarvam"
+ },
+ "s0165": {
+  "ja": "いいえ、まだしていません。",
+  "en": "No, I have not done it yet.",
+  "hi": "नहीं, मैंने अभी तक इसे पूरा नहीं किया है।",
+  "by": "sarvam"
+ },
+ "s0166": {
+  "ja": "窓が開けてあります。",
+  "en": "The window has been opened (on purpose).",
+  "hi": "खिड़की खोल दी गई है (जानबूझकर)।",
+  "by": "sarvam"
+ },
+ "s0167": {
+  "ja": "名前が書いてあります。",
+  "en": "There is a name written on it.",
+  "hi": "उस पर एक नाम लिखा हुआ है।",
+  "by": "sarvam"
+ },
+ "s0168": {
+  "ja": "頭が痛いので、帰ります。",
+  "en": "I have a headache, so I am going home.",
+  "hi": "मुझे सिर दर्द हो रहा है, इसलिए मैं घर जा रही हूँ।",
+  "by": "sarvam"
+ },
+ "s0169": {
+  "ja": "明日は休みなので、出かけます。",
+  "en": "Tomorrow is a holiday, so I am going out.",
+  "hi": "कल छुट्टी है, इसलिए मैं बाहर जा रही हूँ।",
+  "by": "sarvam"
+ },
+ "s0170": {
+  "ja": "明日は雨でしょう。",
+  "en": "It will probably rain tomorrow.",
+  "hi": "कल संभवतः वर्षा होगी।",
+  "by": "sarvam"
+ },
+ "s0171": {
+  "ja": "多分来るでしょう。",
+  "en": "They will probably come.",
+  "hi": "वे शायद आ जाएँगे।",
+  "by": "sarvam"
+ },
+ "s0172": {
+  "ja": "どうしたんですか。",
+  "en": "What happened?",
+  "hi": "क्या हुआ?",
+  "by": "sarvam"
+ },
+ "s0173": {
+  "ja": "おなかが痛いんです。",
+  "en": "The thing is, my stomach hurts.",
+  "hi": "बात यह है कि मेरा पेट दर्द कर रहा है।",
+  "by": "sarvam"
+ },
+ "s0174": {
+  "ja": "明日は晴れると思います。",
+  "en": "I think it will be sunny tomorrow.",
+  "hi": "मुझे लगता है कल धूप निकलेगी।",
+  "by": "sarvam"
+ },
+ "s0175": {
+  "ja": "この部屋は広くて明るいです。",
+  "en": "This room is spacious and bright.",
+  "hi": "यह कमरा विशाल और उज्ज्वल है।",
+  "by": "sarvam"
+ },
+ "s0176": {
+  "ja": "町は静かで、きれいです。",
+  "en": "The town is quiet and pretty.",
+  "hi": "शहर शांत और सुंदर है।",
+  "by": "sarvam"
+ },
+ "s0177": {
+  "ja": "早く起きます。",
+  "en": "I get up early.",
+  "hi": "मैं जल्दी उठ जाती हूँ।",
+  "by": "sarvam"
+ },
+ "s0178": {
+  "ja": "静かにしてください。",
+  "en": "Please be quiet.",
+  "hi": "कृपया चुप रहें।",
+  "by": "sarvam"
+ },
+ "s0179": {
+  "ja": "この漢字の読み方を教えてください。",
+  "en": "Please tell me how to read this kanji.",
+  "hi": "कृपया मुझे बताइए कि इस कांजी को कैसे पढ़ा जाता है।",
+  "by": "sarvam"
+ },
+ "s0180": {
+  "ja": "昨日食べすぎました。",
+  "en": "I ate too much yesterday.",
+  "hi": "कल मैंने बहुत अधिक भोजन किया था।",
+  "by": "sarvam"
+ },
+ "s0181": {
+  "ja": "このかばんは高すぎます。",
+  "en": "This bag is too expensive.",
+  "hi": "यह थैला बहुत महंगा है।",
+  "by": "sarvam"
+ },
+ "s0182": {
+  "ja": "駅までどうやって行きますか。",
+  "en": "How do I get to the station?",
+  "hi": "मैं स्टेशन कैसे पहुँच सकती हूँ?",
+  "by": "sarvam"
+ },
+ "s0183": {
+  "ja": "これは昨日買った本です。",
+  "en": "This is the book I bought yesterday.",
+  "hi": "यह वही पुस्तक है जिसे मैंने कल खरीदा था।",
+  "by": "sarvam"
+ },
+ "s0184": {
+  "ja": "眼鏡をかけている人は誰ですか。",
+  "en": "Who is the person wearing glasses?",
+  "hi": "चश्मा पहने व्यक्ति कौन हैं?",
+  "by": "sarvam"
+ },
+ "s0185": {
+  "ja": "かばんの中に本やペンなどがあります。",
+  "en": "In the bag there are books, pens and so on.",
+  "hi": "थैले में किताबें, पेन आदि हैं।",
+  "by": "sarvam"
+ },
+ "s0186": {
+  "ja": "映画を見ました。それから、ご飯を食べました。",
+  "en": "I watched a film. After that I ate.",
+  "hi": "मैंने एक फिल्म देखी। उसके बाद मैंने खाना खाया।",
+  "by": "sarvam"
+ },
+ "s0187": {
+  "ja": "日本の夏は暑いです。でも、楽しいです。",
+  "en": "Summer in Japan is hot. But it is fun.",
+  "hi": "जापान में गर्मी होती है। लेकिन यह मज़ेदार है।",
+  "by": "sarvam"
+ },
+ "s0188": {
+  "ja": "何か飲みませんか。",
+  "en": "Would you like something to drink?",
+  "hi": "क्या आप कुछ पेय पदार्थ लेना चाहेंगे?",
+  "by": "sarvam"
+ },
+ "s0189": {
+  "ja": "部屋に誰もいません。",
+  "en": "There is nobody in the room.",
+  "hi": "कमरे में कोई नहीं है।",
+  "by": "sarvam"
+ },
+ "s0190": {
+  "ja": "田中さんは来ないと言っていました。",
+  "en": "Tanaka said they would not come.",
+  "hi": "तनाका ने कहा कि वे नहीं आएंगे।",
+  "by": "sarvam"
+ },
+ "d09-1": {
+  "ja": "はじめまして。アミットです。インドの学生です。",
+  "en": "Nice to meet you. I'm Amit. I'm a student from India.",
+  "hi": "आपसे मिलकर प्रसन्नता हुई। मैं अमित हूँ। मैं भारत से एक छात्र हूँ।",
+  "by": "sarvam"
+ },
+ "d09-2": {
+  "ja": "はじめまして。田中です。私も学生です。",
+  "en": "Nice to meet you. I'm Tanaka. I'm a student too.",
+  "hi": "आपसे मिलकर प्रसन्नता हुई। मैं तनाका हूँ। मैं भी एक छात्र हूँ।",
+  "by": "sarvam"
+ },
+ "d09-3": {
+  "ja": "あの人は先生ですか。",
+  "en": "Is that person a teacher?",
+  "hi": "क्या वह व्यक्ति एक शिक्षक है?",
+  "by": "sarvam"
+ },
+ "d09-4": {
+  "ja": "いいえ、先生じゃありません。私の友達です。",
+  "en": "No, not a teacher. That's my friend.",
+  "hi": "नहीं, कोई शिक्षक नहीं। वह मेरा दोस्त है।",
+  "by": "sarvam"
+ },
+ "d10-1": {
+  "ja": "すみません。これは誰の傘ですか。",
+  "en": "Excuse me. Whose umbrella is this?",
+  "hi": "क्षमा कीजिए। यह किसकी छतरी है?",
+  "by": "sarvam"
+ },
+ "d10-2": {
+  "ja": "それは山田さんのです。",
+  "en": "That's Yamada's.",
+  "hi": "वह यमादा का है।",
+  "by": "sarvam"
+ },
+ "d10-3": {
+  "ja": "じゃあ、あれは?",
+  "en": "Then what about that one over there?",
+  "hi": "तो वह वहाँ वाली?",
+  "by": "hand"
+ },
+ "d10-4": {
+  "ja": "あれは私のです。ありがとうございます。",
+  "en": "That one is mine. Thank you.",
+  "hi": "वह मेरा है। धन्यवाद।",
+  "by": "sarvam"
+ },
+ "d11-1": {
+  "ja": "すみません、この時計はいくらですか。",
+  "en": "Excuse me, how much is this watch?",
+  "hi": "क्षमा करें, यह घड़ी कितनी है?",
+  "by": "sarvam"
+ },
+ "d11-2": {
+  "ja": "三千円です。",
+  "en": "It's 3,000 yen.",
+  "hi": "तीन हज़ार येन।",
+  "by": "sarvam"
+ },
+ "d11-3": {
+  "ja": "お店は何時までですか。",
+  "en": "Until what time is the shop open?",
+  "hi": "दुकान कितने बजे तक खुली रहती है?",
+  "by": "sarvam"
+ },
+ "d11-4": {
+  "ja": "八時までです。日曜日は六時までです。",
+  "en": "Until eight. On Sundays until six.",
+  "hi": "आठ बजे तक। रविवार को छह बजे तक।",
+  "by": "hand"
+ },
+ "d12-1": {
+  "ja": "毎朝何時に起きますか。",
+  "en": "What time do you get up every morning?",
+  "hi": "आप हर दिन सुबह कब उठते हैं?",
+  "by": "sarvam"
+ },
+ "d12-2": {
+  "ja": "六時半に起きます。",
+  "en": "I get up at half past six.",
+  "hi": "मैं साढ़े छः बजे उठती हूँ।",
+  "by": "sarvam"
+ },
+ "d12-3": {
+  "ja": "朝ご飯を食べますか。",
+  "en": "Do you eat breakfast?",
+  "hi": "क्या आप नाश्ता करते हैं?",
+  "by": "sarvam"
+ },
+ "d12-4": {
+  "ja": "いいえ、食べません。コーヒーを飲みます。",
+  "en": "No, I do not. I drink coffee.",
+  "hi": "नहीं, मैं नहीं करती। मैं कॉफी पीती हूँ।",
+  "by": "hand"
+ },
+ "d13-1": {
+  "ja": "昨日どこへ行きましたか。",
+  "en": "Where did you go yesterday?",
+  "hi": "आप कल कहाँ गए थे?",
+  "by": "sarvam"
+ },
+ "d13-2": {
+  "ja": "友達と京都へ行きました。",
+  "en": "I went to Kyoto with a friend.",
+  "hi": "मैं एक दोस्त के साथ क्योटो गई थी।",
+  "by": "sarvam"
+ },
+ "d13-3": {
+  "ja": "電車で行きましたか。",
+  "en": "Did you go by train?",
+  "hi": "क्या आप ट्रेन से गए थे?",
+  "by": "sarvam"
+ },
+ "d13-4": {
+  "ja": "いいえ、友達の車で行きました。",
+  "en": "No, we went in my friend's car.",
+  "hi": "नहीं, हम मेरे दोस्त की कार में गए थे।",
+  "by": "sarvam"
+ },
+ "d14-1": {
+  "ja": "猫はどこにいますか。",
+  "en": "Where is the cat?",
+  "hi": "बिल्ली कहाँ है?",
+  "by": "sarvam"
+ },
+ "d14-2": {
+  "ja": "ベッドの下にいますよ。",
+  "en": "It's under the bed.",
+  "hi": "यह बिस्तर के नीचे है।",
+  "by": "sarvam"
+ },
+ "d14-3": {
+  "ja": "いませんよ。",
+  "en": "It isn't there.",
+  "hi": "वह वहाँ नहीं है।",
+  "by": "sarvam"
+ },
+ "d14-4": {
+  "ja": "あ、いすの上にいます。",
+  "en": "Oh, it's on the chair.",
+  "hi": "ओह, यह कुर्सी पर है।",
+  "by": "sarvam"
+ },
+ "d15-1": {
+  "ja": "新しい部屋はどうですか。",
+  "en": "How is your new room?",
+  "hi": "आपका नया कमरा कैसा है?",
+  "by": "sarvam"
+ },
+ "d15-2": {
+  "ja": "広くないですが、とても静かです。",
+  "en": "It's not spacious, but it's very quiet.",
+  "hi": "यह बहुत ज़्यादा विशाल नहीं है, लेकिन बहुत शांत है।",
+  "by": "sarvam"
+ },
+ "d15-3": {
+  "ja": "駅は近いですか。",
+  "en": "Is the station close?",
+  "hi": "क्या स्टेशन पास में है?",
+  "by": "sarvam"
+ },
+ "d15-4": {
+  "ja": "はい、とても便利な所です。",
+  "en": "Yes, it's a very convenient place.",
+  "hi": "जी हाँ, यह एक बहुत ही सुविधाजनक स्थान है।",
+  "by": "sarvam"
+ },
+ "d16-1": {
+  "ja": "旅行はどうでしたか。",
+  "en": "How was the trip?",
+  "hi": "यात्रा कैसी रही?",
+  "by": "sarvam"
+ },
+ "d16-2": {
+  "ja": "楽しかったです。でも、天気はよくなかったです。",
+  "en": "It was fun. But the weather was not good.",
+  "hi": "मज़ा आया। लेकिन मौसम अच्छा नहीं था।",
+  "by": "sarvam"
+ },
+ "d16-3": {
+  "ja": "雨でしたか。",
+  "en": "Was it rainy?",
+  "hi": "क्या बारिश हुई?",
+  "by": "sarvam"
+ },
+ "d16-4": {
+  "ja": "いいえ、雪でした。とても寒かったです。",
+  "en": "No, it snowed. It was very cold.",
+  "hi": "नहीं, बर्फबारी हुई। बहुत ठंड थी।",
+  "by": "sarvam"
+ },
+ "d17-1": {
+  "ja": "日本の食べ物が好きですか。",
+  "en": "Do you like Japanese food?",
+  "hi": "क्या आपको जापानी खाना पसंद है?",
+  "by": "sarvam"
+ },
+ "d17-2": {
+  "ja": "はい、大好きです。でも、魚はあまり好きじゃないです。",
+  "en": "Yes, I love it. But I don't like fish much.",
+  "hi": "जी हाँ, मुझे यह बहुत पसंद है। लेकिन मुझे मछली ज़्यादा पसंद नहीं है।",
+  "by": "sarvam"
+ },
+ "d17-3": {
+  "ja": "どうしてですか。",
+  "en": "Why?",
+  "hi": "क्यों?",
+  "by": "sarvam"
+ },
+ "d17-4": {
+  "ja": "小さい時から嫌いですから。",
+  "en": "Because I have disliked it since I was small.",
+  "hi": "क्योंकि मैं छोटी उम्र से ही इसे नापसंद करती आई हूँ।",
+  "by": "sarvam"
+ },
+ "d18-1": {
+  "ja": "土曜日に映画を見ませんか。",
+  "en": "Would you like to watch a film on Saturday?",
+  "hi": "क्या आप शनिवार को फ़िल्म देखना चाहेंगे?",
+  "by": "sarvam"
+ },
+ "d18-2": {
+  "ja": "すみません、土曜日はちょっと。",
+  "en": "Sorry, Saturday is a bit difficult.",
+  "hi": "क्षमा कीजिए, शनिवार थोड़ा कठिन है।",
+  "by": "sarvam"
+ },
+ "d18-3": {
+  "ja": "じゃあ、日曜日はどうですか。",
+  "en": "Then how about Sunday?",
+  "hi": "फिर रविवार के बारे में क्या विचार है?",
+  "by": "sarvam"
+ },
+ "d18-4": {
+  "ja": "いいですね。行きましょう。",
+  "en": "Sounds good. Let's go.",
+  "hi": "अच्छा है। चलिए चलते हैं।",
+  "by": "sarvam"
+ },
+ "d19-1": {
+  "ja": "今日何をしますか。",
+  "en": "What are you doing today?",
+  "hi": "आज आप क्या कर रहे हैं?",
+  "by": "sarvam"
+ },
+ "d19-2": {
+  "ja": "デパートへ靴を買いに行きます。",
+  "en": "I'm going to the department store to buy shoes.",
+  "hi": "मैं जूते खरीदने के लिए विभागीय दुकान पर जा रही हूँ।",
+  "by": "sarvam"
+ },
+ "d19-3": {
+  "ja": "私も行きたいです。帽子がほしいです。",
+  "en": "I want to go too. I want a hat.",
+  "hi": "मैं भी जाना चाहता हूँ। मुझे एक टोपी चाहिए।",
+  "by": "sarvam"
+ },
+ "d19-4": {
+  "ja": "じゃあ、一緒に行きましょう。",
+  "en": "Then let's go together.",
+  "hi": "फिर चलिए, हम साथ चलें।",
+  "by": "sarvam"
+ },
+ "d20-1": {
+  "ja": "いらっしゃいませ。",
+  "en": "Welcome.",
+  "hi": "आइए, स्वागत है।",
+  "by": "hand"
+ },
+ "d20-2": {
+  "ja": "切手を五枚と、封筒を二枚ください。",
+  "en": "Five stamps and two envelopes, please.",
+  "hi": "पाँच डाक टिकट और दो लिफाफे, कृपया।",
+  "by": "sarvam"
+ },
+ "d20-3": {
+  "ja": "はい。全部で六百円です。",
+  "en": "Sure. That's 600 yen altogether.",
+  "hi": "ज़रूर। वह कुल मिलाकर 600 येन हैं।",
+  "by": "sarvam"
+ },
+ "d20-4": {
+  "ja": "じゃあ、千円でお願いします。",
+  "en": "Here is 1,000 yen.",
+  "hi": "यह 1,000 येन हैं।",
+  "by": "sarvam"
+ },
+ "d21-1": {
+  "ja": "すみません、もう一度言ってください。",
+  "en": "Sorry, please say it once more.",
+  "hi": "क्षमा कीजिए, कृपया एक बार और कह दीजिए।",
+  "by": "sarvam"
+ },
+ "d21-2": {
+  "ja": "本をかばんに入れて、ペンを出してください。",
+  "en": "Put your books in your bag and take out a pen.",
+  "hi": "अपनी किताबें बैग में रख दीजिए और एक पेन निकाल लीजिए।",
+  "by": "sarvam"
+ },
+ "d21-3": {
+  "ja": "名前を書きますか。",
+  "en": "Do we write our names?",
+  "hi": "क्या हमें अपने नाम लिखने हैं?",
+  "by": "sarvam"
+ },
+ "d21-4": {
+  "ja": "はい、名前を書いてから、始めてください。",
+  "en": "Yes, start after writing your name.",
+  "hi": "जी हाँ, अपना नाम लिखने के बाद प्रारंभ करें।",
+  "by": "sarvam"
+ },
+ "d22-1": {
+  "ja": "田中さんは今何をしていますか。",
+  "en": "What is Tanaka doing now?",
+  "hi": "तानका अब क्या कर रहे हैं?",
+  "by": "sarvam"
+ },
+ "d22-2": {
+  "ja": "台所で料理を作っています。",
+  "en": "Cooking in the kitchen.",
+  "hi": "रसोई में खाना बना रही हूँ।",
+  "by": "sarvam"
+ },
+ "d22-3": {
+  "ja": "お姉さんは?",
+  "en": "And your older sister?",
+  "hi": "और आपकी बड़ी बहन?",
+  "by": "hand"
+ },
+ "d22-4": {
+  "ja": "姉は大阪に住んでいます。",
+  "en": "My older sister lives in Osaka.",
+  "hi": "मेरी बड़ी बहन ओसाका में रहती है।",
+  "by": "sarvam"
+ },
+ "d23-1": {
+  "ja": "すみません、ここで写真を撮ってもいいですか。",
+  "en": "Excuse me, may I take photos here?",
+  "hi": "क्षमा करें, क्या मैं यहाँ तस्वीरें ले सकता हूँ?",
+  "by": "sarvam"
+ },
+ "d23-2": {
+  "ja": "写真はいいです。でも、食べてはいけません。",
+  "en": "Photos are fine. But you must not eat.",
+  "hi": "तस्वीरें ठीक हैं। लेकिन आपको खाना नहीं चाहिए।",
+  "by": "sarvam"
+ },
+ "d23-3": {
+  "ja": "水を飲んでもいいですか。",
+  "en": "May I drink water?",
+  "hi": "क्या मैं पानी पी सकता हूँ?",
+  "by": "sarvam"
+ },
+ "d23-4": {
+  "ja": "はい、水は大丈夫です。",
+  "en": "Yes, water is all right.",
+  "hi": "जी हाँ, पानी ठीक है।",
+  "by": "sarvam"
+ },
+ "d24-1": {
+  "ja": "どうしましたか。",
+  "en": "What is the matter?",
+  "hi": "क्या बात है?",
+  "by": "sarvam"
+ },
+ "d24-2": {
+  "ja": "昨日から頭が痛いです。",
+  "en": "I have had a headache since yesterday.",
+  "hi": "मुझे कल से सिर दर्द हो रहा है।",
+  "by": "sarvam"
+ },
+ "d24-3": {
+  "ja": "今日はお風呂に入らないでください。",
+  "en": "Please do not take a bath today.",
+  "hi": "कृपया आज स्नान न करें।",
+  "by": "sarvam"
+ },
+ "d24-4": {
+  "ja": "薬を飲まなければなりませんか。",
+  "en": "Do I have to take medicine?",
+  "hi": "क्या मुझे दवा लेनी होगी?",
+  "by": "sarvam"
+ },
+ "d24-5": {
+  "ja": "いいえ、飲まなくてもいいです。ゆっくり休んでください。",
+  "en": "No, you do not have to. Please rest well.",
+  "hi": "नहीं, आपको इसकी आवश्यकता नहीं है। कृपया ठीक से आराम करें।",
+  "by": "sarvam"
+ },
+ "d25-1": {
+  "ja": "趣味は何ですか。",
+  "en": "What is your hobby?",
+  "hi": "आपका शौक क्या है?",
+  "by": "sarvam"
+ },
+ "d25-2": {
+  "ja": "山に登ることです。",
+  "en": "Climbing mountains.",
+  "hi": "पहाड़ों पर चढ़ाई करना।",
+  "by": "sarvam"
+ },
+ "d25-3": {
+  "ja": "来年も登りますか。",
+  "en": "Will you climb next year too?",
+  "hi": "क्या आप अगले वर्ष भी चढ़ाई करेंगे?",
+  "by": "sarvam"
+ },
+ "d25-4": {
+  "ja": "はい、富士山に登るつもりです。",
+  "en": "Yes, I plan to climb Mount Fuji.",
+  "hi": "जी हाँ, मैं माउंट फ़ूजी पर चढ़ाई करने की योजना बना रही हूँ।",
+  "by": "sarvam"
+ },
+ "d26-1": {
+  "ja": "温泉に入ったことがありますか。",
+  "en": "Have you ever been in a hot spring?",
+  "hi": "क्या आप कभी गर्म झरने में गए हैं?",
+  "by": "sarvam"
+ },
+ "d26-2": {
+  "ja": "いいえ、ありません。入りたいです。",
+  "en": "No, I haven't. I want to.",
+  "hi": "नहीं, कभी नहीं गई। जाना चाहती हूँ।",
+  "by": "hand"
+ },
+ "d26-3": {
+  "ja": "じゃあ、冬に行った方がいいですよ。",
+  "en": "Then you should go in winter.",
+  "hi": "फिर आपको सर्दियों में जाना चाहिए।",
+  "by": "sarvam"
+ },
+ "d26-4": {
+  "ja": "どうしてですか。",
+  "en": "Why?",
+  "hi": "क्यों?",
+  "by": "sarvam"
+ },
+ "d26-5": {
+  "ja": "雪がとてもきれいですから。",
+  "en": "Because the snow is very pretty.",
+  "hi": "क्योंकि बर्फ बहुत सुंदर लग रही थी।",
+  "by": "sarvam"
+ },
+ "d27-1": {
+  "ja": "電車とバスとどちらが安いですか。",
+  "en": "Which is cheaper, the train or the bus?",
+  "hi": "ट्रेन या बस, कौन सा सस्ता है?",
+  "by": "sarvam"
+ },
+ "d27-2": {
+  "ja": "バスの方が安いです。でも、電車の方が速いです。",
+  "en": "The bus is cheaper. But the train is faster.",
+  "hi": "बस सस्ती है। लेकिन ट्रेन तेज़ है।",
+  "by": "sarvam"
+ },
+ "d27-3": {
+  "ja": "時間がありませんから、電車で行きます。",
+  "en": "I have no time, so I will go by train.",
+  "hi": "मेरे पास समय नहीं है, इसलिए मैं ट्रेन से जाऊँगा।",
+  "by": "sarvam"
+ },
+ "d28-1": {
+  "ja": "昨日、何した?",
+  "en": "What did you do yesterday?",
+  "hi": "कल क्या किया आपने?",
+  "by": "sarvam"
+ },
+ "d28-2": {
+  "ja": "友達の誕生日だった。一緒にケーキを食べた。",
+  "en": "It was my friend's birthday. We ate cake together.",
+  "hi": "मेरे दोस्त का जन्मदिन था। हमने साथ में केक खाया।",
+  "by": "hand"
+ },
+ "d28-3": {
+  "ja": "いいね。私はどこへも行かなかった。",
+  "en": "Nice. I did not go anywhere.",
+  "hi": "अच्छा। मैं कहीं नहीं गया।",
+  "by": "hand"
+ },
+ "d29-1": {
+  "ja": "もう晩ご飯を食べましたか。",
+  "en": "Have you eaten dinner already?",
+  "hi": "क्या आपने अभी तक रात्रिभोज खा लिया है?",
+  "by": "sarvam"
+ },
+ "d29-2": {
+  "ja": "いいえ、まだです。今作っています。",
+  "en": "No, not yet. I am making it now.",
+  "hi": "नहीं, अभी तक नहीं। मैं इसे बना रही हूँ।",
+  "by": "sarvam"
+ },
+ "d29-3": {
+  "ja": "外は暗くなりましたね。",
+  "en": "It has got dark outside, hasn't it?",
+  "hi": "बाहर अंधेरा हो गया है, है न?",
+  "by": "sarvam"
+ },
+ "d29-4": {
+  "ja": "ええ、寒くなりましたね。",
+  "en": "Yes, and cold too.",
+  "hi": "जी हाँ, और ठंड भी।",
+  "by": "sarvam"
+ },
+ "d30-1": {
+  "ja": "どうして昨日来なかったんですか。",
+  "en": "Why did you not come yesterday?",
+  "hi": "कल आप क्यों नहीं आए?",
+  "by": "sarvam"
+ },
+ "d30-2": {
+  "ja": "頭が痛かったんです。",
+  "en": "The thing is, I had a headache.",
+  "hi": "बात यह है कि मुझे सिर में दर्द था।",
+  "by": "sarvam"
+ },
+ "d30-3": {
+  "ja": "そうですか。今日は大丈夫ですか。",
+  "en": "I see. Are you all right today?",
+  "hi": "अच्छा, मैं समझ गई। क्या आप आज ठीक हैं?",
+  "by": "sarvam"
+ },
+ "d30-4": {
+  "ja": "はい。薬を飲んだので、元気になりました。",
+  "en": "Yes. I took medicine, so I got better.",
+  "hi": "जी हाँ। मैंने दवा ली थी, इसलिए मैं ठीक हो गई।",
+  "by": "sarvam"
+ },
+ "d31-1": {
+  "ja": "この野菜の切り方を教えてください。",
+  "en": "Please show me how to cut this vegetable.",
+  "hi": "कृपया मुझे दिखाइए कि इस सब्ज़ी को कैसे काटना है।",
+  "by": "sarvam"
+ },
+ "d31-2": {
+  "ja": "小さく切ってください。",
+  "en": "Please cut it small.",
+  "hi": "कृपया इसे छोटा कर दीजिए।",
+  "by": "sarvam"
+ },
+ "d31-3": {
+  "ja": "これでいいですか。",
+  "en": "Is this all right?",
+  "hi": "क्या यह ठीक है?",
+  "by": "sarvam"
+ },
+ "d31-4": {
+  "ja": "それは大きすぎます。もっと小さく切りましょう。",
+  "en": "That is too big. Let's cut it smaller.",
+  "hi": "वह बहुत बड़ा है। इसे थोड़ा छोटा कर लेते हैं।",
+  "by": "sarvam"
+ },
+ "d32-1": {
+  "ja": "田中さんはどの人ですか。",
+  "en": "Which person is Tanaka?",
+  "hi": "तनाका कौन हैं?",
+  "by": "sarvam"
+ },
+ "d32-2": {
+  "ja": "あそこで本を読んでいる人です。",
+  "en": "The person reading a book over there.",
+  "hi": "वहाँ पर जो व्यक्ति पुस्तक पढ़ रहा है।",
+  "by": "sarvam"
+ },
+ "d32-3": {
+  "ja": "赤い帽子をかぶっている人ですか。",
+  "en": "The one wearing a red hat?",
+  "hi": "लाल टोपी पहने व्यक्ति?",
+  "by": "sarvam"
+ },
+ "d32-4": {
+  "ja": "いいえ、眼鏡をかけている人です。",
+  "en": "No, the one wearing glasses.",
+  "hi": "नहीं, वह तो चश्मा पहनने वाला है।",
+  "by": "sarvam"
+ },
+ "c_m01-1": {
+  "ja": "おはようございます。",
+  "en": "Good morning.",
+  "hi": "शुभ प्रभात।",
+  "by": "sarvam"
+ },
+ "c_m01-2": {
+  "ja": "おはようございます。あ、かさ!",
+  "en": "Good morning. Oh, the umbrella!",
+  "hi": "शुभ प्रभात। ओह, छत्र!",
+  "by": "sarvam"
+ },
+ "c_m01-3": {
+  "ja": "あ、すみません。ありがとうございます。",
+  "en": "Oh, sorry. Thank you.",
+  "hi": "ओह, क्षमा कीजिए। धन्यवाद।",
+  "by": "sarvam"
+ },
+ "c_m01-4": {
+  "ja": "いいえ。",
+  "en": "Not at all.",
+  "hi": "बिल्कुल नहीं।",
+  "by": "sarvam"
+ },
+ "c_m01-p1": {
+  "ja": "すみません",
+  "en": "sorry, and also thank you for the trouble",
+  "hi": "क्षमा कीजिए, और परेशानी के लिए धन्यवाद।",
+  "by": "sarvam"
+ },
+ "c_m02-1": {
+  "ja": "いらっしゃいませ。",
+  "en": "Welcome.",
+  "hi": "आइए, स्वागत है।",
+  "by": "hand"
+ },
+ "c_m02-2": {
+  "ja": "すし、おねがいします。",
+  "en": "Sushi, please.",
+  "hi": "सुशी, कृपया।",
+  "by": "sarvam"
+ },
+ "c_m02-3": {
+  "ja": "はい、どうぞ。",
+  "en": "Here you are.",
+  "hi": "ये लीजिए।",
+  "by": "sarvam"
+ },
+ "c_m02-4": {
+  "ja": "いただきます。",
+  "en": "Thank you for the food.",
+  "hi": "भोजन के लिए धन्यवाद।",
+  "by": "sarvam"
+ },
+ "c_m02-5": {
+  "ja": "ごちそうさまでした。",
+  "en": "That was a lovely meal.",
+  "hi": "बहुत स्वादिष्ट भोजन था।",
+  "by": "hand"
+ },
+ "c_m02-p1": {
+  "ja": "おねがいします",
+  "en": "please",
+  "hi": "कृपया",
+  "by": "sarvam"
+ },
+ "c_m03-1": {
+  "ja": "いち、に、さん、し、ご、ろく、しち、はち、きゅう、じゅう。",
+  "en": "One, two, three, four, five, six, seven, eight, nine, ten.",
+  "hi": "एक, दो, तीन, चार, पाँच, छह, सात, आठ, नौ, दस।",
+  "by": "sarvam"
+ },
+ "c_m03-2": {
+  "ja": "もういいかい。",
+  "en": "Ready?",
+  "hi": "तैयार?",
+  "by": "hand"
+ },
+ "c_m03-3": {
+  "ja": "もういいよ。",
+  "en": "Ready!",
+  "hi": "तैयार!",
+  "by": "hand"
+ },
+ "c_m03-4": {
+  "ja": "あ、みつけた!",
+  "en": "Ah, found you!",
+  "hi": "अह, मिल गए!",
+  "by": "hand"
+ },
+ "c_m03-p1": {
+  "ja": "もういいよ",
+  "en": "ready, it is fine now",
+  "hi": "तैयार है, अब ठीक है।",
+  "by": "sarvam"
+ },
+ "c_m04-1": {
+  "ja": "あ、いぬ!",
+  "en": "Oh, a dog!",
+  "hi": "अरे, कुत्ता!",
+  "by": "hand"
+ },
+ "c_m04-2": {
+  "ja": "ううん、ねこだよ。",
+  "en": "No, it is a cat.",
+  "hi": "नहीं, वह बिल्ली है।",
+  "by": "hand"
+ },
+ "c_m04-3": {
+  "ja": "ほんとうだ。あ、とり!",
+  "en": "You are right. Oh, a bird!",
+  "hi": "आप सही हैं। अरे, पक्षी!",
+  "by": "hand"
+ },
+ "c_m04-4": {
+  "ja": "どこ?",
+  "en": "Where?",
+  "hi": "कहाँ?",
+  "by": "sarvam"
+ },
+ "c_m04-5": {
+  "ja": "あそこ。はしのうえ。",
+  "en": "Over there. On the bridge.",
+  "hi": "वहाँ। पुल के ऊपर।",
+  "by": "hand"
+ },
+ "c_m04-p1": {
+  "ja": "ほんとうだ",
+  "en": "you are right, so it is",
+  "hi": "आप सही हैं, तो यह है",
+  "by": "sarvam"
+ },
+ "c_m05-1": {
+  "ja": "いらっしゃいませ。",
+  "en": "Welcome.",
+  "hi": "आइए, स्वागत है।",
+  "by": "hand"
+ },
+ "c_m05-2": {
+  "ja": "コーヒーとケーキ、おねがいします。",
+  "en": "Coffee and cake, please.",
+  "hi": "कॉफी और केक, कृपया।",
+  "by": "sarvam"
+ },
+ "c_m05-3": {
+  "ja": "アイスコーヒーですか。",
+  "en": "Iced coffee?",
+  "hi": "आइसड कॉफी?",
+  "by": "sarvam"
+ },
+ "c_m05-4": {
+  "ja": "はい、アイスでおねがいします。",
+  "en": "Yes, iced, please.",
+  "hi": "जी, ठंडी, कृपया।",
+  "by": "hand"
+ },
+ "c_m05-5": {
+  "ja": "はい、どうぞ。",
+  "en": "Here you are.",
+  "hi": "ये लीजिए।",
+  "by": "sarvam"
+ },
+ "c_m05-p1": {
+  "ja": "アイスでおねがいします",
+  "en": "iced, please",
+  "hi": "बर्फ का, कृपया।",
+  "by": "sarvam"
+ },
+ "c_m06-1": {
+  "ja": "すみません!ハンカチ!",
+  "en": "Excuse me! Your handkerchief!",
+  "hi": "क्षमा कीजिए! आपका रुमाल!",
+  "by": "sarvam"
+ },
+ "c_m06-2": {
+  "ja": "あ、わたしのです。ありがとうございます。",
+  "en": "Oh, that is mine. Thank you.",
+  "hi": "ओह, वह मेरा है। धन्यवाद।",
+  "by": "sarvam"
+ },
+ "c_m06-3": {
+  "ja": "かわいいハンカチですね。",
+  "en": "It is a cute handkerchief.",
+  "hi": "यह एक प्यारा सा रूमाल है।",
+  "by": "sarvam"
+ },
+ "c_m06-4": {
+  "ja": "ありがとうございます。ねこのハンカチです。",
+  "en": "Thank you. It has a cat on it.",
+  "hi": "धन्यवाद। इसमें एक बिल्ली है।",
+  "by": "sarvam"
+ },
+ "c_m06-p1": {
+  "ja": "わたしのです",
+  "en": "it is mine",
+  "hi": "यह मेरा है",
+  "by": "sarvam"
+ },
+ "c_m07-1": {
+  "ja": "すみません、ホテルはどこですか。",
+  "en": "Excuse me, where is the hotel?",
+  "hi": "क्षमा करें, होटल कहाँ है?",
+  "by": "sarvam"
+ },
+ "c_m07-2": {
+  "ja": "あそこです。コンビニのとなりです。",
+  "en": "Over there. It is next to the convenience store.",
+  "hi": "वहाँ। यह सुविधा स्टोर के बगल में है।",
+  "by": "sarvam"
+ },
+ "c_m07-3": {
+  "ja": "スーパーのとなりですか。",
+  "en": "Next to the supermarket?",
+  "hi": "सुपरमार्केट के बगल में?",
+  "by": "hand"
+ },
+ "c_m07-4": {
+  "ja": "いいえ、コンビニのとなりです。",
+  "en": "No, next to the convenience store.",
+  "hi": "नहीं, सुविधा स्टोर के बगल में।",
+  "by": "sarvam"
+ },
+ "c_m07-5": {
+  "ja": "わかりました。ありがとうございます。",
+  "en": "I see. Thank you.",
+  "hi": "अच्छा, मैं समझ गई। धन्यवाद।",
+  "by": "sarvam"
+ },
+ "c_m07-p1": {
+  "ja": "コンビニのとなりです",
+  "en": "it is next to the convenience store",
+  "hi": "यह सुविधा स्टोर के बगल में है",
+  "by": "sarvam"
+ },
+ "c_m08-1": {
+  "ja": "いってきます。",
+  "en": "I am off.",
+  "hi": "मैं चल रही हूँ।",
+  "by": "sarvam"
+ },
+ "c_m08-2": {
+  "ja": "あ、ちょっとまって!おべんとう!",
+  "en": "Oh, wait a moment! Your lunch box!",
+  "hi": "अरे, ज़रा रुकिए! आपका टिफ़िन!",
+  "by": "hand"
+ },
+ "c_m08-3": {
+  "ja": "あっ、ありがとう。いってきます。",
+  "en": "Ah, thanks. I am off.",
+  "hi": "ओह, धन्यवाद। मैं चल रही हूँ।",
+  "by": "sarvam"
+ },
+ "c_m08-4": {
+  "ja": "いってらっしゃい。",
+  "en": "See you later.",
+  "hi": "बाद में मिलते हैं।",
+  "by": "sarvam"
+ },
+ "c_m08-p1": {
+  "ja": "ちょっとまって",
+  "en": "wait a moment",
+  "hi": "क्षणभर प्रतीक्षा करें",
+  "by": "sarvam"
+ },
+ "c_s01-1": {
+  "ja": "皆さん、新しいメンバーのアミットさんです。",
+  "en": "Everyone, this is Amit, our new member.",
+  "hi": "सभी, यह अमित हैं, हमारे नए सदस्य।",
+  "by": "sarvam"
+ },
+ "c_s01-2": {
+  "ja": "おはようございます。アミットです。インドから来ました。バックエンドのエンジニアです。",
+  "en": "Good morning. I'm Amit. I come from India. I'm a backend engineer.",
+  "hi": "शुभ प्रभात। मैं अमित हूँ। मैं भारत से हूँ। मैं एक बैकएंड इंजीनियर हूँ।",
+  "by": "sarvam"
+ },
+ "c_s01-3": {
+  "ja": "アミットさんはPythonとGoができます。",
+  "en": "Amit knows Python and Go.",
+  "hi": "अमित को पायथन और गो का ज्ञान है।",
+  "by": "sarvam"
+ },
+ "c_s01-4": {
+  "ja": "日本語はまだまだですが、頑張ります。よろしくお願いします。",
+  "en": "My Japanese still has a long way to go, but I'll do my best. I look forward to working with you.",
+  "hi": "मेरी जापानी भाषा में अभी भी बहुत काम करना बाकी है, लेकिन मैं अपना सर्वश्रेष्ठ दूँगा। मैं आपके साथ काम करने के लिए उत्सुक हूँ।",
+  "by": "sarvam"
+ },
+ "c_s01-5": {
+  "ja": "フロントエンドの鈴木です。よろしくお願いします。",
+  "en": "I'm Suzuki, frontend. Nice to meet you.",
+  "hi": "मैं सुज़ुकी हूँ, फ्रंटएंड। आपसे मिलकर प्रसन्नता हुई।",
+  "by": "hand"
+ },
+ "c_s01-6": {
+  "ja": "分からないことは、何でも聞いてください。",
+  "en": "If there is anything you don't understand, just ask.",
+  "hi": "यदि आपको कुछ समझ नहीं आया है, तो बस पूछ लीजिए।",
+  "by": "sarvam"
+ },
+ "c_s01-p1": {
+  "ja": "よろしくお願いします",
+  "en": "please treat me well, thanks in advance",
+  "hi": "आगे भी आपका सहयोग चाहूँगा",
+  "by": "hand"
+ },
+ "c_s01-p2": {
+  "ja": "頑張ります",
+  "en": "I'll do my best",
+  "hi": "मैं अपना सर्वश्रेष्ठ करूँगी",
+  "by": "sarvam"
+ },
+ "c_s02-1": {
+  "ja": "おはようございます。朝会を始めます。アミットさん、お願いします。",
+  "en": "Good morning. Let's start the stand-up. Amit, please go ahead.",
+  "hi": "शुभ प्रभात। चलिए, स्टैंड-अप शुरू करते हैं। अमित, कृपया बताइए।",
+  "by": "sarvam"
+ },
+ "c_s02-2": {
+  "ja": "はい。昨日はログイン画面のバグを直しました。",
+  "en": "Yes. Yesterday I fixed the bug on the login screen.",
+  "hi": "हाँ। कल मैंने लॉगिन स्क्रीन पर बग ठीक कर दिया।",
+  "by": "sarvam"
+ },
+ "c_s02-3": {
+  "ja": "今日はテストを書きます。",
+  "en": "Today I will write tests.",
+  "hi": "आज मैं परीक्षण लिखूँगा।",
+  "by": "sarvam"
+ },
+ "c_s02-4": {
+  "ja": "困っていることはありますか。",
+  "en": "Is anything giving you trouble?",
+  "hi": "आपको कुछ परेशानी दे रहा है क्या?",
+  "by": "sarvam"
+ },
+ "c_s02-5": {
+  "ja": "はい。テスト環境が動きません。",
+  "en": "Yes. The test environment is not working.",
+  "hi": "जी हाँ। परीक्षण वातावरण कार्य नहीं कर रहा है।",
+  "by": "sarvam"
+ },
+ "c_s02-6": {
+  "ja": "分かりました。後で一緒に見ましょう。",
+  "en": "Got it. Let's look at it together later.",
+  "hi": "समझ गया। चलिए, इसे एक साथ बाद में देखते हैं।",
+  "by": "sarvam"
+ },
+ "c_s02-7": {
+  "ja": "ありがとうございます。以上です。",
+  "en": "Thank you. That's all from me.",
+  "hi": "धन्यवाद। बस इतना ही।",
+  "by": "sarvam"
+ },
+ "c_s02-p1": {
+  "ja": "以上です",
+  "en": "that's all",
+  "hi": "इतना ही",
+  "by": "sarvam"
+ },
+ "c_s02-p2": {
+  "ja": "困っていることはありますか",
+  "en": "any blockers?",
+  "hi": "कोई रुकावट?",
+  "by": "hand"
+ },
+ "c_s03-1": {
+  "ja": "アミットさん、ちょっといいですか。",
+  "en": "Amit, do you have a moment?",
+  "hi": "अमित, एक मिनट का समय दे सकते हैं?",
+  "by": "sarvam"
+ },
+ "c_s03-2": {
+  "ja": "はい、どうしましたか。",
+  "en": "Yes, what's the matter?",
+  "hi": "जी, क्या बात है?",
+  "by": "sarvam"
+ },
+ "c_s03-3": {
+  "ja": "ログインができません。エラーが出ています。",
+  "en": "I can't log in. There is an error showing.",
+  "hi": "मैं लॉग इन नहीं कर पा रही हूँ। त्रुटि प्रदर्शित हो रही है।",
+  "by": "sarvam"
+ },
+ "c_s03-4": {
+  "ja": "いつからですか。",
+  "en": "Since when?",
+  "hi": "कब से?",
+  "by": "sarvam"
+ },
+ "c_s03-5": {
+  "ja": "今朝からです。昨日は大丈夫でした。",
+  "en": "Since this morning. It was fine yesterday.",
+  "hi": "आज सुबह से। कल सब ठीक था।",
+  "by": "sarvam"
+ },
+ "c_s03-6": {
+  "ja": "ログを見ます。少し待ってください。",
+  "en": "I'll look at the logs. Please wait a little.",
+  "hi": "मैं लॉग देखूँगा। कृपया कुछ समय प्रतीक्षा करें।",
+  "by": "sarvam"
+ },
+ "c_s03-7": {
+  "ja": "ありがとうございます。助かります。",
+  "en": "Thank you. That helps a lot.",
+  "hi": "धन्यवाद। इससे मुझे बहुत मदद मिलेगी।",
+  "by": "sarvam"
+ },
+ "c_s03-p1": {
+  "ja": "ちょっといいですか",
+  "en": "do you have a moment?",
+  "hi": "क्या आपके पास कुछ समय है?",
+  "by": "sarvam"
+ },
+ "c_s03-p2": {
+  "ja": "助かります",
+  "en": "that helps me",
+  "hi": "इससे मुझे सहायता मिलती है।",
+  "by": "sarvam"
+ },
+ "c_s04-1": {
+  "ja": "プルリクエストを見ました。一つお願いがあります。",
+  "en": "I looked at your pull request. I have one request.",
+  "hi": "मैंने आपकी pull request देखी। मेरा एक अनुरोध है।",
+  "by": "sarvam"
+ },
+ "c_s04-2": {
+  "ja": "はい、何ですか。",
+  "en": "Yes, what is it?",
+  "hi": "जी, क्या बात है?",
+  "by": "sarvam"
+ },
+ "c_s04-3": {
+  "ja": "この関数は少し長いですね。二つに分けてください。",
+  "en": "This function is a bit long. Please split it in two.",
+  "hi": "यह कार्य थोड़ा लंबा है। कृपया इसे दो भागों में विभाजित करें।",
+  "by": "sarvam"
+ },
+ "c_s04-4": {
+  "ja": "分かりました。名前はこれでいいですか。",
+  "en": "Understood. Is the name all right like this?",
+  "hi": "समझा। क्या नाम इस प्रकार ठीक है?",
+  "by": "sarvam"
+ },
+ "c_s04-5": {
+  "ja": "名前はそれでいいです。でも、コメントがありませんね。",
+  "en": "The name is fine like that. But there are no comments, are there?",
+  "hi": "नाम वैसे ही ठीक है। लेकिन कोई टिप्पणियाँ नहीं हैं, क्या?",
+  "by": "sarvam"
+ },
+ "c_s04-6": {
+  "ja": "すみません。今日直します。",
+  "en": "Sorry. I'll fix it today.",
+  "hi": "क्षमा कीजिए। मैं आज इसे ठीक कर दूँगा।",
+  "by": "sarvam"
+ },
+ "c_s04-7": {
+  "ja": "お願いします。ほかはとてもいいです。",
+  "en": "Please do. The rest is very good.",
+  "hi": "कृपया करें। शेष बहुत अच्छा है।",
+  "by": "sarvam"
+ },
+ "c_s04-p1": {
+  "ja": "これでいいですか",
+  "en": "is this all right?",
+  "hi": "क्या यह ठीक है?",
+  "by": "sarvam"
+ },
+ "c_s04-p2": {
+  "ja": "直します",
+  "en": "I'll fix it",
+  "hi": "मैं इसे ठीक कर दूँगी।",
+  "by": "sarvam"
+ },
+ "c_s05-1": {
+  "ja": "佐藤さん、直しました。マージしてもいいですか。",
+  "en": "Sato-san, I've fixed it. May I merge?",
+  "hi": "सातो-सान, मैंने ठीक कर दिया है। क्या मैं मर्ज कर दूँ?",
+  "by": "hand"
+ },
+ "c_s05-2": {
+  "ja": "テストは通りましたか。",
+  "en": "Did the tests pass?",
+  "hi": "क्या परीक्षण पास हो गए?",
+  "by": "sarvam"
+ },
+ "c_s05-3": {
+  "ja": "はい、全部通りました。",
+  "en": "Yes, they all passed.",
+  "hi": "जी हाँ, सभी उत्तीर्ण हुए।",
+  "by": "sarvam"
+ },
+ "c_s05-4": {
+  "ja": "じゃあ、マージしてください。でも、今日はデプロイしないでください。",
+  "en": "Then please merge. But please don't deploy today.",
+  "hi": "तो मर्ज कर दीजिए। लेकिन आज डिप्लॉय मत कीजिए।",
+  "by": "hand"
+ },
+ "c_s05-5": {
+  "ja": "金曜日だからですか。",
+  "en": "Because it's Friday?",
+  "hi": "शुक्रवार है, इसलिए?",
+  "by": "sarvam"
+ },
+ "c_s05-6": {
+  "ja": "はい。デプロイは月曜日にしましょう。",
+  "en": "Yes. Let's deploy on Monday.",
+  "hi": "हाँ। सोमवार को डिप्लॉय करते हैं।",
+  "by": "hand"
+ },
+ "c_s05-p1": {
+  "ja": "マージしてもいいですか",
+  "en": "may I merge?",
+  "hi": "क्या मैं मर्ज कर दूँ?",
+  "by": "hand"
+ },
+ "c_s05-p2": {
+  "ja": "テストが通りました",
+  "en": "the tests passed",
+  "hi": "टेस्ट पास हो गए",
+  "by": "hand"
+ },
+ "c_s06-1": {
+  "ja": "本番のサーバーが止まっています。",
+  "en": "The production server is down.",
+  "hi": "उत्पादन सर्वर डाउन है।",
+  "by": "sarvam"
+ },
+ "c_s06-2": {
+  "ja": "えっ、いつからですか。",
+  "en": "What? Since when?",
+  "hi": "क्या? कब से?",
+  "by": "sarvam"
+ },
+ "c_s06-3": {
+  "ja": "十分前からです。新しいリリースの後です。",
+  "en": "For ten minutes. Since the new release.",
+  "hi": "दस मिनट के लिए। नए संस्करण से।",
+  "by": "sarvam"
+ },
+ "c_s06-4": {
+  "ja": "じゃあ、前のバージョンに戻しましょうか。",
+  "en": "Then shall I roll back to the previous version?",
+  "hi": "तो क्या मैं पिछले संस्करण पर वापस आ जाऊँ?",
+  "by": "sarvam"
+ },
+ "c_s06-5": {
+  "ja": "はい、お願いします。",
+  "en": "Yes, please.",
+  "hi": "जी, कृपया।",
+  "by": "sarvam"
+ },
+ "c_s06-6": {
+  "ja": "戻しました。今、動いています。",
+  "en": "I've rolled it back. It's running now.",
+  "hi": "मैंने रोलबैक कर दिया है। अब चल रहा है।",
+  "by": "hand"
+ },
+ "c_s06-7": {
+  "ja": "よかった。ありがとうございます。原因は後で調べましょう。",
+  "en": "Good. Thank you. Let's look into the cause later.",
+  "hi": "अच्छा। धन्यवाद। कारण देखते हैं बाद में।",
+  "by": "sarvam"
+ },
+ "c_s06-p1": {
+  "ja": "本番",
+  "en": "production",
+  "hi": "उत्पादन",
+  "by": "sarvam"
+ },
+ "c_s06-p2": {
+  "ja": "動いています/止まっています",
+  "en": "it is running / it is down",
+  "hi": "यह चल रहा है/बंद हो रहा है",
+  "by": "sarvam"
+ },
+ "c_s07-1": {
+  "ja": "皆さん、聞こえますか。",
+  "en": "Can everyone hear me?",
+  "hi": "क्या सभी मुझे सुन पा रहे हैं?",
+  "by": "sarvam"
+ },
+ "c_s07-2": {
+  "ja": "はい、聞こえます。でも、画面が見えません。",
+  "en": "Yes, I can hear you. But I can't see the screen.",
+  "hi": "जी हाँ, मुझे सुनाई दे रहा है। लेकिन मुझे स्क्रीन दिखाई नहीं दे रही है।",
+  "by": "sarvam"
+ },
+ "c_s07-3": {
+  "ja": "すみません。今、共有します。どうですか。",
+  "en": "Sorry. I'll share it now. How is it?",
+  "hi": "क्षमा कीजिए। मैं अब इसे साझा कर दूँगी। यह कैसा है?",
+  "by": "sarvam"
+ },
+ "c_s07-4": {
+  "ja": "あ、見えました。ありがとうございます。",
+  "en": "Ah, I can see it. Thank you.",
+  "hi": "ओह, मैं इसे देख सकता हूँ। धन्यवाद।",
+  "by": "sarvam"
+ },
+ "c_s07-5": {
+  "ja": "鈴木さん、ミュートになっていますよ。",
+  "en": "Suzuki-san, you're on mute.",
+  "hi": "सुज़ुकी-सान, आप म्यूट हैं।",
+  "by": "sarvam"
+ },
+ "c_s07-6": {
+  "ja": "すみません。聞こえますか。",
+  "en": "Sorry. Can you hear me?",
+  "hi": "क्षमा कीजिए। क्या आप मुझे सुन पा रहे हैं?",
+  "by": "sarvam"
+ },
+ "c_s07-7": {
+  "ja": "はい、大丈夫です。じゃあ、始めましょう。",
+  "en": "Yes, it's fine. Then let's start.",
+  "hi": "जी, ठीक है। फिर चलिए शुरू करते हैं।",
+  "by": "sarvam"
+ },
+ "c_s07-p1": {
+  "ja": "聞こえますか",
+  "en": "can you hear me?",
+  "hi": "क्या आप मुझे सुन पा रहे हैं?",
+  "by": "sarvam"
+ },
+ "c_s07-p2": {
+  "ja": "画面が見えません",
+  "en": "I can't see the screen",
+  "hi": "मुझे स्क्रीन दिखाई नहीं दे रही है।",
+  "by": "sarvam"
+ },
+ "c_s08-1": {
+  "ja": "鈴木さん、今ちょっといいですか。",
+  "en": "Suzuki-san, do you have a moment now?",
+  "hi": "सुज़ुकी-सान, क्या आपके पास कुछ समय है?",
+  "by": "sarvam"
+ },
+ "c_s08-2": {
+  "ja": "はい、いいですよ。",
+  "en": "Yes, sure.",
+  "hi": "जी हाँ, अवश्य।",
+  "by": "sarvam"
+ },
+ "c_s08-3": {
+  "ja": "このAPIの使い方が分かりません。教えてもらえますか。",
+  "en": "I don't understand how to use this API. Could you show me?",
+  "hi": "मुझे यह API कैसे प्रयोग करना है, यह समझ नहीं आया। क्या आप मुझे दिखा सकते हैं?",
+  "by": "sarvam"
+ },
+ "c_s08-4": {
+  "ja": "画面を見せてください。ああ、ここですね。トークンがありません。",
+  "en": "Show me the screen, please. Ah, it's here. There's no token.",
+  "hi": "मुझे कृपया वह स्क्रीन दिखा दीजिए। अच्छा, यह आ गया। कोई टोकन नहीं है।",
+  "by": "sarvam"
+ },
+ "c_s08-5": {
+  "ja": "あ、本当だ。すみません。",
+  "en": "Oh, you're right. Sorry.",
+  "hi": "ओह, आप सही कह रहे हैं। क्षमा कीजिए।",
+  "by": "sarvam"
+ },
+ "c_s08-6": {
+  "ja": "いいえ。一緒に直しましょう。",
+  "en": "No problem. Let's fix it together.",
+  "hi": "कोई समस्या नहीं। चलो इसे एक साथ ठीक करते हैं।",
+  "by": "sarvam"
+ },
+ "c_s08-p1": {
+  "ja": "教えてもらえますか",
+  "en": "could you show me?",
+  "hi": "क्या आप मुझे दिखा सकते हैं?",
+  "by": "sarvam"
+ },
+ "c_s08-p2": {
+  "ja": "使い方が分かりません",
+  "en": "I don't know how to use it",
+  "hi": "मुझे इसका उपयोग करना नहीं आता।",
+  "by": "sarvam"
+ },
+ "c_s09-1": {
+  "ja": "この機能は何日ぐらいかかりますか。",
+  "en": "About how many days will this feature take?",
+  "hi": "इस सुविधा को पूरा होने में कितना समय लगेगा?",
+  "by": "sarvam"
+ },
+ "c_s09-2": {
+  "ja": "三日ぐらいです。",
+  "en": "About three days.",
+  "hi": "लगभग तीन दिन।",
+  "by": "sarvam"
+ },
+ "c_s09-3": {
+  "ja": "金曜日までにできますか。",
+  "en": "Can you do it by Friday?",
+  "hi": "क्या आप इसे शुक्रवार तक कर सकते हैं?",
+  "by": "sarvam"
+ },
+ "c_s09-4": {
+  "ja": "テストも書きますから、月曜日でもいいですか。",
+  "en": "I'll write tests too, so is Monday all right?",
+  "hi": "मैं भी परीक्षण लिख दूँगा, तो सोमवार ठीक रहेगा?",
+  "by": "sarvam"
+ },
+ "c_s09-5": {
+  "ja": "月曜日ですね。いいですよ。",
+  "en": "Monday, then. That's fine.",
+  "hi": "सोमवार को। ठीक है।",
+  "by": "sarvam"
+ },
+ "c_s09-6": {
+  "ja": "ありがとうございます。頑張ります。",
+  "en": "Thank you. I'll do my best.",
+  "hi": "धन्यवाद। मैं अपना सर्वश्रेष्ठ दूँगा।",
+  "by": "sarvam"
+ },
+ "c_s09-p1": {
+  "ja": "〜までに",
+  "en": "by (a deadline)",
+  "hi": "समय सीमा के भीतर",
+  "by": "sarvam"
+ },
+ "c_s09-p2": {
+  "ja": "月曜日でもいいですか",
+  "en": "is Monday all right too?",
+  "hi": "सोमवार भी ठीक है?",
+  "by": "sarvam"
+ },
+ "c_s10-1": {
+  "ja": "今週のタスクは三つです。どれが一番大切ですか。",
+  "en": "There are three tasks this week. Which is the most important?",
+  "hi": "इस सप्ताह तीन कार्य हैं। कौन सा सबसे महत्वपूर्ण है?",
+  "by": "sarvam"
+ },
+ "c_s10-2": {
+  "ja": "ログインのバグです。ユーザーが困っています。",
+  "en": "The login bug. Users are having trouble.",
+  "hi": "लॉगिन बग। उपयोगकर्ताओं को समस्या हो रही है।",
+  "by": "sarvam"
+ },
+ "c_s10-3": {
+  "ja": "私もそう思います。",
+  "en": "I think so too.",
+  "hi": "मैं भी ऐसा ही सोचता हूँ।",
+  "by": "sarvam"
+ },
+ "c_s10-4": {
+  "ja": "じゃあ、バグが先ですね。誰がやりますか。",
+  "en": "Then the bug comes first. Who will do it?",
+  "hi": "फिर बग पहले आता है। कौन इसे करेगा?",
+  "by": "sarvam"
+ },
+ "c_s10-5": {
+  "ja": "私がやります。",
+  "en": "I'll do it.",
+  "hi": "मैं यह कर दूँगा।",
+  "by": "sarvam"
+ },
+ "c_s10-6": {
+  "ja": "お願いします。デザインは来週にしましょう。",
+  "en": "Thank you. Let's leave the design for next week.",
+  "hi": "धन्यवाद। चलिए अगले सप्ताह के लिए डिज़ाइन को छोड़ देते हैं।",
+  "by": "sarvam"
+ },
+ "c_s10-p1": {
+  "ja": "私がやります",
+  "en": "I'll do it",
+  "hi": "मैं करूँगी।",
+  "by": "sarvam"
+ },
+ "c_s10-p2": {
+  "ja": "そう思います",
+  "en": "I think so",
+  "hi": "मुझे ऐसा लगता है।",
+  "by": "sarvam"
+ },
+ "c_s11-1": {
+  "ja": "おはようございます。頭が痛いので、今日は休んでもいいですか。",
+  "en": "Good morning. I have a headache, so may I take today off?",
+  "hi": "शुभ प्रभात। मुझे सिर में दर्द हो रहा है, इसलिए क्या मैं आज छुट्टी ले सकता हूँ?",
+  "by": "sarvam"
+ },
+ "c_s11-2": {
+  "ja": "分かりました。大丈夫ですか。",
+  "en": "Understood. Are you all right?",
+  "hi": "समझा। आप ठीक तो हैं?",
+  "by": "sarvam"
+ },
+ "c_s11-3": {
+  "ja": "はい、薬を飲みました。",
+  "en": "Yes, I've taken medicine.",
+  "hi": "जी हाँ, मैंने दवा ली है।",
+  "by": "sarvam"
+ },
+ "c_s11-4": {
+  "ja": "急ぎの仕事はありますか。",
+  "en": "Is there any urgent work?",
+  "hi": "क्या कोई तत्काल काम है?",
+  "by": "sarvam"
+ },
+ "c_s11-5": {
+  "ja": "プルリクエストが一つあります。鈴木さんにお願いしました。",
+  "en": "There is one pull request. I asked Suzuki-san to handle it.",
+  "hi": "एक पुल अनुरोध है। मैंने सुज़ुकी-सान से इसे संभालने के लिए कहा था।",
+  "by": "sarvam"
+ },
+ "c_s11-6": {
+  "ja": "分かりました。ゆっくり休んでください。お大事に。",
+  "en": "Got it. Please rest well. Get well soon.",
+  "hi": "समझ गया। कृपया ठीक से आराम करें। जल्दी ठीक हो जाइए।",
+  "by": "sarvam"
+ },
+ "c_s11-p1": {
+  "ja": "お大事に",
+  "en": "get well soon",
+  "hi": "जल्दी ठीक हो जाइए",
+  "by": "sarvam"
+ },
+ "c_s11-p2": {
+  "ja": "休んでもいいですか",
+  "en": "may I take the day off?",
+  "hi": "क्या मैं दिन की छुट्टी ले सकती हूँ?",
+  "by": "sarvam"
+ },
+ "c_s12-1": {
+  "ja": "お先に失礼します。",
+  "en": "I'm heading out before you.",
+  "hi": "मैं आपसे पहले ही निकल रही हूँ।",
+  "by": "sarvam"
+ },
+ "c_s12-2": {
+  "ja": "お疲れ様でした。",
+  "en": "Thanks for your work today.",
+  "hi": "आज के आपके काम के लिए धन्यवाद।",
+  "by": "sarvam"
+ },
+ "c_s12-3": {
+  "ja": "鈴木さんはまだ仕事ですか。",
+  "en": "Are you still working, Suzuki-san?",
+  "hi": "क्या आप अभी भी काम कर रहे हैं, सुजुकी-सान?",
+  "by": "sarvam"
+ },
+ "c_s12-4": {
+  "ja": "もう少しやります。レビューが二つありますから。",
+  "en": "I'll do a bit more. I have two reviews.",
+  "hi": "मैं थोड़ा और काम करूँगी। दो रिव्यू बाकी हैं।",
+  "by": "hand"
+ },
+ "c_s12-5": {
+  "ja": "そうですか。無理しないでくださいね。",
+  "en": "I see. Please don't overdo it.",
+  "hi": "अच्छा, मैं समझ गई। कृपया ज़्यादा न करें।",
+  "by": "sarvam"
+ },
+ "c_s12-6": {
+  "ja": "ありがとう。また明日。",
+  "en": "Thanks. See you tomorrow.",
+  "hi": "धन्यवाद। कल मिलते हैं।",
+  "by": "hand"
+ },
+ "c_s12-p1": {
+  "ja": "お先に失礼します",
+  "en": "excuse me for leaving first",
+  "hi": "क्षमा कीजिए, पहले जाने के लिए।",
+  "by": "sarvam"
+ },
+ "c_s12-p2": {
+  "ja": "お疲れ様でした",
+  "en": "thanks for your hard work",
+  "hi": "आपकी कड़ी मेहनत के लिए धन्यवाद।",
+  "by": "sarvam"
+ },
+ "c_s13-1": {
+  "ja": "アミットさん、お昼、一緒にどうですか。",
+  "en": "Amit, how about lunch together?",
+  "hi": "अमित, आप साथ में दोपहर का भोजन करें?",
+  "by": "sarvam"
+ },
+ "c_s13-2": {
+  "ja": "いいですね。行きましょう。",
+  "en": "Sounds good. Let's go.",
+  "hi": "अच्छा है। चलिए चलते हैं।",
+  "by": "sarvam"
+ },
+ "c_s13-3": {
+  "ja": "食べられないものはありますか。",
+  "en": "Is there anything you can't eat?",
+  "hi": "क्या ऐसा कुछ है जो आप नहीं खाते?",
+  "by": "hand"
+ },
+ "c_s13-4": {
+  "ja": "肉と魚は食べません。ベジタリアンです。",
+  "en": "I don't eat meat or fish. I'm vegetarian.",
+  "hi": "मैं मांस या मछली नहीं खाता हूँ। मैं शाकाहारी हूँ।",
+  "by": "sarvam"
+ },
+ "c_s13-5": {
+  "ja": "じゃあ、カレー屋はどうですか。野菜カレーがありますよ。",
+  "en": "Then how about a curry place? They have vegetable curry.",
+  "hi": "और एक करी की जगह? उनके पास सब्ज़ी की करी है।",
+  "by": "sarvam"
+ },
+ "c_s13-6": {
+  "ja": "いいですね。辛いのが好きです。",
+  "en": "Great. I like it spicy.",
+  "hi": "बहुत अच्छा। मुझे यह मसालेदार पसंद है।",
+  "by": "sarvam"
+ },
+ "c_s13-p1": {
+  "ja": "食べられないものはありますか",
+  "en": "is there anything you can't eat?",
+  "hi": "क्या ऐसा कुछ है जो आप नहीं खाते?",
+  "by": "hand"
+ },
+ "c_s13-p2": {
+  "ja": "〜はどうですか",
+  "en": "how about ...?",
+  "hi": "... कैसा रहेगा?",
+  "by": "hand"
+ },
+ "c_s14-1": {
+  "ja": "自己紹介をお願いします。",
+  "en": "Please introduce yourself.",
+  "hi": "कृपया आप अपना परिचय दें।",
+  "by": "sarvam"
+ },
+ "c_s14-2": {
+  "ja": "アミット・シャルマと申します。大学で情報工学を勉強しました。",
+  "en": "My name is Amit Sharma. I studied computer science at university.",
+  "hi": "मैं अमित शर्मा हूँ। मैंने विश्वविद्यालय में कंप्यूटर विज्ञान का अध्ययन किया था।",
+  "by": "sarvam"
+ },
+ "c_s14-3": {
+  "ja": "今までどんな仕事をしましたか。",
+  "en": "What kind of work have you done so far?",
+  "hi": "आपने अब तक किस प्रकार का कार्य किया है?",
+  "by": "sarvam"
+ },
+ "c_s14-4": {
+  "ja": "三年間、ウェブアプリを作っていました。ReactとPythonを使っていました。",
+  "en": "I built web apps for three years. I used React and Python.",
+  "hi": "मैंने तीन वर्ष तक वेब ऐप्लिकेशन विकसित किए। मैंने React और Python का प्रयोग किया।",
+  "by": "sarvam"
+ },
+ "c_s14-5": {
+  "ja": "チームで働いたことはありますか。",
+  "en": "Have you worked in a team?",
+  "hi": "क्या आपने किसी दल में काम किया है?",
+  "by": "sarvam"
+ },
+ "c_s14-6": {
+  "ja": "はい、あります。五人のチームでした。",
+  "en": "Yes, I have. It was a team of five.",
+  "hi": "जी हाँ, किया है। पाँच लोगों की टीम थी।",
+  "by": "hand"
+ },
+ "c_s14-7": {
+  "ja": "どうして日本で働きたいんですか。",
+  "en": "Why do you want to work in Japan?",
+  "hi": "आप जापान में कार्य क्यों करना चाहते हैं?",
+  "by": "sarvam"
+ },
+ "c_s14-8": {
+  "ja": "日本の技術が好きだからです。",
+  "en": "Because I like Japanese technology.",
+  "hi": "क्योंकि मुझे जापानी तकनीक पसंद है।",
+  "by": "sarvam"
+ },
+ "c_s14-p1": {
+  "ja": "〜と申します",
+  "en": "my name is ...",
+  "hi": "मेरा नाम ... है।",
+  "by": "sarvam"
+ },
+ "c_s14-p2": {
+  "ja": "自己紹介をお願いします",
+  "en": "please introduce yourself",
+  "hi": "कृपया आप अपना परिचय दें।",
+  "by": "sarvam"
+ },
+ "c_s15-1": {
+  "ja": "新しい画面をお見せします。",
+  "en": "Let me show you the new screen.",
+  "hi": "मैं आपको नई स्क्रीन दिखाता हूँ।",
+  "by": "hand"
+ },
+ "c_s15-2": {
+  "ja": "お願いします。",
+  "en": "Please do.",
+  "hi": "कृपया करें।",
+  "by": "sarvam"
+ },
+ "c_s15-3": {
+  "ja": "ここに名前を入れて、このボタンを押します。",
+  "en": "You enter a name here and press this button.",
+  "hi": "आप यहाँ एक नाम दर्ज करें और इस बटन को दबाएँ।",
+  "by": "sarvam"
+ },
+ "c_s15-4": {
+  "ja": "簡単ですね。スマホでもできますか。",
+  "en": "That's simple. Does it work on a phone too?",
+  "hi": "यह बहुत आसान है। क्या यह फ़ोन पर भी काम करता है?",
+  "by": "sarvam"
+ },
+ "c_s15-5": {
+  "ja": "はい、できます。",
+  "en": "Yes, it does.",
+  "hi": "जी हाँ, यह करता है।",
+  "by": "sarvam"
+ },
+ "c_s15-6": {
+  "ja": "色を変えることはできますか。",
+  "en": "Is it possible to change the colour?",
+  "hi": "क्या रंग बदला जा सकता है?",
+  "by": "sarvam"
+ },
+ "c_s15-7": {
+  "ja": "はい、できます。何色がよろしいですか。",
+  "en": "Yes, it is. What colour would you like?",
+  "hi": "जी हाँ, यह है। आपको कौन सा रंग चाहिए?",
+  "by": "sarvam"
+ },
+ "c_s15-p1": {
+  "ja": "お見せします",
+  "en": "let me show you",
+  "hi": "मैं आपको दिखाता हूँ",
+  "by": "hand"
+ },
+ "c_s15-p2": {
+  "ja": "〜ことはできますか",
+  "en": "is it possible to ...?",
+  "hi": "क्या यह संभव है ...?",
+  "by": "sarvam"
+ },
+ "c_d01-1": {
+  "ja": "はじめまして。森です。よろしくお願いします。",
+  "en": "Nice to meet you. I'm Mori.",
+  "hi": "आपसे मिलकर प्रसन्नता हुई। मैं मोरी हूँ।",
+  "by": "sarvam"
+ },
+ "c_d01-2": {
+  "ja": "はじめまして。プリヤです。こちらこそ、よろしくお願いします。",
+  "en": "Nice to meet you. I'm Priya. The pleasure is mine.",
+  "hi": "आपसे मिलकर प्रसन्नता हुई। मैं प्रिया हूँ। मुझे खुशी है।",
+  "by": "sarvam"
+ },
+ "c_d01-3": {
+  "ja": "プリヤさん、お国はどちらですか。",
+  "en": "Priya, which country are you from?",
+  "hi": "प्रिया, आप किस देश से हैं?",
+  "by": "sarvam"
+ },
+ "c_d01-4": {
+  "ja": "インドです。ムンバイから来ました。",
+  "en": "India. I come from Mumbai.",
+  "hi": "भारत। मैं मुंबई से हूँ।",
+  "by": "sarvam"
+ },
+ "c_d01-5": {
+  "ja": "そうですか。学生さんですか。",
+  "en": "I see. Are you a student?",
+  "hi": "अच्छा, मैं समझ गई। क्या आप छात्र हैं?",
+  "by": "sarvam"
+ },
+ "c_d01-6": {
+  "ja": "いいえ、会社員です。",
+  "en": "No, I work at a company.",
+  "hi": "नहीं, मैं एक कंपनी में कार्यरत हूँ।",
+  "by": "sarvam"
+ },
+ "c_d01-p1": {
+  "ja": "こちらこそ",
+  "en": "the pleasure is mine",
+  "hi": "आनंद मेरा है।",
+  "by": "sarvam"
+ },
+ "c_d01-p2": {
+  "ja": "お国はどちらですか",
+  "en": "which country are you from?",
+  "hi": "आप किस देश से हैं?",
+  "by": "sarvam"
+ },
+ "c_d02-1": {
+  "ja": "すみません、駅はどこですか。",
+  "en": "Excuse me, where is the station?",
+  "hi": "क्षमा कीजिए, स्टेशन कहाँ है?",
+  "by": "sarvam"
+ },
+ "c_d02-2": {
+  "ja": "あの信号を右に曲がって、まっすぐ行ってください。",
+  "en": "Turn right at that traffic light and go straight.",
+  "hi": "उस यातायात लाइट पर दाहिनी ओर मुड़ें और सीधे आगे बढ़ें।",
+  "by": "sarvam"
+ },
+ "c_d02-3": {
+  "ja": "すみません、もう一度ゆっくりお願いします。",
+  "en": "Sorry, once more slowly, please.",
+  "hi": "क्षमा कीजिए, कृपया एक बार और धीरे से।",
+  "by": "sarvam"
+ },
+ "c_d02-4": {
+  "ja": "あ、はい。あの信号を右に曲がってください。",
+  "en": "Oh, sure. Please turn right at that traffic light.",
+  "hi": "ओह, ज़रूर। कृपया उस यातायात लाइट पर दाहिनी ओर मुड़ें।",
+  "by": "sarvam"
+ },
+ "c_d02-5": {
+  "ja": "右ですね。ありがとうございます。",
+  "en": "To the right. Thank you.",
+  "hi": "दाईं ओर। धन्यवाद।",
+  "by": "sarvam"
+ },
+ "c_d02-6": {
+  "ja": "いいえ。気をつけて。",
+  "en": "You're welcome. Take care.",
+  "hi": "कोई बात नहीं। अपना ध्यान रखिए।",
+  "by": "hand"
+ },
+ "c_d02-p1": {
+  "ja": "もう一度ゆっくりお願いします",
+  "en": "once more slowly, please",
+  "hi": "एक बार और धीरे से, कृपया।",
+  "by": "sarvam"
+ },
+ "c_d02-p2": {
+  "ja": "右ですね",
+  "en": "right, is it?",
+  "hi": "जी हाँ, है न?",
+  "by": "sarvam"
+ },
+ "c_d03-1": {
+  "ja": "いらっしゃいませ。お弁当は温めますか。",
+  "en": "Welcome. Shall I heat up the lunch box?",
+  "hi": "स्वागत। क्या मैं लंच बॉक्स गरम कर दूँ?",
+  "by": "sarvam"
+ },
+ "c_d03-2": {
+  "ja": "はい、お願いします。",
+  "en": "Yes, please.",
+  "hi": "जी, कृपया।",
+  "by": "sarvam"
+ },
+ "c_d03-3": {
+  "ja": "袋は要りますか。",
+  "en": "Do you need a bag?",
+  "hi": "क्या आपको थैली चाहिए?",
+  "by": "sarvam"
+ },
+ "c_d03-4": {
+  "ja": "いいえ、大丈夫です。",
+  "en": "No, I'm fine.",
+  "hi": "नहीं, मैं ठीक हूँ।",
+  "by": "sarvam"
+ },
+ "c_d03-5": {
+  "ja": "お箸は要りますか。",
+  "en": "Do you need chopsticks?",
+  "hi": "क्या आपको चॉपस्टिक्स चाहिए?",
+  "by": "sarvam"
+ },
+ "c_d03-6": {
+  "ja": "はい、お願いします。",
+  "en": "Yes, please.",
+  "hi": "जी, कृपया।",
+  "by": "sarvam"
+ },
+ "c_d03-7": {
+  "ja": "六百二十円です。",
+  "en": "That's 620 yen.",
+  "hi": "वह 620 येन है।",
+  "by": "sarvam"
+ },
+ "c_d03-8": {
+  "ja": "カードでお願いします。",
+  "en": "By card, please.",
+  "hi": "कार्ड द्वारा, कृपया।",
+  "by": "sarvam"
+ },
+ "c_d03-p1": {
+  "ja": "大丈夫です",
+  "en": "no, thank you",
+  "hi": "नहीं, धन्यवाद।",
+  "by": "sarvam"
+ },
+ "c_d03-p2": {
+  "ja": "カードでお願いします",
+  "en": "by card, please",
+  "hi": "कार्ड द्वारा, कृपया।",
+  "by": "sarvam"
+ },
+ "c_d04-1": {
+  "ja": "いらっしゃいませ。何名様ですか。",
+  "en": "Welcome. How many people?",
+  "hi": "स्वागत। कितने लोग?",
+  "by": "sarvam"
+ },
+ "c_d04-2": {
+  "ja": "二人です。",
+  "en": "Two.",
+  "hi": "दो।",
+  "by": "sarvam"
+ },
+ "c_d04-3": {
+  "ja": "こちらへどうぞ。",
+  "en": "This way, please.",
+  "hi": "इस तरफ़ आइए।",
+  "by": "hand"
+ },
+ "c_d04-4": {
+  "ja": "すみません、これは何ですか。",
+  "en": "Excuse me, what is this?",
+  "hi": "क्षमा करें, यह क्या है?",
+  "by": "sarvam"
+ },
+ "c_d04-5": {
+  "ja": "野菜のカレーです。肉は入っていません。",
+  "en": "Vegetable curry. There is no meat in it.",
+  "hi": "सब्ज़ी की करी। इसमें मांस नहीं है।",
+  "by": "sarvam"
+ },
+ "c_d04-6": {
+  "ja": "じゃあ、それを二つお願いします。",
+  "en": "Then two of those, please.",
+  "hi": "फिर उनमें से दो, कृपया।",
+  "by": "sarvam"
+ },
+ "c_d04-7": {
+  "ja": "はい、少々お待ちください。",
+  "en": "Certainly, one moment please.",
+  "hi": "ज़रूर, कृपया एक मिनट।",
+  "by": "sarvam"
+ },
+ "c_d04-p1": {
+  "ja": "何名様ですか",
+  "en": "how many people?",
+  "hi": "कितने लोग?",
+  "by": "sarvam"
+ },
+ "c_d04-p2": {
+  "ja": "〜は入っていません",
+  "en": "there is no ... in it",
+  "hi": "उसमें ... नहीं है",
+  "by": "hand"
+ },
+ "c_d05-1": {
+  "ja": "すみません、この電車は渋谷に行きますか。",
+  "en": "Excuse me, does this train go to Shibuya?",
+  "hi": "क्षमा करें, क्या यह ट्रेन शिबुया जाती है?",
+  "by": "sarvam"
+ },
+ "c_d05-2": {
+  "ja": "いいえ、行きません。三番線ですよ。",
+  "en": "No, it doesn't. It's platform three.",
+  "hi": "नहीं, यह नहीं है। यह तीसरा मंच है।",
+  "by": "sarvam"
+ },
+ "c_d05-3": {
+  "ja": "三番線ですね。何分ぐらいかかりますか。",
+  "en": "Platform three. About how many minutes does it take?",
+  "hi": "तीसरा मंच। इसमें कितने मिनट लगते हैं?",
+  "by": "sarvam"
+ },
+ "c_d05-4": {
+  "ja": "十五分ぐらいです。",
+  "en": "About fifteen minutes.",
+  "hi": "लगभग पंद्रह मिनट।",
+  "by": "sarvam"
+ },
+ "c_d05-5": {
+  "ja": "ありがとうございます。助かりました。",
+  "en": "Thank you. That helped a lot.",
+  "hi": "धन्यवाद। उससे मुझे बहुत मदद मिली।",
+  "by": "sarvam"
+ },
+ "c_d05-p1": {
+  "ja": "〜番線",
+  "en": "platform number ...",
+  "hi": "प्लेटफॉर्म नंबर ...",
+  "by": "sarvam"
+ },
+ "c_d05-p2": {
+  "ja": "助かりました",
+  "en": "you saved me",
+  "hi": "आपने मुझे बचा लिया",
+  "by": "sarvam"
+ },
+ "c_d06-1": {
+  "ja": "どうしましたか。",
+  "en": "What seems to be the matter?",
+  "hi": "क्या बात है?",
+  "by": "sarvam"
+ },
+ "c_d06-2": {
+  "ja": "昨日からおなかが痛いです。",
+  "en": "My stomach has hurt since yesterday.",
+  "hi": "मेरा पेट कल से दर्द कर रहा है।",
+  "by": "sarvam"
+ },
+ "c_d06-3": {
+  "ja": "熱はありますか。",
+  "en": "Do you have a fever?",
+  "hi": "क्या आपको बुखार है?",
+  "by": "sarvam"
+ },
+ "c_d06-4": {
+  "ja": "はい、三十八度です。",
+  "en": "Yes, 38 degrees.",
+  "hi": "जी, 38 डिग्री सेल्सियस।",
+  "by": "sarvam"
+ },
+ "c_d06-5": {
+  "ja": "薬を出します。一日に三回飲んでください。",
+  "en": "I'll give you some medicine. Please take it three times a day.",
+  "hi": "मैं आपको कुछ दवा दूँगा। दिन में तीन बार इसे लीजिए।",
+  "by": "sarvam"
+ },
+ "c_d06-6": {
+  "ja": "食べる前ですか、食べた後ですか。",
+  "en": "Is that before eating or after eating?",
+  "hi": "क्या वह खाने से पहले है या खाने के बाद?",
+  "by": "sarvam"
+ },
+ "c_d06-7": {
+  "ja": "食べた後です。お大事に。",
+  "en": "After eating. Take care.",
+  "hi": "खाने के बाद। ध्यान रखिएगा।",
+  "by": "sarvam"
+ },
+ "c_d06-p1": {
+  "ja": "どうしましたか",
+  "en": "what's the matter?",
+  "hi": "क्या बात है?",
+  "by": "sarvam"
+ },
+ "c_d06-p2": {
+  "ja": "一日に三回",
+  "en": "three times a day",
+  "hi": "दिन में तीन बार",
+  "by": "sarvam"
+ },
+ "c_d07-1": {
+  "ja": "週末、何した?",
+  "en": "What did you do at the weekend?",
+  "hi": "सप्ताहांत में क्या किया?",
+  "by": "hand"
+ },
+ "c_d07-2": {
+  "ja": "家でゲームした。ゆきは?",
+  "en": "I played games at home. You?",
+  "hi": "मैंने घर पर गेम खेले। और आपने?",
+  "by": "hand"
+ },
+ "c_d07-3": {
+  "ja": "友達と映画見た。",
+  "en": "I watched a film with a friend.",
+  "hi": "मैंने एक दोस्त के साथ फ़िल्म देखी।",
+  "by": "hand"
+ },
+ "c_d07-4": {
+  "ja": "いいね。どうだった?",
+  "en": "Nice. How was it?",
+  "hi": "अच्छा। कैसी थी?",
+  "by": "hand"
+ },
+ "c_d07-5": {
+  "ja": "すごく面白かった。今度一緒に行かない?",
+  "en": "It was really good. Want to go together next time?",
+  "hi": "बहुत अच्छी थी। अगली बार साथ चलें?",
+  "by": "hand"
+ },
+ "c_d07-6": {
+  "ja": "うん、行きたい!",
+  "en": "Yeah, I'd like to!",
+  "hi": "हाँ, मुझे भी!",
+  "by": "sarvam"
+ },
+ "c_d07-p1": {
+  "ja": "どうだった?",
+  "en": "how was it?",
+  "hi": "कैसा रहा?",
+  "by": "sarvam"
+ },
+ "c_d07-p2": {
+  "ja": "行かない?",
+  "en": "want to go?",
+  "hi": "जाना चाहते हैं?",
+  "by": "sarvam"
+ },
+ "c_d08-1": {
+  "ja": "土曜日、時間がありますか。",
+  "en": "Do you have time on Saturday?",
+  "hi": "क्या आपके पास शनिवार को समय है?",
+  "by": "sarvam"
+ },
+ "c_d08-2": {
+  "ja": "午前は仕事ですが、午後は大丈夫です。",
+  "en": "I work in the morning, but the afternoon is fine.",
+  "hi": "मैं सुबह काम करता हूँ, लेकिन दोपहर में ठीक रहता हूँ।",
+  "by": "sarvam"
+ },
+ "c_d08-3": {
+  "ja": "じゃあ、二時に駅の前で会いませんか。",
+  "en": "Then shall we meet at two in front of the station?",
+  "hi": "फिर हम स्टेशन के सामने दो बजे मिलेंगे?",
+  "by": "sarvam"
+ },
+ "c_d08-4": {
+  "ja": "いいですね。北口ですか。",
+  "en": "Good. The north exit?",
+  "hi": "अच्छा। उत्तर द्वार?",
+  "by": "sarvam"
+ },
+ "c_d08-5": {
+  "ja": "はい、北口です。じゃあ、また土曜日に。",
+  "en": "Yes, the north exit. See you on Saturday, then.",
+  "hi": "जी, उत्तर द्वार से बाहर जाएँ। शनिवार को मिलते हैं, फिर।",
+  "by": "sarvam"
+ },
+ "c_d08-p1": {
+  "ja": "〜は大丈夫です",
+  "en": "... works for me",
+  "hi": "... मेरे लिए ठीक है।",
+  "by": "sarvam"
+ },
+ "c_d08-p2": {
+  "ja": "また土曜日に",
+  "en": "see you on Saturday",
+  "hi": "शनिवार को मिलते हैं",
+  "by": "hand"
+ },
+ "c_d09-1": {
+  "ja": "すみません、ごみの日は何曜日ですか。",
+  "en": "Excuse me, what day is rubbish day?",
+  "hi": "क्षमा करें, कचरा दिवस किस दिन है?",
+  "by": "sarvam"
+ },
+ "c_d09-2": {
+  "ja": "燃えるごみは火曜日と金曜日です。",
+  "en": "Burnable rubbish is Tuesday and Friday.",
+  "hi": "जलाने योग्य कचरा मंगलवार और शुक्रवार को होता है।",
+  "by": "sarvam"
+ },
+ "c_d09-3": {
+  "ja": "朝何時までですか。",
+  "en": "Until what time in the morning?",
+  "hi": "प्रातः कितने बजे तक?",
+  "by": "sarvam"
+ },
+ "c_d09-4": {
+  "ja": "八時までです。夜は出さないでくださいね。",
+  "en": "Until eight. Please don't put it out at night.",
+  "hi": "आठ बजे तक। कृपया रात में बाहर न रखें।",
+  "by": "hand"
+ },
+ "c_d09-5": {
+  "ja": "火曜日と金曜日ですね。分かりました。",
+  "en": "Tuesday and Friday. Understood.",
+  "hi": "मंगलवार और शुक्रवार। समझा।",
+  "by": "sarvam"
+ },
+ "c_d09-p1": {
+  "ja": "燃えるごみ",
+  "en": "burnable rubbish",
+  "hi": "जलनशील कचरा",
+  "by": "sarvam"
+ },
+ "c_d09-p2": {
+  "ja": "〜ないでくださいね",
+  "en": "please don't, all right?",
+  "hi": "कृपया ऐसा मत कीजिए, ठीक है?",
+  "by": "hand"
+ },
+ "c_d10-1": {
+  "ja": "すみません、このシャツの青いのはありますか。",
+  "en": "Excuse me, do you have this shirt in blue?",
+  "hi": "क्षमा करें, क्या आपके पास यह कमीज नीली रंग में उपलब्ध है?",
+  "by": "sarvam"
+ },
+ "c_d10-2": {
+  "ja": "はい、ございます。サイズは何がよろしいですか。",
+  "en": "Yes, we do. What size would you like?",
+  "hi": "जी हाँ, हम करते हैं। आपको कौन सा आकार चाहिए?",
+  "by": "sarvam"
+ },
+ "c_d10-3": {
+  "ja": "Mをお願いします。試着してもいいですか。",
+  "en": "M, please. May I try it on?",
+  "hi": "एम, कृपया। क्या मैं इसे पहनकर देख सकती हूँ?",
+  "by": "sarvam"
+ },
+ "c_d10-4": {
+  "ja": "はい、どうぞ。こちらです。",
+  "en": "Yes, of course. This way.",
+  "hi": "जी हाँ, अवश्य। इस तरफ़।",
+  "by": "sarvam"
+ },
+ "c_d10-5": {
+  "ja": "ちょっと大きいです。Sはありますか。",
+  "en": "It's a bit big. Do you have S?",
+  "hi": "यह थोड़ा बड़ा है। क्या आपके पास एस. है?",
+  "by": "sarvam"
+ },
+ "c_d10-6": {
+  "ja": "少々お待ちください。",
+  "en": "One moment, please.",
+  "hi": "एक क्षण, कृपया।",
+  "by": "sarvam"
+ },
+ "c_d10-p1": {
+  "ja": "試着してもいいですか",
+  "en": "may I try it on?",
+  "hi": "क्या मैं इसे पहनकर देख सकती हूँ?",
+  "by": "sarvam"
+ },
+ "c_d10-p2": {
+  "ja": "青いのはありますか",
+  "en": "do you have a blue one?",
+  "hi": "आपके पास नीला है?",
+  "by": "sarvam"
+ },
+ "c_d11-1": {
+  "ja": "すみません、電車にかばんを忘れました。",
+  "en": "Excuse me, I left my bag on the train.",
+  "hi": "माफ़ कीजिए, मेरा बैग ट्रेन में छूट गया।",
+  "by": "hand"
+ },
+ "c_d11-2": {
+  "ja": "どんなかばんですか。",
+  "en": "What kind of bag is it?",
+  "hi": "यह किस प्रकार का थैला है?",
+  "by": "sarvam"
+ },
+ "c_d11-3": {
+  "ja": "黒くて小さいかばんです。",
+  "en": "A small black bag.",
+  "hi": "एक छोटी काली थैली।",
+  "by": "sarvam"
+ },
+ "c_d11-4": {
+  "ja": "中に何が入っていますか。",
+  "en": "What is inside?",
+  "hi": "अंदर क्या है?",
+  "by": "sarvam"
+ },
+ "c_d11-5": {
+  "ja": "財布と鍵が入っています。",
+  "en": "A wallet and keys.",
+  "hi": "एक बटुआ और चाबियाँ।",
+  "by": "sarvam"
+ },
+ "c_d11-6": {
+  "ja": "こちらですか。",
+  "en": "Is this it?",
+  "hi": "क्या यही है?",
+  "by": "hand"
+ },
+ "c_d11-7": {
+  "ja": "はい、それです。ありがとうございます。",
+  "en": "Yes, that's it. Thank you.",
+  "hi": "जी हाँ, यही। धन्यवाद।",
+  "by": "sarvam"
+ },
+ "c_d11-p1": {
+  "ja": "電車に忘れました",
+  "en": "I left it on the train",
+  "hi": "मैं उसे ट्रेन में भूल आया",
+  "by": "hand"
+ },
+ "c_d11-p2": {
+  "ja": "何が入っていますか",
+  "en": "what is inside?",
+  "hi": "अंदर क्या है?",
+  "by": "sarvam"
+ },
+ "c_d12-1": {
+  "ja": "どうぞ、上がってください。",
+  "en": "Please come in.",
+  "hi": "कृपया अंदर आइए।",
+  "by": "sarvam"
+ },
+ "c_d12-2": {
+  "ja": "お邪魔します。",
+  "en": "Thank you for having me.",
+  "hi": "मुझे आमंत्रित करने के लिए धन्यवाद।",
+  "by": "sarvam"
+ },
+ "c_d12-3": {
+  "ja": "お茶とコーヒーと、どちらがいいですか。",
+  "en": "Which would you like, tea or coffee?",
+  "hi": "आपको चाय चाहिए या कॉफी?",
+  "by": "sarvam"
+ },
+ "c_d12-4": {
+  "ja": "お茶をお願いします。これ、インドのお菓子です。どうぞ。",
+  "en": "Tea, please. These are sweets from India. For you.",
+  "hi": "चाय, कृपया। ये भारत की मिठाइयाँ हैं। आपके लिए।",
+  "by": "sarvam"
+ },
+ "c_d12-5": {
+  "ja": "わあ、ありがとうございます。食べてもいいですか。",
+  "en": "Oh, thank you. May I eat one?",
+  "hi": "ओह, धन्यवाद। क्या मैं एक खा सकती हूँ?",
+  "by": "sarvam"
+ },
+ "c_d12-6": {
+  "ja": "もちろんです。",
+  "en": "Of course.",
+  "hi": "निश्चित रूप से।",
+  "by": "sarvam"
+ },
+ "c_d12-p1": {
+  "ja": "お邪魔します",
+  "en": "thank you for having me",
+  "hi": "मुझे आमंत्रित करने के लिए धन्यवाद।",
+  "by": "sarvam"
+ },
+ "c_d12-p2": {
+  "ja": "どうぞ",
+  "en": "here you are, please",
+  "hi": "यह लीजिए",
+  "by": "hand"
+ },
+ "c_d13-1": {
+  "ja": "おはようございます。今日は寒いですね。",
+  "en": "Good morning. It's cold today, isn't it?",
+  "hi": "शुभ प्रभात। आज ठंड है, है न?",
+  "by": "sarvam"
+ },
+ "c_d13-2": {
+  "ja": "おはようございます。本当に寒いですね。",
+  "en": "Good morning. It really is cold.",
+  "hi": "शुभ प्रभात। यह वास्तव में बहुत ठंड है।",
+  "by": "sarvam"
+ },
+ "c_d13-3": {
+  "ja": "昨日は暖かかったですけどね。",
+  "en": "It was warm yesterday, though.",
+  "hi": "लेकिन कल गर्म था।",
+  "by": "sarvam"
+ },
+ "c_d13-4": {
+  "ja": "そうですね。明日も寒いですか。",
+  "en": "It was. Will it be cold tomorrow too?",
+  "hi": "था। क्या कल भी ठंड रहेगी?",
+  "by": "sarvam"
+ },
+ "c_d13-5": {
+  "ja": "明日は雪ですよ。",
+  "en": "Tomorrow it will snow.",
+  "hi": "कल बर्फबारी होगी।",
+  "by": "sarvam"
+ },
+ "c_d13-6": {
+  "ja": "えっ、雪ですか。初めてです。",
+  "en": "Snow? It will be my first time.",
+  "hi": "बर्फ़? यह मेरा पहला मौका होगा।",
+  "by": "sarvam"
+ },
+ "c_d13-p1": {
+  "ja": "本当に寒いですね",
+  "en": "it really is cold",
+  "hi": "वास्तव में बहुत ठंड है।",
+  "by": "sarvam"
+ },
+ "c_d13-p2": {
+  "ja": "初めてです",
+  "en": "it's my first time",
+  "hi": "यह मेरा पहला समय है।",
+  "by": "sarvam"
+ },
+ "c_d14-1": {
+  "ja": "趣味は何ですか。",
+  "en": "What are your hobbies?",
+  "hi": "आपके शौक क्या हैं?",
+  "by": "sarvam"
+ },
+ "c_d14-2": {
+  "ja": "アニメを見ることです。森さんは?",
+  "en": "Watching anime. And you?",
+  "hi": "एनीमे देखना। और आप?",
+  "by": "sarvam"
+ },
+ "c_d14-3": {
+  "ja": "私は歌うのが好きです。一番好きなアニメは何ですか。",
+  "en": "I like singing. What is your favourite anime?",
+  "hi": "मुझे गाना पसंद है। आपका पसंदीदा एनीमे कौन सा है?",
+  "by": "sarvam"
+ },
+ "c_d14-4": {
+  "ja": "難しいですね。たくさんあります。",
+  "en": "That's hard. There are so many.",
+  "hi": "यह कठिन है। बहुत सारे हैं।",
+  "by": "sarvam"
+ },
+ "c_d14-5": {
+  "ja": "今度、カラオケに行きませんか。",
+  "en": "Shall we go to karaoke some time?",
+  "hi": "क्या हम कभी कराओके पर चलते हैं?",
+  "by": "sarvam"
+ },
+ "c_d14-6": {
+  "ja": "行きたいです。でも、歌は下手ですよ。",
+  "en": "I'd like to. But I'm bad at singing.",
+  "hi": "मैं जाना चाहूँगी। लेकिन मुझे गाना अच्छा नहीं आता।",
+  "by": "sarvam"
+ },
+ "c_d14-p1": {
+  "ja": "難しいですね",
+  "en": "that's a hard one",
+  "hi": "यह कठिन है।",
+  "by": "sarvam"
+ },
+ "c_d14-p2": {
+  "ja": "〜ことです/〜のが好きです",
+  "en": "it's doing ... / I like doing ...",
+  "hi": "हो रहा है मुझे करना पसंद है ...",
+  "by": "sarvam"
+ },
+ "c_d15-1": {
+  "ja": "すみません、日本語はまだ上手じゃありません。",
+  "en": "Sorry, my Japanese is not good yet.",
+  "hi": "क्षमा कीजिए, मेरी जापानी अभी तक अच्छी नहीं है।",
+  "by": "sarvam"
+ },
+ "c_d15-2": {
+  "ja": "大丈夫ですよ。ゆっくり話しますね。",
+  "en": "That's fine. I'll speak slowly.",
+  "hi": "ठीक है। मैं धीरे से बात करूँगी।",
+  "by": "sarvam"
+ },
+ "c_d15-3": {
+  "ja": "ありがとうございます。「改札」は英語で何ですか。",
+  "en": "Thank you. What is \"kaisatsu\" in English?",
+  "hi": "धन्यवाद। अंग्रेजी में \"कैई-सातू\" का क्या अर्थ है?",
+  "by": "sarvam"
+ },
+ "c_d15-4": {
+  "ja": "「ticketgate」です。",
+  "en": "It's \"ticket gate\".",
+  "hi": "यह \"टिकट गेट\" है।",
+  "by": "sarvam"
+ },
+ "c_d15-5": {
+  "ja": "ああ、分かりました。これは日本語で何と言いますか。",
+  "en": "Ah, I see. What do you call this in Japanese?",
+  "hi": "अच्छा, मैं समझ गई। आप इसे जापानी में क्या कहते हैं?",
+  "by": "sarvam"
+ },
+ "c_d15-6": {
+  "ja": "「切符」と言います。",
+  "en": "We call it \"kippu\".",
+  "hi": "हम इसे \"किप्पू\" कहते हैं।",
+  "by": "sarvam"
+ },
+ "c_d15-p1": {
+  "ja": "〜は英語で何ですか",
+  "en": "what is ... in English?",
+  "hi": "अंग्रेज़ी में ... क्या है?",
+  "by": "hand"
+ },
+ "c_d15-p2": {
+  "ja": "日本語で何と言いますか",
+  "en": "how do you say it in Japanese?",
+  "hi": "आप इसे जापानी में कैसे कहते हैं?",
+  "by": "sarvam"
+ },
+ "c_d16-1": {
+  "ja": "どちらまでですか。",
+  "en": "Where to?",
+  "hi": "कहाँ?",
+  "by": "sarvam"
+ },
+ "c_d16-2": {
+  "ja": "東京駅までお願いします。",
+  "en": "To Tokyo Station, please.",
+  "hi": "कृपया, टोकियो स्टेशन के लिए।",
+  "by": "sarvam"
+ },
+ "c_d16-3": {
+  "ja": "はい。今、道が混んでいますね。",
+  "en": "Sure. The roads are busy now.",
+  "hi": "ज़रूर। सड़कें अब व्यस्त हैं।",
+  "by": "sarvam"
+ },
+ "c_d16-4": {
+  "ja": "何分ぐらいかかりますか。",
+  "en": "About how many minutes will it take?",
+  "hi": "इसमें कितने मिनट लगेंगे?",
+  "by": "sarvam"
+ },
+ "c_d16-5": {
+  "ja": "三十分ぐらいです。",
+  "en": "About thirty minutes.",
+  "hi": "लगभग तीस मिनट।",
+  "by": "sarvam"
+ },
+ "c_d16-6": {
+  "ja": "分かりました。お願いします。",
+  "en": "All right. Please go ahead.",
+  "hi": "ठीक है। कृपया बताइए।",
+  "by": "sarvam"
+ },
+ "c_d16-p1": {
+  "ja": "〜までお願いします",
+  "en": "to ..., please",
+  "hi": "से ...कृपया",
+  "by": "sarvam"
+ },
+ "c_d16-p2": {
+  "ja": "道が混んでいます",
+  "en": "the roads are busy",
+  "hi": "सड़कें व्यस्त हैं",
+  "by": "sarvam"
+ },
+ "c_w01-1": {
+  "ja": "はい、さくら商事です。",
+  "en": "Hello, Sakura Trading.",
+  "hi": "नमस्कार, सकुरा ट्रेडिंग।",
+  "by": "sarvam"
+ },
+ "c_w01-2": {
+  "ja": "インドテックのアミットです。いつもお世話になっております。田中さんをお願いします。",
+  "en": "This is Amit from IndoTech. Thank you for your continued support. May I speak to Tanaka-san?",
+  "hi": "मैं इंडोटेक से अमित बोल रहा हूँ। आपके निरंतर समर्थन के लिए धन्यवाद। क्या मैं तनाका-सान से बात कर सकता हूँ?",
+  "by": "sarvam"
+ },
+ "c_w01-3": {
+  "ja": "お世話になっております。申し訳ありません。田中は今会議中です。",
+  "en": "Thank you for calling. I'm very sorry, Tanaka is in a meeting now.",
+  "hi": "फ़ोन करने के लिए धन्यवाद। माफ़ कीजिए, तनाका अभी मीटिंग में हैं।",
+  "by": "hand"
+ },
+ "c_w01-4": {
+  "ja": "何時に終わりますか。",
+  "en": "What time does it finish?",
+  "hi": "यह कब समाप्त होता है?",
+  "by": "sarvam"
+ },
+ "c_w01-5": {
+  "ja": "三時に終わります。",
+  "en": "It finishes at three.",
+  "hi": "तीन बजे समाप्त हो जाता है।",
+  "by": "sarvam"
+ },
+ "c_w01-6": {
+  "ja": "では、三時にまたお電話します。",
+  "en": "Then I'll call again at three.",
+  "hi": "फिर मैं तीन बजे पुनः कॉल करूँगा।",
+  "by": "sarvam"
+ },
+ "c_w01-7": {
+  "ja": "はい、お願いします。",
+  "en": "Yes, thank you.",
+  "hi": "जी, धन्यवाद।",
+  "by": "sarvam"
+ },
+ "c_w01-p1": {
+  "ja": "会議中です",
+  "en": "in a meeting",
+  "hi": "सभा में",
+  "by": "sarvam"
+ },
+ "c_w01-p2": {
+  "ja": "いつもお世話になっております",
+  "en": "thank you for your continued support",
+  "hi": "आपके निरंतर सहयोग के लिए धन्यवाद।",
+  "by": "sarvam"
+ },
+ "c_w01-p3": {
+  "ja": "またお電話します",
+  "en": "I'll call again",
+  "hi": "मैं पुनः कॉल करूँगी।",
+  "by": "sarvam"
+ },
+ "c_w02-1": {
+  "ja": "はじめまして。ABCの中村と申します。",
+  "en": "Nice to meet you. I'm Nakamura from ABC.",
+  "hi": "आपसे मिलकर प्रसन्नता हुई। मैं ए.बी.सी. से नाकामुरा बोल रही हूँ।",
+  "by": "sarvam"
+ },
+ "c_w02-2": {
+  "ja": "テックインドのプリヤと申します。よろしくお願いします。",
+  "en": "I'm Priya from TechIndo. Pleased to meet you.",
+  "hi": "मैं टेकइंडो से प्रिया हूँ। आपको मिलकर प्रसन्नता हुई।",
+  "by": "sarvam"
+ },
+ "c_w02-3": {
+  "ja": "日本は初めてですか。",
+  "en": "Is this your first time in Japan?",
+  "hi": "क्या आप जापान में पहली बार आ रहे हैं?",
+  "by": "sarvam"
+ },
+ "c_w02-4": {
+  "ja": "いいえ、二回目です。",
+  "en": "No, it's my second time.",
+  "hi": "नहीं, यह मेरी दूसरी बार है।",
+  "by": "sarvam"
+ },
+ "c_w02-5": {
+  "ja": "そうですか。日本語がお上手ですね。",
+  "en": "I see. Your Japanese is very good.",
+  "hi": "अच्छा, मैं समझ गई। आपकी जापानी बहुत अच्छी है।",
+  "by": "sarvam"
+ },
+ "c_w02-6": {
+  "ja": "いいえ、まだまだです。",
+  "en": "No, I still have a long way to go.",
+  "hi": "नहीं, अभी भी बहुत दूर जाना बाकी है।",
+  "by": "sarvam"
+ },
+ "c_w02-p1": {
+  "ja": "まだまだです",
+  "en": "I still have a long way to go",
+  "hi": "मुझे अभी भी काफ़ी दूर जाना है।",
+  "by": "sarvam"
+ },
+ "c_w02-p2": {
+  "ja": "〜の〜と申します",
+  "en": "I'm (name) from (company)",
+  "hi": "मैं (कंपनी) से (नाम) हूँ",
+  "by": "hand"
+ },
+ "c_w03-1": {
+  "ja": "いらっしゃいませ。何名様ですか。",
+  "en": "Welcome. How many people?",
+  "hi": "स्वागत। कितने लोग?",
+  "by": "sarvam"
+ },
+ "c_w03-2": {
+  "ja": "四人です。",
+  "en": "Four.",
+  "hi": "चार।",
+  "by": "sarvam"
+ },
+ "c_w03-3": {
+  "ja": "申し訳ありません。今、満席です。十分ぐらいお待ちください。",
+  "en": "I'm very sorry. We're full now. Please wait about ten minutes.",
+  "hi": "मुझे बहुत खेद है। हम अब भरे हुए हैं। कृपया लगभग दस मिनट प्रतीक्षा करें।",
+  "by": "sarvam"
+ },
+ "c_w03-4": {
+  "ja": "分かりました。",
+  "en": "All right.",
+  "hi": "ठीक है।",
+  "by": "sarvam"
+ },
+ "c_w03-5": {
+  "ja": "お待たせしました。こちらへどうぞ。",
+  "en": "Thank you for waiting. This way, please.",
+  "hi": "प्रतीक्षा करने के लिए धन्यवाद। इस तरह चलिए।",
+  "by": "sarvam"
+ },
+ "c_w03-6": {
+  "ja": "すみません、子供のいすはありますか。",
+  "en": "Excuse me, do you have a chair for a child?",
+  "hi": "क्षमा करें, क्या आपके पास एक बच्चे के लिए कुर्सी है?",
+  "by": "sarvam"
+ },
+ "c_w03-7": {
+  "ja": "はい、すぐお持ちします。",
+  "en": "Yes, I'll bring one right away.",
+  "hi": "जी हाँ, मैं तुरंत एक लाती हूँ।",
+  "by": "sarvam"
+ },
+ "c_w03-p1": {
+  "ja": "お待たせしました",
+  "en": "thank you for waiting",
+  "hi": "प्रतीक्षा करने के लिए धन्यवाद।",
+  "by": "sarvam"
+ },
+ "c_w03-p2": {
+  "ja": "申し訳ありません",
+  "en": "I am very sorry",
+  "hi": "मुझे बहुत खेद है।",
+  "by": "sarvam"
+ },
+ "c_w04-1": {
+  "ja": "オーダーです。ラーメン二つ、カレー一つお願いします。",
+  "en": "Order in. Two ramen and one curry, please.",
+  "hi": "ऑर्डर आया। दो रामेन और एक करी, कृपया।",
+  "by": "hand"
+ },
+ "c_w04-2": {
+  "ja": "はい。カレーは辛いのと甘いのと、どちらですか。",
+  "en": "OK. Which curry, the spicy one or the mild one?",
+  "hi": "ठीक है। कौन सी करी, मसालेदार है या हल्की?",
+  "by": "sarvam"
+ },
+ "c_w04-3": {
+  "ja": "お子さんが食べますから、甘いのをお願いします。",
+  "en": "A child is eating it, so the mild one, please.",
+  "hi": "एक बच्चा इसे खा रहा है, इसलिए हल्का वाला, कृपया।",
+  "by": "sarvam"
+ },
+ "c_w04-4": {
+  "ja": "はい。ラーメン、できました。三番テーブルです。",
+  "en": "OK. Ramen's ready. Table three.",
+  "hi": "ठीक है। रामेन तैयार है। तीन नंबर टेबल।",
+  "by": "hand"
+ },
+ "c_w04-5": {
+  "ja": "三番ですね。",
+  "en": "Table three.",
+  "hi": "तीन नंबर टेबल।",
+  "by": "hand"
+ },
+ "c_w04-6": {
+  "ja": "熱いですよ。気をつけて。",
+  "en": "It's hot. Be careful.",
+  "hi": "यह गर्म है। सावधान रहिए।",
+  "by": "hand"
+ },
+ "c_w04-p1": {
+  "ja": "できました",
+  "en": "it's ready",
+  "hi": "तैयार है",
+  "by": "sarvam"
+ },
+ "c_w04-p2": {
+  "ja": "気をつけて",
+  "en": "be careful",
+  "hi": "सावधान रहें",
+  "by": "sarvam"
+ },
+ "c_w05-1": {
+  "ja": "すみません、この黒い靴の二十六センチはありますか。",
+  "en": "Excuse me, do you have these black shoes in 26 cm?",
+  "hi": "क्षमा करें, क्या आपके पास ये काले जूते 26 से.मी. में उपलब्ध हैं?",
+  "by": "sarvam"
+ },
+ "c_w05-2": {
+  "ja": "少々お待ちください。",
+  "en": "One moment, please.",
+  "hi": "एक क्षण, कृपया।",
+  "by": "sarvam"
+ },
+ "c_w05-3": {
+  "ja": "申し訳ありません。黒は二十六センチがございません。茶色はございます。",
+  "en": "I'm very sorry. We don't have 26 cm in black. We do have it in brown.",
+  "hi": "मुझे बहुत खेद है। हमारे पास काले रंग में 26 सेंटीमीटर नहीं है। हमारे पास यह भूरे रंग में उपलब्ध है।",
+  "by": "sarvam"
+ },
+ "c_w05-4": {
+  "ja": "茶色を見せてください。",
+  "en": "Please show me the brown ones.",
+  "hi": "कृपया मुझे भूरे रंग वाले दिखाएँ।",
+  "by": "sarvam"
+ },
+ "c_w05-5": {
+  "ja": "はい、どうぞ。いかがですか。",
+  "en": "Here you are. How are they?",
+  "hi": "यह रही। वे कैसे हैं?",
+  "by": "sarvam"
+ },
+ "c_w05-6": {
+  "ja": "いいですね。これをください。",
+  "en": "They're nice. I'll take these.",
+  "hi": "वे अच्छे हैं। मैं ये लूँगा।",
+  "by": "sarvam"
+ },
+ "c_w05-p1": {
+  "ja": "少々お待ちください",
+  "en": "one moment, please",
+  "hi": "एक क्षण, कृपया।",
+  "by": "sarvam"
+ },
+ "c_w05-p2": {
+  "ja": "いかがですか",
+  "en": "how is it?",
+  "hi": "कैसा है?",
+  "by": "hand"
+ },
+ "c_w06-1": {
+  "ja": "すみません、チェックインをお願いします。",
+  "en": "Excuse me, I'd like to check in.",
+  "hi": "क्षमा करें, मैं चेक इन करना चाहूँगा।",
+  "by": "sarvam"
+ },
+ "c_w06-2": {
+  "ja": "いらっしゃいませ。お名前をお願いします。",
+  "en": "Welcome. May I have your name?",
+  "hi": "स्वागत। क्या मैं आपका नाम जान सकता हूँ?",
+  "by": "sarvam"
+ },
+ "c_w06-3": {
+  "ja": "山本です。",
+  "en": "Yamamoto.",
+  "hi": "यामामोटो।",
+  "by": "sarvam"
+ },
+ "c_w06-4": {
+  "ja": "山本様ですね。お部屋は五階です。",
+  "en": "Yamamoto-sama. Your room is on the fifth floor.",
+  "hi": "यामामोतो-सामा। आपका कमरा पाँचवीं मंज़िल पर है।",
+  "by": "sarvam"
+ },
+ "c_w06-5": {
+  "ja": "朝ご飯は何時からですか。",
+  "en": "What time does breakfast start?",
+  "hi": "नाश्ता कब प्रारंभ होता है?",
+  "by": "sarvam"
+ },
+ "c_w06-6": {
+  "ja": "七時から十時までです。一階のレストランです。",
+  "en": "From seven to ten. It's in the restaurant on the first floor.",
+  "hi": "सात से दस बजे तक। यह पहली मंज़िल पर रेस्टोरेंट में है।",
+  "by": "sarvam"
+ },
+ "c_w06-7": {
+  "ja": "ありがとうございます。",
+  "en": "Thank you.",
+  "hi": "धन्यवाद।",
+  "by": "sarvam"
+ },
+ "c_w06-8": {
+  "ja": "ごゆっくりどうぞ。",
+  "en": "Please enjoy your stay.",
+  "hi": "कृपया आराम से ठहरिए।",
+  "by": "hand"
+ },
+ "c_w06-p1": {
+  "ja": "〜様",
+  "en": "Mr, Ms (for guests)",
+  "hi": "श्री, श्रीमती (अतिथियों के लिए)",
+  "by": "sarvam"
+ },
+ "c_w06-p2": {
+  "ja": "ごゆっくりどうぞ",
+  "en": "please take your time",
+  "hi": "आप अपना समय लीजिए।",
+  "by": "sarvam"
+ },
+ "c_w07-1": {
+  "ja": "おはようございます。ご気分はいかがですか。",
+  "en": "Good morning. How are you feeling?",
+  "hi": "शुभ प्रभात। आप कैसी महसूस कर रहे हैं?",
+  "by": "sarvam"
+ },
+ "c_w07-2": {
+  "ja": "昨日よりいいです。でも、まだ足が痛いです。",
+  "en": "Better than yesterday. But my foot still hurts.",
+  "hi": "कल की तुलना में बेहतर है। लेकिन मेरे पैर में अभी भी दर्द है।",
+  "by": "sarvam"
+ },
+ "c_w07-3": {
+  "ja": "足のどこが痛いですか。",
+  "en": "Where on your foot does it hurt?",
+  "hi": "आपके पैर में कहाँ दर्द हो रहा है?",
+  "by": "sarvam"
+ },
+ "c_w07-4": {
+  "ja": "ここです。",
+  "en": "Here.",
+  "hi": "यह रहा।",
+  "by": "sarvam"
+ },
+ "c_w07-5": {
+  "ja": "分かりました。先生に伝えますね。お薬はもう飲みましたか。",
+  "en": "I see. I'll let the doctor know. Have you taken your medicine yet?",
+  "hi": "अच्छा, मैं समझ गई। मैं डॉक्टर को सूचित कर दूँगी। क्या आपने अपनी दवा ले ली है?",
+  "by": "sarvam"
+ },
+ "c_w07-6": {
+  "ja": "いいえ、まだです。",
+  "en": "No, not yet.",
+  "hi": "नहीं, अभी तक नहीं।",
+  "by": "sarvam"
+ },
+ "c_w07-7": {
+  "ja": "ご飯の後で飲んでくださいね。",
+  "en": "Please take it after your meal.",
+  "hi": "कृपया इसे भोजन के बाद ले लीजिए।",
+  "by": "sarvam"
+ },
+ "c_w07-p1": {
+  "ja": "ご気分はいかがですか",
+  "en": "how are you feeling?",
+  "hi": "आप कैसा महसूस कर रहे हैं?",
+  "by": "sarvam"
+ },
+ "c_w07-p2": {
+  "ja": "先生に伝えますね",
+  "en": "I'll let the doctor know",
+  "hi": "मैं डॉक्टर को सूचित कर दूँगी।",
+  "by": "sarvam"
+ },
+ "c_w08-1": {
+  "ja": "田中さん、お風呂の時間ですよ。",
+  "en": "Tanaka-san, it's bath time.",
+  "hi": "तनाका-सान, स्नान का समय हो गया है।",
+  "by": "sarvam"
+ },
+ "c_w08-2": {
+  "ja": "今日はちょっと寒いね。",
+  "en": "It's a bit cold today.",
+  "hi": "आज थोड़ी ठंड है।",
+  "by": "sarvam"
+ },
+ "c_w08-3": {
+  "ja": "お風呂は温かいですよ。ゆっくり立ちましょう。",
+  "en": "The bath is nice and warm. Let's stand up slowly.",
+  "hi": "नहाने का पानी अच्छा गर्म है। धीरे-धीरे खड़े होते हैं।",
+  "by": "hand"
+ },
+ "c_w08-4": {
+  "ja": "はい。ありがとう。",
+  "en": "All right. Thank you.",
+  "hi": "ठीक है। धन्यवाद।",
+  "by": "hand"
+ },
+ "c_w08-5": {
+  "ja": "足は痛くないですか。",
+  "en": "Your legs don't hurt?",
+  "hi": "आपके पैरों में दर्द तो नहीं है?",
+  "by": "hand"
+ },
+ "c_w08-6": {
+  "ja": "大丈夫。今日は元気だよ。",
+  "en": "I'm fine. I feel good today.",
+  "hi": "मैं ठीक हूँ। आज अच्छा लग रहा है।",
+  "by": "hand"
+ },
+ "c_w08-p1": {
+  "ja": "〜の時間ですよ",
+  "en": "it's time for ...",
+  "hi": "... का समय हो गया है",
+  "by": "hand"
+ },
+ "c_w08-p2": {
+  "ja": "ゆっくり立ちましょう",
+  "en": "let's stand up slowly",
+  "hi": "धीरे-धीरे खड़े होते हैं",
+  "by": "hand"
+ },
+ "c_w09-1": {
+  "ja": "おはようございます。今日の仕事は三階です。",
+  "en": "Good morning. Today's work is on the third floor.",
+  "hi": "सुप्रभात। आज का काम तीसरी मंज़िल पर है।",
+  "by": "hand"
+ },
+ "c_w09-2": {
+  "ja": "はい。ヘルメットはどこですか。",
+  "en": "OK. Where are the helmets?",
+  "hi": "ठीक है। हेलमेट कहाँ हैं?",
+  "by": "hand"
+ },
+ "c_w09-3": {
+  "ja": "あそこにあります。必ずかぶってください。",
+  "en": "Over there. Always wear one.",
+  "hi": "वहाँ रखे हैं। हमेशा पहनिए।",
+  "by": "hand"
+ },
+ "c_w09-4": {
+  "ja": "分かりました。この機械を使ってもいいですか。",
+  "en": "Understood. May I use this machine?",
+  "hi": "समझ गया। क्या मैं यह मशीन इस्तेमाल कर सकता हूँ?",
+  "by": "hand"
+ },
+ "c_w09-5": {
+  "ja": "だめです。危ないですから、触らないでください。",
+  "en": "No. It's dangerous, so please don't touch it.",
+  "hi": "नहीं। यह ख़तरनाक है, इसलिए इसे मत छूइए।",
+  "by": "hand"
+ },
+ "c_w09-6": {
+  "ja": "はい、分かりました。",
+  "en": "Yes, understood.",
+  "hi": "जी, समझ गया।",
+  "by": "hand"
+ },
+ "c_w09-p1": {
+  "ja": "必ず",
+  "en": "without fail",
+  "hi": "ज़रूर, हर हाल में",
+  "by": "hand"
+ },
+ "c_w09-p2": {
+  "ja": "触らないでください",
+  "en": "please don't touch",
+  "hi": "कृपया मत छूइए",
+  "by": "hand"
+ },
+ "c_w10-1": {
+  "ja": "皆さん、二十ページを見てください。",
+  "en": "Everyone, please look at page twenty.",
+  "hi": "सब लोग, पन्ना बीस देखिए।",
+  "by": "hand"
+ },
+ "c_w10-2": {
+  "ja": "先生、本を忘れました。",
+  "en": "Teacher, I forgot my book.",
+  "hi": "सर, मैं किताब लाना भूल गया।",
+  "by": "hand"
+ },
+ "c_w10-3": {
+  "ja": "隣の人と一緒に見てください。",
+  "en": "Please share with the person next to you.",
+  "hi": "अपने बगल वाले के साथ देख लीजिए।",
+  "by": "hand"
+ },
+ "c_w10-4": {
+  "ja": "はい。先生、この言葉の意味は何ですか。",
+  "en": "OK. Teacher, what does this word mean?",
+  "hi": "जी। सर, इस शब्द का क्या अर्थ है?",
+  "by": "hand"
+ },
+ "c_w10-5": {
+  "ja": "いい質問ですね。誰か分かりますか。",
+  "en": "Good question. Does anyone know?",
+  "hi": "अच्छा सवाल है। किसी को पता है?",
+  "by": "hand"
+ },
+ "c_w10-6": {
+  "ja": "はい。",
+  "en": "Yes.",
+  "hi": "जी।",
+  "by": "hand"
+ },
+ "c_w10-p1": {
+  "ja": "いい質問ですね",
+  "en": "good question",
+  "hi": "अच्छा सवाल है",
+  "by": "hand"
+ },
+ "c_w10-p2": {
+  "ja": "〜の意味は何ですか",
+  "en": "what does ... mean?",
+  "hi": "... का क्या अर्थ है?",
+  "by": "hand"
+ },
+ "c_w11-1": {
+  "ja": "こんにちは。宅配便です。",
+  "en": "Hello, parcel delivery.",
+  "hi": "नमस्ते। पार्सल डिलीवरी है।",
+  "by": "hand"
+ },
+ "c_w11-2": {
+  "ja": "はい、ちょっと待ってください。",
+  "en": "Yes, one moment please.",
+  "hi": "जी, ज़रा रुकिए।",
+  "by": "hand"
+ },
+ "c_w11-3": {
+  "ja": "山下様ですか。ここにサインをお願いします。",
+  "en": "Are you Yamashita-sama? Please sign here.",
+  "hi": "क्या आप यामाशिता जी हैं? कृपया यहाँ हस्ताक्षर कीजिए।",
+  "by": "hand"
+ },
+ "c_w11-4": {
+  "ja": "はい。これでいいですか。",
+  "en": "OK. Is this all right?",
+  "hi": "ठीक है। इतना काफ़ी है?",
+  "by": "hand"
+ },
+ "c_w11-5": {
+  "ja": "はい、ありがとうございます。重いので、気をつけてください。",
+  "en": "Yes, thank you. It's heavy, so please be careful.",
+  "hi": "जी, धन्यवाद। यह भारी है, ध्यान से पकड़िए।",
+  "by": "hand"
+ },
+ "c_w11-6": {
+  "ja": "どうも。",
+  "en": "Thanks.",
+  "hi": "धन्यवाद।",
+  "by": "hand"
+ },
+ "c_w11-p1": {
+  "ja": "サインをお願いします",
+  "en": "please sign",
+  "hi": "कृपया हस्ताक्षर कीजिए",
+  "by": "hand"
+ },
+ "c_w11-p2": {
+  "ja": "宅配便です",
+  "en": "parcel delivery",
+  "hi": "पार्सल डिलीवरी है",
+  "by": "hand"
+ },
+ "c_w12-1": {
+  "ja": "実験はどうですか。",
+  "en": "How is the experiment going?",
+  "hi": "प्रयोग कैसा चल रहा है?",
+  "by": "hand"
+ },
+ "c_w12-2": {
+  "ja": "昨日、二回しました。でも、結果が違います。",
+  "en": "I did it twice yesterday. But the results are different.",
+  "hi": "कल दो बार किया। लेकिन नतीजे अलग हैं।",
+  "by": "hand"
+ },
+ "c_w12-3": {
+  "ja": "データを見せてください。",
+  "en": "Please show me the data.",
+  "hi": "कृपया डेटा दिखाइए।",
+  "by": "hand"
+ },
+ "c_w12-4": {
+  "ja": "これです。一回目の方が高いです。",
+  "en": "Here it is. The first one is higher.",
+  "hi": "यह रहा। पहली बार वाला ज़्यादा है।",
+  "by": "hand"
+ },
+ "c_w12-5": {
+  "ja": "温度は同じでしたか。",
+  "en": "Was the temperature the same?",
+  "hi": "क्या तापमान एक जैसा था?",
+  "by": "hand"
+ },
+ "c_w12-6": {
+  "ja": "いいえ、違いました。明日もう一度します。",
+  "en": "No, it was different. I'll do it again tomorrow.",
+  "hi": "नहीं, अलग था। कल फिर से करूँगा।",
+  "by": "hand"
+ },
+ "c_w12-p1": {
+  "ja": "結果が違います",
+  "en": "the results are different",
+  "hi": "नतीजे अलग हैं",
+  "by": "hand"
+ },
+ "c_w12-p2": {
+  "ja": "一回目/二回目",
+  "en": "the first time / the second time",
+  "hi": "पहली बार / दूसरी बार",
+  "by": "hand"
+ }
+}
