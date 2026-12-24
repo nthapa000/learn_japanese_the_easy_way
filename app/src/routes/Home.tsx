@@ -1,17 +1,19 @@
 import { dayOf, home, type LessonState } from '@n5/core'
 import { useEffect, useState } from 'react'
-import { Link } from 'react-router'
+import { Link, useNavigate } from 'react-router'
 import { index, unitOf } from '../data.ts'
 import { saveUnits } from '../offline.ts'
 import { Chochi } from '../parts/Chochi.tsx'
 import { Icon } from '../parts/Icon.tsx'
 import { Update } from '../parts/Update.tsx'
+import { started } from '../start.ts'
 import { store } from '../store.ts'
 
 type Home = ReturnType<typeof home>
 
 export function Component() {
   const [h, setH] = useState<Home | 'fail' | null>(null)
+  const go = useNavigate()
   useEffect(() => {
     let off = false
     void (async () => {
@@ -22,6 +24,8 @@ export function Component() {
         const now = Date.now()
         const made = home(ix, evs, dayOf(now, new Date(now).getTimezoneOffset()))
         const half = made.next && (await db?.get<unknown>(`play:${made.next.id}`, null))
+        // a newcomer hears あ first, before the map
+        if (!off && made.fresh && !half && !started()) return void go('/start', { replace: true })
         if (!off) setH({ ...made, fresh: made.fresh && !half })
         // not awaited. Also run here, because a new version brings new files
         void saveUnits(made.next ? unitOf(made.next.id) : ix.units.length).catch(() => {})
@@ -32,7 +36,7 @@ export function Component() {
     return () => {
       off = true
     }
-  }, [])
+  }, [go])
 
   if (!h || h === 'fail')
     return (

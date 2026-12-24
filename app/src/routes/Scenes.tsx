@@ -23,7 +23,12 @@ export function Component() {
     let off = false
     void (async () => {
       const list = await listScenes()
-      const evs = (await (await store())?.all()) ?? []
+      const db = await store()
+      const evs = (await db?.all()) ?? []
+      const track = await db?.get<string>('track', '')
+      // the set asked for in the first ten minutes leads
+      const set = (f: string) => (f === 'software' || f === 'daily' ? f : 'jobs')
+      list.sort((a, b) => Number(set(b.field) === track) - Number(set(a.field) === track))
       if (!off) setD({ list, evs })
     })().catch(() => !off && setD('fail'))
     return () => void (off = true)
