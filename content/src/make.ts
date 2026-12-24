@@ -35,6 +35,7 @@ export function load(root: string) {
     forms: read(root, p('conjugations'), S.Forms),
     strokes: read(root, p('strokes'), S.Strokes),
     bridge: read(root, 'hindi_bridge.json', S.Bridge).items,
+    twins: read(root, 'twins.json', S.Twins).pairs,
     cast: JSON.parse(readFileSync(join(root, 'cast.json'), 'utf8')) as Record<string, string>,
     hindi: existsSync(join(root, 'hindi.json')) ? read(root, 'hindi.json', S.Hindi) : {},
   }
@@ -47,7 +48,9 @@ export function make(d: Pack): Made {
     const h = d.hindi[id]
     return h && h.en === en ? { hi: h.hi } : {}
   }
+  const twinsOf = (id: string) => d.twins.flatMap(([a, b]) => (a === id ? [b] : b === id ? [a] : []))
   const words: Word[] = d.vocab.map((v) => ({
+    ...(twinsOf(v.id).length && { twin: twinsOf(v.id) }),
     id: v.id,
     u: v.unit,
     // no kanji is taught in the first eight units

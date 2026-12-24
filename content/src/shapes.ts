@@ -141,6 +141,7 @@ export const Question = z.object({
 export const Exams = z.object({
   sets: z.array(z.object({ id, title: z.string(), questions: z.array(Question).length(67) })).length(3),
 })
+export const Twins = z.object({ pairs: z.array(z.tuple([z.string(), z.string()])) })
 export const Bridge = z.object({
   items: z.array(
     z.object({

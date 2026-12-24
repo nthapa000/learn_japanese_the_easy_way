@@ -4,6 +4,7 @@ import type { UnitFile } from '@n5/content'
 export const clipsOf = (u: UnitFile): string[] => [
   ...new Set([
     ...u.words.map((w) => w.id),
+    ...u.words.filter((w) => w.twin).map((w) => `${w.id}-b`),
     // the small marks have no sound of their own
     ...u.kana.filter((k) => k.kind !== 'mark').map((k) => `k_${k.ro}`),
     ...u.sents.map((s) => s.id),

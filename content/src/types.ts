@@ -13,6 +13,7 @@ export interface Word {
   vg?: string
   pitch?: string
   same: string[] // ids with the same meaning: never a wrong option for each other
+  twin?: string[] // words that differ by one sound
 }
 export interface KanaC {
   id: string

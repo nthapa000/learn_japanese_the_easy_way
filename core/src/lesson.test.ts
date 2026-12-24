@@ -229,3 +229,34 @@ it('never offers が where へ is the answer', () => {
       if (g?.opts[g.ans] === 'へ') expect(g.opts, s.m).not.toContain('が')
     }
 })
+
+describe('match pairs and sound-alike words', () => {
+  const matches = built.flatMap((b) => b.steps.filter((s) => s.t === 'match').map((s) => ({ ...b, s })))
+
+  it('gives a lesson at most one set of five pairs, with nothing twice on either side', () => {
+    expect(matches.length).toBeGreaterThan(50)
+    for (const { l, s } of matches) {
+      expect(built.find((b) => b.l.id === l.id)!.steps.filter((x) => x.t === 'match')).toHaveLength(1)
+      expect(s.pairs).toHaveLength(5)
+      expect(new Set(s.pairs.map((p) => p.m)).size).toBe(5)
+      expect(new Set(s.pairs.map((p) => p.en)).size).toBe(5)
+      expect([...s.right].sort()).toEqual([0, 1, 2, 3, 4])
+    }
+  })
+
+  it('asks which of two sound-alike words was said, in one of two voices', () => {
+    const asked = built.flatMap((b) => asks(b.steps).filter((s) => s.id.startsWith('tw')))
+    expect(asked.length).toBeGreaterThan(8)
+    const voices = new Set<string>()
+    for (const s of asked) {
+      expect(s.t).toBe('pick')
+      if (s.t !== 'pick') continue
+      const right = s.opts[s.ans]!
+      expect(s.opts).toHaveLength(2)
+      expect(byId.get(right.id)!.twin).toContain(s.opts[1 - s.ans]!.id)
+      expect([right.id, `${right.id}-b`]).toContain(s.q.snd)
+      voices.add(s.q.snd!.endsWith('-b') ? 'b' : 'a')
+    }
+    expect(voices.size).toBe(2)
+  })
+})
