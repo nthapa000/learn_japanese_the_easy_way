@@ -503,6 +503,8 @@ Each entry gives what was weighed, what was picked and why, and what it costs. E
 | Rules inside `pnpm check`, or apart | Apart, `pnpm rules` | `pnpm check` must work with no Postgres | Easy to forget locally; CI runs it |
 | A step in the check job, or a new job | A step | That job already gates merging | Every run also starts Postgres |
 
+- After review: the version, item and skill are capped at 64 bytes, as one row could hold 20 million characters. The longest id in the content is far below that. The tests now send a forged line without "skip if present", which had hidden a broken insert rule.
+
 ### Reply, repeat aloud, say why (W-20)
 
 - "Hear it and reply" uses the unit's own conversation: the answer is the next line, the other two choices are other lines of it. It sits in the unit check, two at most. Weighed: writing new reply lines, which would be Japanese with no source. Cost: now and then a wrong line could pass as a reply.

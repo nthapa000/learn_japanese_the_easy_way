@@ -9,7 +9,7 @@ import { dayOf, newId } from '../../core/src/events.ts'
 
 const host = process.env.PGHOST ?? '127.0.0.1'
 // it makes roles and databases, so never point it at a real project
-if (!['127.0.0.1', 'localhost', '::1'].includes(host)) throw new Error('rule tests run on a local Postgres only')
+if (!['127.0.0.1', 'localhost', '::1'].includes(host) || process.env.PGHOSTADDR) throw new Error('rule tests run on a local Postgres only')
 const env = { ...process.env, PGHOST: host, PGUSER: process.env.PGUSER ?? 'postgres' }
 
 const dir = resolve('supabase/migrations')
@@ -78,6 +78,9 @@ describe.each([
       select ${cols} from jsonb_populate_recordset(null::public.events, ${q(JSON.stringify(rows))})
       on conflict (id) do nothing`
   }
+  // a bare insert: with "on conflict" the read rule would refuse it and hide a broken add rule
+  const bare = (row: Record<string, unknown>) => send([row]).replace('on conflict (id) do nothing', '')
+
   // the server fills seq itself, so it must not be asked for
   const add = (user: string | null, row = line()) => as(user, send([row]))
   const count = (where = 'true') => Number(root(`select count(*) from public.events where ${where}`))
@@ -122,6 +125,7 @@ describe.each([
   it('refuses a line forged in another name', () => {
     const [a, b] = [join_(), join_()]
     expect(() => add(b, line({ user_id: a }))).toThrow('row-level security')
+    expect(() => as(b, bare(line({ user_id: a })))).toThrow('row-level security')
     expect(count(`user_id = '${a}'`)).toBe(0)
   })
 
@@ -145,6 +149,7 @@ describe.each([
     expect(() => as(null, 'select * from public.events')).toThrow('permission denied')
     expect(() => add(null)).toThrow('permission denied')
     expect(() => add(null, line({ user_id: a }))).toThrow('permission denied')
+    expect(() => as(null, bare(line({ user_id: a })))).toThrow('permission denied')
   })
 
   it('keeps the numbering for itself', () => {
@@ -163,8 +168,24 @@ describe.each([
   it('refuses a line that is out of bounds', () => {
     const a = join_()
     const late = new Date(Date.now() + 2 * 86_400_000).toISOString()
-    for (const bad of [{ kind: 'other' }, { grade: 5 }, { data: { said: 'x'.repeat(4000) } }, { at: late }])
+    const long = 'x'.repeat(65)
+    for (const bad of [
+      { kind: 'other' },
+      { grade: 5 },
+      { data: { said: 'x'.repeat(4000) } },
+      { at: late },
+      { cv: long },
+      { item: long },
+      { skill: long },
+    ])
       expect(() => add(a, line(bad)), Object.keys(bad)[0]).toThrow('check constraint')
+  })
+
+  it('lets nobody change one column', () => {
+    const a = join_()
+    add(a)
+    for (const col of ['data', 'item', 'at'])
+      expect(() => as(a, `update public.events set ${col} = ${col}`), col).toThrow('permission denied')
   })
 
   it('removes every line with the account', () => {
