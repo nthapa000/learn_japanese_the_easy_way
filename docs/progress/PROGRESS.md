@@ -107,6 +107,12 @@ Checks: 213 unit tests and 32 browser tests pass. Review of [#8](https://github.
 - Checks: 235 unit tests and 51 browser tests, eight of them for offline use.
 - Not done: scenes are not built, so they are not saved yet. No button to download other units. Not installed on a real phone. The update notice has not been seen with a real second version.
 
+## 24 December: number keys
+
+- Keys 1 to 4 pick a choice and Enter checks it. The four kinds of choice question were already there.
+- Added to the plan from the owner's video: Hindi beside each grammar point, "Why?" with a list of doubts, and "This one is hard". None is built yet.
+- No screen changed, so there is no new screenshot.
+
 ## Where the app stands
 
 - Works: the home map, lessons, unit checks and reviews.

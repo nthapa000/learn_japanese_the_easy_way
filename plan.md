@@ -1225,6 +1225,32 @@ Size M. Needs: W-03.
 
 **Done when:** All 102 cards render, and each opens from any exercise that uses it.
 
+#### W-46 Hindi beside each grammar point
+
+Size S. Needs: W-03. Asked for by the owner on 24 December, after a study-method video.
+
+- [ ] The new grammar card shows the Japanese and Hindi patterns side by side, from `content/hindi_bridge.json` (already built into the unit files).
+- [ ] It says plainly when the two do not match, using the note.
+
+**Done when:** Every grammar point with a Hindi map shows it. The Hindi still needs a second reader.
+
+#### W-47 Why, and My doubts
+
+Size M. Needs: W-12, W-17.
+
+- [ ] A wrong answer offers "Why?", which shows the note for that word, kana or pattern. No new Japanese is written for it.
+- [ ] "Keep as a doubt" adds it to a list the learner can open and clear.
+
+**Done when:** A doubt kept in a lesson is in the list after a restart, and clearing it is a new log line.
+
+#### W-48 This one is hard
+
+Size S. Needs: W-12, K-03.
+
+- [ ] A button on a card brings it back the next day without counting it as wrong.
+
+**Done when:** A marked card is due tomorrow and its history is unchanged.
+
 #### W-18 Change the form, find the star
 
 Size M. Needs: W-07.

@@ -47,6 +47,7 @@ Updated with every pull request. The task details are in `plan.md`, the reasons 
 | C-13 | Hindi for the whole course | Text done, 382 clips to make |
 | W-02 | Web sound and speech | Done, not yet heard in a real browser |
 | W-03 | Lesson player | Done. Not yet tried with a real screen reader |
+| W-04 | Choose and hear | Done |
 | W-06 | Typing in kana | Done, not yet tried with a real Japanese keyboard |
 | W-07 | Tiles and particles | Done, drag not yet tried with a finger |
 | W-15 | Install and offline | Units and reviews work offline. Scenes wait for W-11. Download of other units (11.6) not built |

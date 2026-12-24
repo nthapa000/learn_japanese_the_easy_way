@@ -301,3 +301,9 @@ Each entry gives what was weighed, what was picked and why, and what it costs. E
 - Browser tests block the service worker, except the two offline tests, so a saved answer cannot hide what another test sets up.
 - The sound list test was written first. The first browser tests were written together with the code; those for the review findings failed first.
 - Review round 3 (PR 12): nothing deletes saved sound. An old copy is only ever replaced by a new one. Weighed: a sweep after each save, which removed clips the save had not replaced. Cost: clips later dropped from the course stay on the device. The owner approved this fix and merging without a fourth review.
+
+**Ideas from a study-method video (owner's link, 24 December).**
+- Added W-46 (Hindi beside grammar), W-47 (Why and My doubts) and W-48 (This one is hard). Weighed also: judging questions (left for the "Use it" tasks), a line saying hard practice works, and learner-drawn concept maps (too much to build for N5). The owner said to add them if they are good additions. The research the video cites was not checked.
+
+**Number keys (W-04).**
+- The four modes (meaning, reading, word, sound) were already built with W-03, so this adds keys 1 to 4. After a number, focus moves to Check, so Enter finishes. Weighed: moving focus to the chosen option, where Enter would only pick it again.
