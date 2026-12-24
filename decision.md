@@ -328,3 +328,8 @@ Each entry gives what was weighed, what was picked and why, and what it costs. E
 - Review round 2 (PR 15): a ring is judged by its place, size and which way it goes, so it may be started anywhere.
 - Review round 1 (PR 15): strokes shorter than 35 units are also held to their slant (within 30 degrees); a ring is told "Go round the other way"; only one contact draws at a time; writing from memory names the script. Left as they are: swapped dakuten ticks pass, and the first strokes of ソ and ン lean too much alike to tell apart by hand (the second stroke does it).
 
+**Trace exercise (W-09).**
+- A traced shape is done three times: twice over a clear guide, then over a faint one. The next round starts with a button, not a timer.
+- From memory is one round.
+- Writing is not scored and makes no review card. plan.md says writing in reviews is a choice, so it waits for the settings screen. This corrects the W-08 note that writing in reviews was W-09.
+

@@ -48,7 +48,7 @@ test('a character is traced stroke by stroke', async ({ page }) => {
   for (let i = 0; i < 6 && (await page.locator('[data-hint]').count()); i++) await draw(page)
   await expect(page.getByText(/is done$/)).toBeVisible()
   const was = await step(page)
-  await page.getByRole('button', { name: 'Continue' }).click()
+  await page.getByRole('button', { name: 'Skip writing' }).click()
   await expect.poll(() => step(page)).not.toBe(was)
 })
 
@@ -96,4 +96,42 @@ test('a palm resting on the screen does not spoil a stroke', async ({ page }) =>
   for (const p of pts.slice(12)) await page.mouse.move(p.x, p.y)
   await page.mouse.up()
   await expect(page.getByText(/^Stroke 2 of/)).toBeVisible()
+})
+
+// follows the next stroke of the faint shape, which is not marked out
+async function drawFaint(page: Page) {
+  const at = await page.locator('[data-done]').count()
+  const pts = await page
+    .locator('[data-guide]')
+    .nth(at)
+    .evaluate((p: SVGPathElement) => {
+      const m = p.getScreenCTM()!
+      return Array.from({ length: 24 }, (_, i) => {
+        const q = p.getPointAtLength((p.getTotalLength() * i) / 23).matrixTransform(m)
+        return { x: q.x, y: q.y }
+      })
+    })
+  await page.mouse.move(pts[0]!.x, pts[0]!.y)
+  await page.mouse.down()
+  for (const p of pts.slice(1)) await page.mouse.move(p.x, p.y)
+  await page.mouse.up()
+}
+
+test('a new sign is traced twice, then with a fading guide', async ({ page }) => {
+  await reach(page)
+  const all = async (draws: () => Promise<void>) => {
+    for (let i = 0; i < 6 && !(await page.getByText(/is done$/).isVisible()); i++) await draws()
+    await expect(page.getByText(/is done$/)).toBeVisible()
+  }
+  await expect(page.getByText('Trace 1 of 2')).toBeVisible()
+  await all(() => draw(page))
+  await page.getByRole('button', { name: 'Trace again' }).click()
+  await expect(page.getByText('Trace 2 of 2')).toBeVisible()
+  await all(() => draw(page))
+  await page.getByRole('button', { name: 'Try with a faint guide' }).click()
+  await expect(page.getByText('Now with a faint guide')).toBeVisible()
+  await expect(page.locator('[data-hint]')).toHaveCount(0)
+  await expect(page.getByRole('button', { name: 'Skip writing' })).toBeEnabled()
+  await all(() => drawFaint(page))
+  await expect(page.getByRole('button', { name: 'Continue' })).toBeEnabled()
 })

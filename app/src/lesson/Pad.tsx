@@ -2,7 +2,7 @@
 import { judgeStroke, type Pt } from '@n5/core'
 import { useEffect, useRef, useState, type PointerEvent } from 'react'
 
-export type Help = 'trace' | 'memory'
+export type Help = 'trace' | 'fade' | 'memory'
 interface Props {
   ch: string
   paths: readonly string[] // one per stroke, in order, in a 109 by 109 box
@@ -20,9 +20,9 @@ export function Pad({ ch, paths, help, onDone }: Props) {
   const [watch, setWatch] = useState(0) // counts the replays
   // one contact draws at a time, so a palm cannot add to the line of a pen
   const pen = useRef<{ id: number; type: string; pts: Pt[] } | null>(null)
-  // from memory, the strokes shown by Watch are taken away again
+  // without the guide, the strokes shown by Watch are taken away again
   useEffect(() => {
-    if (!watch || help !== 'memory') return
+    if (!watch || help === 'trace') return
     const t = setTimeout(() => setWatch(0), paths.length * 800 + 1500)
     return () => clearTimeout(t)
   }, [watch, help, paths.length])
@@ -84,7 +84,16 @@ export function Pad({ ch, paths, help, onDone }: Props) {
         onPointerCancel={drop}
       >
         <path d="M54.5 4V105M4 54.5H105" className="stroke-line" strokeDasharray="3 4" fill="none" />
-        {help === 'trace' && paths.map((d) => <path key={d} d={d} {...LINE} className="stroke-mute opacity-25" />)}
+        {help !== 'memory' &&
+          paths.map((d) => (
+            <path
+              key={d}
+              d={d}
+              data-guide
+              {...LINE}
+              className={`stroke-mute ${help === 'fade' ? 'opacity-10' : 'opacity-25'}`}
+            />
+          ))}
         {hint && <path d={paths[done]} data-hint {...LINE} className="stroke-mute opacity-60" />}
         {hint && <Dot d={paths[done]!} />}
         {paths.slice(0, done).map((d) => (

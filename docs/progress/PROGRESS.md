@@ -139,6 +139,15 @@ Checks: 213 unit tests and 32 browser tests pass. Review of [#8](https://github.
 - Checks: 255 unit tests and 63 browser tests.
 - Not done: not tried with a real finger or pen, so the strictness may need tuning. Tracing twice, the fading guide and writing in reviews come next.
 
+## 24 December: trace twice, then fade
+
+- A new shape is traced twice over a clear guide and then once over a faint one. "Skip writing" stays there the whole time.
+
+![The faint guide round](img/w-09-faint.png)
+
+- Writing still does not come back in reviews. The plan makes that a choice, which the settings screen will offer.
+- Checks: 255 unit tests and 64 browser tests.
+
 ## Where the app stands
 
 - Works: the home map, lessons, unit checks and reviews.
