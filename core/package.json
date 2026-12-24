@@ -6,6 +6,11 @@
     ".": "./src/index.ts"
   },
   "scripts": {
-    "types": "tsc -p ."
+    "types": "tsc -p . && tsc -p tsconfig.test.json"
+  },
+  "dependencies": {
+    "ts-fsrs": "6.0.1",
+    "@n5/content": "workspace:*",
+    "wanakana": "5.3.1"
   }
 }

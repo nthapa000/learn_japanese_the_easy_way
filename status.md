@@ -6,9 +6,9 @@ Updated with every pull request. The task details are in `plan.md`, the reasons 
 
 | | |
 |---|---|
-| Phase | 0, setup |
+| Phase | 2, first usable web app |
 | Live site | None yet. F-09 needs a Cloudflare account |
-| Hindi | Tool ready, waiting for the first run |
+| Hindi | Being made on the owner's laptop |
 | Japanese sound | Starter voice, 2,075 clips |
 
 ## Waiting for the owner
@@ -34,3 +34,11 @@ Updated with every pull request. The task details are in `plan.md`, the reasons 
 | C-02 | Shapes and unit bundles | Done |
 | C-03 | Content checks in CI | Done |
 | C-07 | Mini scenes for the kana units | Done |
+| K-01 | Actions and the learner's day | Done |
+| K-02 | Answer checker | Done |
+| K-03 | Review scheduler | Done |
+| K-04 | Daily review list | Done |
+| K-05 | Lesson builder | Done |
+| K-06 | Scene engine | Done |
+| K-07 | Streak, points and progress | Done |
+| K-08 | Doors to the device | Done |

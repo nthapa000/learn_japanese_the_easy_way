@@ -1,0 +1,573 @@
+import type { Gram, KanaC, KanjiC, LessonRow, Sent, UnitFile, Word } from '@n5/content'
+import { clean } from './check.ts'
+import type { Skill } from './events.ts'
+import { groups, plain, spaced } from './ja.ts'
+import { mix, seeded, type Rnd } from './rnd.ts'
+
+export interface Opt {
+  id: string
+  m?: string // Japanese, with furigana marks
+  en?: string
+  hi?: string
+  snd?: string // a clip to play when it is touched
+}
+export interface Q {
+  m?: string
+  en?: string
+  hi?: string
+  snd?: string
+  big?: boolean // one character, drawn large in the handwriting font
+}
+interface Base {
+  id: string
+  item: string
+  skill: Skill
+  recall: boolean // the learner must produce it, with nothing to copy
+  why?: string
+}
+export type Step =
+  | { t: 'meet'; id: string; of: 'kana' | 'word' | 'kanji' | 'gram'; item: string }
+  | (Base & { t: 'pick'; ask: string; q: Q; opts: Opt[]; ans: number })
+  | (Base & { t: 'type'; ask: string; q: Q; ok: string[]; show: string; snd?: string })
+  | (Base & { t: 'tiles'; ask: string; q: Q; tiles: string[]; ok: string; show: string; snd?: string })
+  | (Base & {
+      t: 'part'
+      ask: string
+      q: Q
+      before: string
+      after: string
+      opts: string[]
+      ans: number
+      show: string
+      snd?: string
+    })
+  | (Base & { t: 'trace'; ask: string; ch: string; guide: boolean; q: Q })
+export type Ask = Exclude<Step, { t: 'meet' }>
+
+export interface Pool {
+  words: readonly Word[] // everything taught up to here
+  kana: ReadonlySet<string> // kana the learner can read
+}
+
+const wm = (w: Word) => (w.w === w.k || !/[一-龥々]/.test(w.w) ? w.w : `{${w.w}|${w.k}}`)
+export const wordMark = wm
+const hi = (x: { hi?: string }) => (x.hi ? { hi: x.hi } : {})
+
+// two meanings clash when any part of them is the same: "I, me" and "I, me (very formal)"
+const parts = (en: string) =>
+  en
+    .toLowerCase()
+    .replace(/\([^)]*\)/g, '')
+    .split(/[,;/]/)
+    .map((s) => s.trim())
+    .filter(Boolean)
+const clash = (a: Word, b: Word) =>
+  a.id === b.id ||
+  a.same.includes(b.id) ||
+  clean(a.k) === clean(b.k) ||
+  a.w === b.w ||
+  parts(a.en).some((p) => parts(b.en).includes(p))
+
+// wrong options: same word class, nearest in the course first, never a second right answer
+export function wrong(w: Word, pool: readonly Word[], n: number, r: Rnd): Word[] {
+  const near = mix(pool, r).sort((a, b) => score(b) - score(a))
+  function score(x: Word) {
+    return (x.pos === w.pos ? 4 : 0) + (x.u === w.u ? 2 : 0) + (Math.abs(x.k.length - w.k.length) <= 1 ? 1 : 0)
+  }
+  const out: Word[] = []
+  for (const x of near) {
+    if (out.length === n) break
+    if (!clash(w, x) && !out.some((o) => clash(o, x))) out.push(x)
+  }
+  return out
+}
+
+function place<T>(right: T, bad: T[], r: Rnd): { opts: T[]; ans: number } {
+  const opts = mix([right, ...bad], r)
+  return { opts, ans: opts.indexOf(right) }
+}
+
+const canRead = (s: string, known: ReadonlySet<string>) => {
+  for (let i = 0; i < s.length; i++) {
+    const two = s.slice(i, i + 2)
+    if (known.has(two)) i++
+    else if (!known.has(s[i]!) && !/[〜・]/.test(s[i]!)) return false
+  }
+  return true
+}
+
+const PARTICLES = ['は', 'が', 'を', 'に', 'で', 'と', 'も', 'の', 'へ', 'から', 'まで']
+// へ and に can both be right after a place, so they are never offered together
+const RIVAL: Record<string, string[]> = {
+  へ: ['に', 'まで'],
+  に: ['へ', 'まで', 'から'],
+  は: ['が', 'も'],
+  が: ['は', 'も', 'の'],
+  も: ['は', 'が', 'を', 'に'],
+  を: ['も', 'は', 'が'],
+  と: ['や', 'も', 'の', 'に', 'が', 'は'],
+  から: ['に', 'まで', 'で', 'は', 'が'],
+  まで: ['から', 'に', 'へ', 'は', 'で'],
+  の: ['が', 'は', 'と', 'も'],
+  で: ['は', 'が', 'から', 'まで', 'に', 'へ', 'も'],
+}
+
+export function gapOf(s: Sent, r: Rnd): { before: string; after: string; opts: string[]; ans: number } | null {
+  const g = groups(s.m)
+  const spots: { i: number; p: string }[] = []
+  g.forEach((x, i) => {
+    if (i === g.length - 1) return
+    const p = x.match(/(から|まで|[はがをにでともへの])$/)?.[1]
+    // a group that is only kana may just end in that letter, such as とても
+    if (p && x.length > p.length && /[}ァ-ヶー一-龥]$/.test(x.slice(0, -p.length))) spots.push({ i, p })
+  })
+  if (!spots.length) return null
+  const at = spots[Math.floor(r() * spots.length)]!
+  const bad = mix(
+    PARTICLES.filter((p) => p !== at.p && !RIVAL[at.p]?.includes(p) && !RIVAL[p]?.includes(at.p)),
+    r,
+  ).slice(0, 2)
+  if (bad.length < 2) return null
+  const { opts, ans } = place(at.p, bad, r)
+  const own = g[at.i]!.slice(0, -at.p.length)
+  return { before: [...g.slice(0, at.i), own].join(' '), after: g.slice(at.i + 1).join(' '), opts, ans }
+}
+
+// at most eight tiles, or the screen turns into a puzzle about fingers
+export function tilesOf(m: string, max = 8): string[] {
+  const g = groups(m).map((x) => x.replace(/[。、]/g, ''))
+  while (g.length > max) {
+    let k = 0
+    for (let i = 1; i < g.length - 1; i++) if (plain(g[i]! + g[i + 1]!).length < plain(g[k]! + g[k + 1]!).length) k = i
+    g.splice(k, 2, `${g[k]} ${g[k + 1]}`)
+  }
+  return g
+}
+
+export function maker(u: UnitFile, pool: Pool, r: Rnd) {
+  let n = 0
+  const id = () => `q${++n}`
+  const sound = (k: KanaC) => `k_${k.ro}`
+  const silent = (k: KanaC) => k.kind === 'mark'
+  const others = (k: KanaC) => {
+    const all = u.kana.filter((x) => x.script === k.script && x.ro !== k.ro && !silent(x) && !k.same.includes(x.ch))
+    const like = all.filter((x) => k.like.includes(x.ch))
+    const bad: KanaC[] = []
+    for (const x of [...mix(like, r), ...mix(all, r)])
+      if (bad.length < 2 && !bad.some((b) => b.ro === x.ro)) bad.push(x)
+    return bad
+  }
+  const kq = {
+    hear: (k: KanaC): Ask => {
+      const { opts, ans } = place(k, others(k), r)
+      return {
+        t: 'pick',
+        id: id(),
+        item: k.id,
+        skill: 'hear',
+        recall: false,
+        ask: 'Which one do you hear?',
+        q: { snd: sound(k) },
+        opts: opts.map((o) => ({ id: o.id, m: o.ch })),
+        ans,
+        why: k.hint,
+      }
+    },
+    say: (k: KanaC): Ask => ({
+      t: 'type',
+      id: id(),
+      item: k.id,
+      skill: 'read',
+      recall: true,
+      ask: 'Type how it sounds',
+      q: { m: k.ch, big: true },
+      ok: [k.ch, k.ro],
+      show: k.ro,
+      snd: sound(k),
+      why: k.hint,
+    }),
+    trace: (k: KanaC, guide: boolean): Ask => ({
+      t: 'trace',
+      id: id(),
+      item: k.id,
+      skill: 'write',
+      recall: !guide,
+      ask: guide ? 'Trace it' : 'Write it from memory',
+      ch: k.ch,
+      guide,
+      q: { snd: sound(k), en: k.ro },
+    }),
+  }
+  const wq = {
+    mean: (w: Word): Ask => {
+      const { opts, ans } = place(w, wrong(w, pool.words, 2, r), r)
+      return {
+        t: 'pick',
+        id: id(),
+        item: w.id,
+        skill: 'read',
+        recall: false,
+        ask: 'What does it mean?',
+        q: { m: wm(w), snd: w.id },
+        opts: opts.map((o) => ({ id: o.id, en: o.en, ...hi(o) })),
+        ans,
+      }
+    },
+    word: (w: Word): Ask => {
+      const { opts, ans } = place(w, wrong(w, pool.words, 2, r), r)
+      return {
+        t: 'pick',
+        id: id(),
+        item: w.id,
+        skill: 'recall',
+        recall: true,
+        ask: 'How do you say it?',
+        q: { en: w.en, ...hi(w) },
+        opts: opts.map((o) => ({ id: o.id, m: wm(o), snd: o.id })),
+        ans,
+      }
+    },
+    type: (w: Word): Ask => ({
+      t: 'type',
+      id: id(),
+      item: w.id,
+      skill: 'recall',
+      recall: true,
+      ask: 'Type it in Japanese',
+      q: { en: w.en, ...hi(w) },
+      ok: [w.w, w.k].map((x) => x.replaceAll('〜', '')),
+      show: wm(w),
+      snd: w.id,
+    }),
+    dict: (w: Word): Ask => ({
+      t: 'type',
+      id: id(),
+      item: w.id,
+      skill: 'hear',
+      recall: true,
+      ask: 'Type what you hear',
+      q: { snd: w.id },
+      ok: [w.k, w.w].map((x) => x.replaceAll('〜', '')),
+      show: wm(w),
+      snd: w.id,
+    }),
+    read: (w: Word): Ask => {
+      const kanji = /[一-龥]/
+      const bad = kanji.test(w.w)
+        ? wrong(
+            w,
+            pool.words.filter((x) => kanji.test(x.w)),
+            2,
+            r,
+          )
+        : []
+      // a word in kana reads as it looks, so ask what it means, without the sound
+      if (!bad.length) return { ...wq.mean(w), q: { m: wm(w) } }
+      const { opts, ans } = place(w, bad, r)
+      return {
+        t: 'pick',
+        id: id(),
+        item: w.id,
+        skill: 'read',
+        recall: false,
+        ask: 'How is it read?',
+        q: { m: w.w },
+        opts: opts.map((o) => ({ id: o.id, m: o.k })),
+        ans,
+      }
+    },
+  }
+  const produce = (w: Word) => (canRead(w.k, pool.kana) ? wq.type(w) : wq.word(w))
+  const jq = {
+    mean: (k: KanjiC): Ask => {
+      const bad = mix(
+        u.kanji.filter((x) => x.id !== k.id && !x.en.some((e) => k.en.includes(e))),
+        r,
+      ).slice(0, 2)
+      const { opts, ans } = place(k, bad, r)
+      return {
+        t: 'pick',
+        id: id(),
+        item: k.id,
+        skill: 'read',
+        recall: false,
+        ask: 'What does it mean?',
+        q: { m: k.ch, big: true },
+        opts: opts.map((o) => ({ id: o.id, en: o.en.slice(0, 2).join(', ') })),
+        ans,
+        why: k.hint,
+      }
+    },
+    pick: (k: KanjiC): Ask => {
+      const bad = mix(
+        u.kanji.filter((x) => x.id !== k.id && !x.en.some((e) => k.en.includes(e))),
+        r,
+      ).slice(0, 2)
+      const { opts, ans } = place(k, bad, r)
+      return {
+        t: 'pick',
+        id: id(),
+        item: k.id,
+        skill: 'recall',
+        recall: true,
+        ask: 'Which kanji is it?',
+        q: { en: k.en.slice(0, 2).join(', ') },
+        opts: opts.map((o) => ({ id: o.id, m: o.ch })),
+        ans,
+        why: k.hint,
+      }
+    },
+    write: (k: KanjiC, guide: boolean): Ask => ({
+      t: 'trace',
+      id: id(),
+      item: k.id,
+      skill: 'write',
+      recall: !guide,
+      ask: guide ? 'Trace it' : 'Write it from memory',
+      ch: k.ch,
+      guide,
+      q: { en: k.en.slice(0, 2).join(', ') },
+    }),
+  }
+  const gq = {
+    part: (s: Sent): Ask | null => {
+      const g = gapOf(s, r)
+      return (
+        g && {
+          t: 'part',
+          id: id(),
+          item: s.g,
+          skill: 'recall',
+          recall: true,
+          ask: 'Which small word fits?',
+          q: { en: s.en, ...hi(s) },
+          ...g,
+          show: s.m,
+          snd: s.id,
+        }
+      )
+    },
+    tiles: (s: Sent): Ask | null => {
+      const t = tilesOf(s.m)
+      if (t.length < 2) return null
+      let m = mix(t, r)
+      if (m.join() === t.join()) m = [...t.slice(1), t[0]!]
+      return {
+        t: 'tiles',
+        id: id(),
+        item: s.g,
+        skill: 'recall',
+        recall: true,
+        ask: 'Build the sentence',
+        q: { en: s.en, ...hi(s) },
+        tiles: m,
+        ok: plain(s.m).replace(/[。、]/g, ''),
+        show: s.m,
+        snd: s.id,
+      }
+    },
+    type: (s: Sent): Ask => ({
+      t: 'type',
+      id: id(),
+      item: s.g,
+      skill: 'recall',
+      recall: true,
+      ask: 'Say it in Japanese',
+      q: { en: s.en, ...hi(s) },
+      ok: [plain(s.m), spaced(s.m)],
+      show: s.m,
+      snd: s.id,
+    }),
+    mean: (s: Sent): Ask => {
+      const bad = mix(
+        u.sents.filter((x) => x.en !== s.en),
+        r,
+      ).slice(0, 2)
+      const { opts, ans } = place(s, bad, r)
+      return {
+        t: 'pick',
+        id: id(),
+        item: s.g,
+        skill: 'hear',
+        recall: false,
+        ask: 'What does it mean?',
+        q: { m: s.m, snd: s.id },
+        opts: opts.map((o) => ({ id: o.id, en: o.en, ...hi(o) })),
+        ans,
+      }
+    },
+  }
+  return { kq, wq, jq, gq, produce, silent }
+}
+
+// a new item, with the questions about it in the order they get harder
+interface Plan {
+  meet: Step
+  notice: Step[]
+  one: Step
+  two: Step
+  use?: Step[]
+}
+
+export function newLesson(row: LessonRow, u: UnitFile, pool: Pool, seed = row.id): Step[] {
+  const r = seeded(seed)
+  // kana from this very lesson can be read by its end
+  const m = maker(u, { ...pool, kana: new Set([...pool.kana, ...row.kana]) }, r)
+  const plans: Plan[] = []
+  const meet = (of: 'kana' | 'word' | 'kanji' | 'gram', item: string): Step => ({
+    t: 'meet',
+    id: `m_${item}`,
+    of,
+    item,
+  })
+  for (const ch of row.kana) {
+    const k = u.kana.find((x) => x.ch === ch)
+    if (!k) continue
+    // small tsu and the long bar are heard inside words, so they are met and written only
+    if (m.silent(k))
+      plans.push({ meet: meet('kana', k.id), notice: [], one: m.kq.trace(k, true), two: m.kq.trace(k, false) })
+    else
+      plans.push({
+        meet: meet('kana', k.id),
+        notice: [m.kq.hear(k)],
+        one: m.kq.say(k),
+        two: m.kq.say(k),
+        ...(k.ch.length === 1 && { use: [m.kq.trace(k, true)] }),
+      })
+  }
+  for (const i of row.words) {
+    const w = u.words.find((x) => x.id === i)!
+    const typed = m.produce(w).t === 'type'
+    plans.push({
+      meet: meet('word', i),
+      notice: [m.wq.mean(w)],
+      one: m.wq.word(w),
+      two: typed ? m.wq.type(w) : m.wq.word(w),
+    })
+  }
+  for (const c of row.kanji) {
+    const k = u.kanji.find((x) => x.ch === c)!
+    plans.push({
+      meet: meet('kanji', k.id),
+      notice: [m.jq.mean(k)],
+      one: m.jq.pick(k),
+      two: m.jq.pick(k),
+      use: [m.jq.write(k, true)],
+    })
+  }
+  for (const g of row.gram) {
+    const s = u.sents.filter((x) => x.g === g)
+    const qs = s.flatMap((x) => [m.gq.tiles(x), m.gq.part(x)].filter((q) => q !== null))
+    const a = qs[0] ?? m.gq.type(s[0]!)
+    plans.push({
+      meet: meet('gram', g),
+      notice: [m.gq.mean(s[0]!)],
+      one: a,
+      two: qs[1] ?? m.gq.type(s.at(-1)!),
+      use: qs.slice(2, 3),
+    })
+  }
+  // small groups: meet, notice, and only later recall
+  const size = row.kana.length ? 4 : 3
+  const out: Step[] = []
+  let wait: Plan[] = []
+  const later: Step[] = []
+  for (let i = 0; i < plans.length; i += size) {
+    const g = plans.slice(i, i + size)
+    for (const p of g) out.push(p.meet, ...p.notice)
+    out.push(
+      ...mix(
+        wait.map((p) => p.one),
+        r,
+      ),
+    )
+    wait = g
+    later.push(...g.flatMap((p) => p.use ?? []))
+  }
+  // the last group waits behind the writing and the sentences
+  const ones = wait.map((p) => p.one)
+  out.push(...(later.length ? later : []), ...ones)
+  const twos = mix(
+    plans.map((p) => p.two),
+    r,
+  )
+  // the item just asked should not open the last round
+  const lastItem = (ones.at(-1) as Ask | undefined)?.item
+  if (twos.length > 2 && (twos[0] as Ask).item === lastItem) twos.push(twos.shift()!)
+  out.push(...twos)
+  return spread(out)
+}
+
+// at least two other questions between two about the same item
+function spread(steps: Step[]): Step[] {
+  const out: Step[] = []
+  const rest = [...steps]
+  const item = (s: Step) => s.item
+  while (rest.length) {
+    const near = out.slice(-2)
+    let k = rest.findIndex((s) => s.t === 'meet' || !s.recall || !near.some((n) => item(n) === item(s)))
+    // never ask before the item has been met
+    if (k > 0 && rest.slice(0, k).some((s) => s.t === 'meet' && item(s) === item(rest[k]!))) k = 0
+    out.push(...rest.splice(Math.max(0, k), 1))
+  }
+  return out
+}
+
+// the unit check, also used to test out: twelve questions over the whole unit
+export function checkLesson(u: UnitFile, pool: Pool, seed: string, count = 12): Ask[] {
+  const r = seeded(seed)
+  const m = maker(u, pool, r)
+  const signs = mix(
+    u.kana.filter((k) => !m.silent(k)),
+    r,
+  ).map((k, i) => (i % 2 ? m.kq.hear(k) : m.kq.say(k)))
+  const words = mix(u.words, r).map((w, i) =>
+    i % 3 === 0 ? m.wq.mean(w) : i % 3 === 1 && /[一-龥]/.test(w.w) ? m.wq.read(w) : m.produce(w),
+  )
+  const kanji = mix(u.kanji, r).map((k) => m.jq.pick(k))
+  const gram = mix(u.sents, r).flatMap((s, i) => {
+    const q = i % 2 ? m.gq.part(s) : m.gq.tiles(s)
+    return q ? [q] : []
+  })
+  // take turns, so each kind is in the check
+  const piles = [signs, words, gram, kanji].filter((p) => p.length)
+  const out: Ask[] = []
+  while (out.length < count && piles.some((p) => p.length))
+    for (const p of piles) if (out.length < count && p.length) out.push(p.shift()!)
+  return out
+}
+export const PASS = 0.8
+
+// one question for a card that is due
+export function reviewAsk(item: string, skill: Skill, u: UnitFile, pool: Pool, seed: string): Ask | null {
+  const r = seeded(seed)
+  const m = maker(u, pool, r)
+  let q: Ask | null = null
+  const k = u.kana.find((x) => x.id === item)
+  const w = u.words.find((x) => x.id === item)
+  const j = u.kanji.find((x) => x.id === item)
+  if (k) q = skill === 'hear' ? m.kq.hear(k) : skill === 'write' ? m.kq.trace(k, false) : m.kq.say(k)
+  else if (w)
+    q =
+      skill === 'hear'
+        ? canRead(w.k, pool.kana)
+          ? m.wq.dict(w)
+          : m.wq.mean(w)
+        : skill === 'read'
+          ? m.wq.read(w)
+          : m.produce(w)
+  else if (j) q = skill === 'write' ? m.jq.write(j, false) : skill === 'read' ? m.jq.mean(j) : m.jq.pick(j)
+  else {
+    const s = mix(
+      u.sents.filter((x) => x.g === item),
+      r,
+    )[0]
+    if (s)
+      q =
+        skill === 'hear' ? m.gq.mean(s) : r() < 0.5 ? (m.gq.part(s) ?? m.gq.tiles(s)) : (m.gq.tiles(s) ?? m.gq.part(s))
+    q ??= s ? m.gq.type(s) : null
+  }
+  return q && { ...q, skill, id: `${item}:${skill}` }
+}
+
+export type { Gram }

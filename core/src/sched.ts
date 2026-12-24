@@ -1,0 +1,92 @@
+import { createEmptyCard, fsrs, type Card, type Grade as FGrade, type State } from 'ts-fsrs'
+import { addDays, gapDays, sortEvs, type Ev, type Grade, type Skill } from './events.ts'
+
+// 90% recall target, never more than 45 days, and no same-day steps: the lesson does those
+const F = fsrs({ request_retention: 0.9, maximum_interval: 45, enable_short_term: false, enable_fuzz: false })
+
+export interface CardS {
+  key: string
+  item: string
+  skill: Skill
+  due: string // a day, not a time: reviews open in the morning
+  last: string
+  first: string
+  gap: number // days given at the last review
+  reps: number
+  lapses: number
+  ok: number // days it was right
+  c: Card
+}
+export const keyOf = (item: string, skill: Skill) => `${item}:${skill}`
+
+const noon = (day: string) => new Date(`${day}T12:00:00Z`)
+
+export function review(old: CardS | undefined, item: string, skill: Skill, grade: Grade, day: string): CardS {
+  // a second answer on the same day changes nothing, the first one is the honest one
+  if (old && old.last >= day) return old
+  const c = F.next(old?.c ?? createEmptyCard(noon(day)), noon(day), grade as FGrade).card
+  const due = c.due.toISOString().slice(0, 10)
+  return {
+    key: keyOf(item, skill),
+    item,
+    skill,
+    due,
+    last: day,
+    first: old?.first ?? day,
+    gap: gapDays(day, due),
+    reps: c.reps,
+    lapses: c.lapses,
+    ok: (old?.ok ?? 0) + (grade > 1 ? 1 : 0),
+    c,
+  }
+}
+
+export type Cards = Map<string, CardS>
+
+// for words, skills open in turn: otherwise daily reviews grow four times as fast
+const NEXT: Partial<Record<Skill, Skill>> = { read: 'hear', hear: 'recall' }
+const BEFORE: Partial<Record<Skill, Skill>> = { hear: 'read', recall: 'hear' }
+const OPENS = 2 // days right before the next skill opens
+const isWord = (item: string) => /^v\d/.test(item)
+
+// a card nobody has answered yet, first due tomorrow
+function opened(item: string, skill: Skill, day: string): CardS {
+  const due = addDays(day, 1)
+  const c = createEmptyCard(noon(due))
+  return { key: keyOf(item, skill), item, skill, due, last: day, first: day, gap: 1, reps: 0, lapses: 0, ok: 0, c }
+}
+
+// all cards come from the log, so a lost snapshot costs nothing
+export function replay(evs: readonly Ev[], today: string, from: Cards = new Map()): Cards {
+  const out: Cards = new Map(from)
+  // an answer dated ahead comes from a wrong clock and would hide the card for years
+  const last = addDays(today, 1)
+  for (const e of sortEvs(evs)) {
+    if (e.kind !== 'review' || !e.item || !e.skill || !e.grade || e.day > last) continue
+    const k = keyOf(e.item, e.skill)
+    const before = isWord(e.item) ? BEFORE[e.skill] : undefined
+    if (before && !out.has(k)) continue
+    const card = review(out.get(k), e.item, e.skill, e.grade, e.day)
+    out.set(k, card)
+    const next = isWord(e.item) ? NEXT[e.skill] : undefined
+    if (next && card.ok >= OPENS && !out.has(keyOf(e.item, next)))
+      out.set(keyOf(e.item, next), opened(e.item, next, e.day))
+  }
+  return out
+}
+
+// how likely the learner still knows it today, 0 to 1
+export const chance = (c: CardS, day: string) => F.retrievability(c.c, noon(day))
+
+export interface Tried {
+  right: boolean // on the first try
+  hint: boolean
+  ms: number
+}
+// the learner is never asked to grade. usual is their own middle time for this kind of question
+export function grade(t: Tried, usual: number): Grade {
+  if (!t.right) return 1
+  return t.hint || t.ms > usual * 2.5 ? 2 : 3
+}
+
+export type { State }
