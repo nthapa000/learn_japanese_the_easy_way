@@ -256,3 +256,10 @@ Each entry gives what was weighed, what was picked and why, and what it costs. E
 - The tests for the state machine and saving failed first. The browser tests for the screen were written after it.
 - Review round 1 (PR 7): the memory aid now waits until a question is over, because it names the answer. Weighed: writing a separate hint for every item. Cost: after the first miss there is no extra help.
 - Unit checks use the existing 12 question check. Scene and game lessons say they are not built, instead of passing with nothing done.
+
+**Home and map (W-13).**
+- A lesson is open if it is done or comes before the next one. Scene, game and exam parts are shown as "Coming" and never block the way. Weighed: hiding them.
+- Units are folded; only the current one is open, so 36 units stay short on a phone.
+- "N5 remembered" counts items that came back right after a week away. Review round 1 showed the old rule (next review a week ahead) counted an item after one day, so cards now record the longest wait survived. Forgetting resets it. It stays at 0 for at least the first week.
+- The three small sound marks (っ ッ ー) are only traced, so they cannot count until the writing pad exists.
+- Due reviews are counted but not linked until the review screen exists.

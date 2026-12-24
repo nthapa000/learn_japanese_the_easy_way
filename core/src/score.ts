@@ -61,7 +61,7 @@ export function points(evs: readonly Ev[]): number {
 }
 
 export interface Bar {
-  known: number // recalled at a gap of seven days or more
+  known: number // recalled after a gap of seven days or more
   met: number
   all: number
 }
@@ -73,8 +73,8 @@ export function bars(
   const best = new Map<string, number>()
   const ears = new Map<string, number>()
   for (const c of cards) {
-    best.set(c.item, Math.max(best.get(c.item) ?? 0, c.gap))
-    if (c.skill === 'hear' && c.reps) ears.set(c.item, c.gap)
+    best.set(c.item, Math.max(best.get(c.item) ?? 0, c.held))
+    if (c.skill === 'hear' && c.reps) ears.set(c.item, c.held)
   }
   const bar = (ids: string[], m = best): Bar => ({
     known: ids.filter((i) => (m.get(i) ?? 0) >= 7).length,

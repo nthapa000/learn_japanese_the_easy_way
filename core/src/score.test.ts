@@ -45,7 +45,13 @@ it('a bar fills only when memory lasts a week', () => {
   const b = review(a, 'v0001', 'recall', 3, a.due)
   const all = { signs: [], words: ['v0001', 'v0002'], kanji: [], gram: [] }
   expect(bars([a], all).words).toEqual({ known: 0, met: 1, all: 2 })
-  expect(bars([b], all).words).toEqual({ known: 1, met: 1, all: 2 })
+  // a week ahead is only a plan: it counts after a week has really been survived
+  expect(bars([b], all).words).toEqual({ known: 0, met: 1, all: 2 })
+  const c = review(b, 'v0001', 'recall', 3, addDays(b.last, 7))
+  expect(bars([c], all).words).toEqual({ known: 1, met: 1, all: 2 })
+  // a repeat the next day keeps it, forgetting it does not
+  expect(bars([review(c, 'v0001', 'recall', 3, addDays(c.last, 1))], all).words.known).toBe(1)
+  expect(bars([review(c, 'v0001', 'recall', 1, addDays(c.last, 1))], all).words.known).toBe(0)
 })
 
 describe('what comes next', () => {
