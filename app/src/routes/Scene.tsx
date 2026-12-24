@@ -21,6 +21,7 @@ import { Icon } from '../parts/Icon.tsx'
 import { Ja } from '../parts/Ja.tsx'
 import { Meaning } from '../parts/Meaning.tsx'
 import { Romaji } from '../parts/Romaji.tsx'
+import { Tap } from '../parts/Tap.tsx'
 import { Lanterns } from '../parts/Lanterns.tsx'
 import { P } from '../platform.ts'
 import { Curtain } from '../scene/Curtain.tsx'
@@ -334,7 +335,7 @@ function Theatre({ t, v, short, next: after, db, english: was }: Ready) {
         {b.k === 'ask' ? (
           <Bubble name="Did you catch it?" {...(sound && { sound })}>
             <p className="text-xl">
-              <Ja m={t.q.m} gap />
+              {turn.shown ? <Tap m={t.q.m} gap /> : <Ja m={t.q.m} gap />}
               {latin && <Romaji m={t.q.m} />}
             </p>
             {english && t.q.en && <p className="text-mute">{t.q.en}</p>}
@@ -343,7 +344,7 @@ function Theatre({ t, v, short, next: after, db, english: was }: Ready) {
           <Bubble name="Recall the phrase" {...(turn.shown && sound && { sound })}>
             {turn.shown ? (
               <p className="text-2xl">
-                <Ja m={b.p.m} gap />
+                <Tap m={b.p.m} gap />
               </p>
             ) : (
               <p className="text-2xl">?</p>
@@ -365,7 +366,8 @@ function Theatre({ t, v, short, next: after, db, english: was }: Ready) {
             ) : (
               <>
                 <p className="text-xl leading-loose">
-                  <Ja m={b.line.m} gap />
+                  {/* like the meaning, words wait for the answer after the first take */}
+                  {take.name === 'watch' || turn.shown ? <Tap m={b.line.m} gap /> : <Ja m={b.line.m} gap />}
                   {latin && <Romaji m={b.line.m} />}
                 </p>
                 {/* after the first take, the meaning waits for the answer */}

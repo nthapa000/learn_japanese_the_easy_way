@@ -267,3 +267,12 @@ Checks: 213 unit tests and 32 browser tests pass. Review of [#8](https://github.
 
 <img src="img/w46-card.png" width="220" alt="Hindi beside a grammar point">
 
+## 25 December: tap a word, and search
+
+- Built by a second agent. Tap a word in a sentence to see its reading and meaning and add it to your reviews.
+- Search by kana, kanji, latin letters or English, with a page for each word and kanji.
+- The first review found three problems, all fixed: the search box broke Japanese typing, forms like 食べます found nothing, and the speed test would have failed at random.
+- Not done: speed is measured on a test machine, not a phone.
+
+<img src="img/w22-look-up.png" width="660" alt="looking a word up">
+

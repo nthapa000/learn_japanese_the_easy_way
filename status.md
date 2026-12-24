@@ -60,6 +60,7 @@ Updated with every pull request. The task details are in `plan.md`, the reasons 
 | W-19 | Write from memory | Done. Not yet tried with a finger or pen |
 | W-20 | Reply, repeat aloud, say why | Done. Repeat aloud is by ear, no recording |
 | W-46 | Hindi beside each grammar point | Done. The Hindi still needs a second reader |
+| W-22 | Tap to look up, and search | Done. Speed not tried on a phone |
 | W-45 | Meaning in Hindi, English or both | Some conversation word lists have no Hindi |
 | W-16 | Whole-flow tests | Six flows at phone and laptop size |
 | W-15 | Install and offline | Units and reviews work offline. Five scenes' sound is saved. Download of other units (11.6) not built |
