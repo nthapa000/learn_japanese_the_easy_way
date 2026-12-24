@@ -98,3 +98,8 @@ describe('moving a tile', () => {
   it('moves one to the end', () => expect(drop([1, 2, 3], 1, null)).toEqual([2, 3, 1]))
   it('leaves the order alone when dropped on itself', () => expect(drop([1, 2, 3], 2, 2)).toEqual([1, 2, 3]))
 })
+
+describe('dropping on the far half of a tile', () => {
+  it('puts it after that tile', () => expect(drop([1, 2, 3], 1, 2, true)).toEqual([2, 1, 3]))
+  it('puts it last after the last tile', () => expect(drop([1, 2], 1, 2, true)).toEqual([2, 1]))
+})

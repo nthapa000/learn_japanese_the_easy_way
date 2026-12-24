@@ -221,3 +221,11 @@ describe('particle choices', () => {
     expect(parts.filter((q) => q.opts.length === 4).length / parts.length).toBeGreaterThan(0.6))
   it('still asks about は', () => expect(parts.some((q) => q.opts[q.ans] === 'は')).toBe(true))
 })
+
+it('never offers が where へ is the answer', () => {
+  for (const s of units.flatMap((u) => u.sents))
+    for (let i = 0; i < 40; i++) {
+      const g = gapOf(s, seeded(s.id + i))
+      if (g?.opts[g.ans] === 'へ') expect(g.opts, s.m).not.toContain('が')
+    }
+})

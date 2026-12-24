@@ -100,7 +100,7 @@ const canRead = (s: string, known: ReadonlySet<string>) => {
 const PARTICLES = ['は', 'が', 'を', 'に', 'で', 'と', 'も', 'の', 'へ', 'から', 'まで']
 const RARE = ['へ', 'から', 'まで']
 // one way only: a topic は or も can stand where に was, but not the other way for a person or thing
-const ALSO: Record<string, string[]> = { に: ['は', 'も'], へ: ['は', 'も'] }
+const ALSO: Record<string, string[]> = { に: ['は', 'も'], へ: ['は', 'も', 'が'] }
 // へ and に can both be right after a place, so they are never offered together
 const RIVAL: Record<string, string[]> = {
   へ: ['に', 'まで'],
@@ -150,7 +150,7 @@ export function gapOf(s: Sent, r: Rnd): { before: string; after: string; opts: s
   return null
 }
 
-// at most eight tiles, or the screen turns into a puzzle about fingers
+// at most eight tiles of the sentence, and one spare, or the screen turns into a puzzle about fingers
 export function tilesOf(m: string, max = 8): string[] {
   const g = groups(m).map((x) => x.replace(/[。、]/g, ''))
   while (g.length > max) {

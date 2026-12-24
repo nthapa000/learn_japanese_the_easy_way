@@ -66,11 +66,11 @@ export function results(p: Play, lesson: string): Pick<Ev, 'kind' | 'item' | 'sk
   ]
 }
 
-// tile i goes in front of tile `at`, or to the end. Used by dragging
-export function drop(val: readonly number[], i: number, at: number | null): number[] {
+// tile i goes in front of tile `at`, behind it with `after`, or to the end. Used by dragging
+export function drop(val: readonly number[], i: number, at: number | null, after = false): number[] {
   if (i === at) return [...val]
   const out = val.filter((x) => x !== i)
   const k = at === null ? -1 : out.indexOf(at)
-  out.splice(k < 0 ? out.length : k, 0, i)
+  out.splice(k < 0 ? out.length : k + Number(after), 0, i)
   return out
 }
