@@ -12,6 +12,7 @@ export interface CardS {
   last: string
   first: string
   gap: number // days given at the last review
+  held: number // longest wait it has come back right from, gone once it is forgotten
   reps: number
   lapses: number
   ok: number // days it was right
@@ -34,6 +35,7 @@ export function review(old: CardS | undefined, item: string, skill: Skill, grade
     last: day,
     first: old?.first ?? day,
     gap: gapDays(day, due),
+    held: grade > 1 && old ? Math.max(old.held, gapDays(old.last, day)) : 0,
     reps: c.reps,
     lapses: c.lapses,
     ok: (old?.ok ?? 0) + (grade > 1 ? 1 : 0),
@@ -53,7 +55,20 @@ const isWord = (item: string) => /^v\d/.test(item)
 function opened(item: string, skill: Skill, day: string): CardS {
   const due = addDays(day, 1)
   const c = createEmptyCard(noon(due))
-  return { key: keyOf(item, skill), item, skill, due, last: day, first: day, gap: 1, reps: 0, lapses: 0, ok: 0, c }
+  return {
+    key: keyOf(item, skill),
+    item,
+    skill,
+    due,
+    last: day,
+    first: day,
+    gap: 1,
+    held: 0,
+    reps: 0,
+    lapses: 0,
+    ok: 0,
+    c,
+  }
 }
 
 // all cards come from the log, so a lost snapshot costs nothing

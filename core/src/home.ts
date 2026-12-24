@@ -24,9 +24,11 @@ export function home(ix: IndexFile, evs: readonly Ev[], today: string) {
   let before = ''
   for (const u of ix.units) {
     const lessons = u.lessons.map((l) => ({ ...l, state: state(l) }))
-    const shut = lessons.every((l) => l.state === 'locked' || l.state === 'soon')
-    const unit: Unit = { n: u.n, title: u.title, lessons, ...(shut && { why: `Finish ${before} to open this.` }) }
-    before = u.title
+    // a unit with nothing built is coming: no lesson anywhere would unlock it
+    const soon = lessons.every((l) => l.state === 'soon')
+    const shut = !soon && lessons.every((l) => l.state === 'locked' || l.state === 'soon')
+    const unit: Unit = { n: u.n, title: u.title, lessons, soon, ...(shut && { why: `Finish ${before} to open this.` }) }
+    if (!soon) before = u.title
     const w = worlds.at(-1)
     if (w?.name === u.world) w.units.push(unit)
     else worlds.push({ name: u.world, units: [unit] })
@@ -38,7 +40,7 @@ export function home(ix: IndexFile, evs: readonly Ev[], today: string) {
     next: at ? ix.units.flatMap((u) => u.lessons).find((l) => l.id === at)! : null,
     due: cards.filter((c) => c.due <= today).length,
     // remembered means it came back right after a week or more
-    known: new Set(cards.filter((c) => c.gap >= 7).map((c) => c.item)).size,
+    known: new Set(cards.filter((c) => c.held >= 7).map((c) => c.item)).size,
     total: ix.units.reduce((n, u) => n + u.size.reduce((a, b) => a + b, 0), 0),
     days: streak(evs, today).days,
     fresh: !done.size,
@@ -48,6 +50,7 @@ export function home(ix: IndexFile, evs: readonly Ev[], today: string) {
 interface Unit {
   n: number
   title: string
+  soon: boolean
   why?: string
   lessons: (Row & { state: LessonState })[]
 }

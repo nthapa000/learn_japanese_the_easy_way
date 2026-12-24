@@ -59,3 +59,11 @@ describe('home', () => {
     expect(home(ix, all, '2026-12-24').next).toBeNull()
   })
 })
+
+describe('units with nothing built yet', () => {
+  const late = { units: [...ix.units, unit(4, 'C', ['exam', 'exam'])] } as unknown as IndexFile
+  it('are coming, not locked', () => {
+    const u = home(late, [], '2026-12-24').worlds.at(-1)!.units[0]!
+    expect([u.soon, u.why]).toEqual([true, undefined])
+  })
+})

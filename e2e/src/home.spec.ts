@@ -25,3 +25,17 @@ for (const theme of ['light', 'dark'] as const)
     await page.addStyleTag({ content: 'html{font-size:200%}' })
     expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(0)
   })
+
+test('a lesson left halfway says Continue', async ({ page }) => {
+  await page.goto('/lesson/u01l01')
+  await page.getByRole('button', { name: 'Continue' }).click()
+  await page.getByRole('link', { name: 'Leave the lesson' }).click()
+  await expect(page.getByRole('link', { name: 'Continue' })).toBeVisible()
+})
+
+test('units say in words whether they are locked or coming', async ({ page }) => {
+  await page.goto('/')
+  await expect(page.locator('summary', { hasText: '2. Second wave' })).toContainText('Locked')
+  await expect(page.locator('summary', { hasText: /^33\./ })).toContainText('Coming')
+  await expect(page.locator('summary', { hasText: /^33\./ })).not.toContainText('Locked')
+})

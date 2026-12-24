@@ -18,7 +18,9 @@ export function Component() {
         const db = await store()
         const evs = db ? await db.all() : []
         const now = Date.now()
-        if (!off) setH(home(ix, evs, dayOf(now, new Date(now).getTimezoneOffset())))
+        const made = home(ix, evs, dayOf(now, new Date(now).getTimezoneOffset()))
+        const half = made.next && (await db?.get<unknown>(`play:${made.next.id}`, null))
+        if (!off) setH({ ...made, fresh: made.fresh && !half })
       } catch {
         if (!off) setH('fail')
       }
@@ -68,7 +70,11 @@ export function Component() {
         ) : (
           <p className="text-lg">Every lesson so far is done. Well done.</p>
         )}
-        {h.due > 0 && <p className="text-mute">{h.due} reviews are waiting. The review screen is coming.</p>}
+        {h.due > 0 && (
+          <p className="text-mute">
+            {h.due === 1 ? '1 review is' : `${h.due} reviews are`} waiting. The review screen is coming.
+          </p>
+        )}
       </section>
 
       <section className="flex flex-col gap-1">
@@ -82,20 +88,30 @@ export function Component() {
             max={h.total}
           />
         </label>
-        <p className="text-sm text-mute">An item counts once you still know it a week later.</p>
+        <p className="text-sm text-mute">An item counts once you remember it after a week away from it.</p>
       </section>
 
       {h.worlds.map((w) => (
         <section key={w.name} className="flex flex-col gap-3">
           <h2>{w.name}</h2>
           {w.units.map((u) => (
-            <details key={u.n} className="card !p-0" open={u.lessons.some((l) => l.state === 'next')}>
+            <details
+              key={u.n}
+              className="card group border-2 border-ink !p-0"
+              open={u.lessons.some((l) => l.state === 'next')}
+            >
               <summary className="flex min-h-12 cursor-pointer items-center gap-3 p-4 font-head font-semibold">
                 <span className="min-w-0 flex-1">
                   {u.n}. {u.title}
                 </span>
-                {u.why && <Icon n="lock" />}
-                {u.lessons.every((l) => l.state === 'done' || l.state === 'soon') && <Icon n="check" />}
+                {u.why && <Mark icon="lock" says="Locked" />}
+                {u.soon && <span className="text-sm text-mute">Coming</span>}
+                {!u.soon && u.lessons.every((l) => l.state === 'done' || l.state === 'soon') && (
+                  <Mark icon="check" says="Done" />
+                )}
+                <span aria-hidden="true" className="transition-transform group-open:rotate-90">
+                  <Icon n="next" />
+                </span>
               </summary>
               <div className="flex flex-col gap-2 px-4 pb-4">
                 {u.why && <p className="text-mute">{u.why}</p>}
@@ -115,6 +131,16 @@ export function Component() {
   )
 }
 
+// an icon for the eye, the same in words for a screen reader
+function Mark({ icon, says }: { icon: 'lock' | 'check'; says: string }) {
+  return (
+    <>
+      <Icon n={icon} />
+      <span className="sr-only">{says}</span>
+    </>
+  )
+}
+
 const KIND = { new: 'Lesson', check: 'Unit check', story: 'Scene and game', exam: 'Exam' }
 const NOTE: Record<LessonState, string> = { done: 'Done', next: 'Next', open: '', locked: 'Locked', soon: 'Coming' }
 
@@ -128,7 +154,7 @@ function Lesson({ id, n, kind, state }: { id: string; n: number; kind: keyof typ
       <span className="text-sm">{NOTE[state]}</span>
     </>
   )
-  const look = 'flex min-h-12 items-center gap-2 rounded-2xl px-4'
+  const look = 'flex min-h-12 flex-wrap items-center gap-2 rounded-2xl px-4'
   // only what can be opened gets the ink outline
   if (state === 'locked' || state === 'soon') return <span className={`${look} bg-soft text-mute`}>{body}</span>
   return (
