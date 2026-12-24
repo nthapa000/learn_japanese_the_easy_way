@@ -60,9 +60,19 @@ Left to right: home, further down the map, then the dark theme. Not done: the pl
 
 Checks: 213 unit tests and 32 browser tests pass. Review of [#8](https://github.com/nthapa000/learn_japanese_the_easy_way/pull/8), round 1: the exam units asked you to finish something that could not be finished, an item counted as remembered after one day, folded units did not look tappable, and a screen reader did not hear "Locked". Round 2: at very large text "Coming" was printed over a title. All fixed.
 
+## 24 December: typing in kana
+
+- A learner with no Japanese keyboard can now type `kitte` and see きって under the box.
+- Enter does not submit while a Japanese keyboard is still converting.
+
+![Typing in latin letters](img/w-06-typing.png)
+
+- Checks: 216 unit tests and 34 browser tests.
+- Not done: not tried with a real Japanese keyboard.
+
 ## Where the app stands
 
 - Works: the home map, lessons and unit checks.
-- Still plain: typing has no romaji to kana conversion yet, and the writing pad is a placeholder.
+- Still plain: the writing pad is a placeholder.
 - Not built: reviews, scenes, exams, settings.
 - Not tried: a real screen reader, and sound heard by a person.
