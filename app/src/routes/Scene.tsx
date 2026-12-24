@@ -4,6 +4,7 @@ import {
   beat,
   closeness,
   plain,
+  romaji,
   sceneDue,
   startScene,
   step,
@@ -19,6 +20,7 @@ import { say } from '../lesson/Hear.tsx'
 import { Icon } from '../parts/Icon.tsx'
 import { Ja } from '../parts/Ja.tsx'
 import { Meaning } from '../parts/Meaning.tsx'
+import { Romaji } from '../parts/Romaji.tsx'
 import { Lanterns } from '../parts/Lanterns.tsx'
 import { P } from '../platform.ts'
 import { Curtain } from '../scene/Curtain.tsx'
@@ -40,6 +42,8 @@ const SAID = { clear: 'Heard you clearly', close: 'Close. I heard', other: 'I he
 interface Ready {
   t: Talk
   v: string
+  short: boolean // takes 1 and 2 only, with romaji
+  next: string | undefined
   db: Store | null
   english: boolean
 }
@@ -50,14 +54,16 @@ export function Component() {
 }
 
 function Loader({ id }: { id: string }) {
-  const [ready, setReady] = useState<Ready | 'none' | 'fail' | null>(null)
+  type Shut = { shut: { title: string; from: number } }
+  const [ready, setReady] = useState<Ready | Shut | 'none' | 'fail' | null>(null)
 
   useEffect(() => {
     let off = false
     void (async () => {
-      const d = await loadScene(id).catch(() => 'fail' as const)
-      if (!d || d === 'fail') return void (!off && setReady(d ?? 'none'))
       const db = await store()
+      const evs = (await db?.all().catch(() => [])) ?? []
+      const d = await loadScene(id, evs).catch(() => 'fail' as const)
+      if (!d || d === 'fail' || d.shut) return void (!off && setReady(d ?? 'none'))
       const english = (await db?.get('english', true)) ?? true
       if (!off) setReady({ ...d, db, english })
     })()
@@ -68,17 +74,28 @@ function Loader({ id }: { id: string }) {
     }
   }, [id])
 
-  if (ready && typeof ready === 'object') return <Theatre {...ready} />
+  if (ready && typeof ready === 'object' && 't' in ready) return <Theatre {...ready} />
+  const shut = ready && typeof ready === 'object' ? ready.shut : null
   return (
     <main className="page items-center justify-center text-center">
       {ready === null ? (
         <p role="status">Loading</p>
       ) : (
         <>
-          <h1>{ready === 'none' ? 'No such scene' : 'The scene did not load'}</h1>
+          <h1>{shut ? `Opens at unit ${shut.from}` : ready === 'none' ? 'No such scene' : 'The scene did not load'}</h1>
+          {shut && (
+            <p>
+              Do the lessons up to unit {shut.from}, then play {shut.title}.
+            </p>
+          )}
           <Link className="btn btn-main w-full" to="/scenes">
             All scenes
           </Link>
+          {shut && (
+            <Link className="btn w-full" to="/">
+              To the lessons
+            </Link>
+          )}
         </>
       )}
     </main>
@@ -104,8 +121,10 @@ const soundOf = (b: Beat, t: Talk) =>
       ? { id: `${t.id}-q`, text: t.q.m }
       : { id: b.line.id, text: b.line.m }
 
-function Theatre({ t, v, db, english: was }: Ready) {
-  const [s, setS] = useState<SceneS>(() => startScene(t))
+function Theatre({ t, v, short, next: after, db, english: was }: Ready) {
+  const start = () => startScene(t, t.id, short ? 2 : undefined)
+  const [s, setS] = useState<SceneS>(start)
+  const [latin, setLatin] = useState(short)
   const [turn, setTurn] = useState<Turn>(FRESH)
   const [english, setEnglish] = useState(was)
   const [mic, setMic] = useState(false)
@@ -176,7 +195,8 @@ function Theatre({ t, v, db, english: was }: Ready) {
     if (!db) return setEnd({ due: null, lost: true })
     let saved = false
     try {
-      await db.add({ kind: 'scene', item: t.id, data: { pass: true, right: n.right, tried: n.tried } }, Date.now(), v)
+      const data = { pass: true, right: n.right, tried: n.tried, ...(short && { short }) }
+      await db.add({ kind: 'scene', item: t.id, data }, Date.now(), v)
       saved = true
       setEnd({ due: sceneDue(await db.all(), t.id).due })
     } catch {
@@ -201,12 +221,12 @@ function Theatre({ t, v, db, english: was }: Ready) {
     setEnd(null)
     setMissed(new Set())
     setTurn(FRESH)
-    setS(startScene(t))
+    setS(start())
   }
 
   if (!b)
     return end ? (
-      <Curtain t={t} missed={missed.size} due={end.due} lost={!!end.lost} again={again} />
+      <Curtain t={t} short={short} next={after} missed={missed.size} due={end.due} lost={!!end.lost} again={again} />
     ) : (
       <main className="page items-center justify-center">
         <p role="status">Saving</p>
@@ -282,20 +302,32 @@ function Theatre({ t, v, db, english: was }: Ready) {
           <h1 ref={head} tabIndex={-1} className="min-w-0 text-xl outline-none [overflow-wrap:anywhere]">
             {TAKE[take.name]}
           </h1>
-          {/* only where there is a meaning to show or hide */}
-          {(take.name === 'watch' || b.k === 'ask' || turn.shown) && (
-            <button
-              type="button"
-              className="btn !px-3 text-base aria-pressed:bg-soft"
-              aria-pressed={english}
-              onClick={() => {
-                setEnglish(!english)
-                void db?.set('english', !english)
-              }}
-            >
-              Meaning
-            </button>
-          )}
+          <span className="flex flex-wrap gap-2">
+            {short && (
+              <button
+                type="button"
+                className="btn !px-3 text-base aria-pressed:bg-soft"
+                aria-pressed={latin}
+                onClick={() => setLatin(!latin)}
+              >
+                Romaji
+              </button>
+            )}
+            {/* only where there is a meaning to show or hide */}
+            {(take.name === 'watch' || b.k === 'ask' || turn.shown) && (
+              <button
+                type="button"
+                className="btn !px-3 text-base aria-pressed:bg-soft"
+                aria-pressed={english}
+                onClick={() => {
+                  setEnglish(!english)
+                  void db?.set('english', !english)
+                }}
+              >
+                Meaning
+              </button>
+            )}
+          </span>
         </div>
         <Stage t={t} who={speaker} mood={turn.mood} />
 
@@ -303,6 +335,7 @@ function Theatre({ t, v, db, english: was }: Ready) {
           <Bubble name="Did you catch it?" {...(sound && { sound })}>
             <p className="text-xl">
               <Ja m={t.q.m} gap />
+              {latin && <Romaji m={t.q.m} />}
             </p>
             {english && t.q.en && <p className="text-mute">{t.q.en}</p>}
           </Bubble>
@@ -333,6 +366,7 @@ function Theatre({ t, v, db, english: was }: Ready) {
               <>
                 <p className="text-xl leading-loose">
                   <Ja m={b.line.m} gap />
+                  {latin && <Romaji m={b.line.m} />}
                 </p>
                 {/* after the first take, the meaning waits for the answer */}
                 {english && (take.name === 'watch' || turn.shown) && (
@@ -358,6 +392,7 @@ function Theatre({ t, v, db, english: was }: Ready) {
                   </button>
                   <span className="min-w-0 [overflow-wrap:anywhere]">
                     <Ja m={w.m} /> {w.en}
+                    {latin && <Romaji m={w.m} />}
                   </span>
                 </li>
               ))}
@@ -373,7 +408,7 @@ function Theatre({ t, v, db, english: was }: Ready) {
                   key={o}
                   type="button"
                   data-opt
-                  className="btn w-full text-left aria-pressed:border-good aria-pressed:bg-soft"
+                  className="btn w-full flex-col !items-start text-left aria-pressed:border-good aria-pressed:bg-soft"
                   aria-pressed={turn.shown && i === b.ans}
                   disabled={turn.bad.includes(i) || (turn.shown && i !== b.ans)}
                   onClick={() => {
@@ -384,6 +419,7 @@ function Theatre({ t, v, db, english: was }: Ready) {
                   }}
                 >
                   <Ja m={o} />
+                  {latin && <Romaji m={o} />}
                 </button>
               ))}
             </div>
@@ -396,17 +432,19 @@ function Theatre({ t, v, db, english: was }: Ready) {
                   key={o.id}
                   type="button"
                   data-opt
-                  className="btn w-full text-left leading-loose aria-pressed:border-good aria-pressed:bg-soft"
+                  className="btn w-full flex-col !items-start text-left leading-loose aria-pressed:border-good aria-pressed:bg-soft"
                   aria-pressed={turn.shown && i === b.ans}
                   disabled={turn.bad.includes(i) || (turn.shown && i !== b.ans)}
                   onClick={() => {
                     if (turn.shown) return
                     if (i === b.ans) return right(turn.tries ? 'That is it.' : 'Clear. They understood you at once.')
                     const first = b.line.m.split(' ')[0]!
-                    wrong(`They look puzzled. Your line starts with ${plain(first)}`, { bad: [...turn.bad, i] })
+                    const read = latin ? ` (${romaji(first)})` : ''
+                    wrong(`They look puzzled. Your line starts with ${plain(first)}${read}`, { bad: [...turn.bad, i] })
                   }}
                 >
                   <Ja m={o.m} />
+                  {latin && <Romaji m={o.m} />}
                 </button>
               ))}
             </div>

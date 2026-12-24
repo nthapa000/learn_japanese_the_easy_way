@@ -12,6 +12,13 @@ const BUILT = new Set<Row['kind']>(['new', 'check'])
 export const STAR_ROW = 'u34l02'
 const built = (l: Row) => BUILT.has(l.kind) || l.id === STAR_ROW
 
+// the unit of the next lesson, or the last one when none is left
+export function reached(ix: IndexFile, evs: readonly Ev[]): number {
+  const order = ix.units.flatMap((u) => u.lessons.filter(built).map((l) => l.id))
+  const at = nextLesson(order, finished(evs))
+  return at ? ix.units.find((u) => u.lessons.some((l) => l.id === at))!.n : ix.units.length
+}
+
 export function home(ix: IndexFile, evs: readonly Ev[], today: string) {
   const done = finished(evs)
   const order = ix.units.flatMap((u) => u.lessons.filter(built).map((l) => l.id))

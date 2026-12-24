@@ -1,5 +1,6 @@
 import AxeBuilder from '@axe-core/playwright'
 import { expect, test, type Page } from '@playwright/test'
+import { atUnit } from './seed.ts'
 
 const FIVE = [
   ['c_s01', 'First day on the team'],
@@ -15,6 +16,8 @@ test.beforeEach(async ({ page }) => {
   await page.addInitScript(() =>
     Object.assign(window, { SpeechRecognition: undefined, webkitSpeechRecognition: undefined }),
   )
+  // far enough on that these scenes have all their takes
+  await atUnit(page, 31)
 })
 
 // plays whatever the screen asks, not always rightly, until the curtain
@@ -49,11 +52,11 @@ for (const [id, title] of FIVE)
     await expect(page.getByText(/Play it again on/)).toBeVisible()
   })
 
-test('the list shows the five scenes, and a played one says when to come back', async ({ page }) => {
+test('a played scene says when to come back', async ({ page }) => {
   test.slow()
   await page.goto('/')
   await page.getByRole('link', { name: 'Conversations' }).click()
-  for (const [, title] of FIVE) await expect(page.getByRole('link', { name: title })).toBeVisible()
+  await page.getByRole('button', { name: 'Software team' }).click()
   await page.getByRole('link', { name: 'First day on the team' }).click()
   await play(page)
   await page.getByText('What this scene rests on').click()

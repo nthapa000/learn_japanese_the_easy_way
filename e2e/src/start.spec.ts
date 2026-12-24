@@ -80,7 +80,7 @@ test('the chosen conversations come first', async ({ page }) => {
   // leaving before the choice is written would lose it
   await page.getByRole('heading', { name: 'Can you already read kana?' }).waitFor()
   await page.goto('/scenes')
-  await expect(page.getByRole('listitem').first()).toContainText('At the convenience store')
+  await expect(page.getByRole('button', { name: 'Daily life' })).toHaveAttribute('aria-pressed', 'true')
 })
 
 test('it can be skipped', async ({ page }) => {

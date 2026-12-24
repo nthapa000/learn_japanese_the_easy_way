@@ -4,19 +4,20 @@ import { useState } from 'react'
 import { Link } from 'react-router'
 import { Chochi } from '../parts/Chochi.tsx'
 import { Ja } from '../parts/Ja.tsx'
-import { nice, OPEN } from './data.ts'
+import { nice } from './data.ts'
 
 interface Props {
   t: Talk
+  short: boolean // only takes 1 and 2 were played
+  next: string | undefined
   missed: number
   due: string | null
   lost: boolean // this play did not reach the device's storage
   again: () => void
 }
 
-export function Curtain({ t, missed, due, lost, again }: Props) {
+export function Curtain({ t, short, next, missed, due, lost, again }: Props) {
   const [open, setOpen] = useState(false)
-  const next = OPEN[(OPEN.indexOf(t.id) + 1) % OPEN.length]!
   return (
     <main className="page">
       <div className="flex flex-col items-center gap-2 text-center">
@@ -34,6 +35,7 @@ export function Curtain({ t, missed, due, lost, again }: Props) {
         </p>
         {lost && <p role="alert">This play could not be saved on this device.</p>}
         {due && <p className="font-semibold">Play it again on {nice(due)}.</p>}
+        {short && <p className="font-semibold">Takes 3 and 4 open at unit {t.from}.</p>}
       </div>
       {t.change && (
         <section className="card">
@@ -79,9 +81,11 @@ export function Curtain({ t, missed, due, lost, again }: Props) {
           </div>
         )}
       </details>
-      <Link className="btn btn-main w-full" to={`/scene/${next}`}>
-        Next scene
-      </Link>
+      {next && (
+        <Link className="btn btn-main w-full" to={`/scene/${next}`}>
+          Next scene
+        </Link>
+      )}
       <button type="button" className="btn w-full" onClick={again}>
         Play this one again
       </button>
