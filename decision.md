@@ -316,4 +316,5 @@ Each entry gives what was weighed, what was picked and why, and what it costs. E
 - The sound-alike words are a list of 12 pairs of word ids in content/twins.json, built from words already in the course. Weighed: finding them by a rule, which also pairs words nobody confuses.
 - The second voice is one extra clip for each word in the list (23 files, made with the free voice). Weighed: two voices for every word, which adds far more to what is saved for offline use.
 - Logic tests were written first. Browser tests were written with the screen.
+- Review round 1 (PR 14): pairs now skip words that could answer for each other (the same rule as wrong choices) and words from later lessons; focus moves to the next sign after a pair. Left as they are: two older units ask a sound-alike before its partner is met, and the pairs screen has no number keys.
 

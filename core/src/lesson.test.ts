@@ -5,7 +5,17 @@ import { load, make } from '../../content/src/make.ts'
 import { check, clean } from './check.ts'
 import type { Skill } from './events.ts'
 import { plain } from './ja.ts'
-import { checkLesson, gapOf, newLesson, reviewAsk, tilesOf, type Ask, type Pool, type Step } from './lesson.ts'
+import {
+  checkLesson,
+  gapOf,
+  newLesson,
+  reviewAsk,
+  tilesOf,
+  wordMark,
+  type Ask,
+  type Pool,
+  type Step,
+} from './lesson.ts'
 import { seeded } from './rnd.ts'
 
 const { index, files } = make(load(resolve(import.meta.dirname, '../../content')))
@@ -258,5 +268,42 @@ describe('match pairs and sound-alike words', () => {
       voices.add(s.q.snd!.endsWith('-b') ? 'b' : 'a')
     }
     expect(voices.size).toBe(2)
+  })
+
+  // the words behind a set of pairs; a set of signs has none
+  const wordsOf = (u: UnitFile, pairs: { m: string; en: string }[]) =>
+    pairs.flatMap((p) => {
+      const all = units.slice(0, u.n).flatMap((x) => x.words)
+      return all.find((w) => wordMark(w) === p.m && w.en === p.en) ?? []
+    })
+
+  it('never puts two words with a shared meaning, reading or spelling side by side', () => {
+    const senses = (en: string) =>
+      en
+        .toLowerCase()
+        .replace(/\([^)]*\)/g, '')
+        .split(/[,;/]/)
+        .map((x) => x.trim())
+    for (const { l, u, s } of matches) {
+      const ws = wordsOf(u, s.pairs)
+      for (const [i, a] of ws.entries())
+        for (const b of ws.slice(i + 1)) {
+          const at = `${l.id} ${a.w} ${a.en} / ${b.w} ${b.en}`
+          expect(a.same, at).not.toContain(b.id)
+          expect(a.w, at).not.toBe(b.w)
+          expect(clean(a.k), at).not.toBe(clean(b.k))
+          expect(
+            senses(a.en).filter((x) => senses(b.en).includes(x)),
+            at,
+          ).toEqual([])
+        }
+    }
+  })
+
+  it('fills up only with words already taught', () => {
+    for (const { l, u, s } of matches) {
+      const later = u.lessons.slice(u.lessons.findIndex((x) => x.id === l.id) + 1).flatMap((x) => x.words)
+      for (const w of wordsOf(u, s.pairs)) expect(later, `${l.id} ${w.w}`).not.toContain(w.id)
+    }
   })
 })

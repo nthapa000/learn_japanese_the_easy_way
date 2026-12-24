@@ -559,13 +559,17 @@ export function newLesson(row: LessonRow, u: UnitFile, pool: Pool, seed = row.id
 function matchOf(row: LessonRow, u: UnitFile, pool: Pool, r: Rnd): Ask | null {
   const signs = row.kana.flatMap((c) => u.kana.filter((k) => k.ch === c && k.kind !== 'mark'))
   const own = row.words.map((i) => u.words.find((w) => w.id === i)!)
-  const all: (Pair & { item: string })[] =
+  const later = new Set(u.lessons.slice(u.lessons.findIndex((l) => l.id === row.id) + 1).flatMap((l) => l.words))
+  const before = pool.words.filter((w) => !later.has(w.id))
+  const all: (Pair & { item: string; word?: Word })[] =
     signs.length >= 5
       ? mix(signs, r).map((k) => ({ item: k.id, m: k.ch, en: k.ro }))
-      : [...mix(own, r), ...mix(pool.words, r)].map((w) => ({ item: w.id, m: wm(w), en: w.en, ...hi(w) }))
-  const five: (Pair & { item: string })[] = []
-  for (const p of all)
-    if (five.length < 5 && !five.some((o) => o.item === p.item || o.m === p.m || o.en === p.en)) five.push(p)
+      : [...mix(own, r), ...mix(before, r)].map((w) => ({ item: w.id, m: wm(w), en: w.en, word: w, ...hi(w) }))
+  const five: typeof all = []
+  // two words that could answer for each other are never both on the screen
+  const taken = (p: (typeof all)[number]) =>
+    five.some((o) => o.m === p.m || o.en === p.en || (o.word && p.word && clash(o.word, p.word)))
+  for (const p of all) if (five.length < 5 && !taken(p)) five.push(p)
   if (five.length < 5 || !(signs.length || own.length)) return null
   return {
     t: 'match',
