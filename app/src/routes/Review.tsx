@@ -53,6 +53,10 @@ export function Component() {
   const [missed, setMissed] = useState<Answer>(null)
   // one entry for each answer written, so it can be taken back
   const [written, setWritten] = useState<{ from: number; ev: Promise<Ev> }[]>([])
+  // undo stops at the last card left out, as that line cannot be taken back here
+  const [floor, setFloor] = useState(0)
+  // skip and know wake a moment after a card appears, so a double tap cannot reach the next one
+  const [armed, setArmed] = useState(-1)
   const head = useRef<HTMLHeadingElement>(null)
   const form = useRef<HTMLFormElement>(null)
 
@@ -69,6 +73,12 @@ export function Component() {
 
   const play = ready && typeof ready === 'object' ? restore(ready.steps, acts) : null
   useStepFocus(form, head, play?.at, play?.phase)
+  const at = play?.at
+  useEffect(() => {
+    if (at === undefined) return
+    const t = setTimeout(() => setArmed(at), 500)
+    return () => clearTimeout(t)
+  }, [at])
 
   if (ready === 'fail' || ready === 'none')
     return (
@@ -127,10 +137,11 @@ export function Component() {
   const pass = (data: { later: true } | { known: true }) => {
     if (!s) return
     void db.add({ kind: 'setting', item: s.item, data }, Date.now(), v)
+    setFloor(acts.length + 1)
     step('skip')
   }
 
-  const back = written.length > 0 && (
+  const back = (written.at(-1)?.from ?? -1) >= floor && (
     <button type="button" className="btn-bare min-h-12 underline" onClick={undo}>
       Undo last answer
     </button>
@@ -142,10 +153,14 @@ export function Component() {
       <main className="page items-center justify-center text-center">
         <Chochi pose={n ? 'cheer' : 'sleep'} size={160} sway />
         <h1 ref={(h) => h?.focus()} tabIndex={-1} className="outline-none">
-          {n ? 'You are done for today' : 'Nothing to review yet'}
+          {n ? 'You are done for today' : play.steps.length ? 'Nothing left for today' : 'Nothing to review yet'}
         </h1>
         <p className="text-xl">
-          {n ? `${n === 1 ? '1 card' : `${n} cards`} reviewed today.` : 'Cards come back the day after a lesson.'}
+          {n
+            ? `${n === 1 ? '1 card' : `${n} cards`} reviewed today.`
+            : play.steps.length
+              ? 'Skipped cards come back tomorrow.'
+              : 'Cards come back the day after a lesson.'}
         </p>
         <Link className="btn btn-main w-full" to="/">
           Go home
@@ -187,10 +202,20 @@ export function Component() {
         <div className="flex flex-wrap justify-center gap-x-4">
           {play.phase === 'ask' && !s.id.endsWith('~') && (
             <>
-              <button type="button" className="btn-bare min-h-12 underline" onClick={() => pass({ later: true })}>
+              <button
+                type="button"
+                className="btn-bare min-h-12 underline"
+                onClick={() => pass({ later: true })}
+                disabled={armed !== play.at}
+              >
                 Skip today
               </button>
-              <button type="button" className="btn-bare min-h-12 underline" onClick={() => pass({ known: true })}>
+              <button
+                type="button"
+                className="btn-bare min-h-12 underline"
+                onClick={() => pass({ known: true })}
+                disabled={armed !== play.at}
+              >
                 I know this
               </button>
             </>

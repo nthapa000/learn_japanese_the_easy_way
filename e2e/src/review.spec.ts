@@ -62,3 +62,48 @@ test('the review screen has no accessibility faults and fits', async ({ page }) 
   expect((await new AxeBuilder({ page }).analyze()).violations).toEqual([])
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(360)
 })
+
+// the lines written by the learner that are not answers
+const marks = (page: Page) =>
+  page.evaluate(
+    () =>
+      new Promise<number>((done) => {
+        const open = indexedDB.open('n5')
+        open.onsuccess = () => {
+          const get = open.result.transaction('evs').objectStore('evs').getAll()
+          get.onsuccess = () => {
+            open.result.close()
+            done((get.result as { data: { known?: boolean } }[]).filter((e) => e.data.known).length)
+          }
+        }
+      }),
+  )
+
+test('undo does not reach back past a skip', async ({ page }) => {
+  await withReviews(page)
+  const box = page.getByRole('textbox')
+  if (await box.isVisible()) await box.fill('x')
+  else await page.locator('main button[aria-pressed]:enabled').first().click()
+  await page.getByRole('button', { name: 'Check' }).click()
+  const undo = page.getByRole('button', { name: 'Undo last answer' })
+  await expect(undo).toBeVisible()
+  // finish this card, then leave the next one for today
+  const skip = page.getByRole('button', { name: 'Skip today' })
+  for (let i = 0; i < 6 && !(await skip.isVisible()); i++) {
+    const go = page.getByRole('button', { name: /^(Check|Continue)$/ })
+    if ((await go.textContent()) === 'Check') await page.locator('main button[aria-pressed]:enabled').first().click()
+    await go.click()
+  }
+  await skip.click()
+  await expect(undo).toHaveCount(0)
+})
+
+test('a double tap marks one item as known, and skipping all says the day is done', async ({ page }) => {
+  await withReviews(page)
+  await page.getByRole('button', { name: 'I know this' }).dblclick()
+  await expect.poll(() => marks(page)).toBe(1)
+  const skip = page.getByRole('button', { name: 'Skip today' })
+  const end = page.getByRole('heading', { name: /for today|to review/ })
+  for (let i = 0; i < 40 && !(await end.isVisible()); i++) await skip.click()
+  await expect(page.getByRole('heading', { name: 'Nothing left for today' })).toBeVisible()
+})
