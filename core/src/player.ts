@@ -10,7 +10,8 @@ export interface Play {
   at: number
   phase: Phase
   // the first try at each question, which is what reviews are planned from
-  log: { item: string; skill: Skill; right: boolean }[]
+  // once: scored, with no review card to follow
+  log: { item: string; skill: Skill; right: boolean; once?: true }[]
 }
 
 export const start = (steps: Step[]): Play => ({ steps, at: 0, phase: steps.length ? 'ask' : 'done', log: [] })
@@ -28,7 +29,10 @@ export function act(p: Play, a: Act): Play {
     return { ...p, at, phase: at < p.steps.length ? 'ask' : 'done' }
   }
   if (!open || s.t === 'meet') return p
-  const log = p.phase === 'ask' && !again(s) ? [...p.log, { item: s.item, skill: s.skill, right: a === 'ok' }] : p.log
+  const log =
+    p.phase === 'ask' && !again(s)
+      ? [...p.log, { item: s.item, skill: s.skill, right: a === 'ok', ...(s.t === 'star' && { once: true as const }) }]
+      : p.log
   if (a === 'ok') return { ...p, log, phase: 'right' }
   if (p.phase === 'ask') return { ...p, log, phase: 'hint' }
   // missed twice: shown now, asked once more at the end
@@ -43,7 +47,7 @@ export const score = (p: Play) => ({ right: p.log.filter((l) => l.right).length,
 
 // the choice for pick and particle, the typed text, or the tile numbers in order
 export function judge(s: Ask, a: number | string | number[]): boolean {
-  if (s.t === 'pick' || s.t === 'part') return a === s.ans
+  if (s.t === 'pick' || s.t === 'part' || s.t === 'star') return a === s.ans
   if (s.t === 'type') return check(String(a), s.ok).ok
   if (s.t !== 'tiles' || !Array.isArray(a)) return false
   return plain(a.map((i) => s.tiles[i]).join(' ')).replace(/[。、]/g, '') === s.ok
@@ -65,7 +69,7 @@ export function whyWrong(s: Ask, a: number | string | number[]): string | undefi
 export function results(p: Play, lesson: string): Pick<Ev, 'kind' | 'item' | 'skill' | 'grade' | 'data'>[] {
   // one review line for each item and skill, from the first time it was asked
   const first = new Map<string, Play['log'][number]>()
-  for (const l of p.log) if (!first.has(`${l.item}:${l.skill}`)) first.set(`${l.item}:${l.skill}`, l)
+  for (const l of p.log) if (!l.once && !first.has(`${l.item}:${l.skill}`)) first.set(`${l.item}:${l.skill}`, l)
   const { right, all } = score(p)
   return [
     ...[...first.values()].map((l) => ({

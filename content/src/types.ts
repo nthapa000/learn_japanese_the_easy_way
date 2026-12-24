@@ -111,7 +111,16 @@ export interface UnitFile {
   lessons: LessonRow[]
   talk: Talk | null
   strokes: Record<string, string[]>
-  forms: { id: string; w: string; k: string; type: string; f: Record<string, [string, string]> }[]
+  // alt: other ways to write the negative, all of them right
+  forms: {
+    id: string
+    w: string
+    k: string
+    type: string
+    f: Record<string, [string, string]>
+    alt?: string[]
+    h?: string // the dictionary's spelling, where the course writes it another way
+  }[]
 }
 export interface IndexFile {
   v: string // changes when any content changes

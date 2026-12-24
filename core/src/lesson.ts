@@ -1,6 +1,7 @@
 import type { Gram, KanaC, KanjiC, LessonRow, Sent, UnitFile, Word } from '@n5/content'
 import { clean } from './check.ts'
 import type { Skill } from './events.ts'
+import { formAsks, type Forms } from './forms.ts'
 import { groups, plain, spaced } from './ja.ts'
 import { mix, seeded, type Rnd } from './rnd.ts'
 
@@ -48,6 +49,17 @@ export type Step =
       show: string
       snd?: string
     })
+  | (Base & {
+      t: 'star'
+      ask: string
+      q: Q
+      before: string
+      after: string
+      star: number // which of the four blanks carries the star
+      opts: string[]
+      ans: number
+      show: string
+    })
   | (Base & { t: 'trace'; ask: string; ch: string; guide: boolean; q: Q })
   // practice only: it never counts for or against anyone
   | (Base & { t: 'match'; ask: string; q: Q; pairs: Pair[]; right: number[] })
@@ -57,6 +69,7 @@ export interface Pool {
   words: readonly Word[] // everything taught up to here
   kana: ReadonlySet<string> // kana the learner can read
   kanji?: readonly KanjiC[] // taught up to here, for wrong choices
+  forms?: readonly Forms[] // verbs and adjectives, to change the form of
 }
 
 const wm = (w: Word) => (w.w === w.k || !/[一-龥々]/.test(w.w) ? w.w : `{${w.w}|${w.k}}`)
@@ -528,7 +541,7 @@ export function newLesson(row: LessonRow, u: UnitFile, pool: Pool, seed = row.id
       notice: [m.gq.mean(s[0]!)],
       one: a,
       two: qs[1] ?? m.gq.type(s.at(-1)!),
-      use: qs.slice(2, 3),
+      use: [...qs.slice(2, 3), ...formAsks(g, pool, r, 2)],
     })
   }
   // small groups: meet, notice, and only later recall
@@ -624,6 +637,8 @@ export function checkLesson(u: UnitFile, pool: Pool, seed: string, count = 12): 
     const q = i % 2 ? m.gq.part(s) : m.gq.tiles(s)
     return q ? [q] : []
   })
+  // changing a form is grammar too
+  gram.splice(1, 0, ...u.gram.flatMap((g) => formAsks(g.id, pool, r, 1)).slice(0, 2))
   // take turns, so each kind is in the check
   const piles = [signs, words, gram, kanji].filter((p) => p.length)
   const out: Ask[] = []
@@ -661,6 +676,8 @@ export function reviewAsk(item: string, skill: Skill, u: UnitFile, pool: Pool, s
       q =
         skill === 'hear' ? m.gq.mean(s) : r() < 0.5 ? (m.gq.part(s) ?? m.gq.tiles(s)) : (m.gq.tiles(s) ?? m.gq.part(s))
     q ??= s ? m.gq.type(s) : null
+    // now and then the form itself is what comes back
+    if (skill !== 'hear' && r() < 0.34) q = formAsks(item, pool, r, 1)[0] ?? q
   }
   return q && { ...q, skill, id: `${item}:${skill}` }
 }

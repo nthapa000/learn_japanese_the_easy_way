@@ -28,31 +28,75 @@ export function Ask({ s, phase, val, missed, onVal }: Props) {
     return i === val ? 'pick' : 'none'
   }
   const pick = (i: number) => {
-    if (s.t !== 'pick') return
-    const o = s.opts[i]!
-    if (o.snd) say(o.snd)
+    if (s.t === 'pick') {
+      const o = s.opts[i]!
+      if (o.snd) say(o.snd)
+    }
     onVal(i)
   }
-  useNumbers(s.t === 'pick' && !done ? s.opts.length : 0, missed, pick)
+  useNumbers((s.t === 'pick' || s.t === 'star') && !done ? s.opts.length : 0, missed, pick)
   return (
     <div className="flex flex-col gap-4">
-      <div className="card flex flex-col items-center gap-2 text-center">
-        {s.q.m &&
-          !hidden &&
-          (s.q.big ? (
-            <span lang="ja" className="text-8xl" style={{ fontFamily: 'var(--font-klee)' }}>
-              {s.q.m}
-            </span>
-          ) : (
-            <Ja m={s.q.m} className="text-3xl" />
-          ))}
-        {s.q.en && (
-          <div>
-            <Meaning en={s.q.en} {...(s.q.hi && { hi: s.q.hi })} {...(s.q.of && { of: s.q.of })} cls="text-2xl" />
+      {s.t !== 'star' && (
+        <div className="card flex flex-col items-center gap-2 text-center">
+          {s.q.m &&
+            !hidden &&
+            (s.q.big ? (
+              <span lang="ja" className="text-8xl" style={{ fontFamily: 'var(--font-klee)' }}>
+                {s.q.m}
+              </span>
+            ) : (
+              <Ja m={s.q.m} className="text-3xl" />
+            ))}
+          {s.q.en && (
+            <div>
+              <Meaning en={s.q.en} {...(s.q.hi && { hi: s.q.hi })} {...(s.q.of && { of: s.q.of })} cls="text-2xl" />
+            </div>
+          )}
+          {s.q.snd && <Hear id={s.q.snd} />}
+        </div>
+      )}
+
+      {s.t === 'star' && (
+        <>
+          {/* the exam's own layout: the sentence with four blanks, one of them starred */}
+          <p lang="ja" className="card flex flex-wrap items-end justify-center gap-x-1 gap-y-3 text-2xl">
+            <Ja m={s.before} gap />
+            {[0, 1, 2, 3].map((i) => (
+              <span key={i} data-blank className="inline-block min-w-10 border-b-4 border-ink text-center">
+                {i === s.star ? (
+                  // once it is over, the star holds the right piece
+                  done || typeof val === 'number' ? (
+                    <Ja m={s.opts[done ? s.ans : (val as number)]!} />
+                  ) : (
+                    <>
+                      <span aria-hidden="true">★</span>
+                      <span className="sr-only">star</span>
+                    </>
+                  )
+                ) : (
+                  '\u00a0'
+                )}
+              </span>
+            ))}
+            <Ja m={s.after} gap />
+          </p>
+          <div className="grid grid-cols-2 gap-3">
+            {s.opts.map((o, i) => (
+              <Opt
+                key={o}
+                num={i + 1}
+                mark={mark(i, s.ans)}
+                disabled={done || i === missed}
+                onPick={() => pick(i)}
+                lang="ja"
+              >
+                <Ja m={o} />
+              </Opt>
+            ))}
           </div>
-        )}
-        {s.q.snd && <Hear id={s.q.snd} />}
-      </div>
+        </>
+      )}
 
       {s.t === 'pick' && (
         <div className="flex flex-col gap-3">

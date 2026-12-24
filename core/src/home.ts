@@ -8,14 +8,17 @@ export type LessonState = 'done' | 'next' | 'open' | 'locked' | 'soon'
 type Row = IndexFile['units'][number]['lessons'][number]
 // scenes, games and exams have no screen yet, so they never hold a learner back
 const BUILT = new Set<Row['kind']>(['new', 'check'])
+// the one exam part with a screen so far
+export const STAR_ROW = 'u34l02'
+const built = (l: Row) => BUILT.has(l.kind) || l.id === STAR_ROW
 
 export function home(ix: IndexFile, evs: readonly Ev[], today: string) {
   const done = finished(evs)
-  const order = ix.units.flatMap((u) => u.lessons.filter((l) => BUILT.has(l.kind)).map((l) => l.id))
+  const order = ix.units.flatMap((u) => u.lessons.filter(built).map((l) => l.id))
   const at = nextLesson(order, done)
   const limit = at ? order.indexOf(at) : order.length
   const state = (l: Row): LessonState => {
-    if (!BUILT.has(l.kind)) return 'soon'
+    if (!built(l)) return 'soon'
     if (done.has(l.id)) return 'done'
     if (l.id === at) return 'next'
     return order.indexOf(l.id) < limit ? 'open' : 'locked'

@@ -134,6 +134,8 @@ export const Question = z.object({
   chunks: z.array(Txt).length(4).optional(),
   tail: Txt.optional(),
   answer_chunk: z.number().optional(),
+  star_position: z.number().int().min(1).max(4).optional(),
+  order: z.array(z.number().int().min(0).max(3)).length(4).optional(),
   passage: Txt.optional(),
   passage_id: z.string().optional(),
   gap: z.number().optional(),
