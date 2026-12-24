@@ -126,6 +126,18 @@ Answers to the follow-up questions:
 
 > you can work upto 5 agents parallely its fine
 
+**P21, 25 December 2026**
+
+> hey i am switching to claud duet now
+
+Done: unfinished work saved to wip branches, a handover note written, agents stopped.
+
+**P22, 25 December 2026**
+
+> you start again friend you can run as many agent you want to run in parallely start immediately
+
+Done: eight builders started. Not more, because the machine has two processors.
+
 ## 2. Decisions
 
 | No. | Decision | Why | From |
@@ -479,6 +491,19 @@ Each entry gives what was weighed, what was picked and why, and what it costs. E
 
 - At most five agents at once (three at first, raised the same day), builders and reviewers together. Builders work on tasks that touch different screens, each in its own copy of the code and on its own test port. Pull requests, review posts and merges stay one at a time.
 - Cost: the machine has two processors, so browser tests run slower side by side, and a later merge may need conflicts sorted out.
+
+### Server and action table (B-01)
+
+| Weighed | Picked | Why | Cost |
+|---|---|---|---|
+| A new migration, or editing 0001 | A new one, 0002 | Numbered history stays as written | Two files to apply |
+| Content version as text, or the app sending a number | Text | The app sends a hash, which the old number column would have refused | Versions cannot be put in order |
+| The server's default grants, or removing all first | Remove all, then allow read and add | Old and new projects end up the same | Four lines of SQL |
+| A local Postgres with a stand-in sign-in, PGlite, or Supabase's own tools | Local Postgres | No new package and no Docker | Real sign-in is not tested |
+| Rules inside `pnpm check`, or apart | Apart, `pnpm rules` | `pnpm check` must work with no Postgres | Easy to forget locally; CI runs it |
+| A step in the check job, or a new job | A step | That job already gates merging | Every run also starts Postgres |
+
+- After review: the version, item and skill are capped at 64 bytes, as one row could hold 20 million characters. The longest id in the content is far below that. The tests now send a forged line without "skip if present", which had hidden a broken insert rule.
 
 ### Reply, repeat aloud, say why (W-20)
 
