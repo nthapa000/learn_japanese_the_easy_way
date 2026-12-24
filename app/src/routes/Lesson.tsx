@@ -3,6 +3,8 @@ import { useEffect, useRef, useState, type FormEvent } from 'react'
 import { Link, useParams } from 'react-router'
 import { loadLesson, unitOf } from '../data.ts'
 import { Feedback } from '../lesson/Feedback.tsx'
+import { useAuto } from '../lesson/auto.ts'
+import { why } from '../lesson/why.ts'
 import { useStepFocus } from '../lesson/focus.ts'
 import { Ask, type Answer } from '../lesson/Ask.tsx'
 import { say } from '../lesson/Hear.tsx'
@@ -63,6 +65,9 @@ function Lesson({ id }: { id: string }) {
   const at = play?.at
   const phase = play?.phase
   useStepFocus(form, head, at, phase)
+  // `next` is made further down, once the lesson has loaded
+  const next = useRef(() => {})
+  const stray = useAuto(phase, at, !!why(play), () => next.current())
 
   if (ready === 'fail')
     return (
@@ -108,6 +113,16 @@ function Lesson({ id }: { id: string }) {
     void db.finish(results(p, id), `play:${id}`, Date.now(), d.v)
   }
 
+  next.current = () => step('next')
+
+  // the answer is kept as the learner gave it
+  const dispute = () => {
+    if (!db || s?.t === 'meet' || !s) return
+    const said = Array.isArray(missed) ? missed.join(' ') : String(missed)
+    void db.add({ kind: 'setting', data: { said, step: s.id } }, Date.now(), d.v)
+    form.current?.querySelector('input')?.focus()
+  }
+
   // scenes and games are not built, so there is nothing to finish yet
   if (!ready.steps.length)
     return (
@@ -130,6 +145,7 @@ function Lesson({ id }: { id: string }) {
 
   const submit = (e: FormEvent) => {
     e.preventDefault()
+    if (stray()) return
     if (s.t === 'trace') return step('skip')
     if (s.t === 'match') return void (!unjoined && step('skip'))
     if (s.t === 'meet' || !open) return step('next')
@@ -167,7 +183,9 @@ function Lesson({ id }: { id: string }) {
       </main>
       <footer className="sticky bottom-0 -mx-4 flex flex-col gap-2 bg-bg px-4 pt-2 pb-4">
         <div aria-live="polite">
-          {s.t !== 'meet' && s.t !== 'trace' && s.t !== 'match' && <Feedback s={s} phase={play.phase} />}
+          {s.t !== 'meet' && s.t !== 'trace' && s.t !== 'match' && (
+            <Feedback s={s} phase={play.phase} onDispute={db ? dispute : undefined} />
+          )}
         </div>
         <button
           type="submit"

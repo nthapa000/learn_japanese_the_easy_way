@@ -182,6 +182,16 @@ Checks: 213 unit tests and 32 browser tests pass. Review of [#8](https://github.
 - Result on GitHub: 7.2 to 6.4 minutes, all 96 passed, and the review found nothing to fix. Smaller than the gain on a local machine.
 - Not done: new tests will use up the margin. Splitting into two jobs is the next step if so.
 
+## 24 December: the answer sheet
+
+- A right answer moves on by itself after a second, unless there is a tip to read. A miss always waits.
+- After a miss on a typed or built answer you can press "My answer should count".
+
+<img src="img/w-10-miss.png" width="300">
+
+- Checks: 266 unit tests, 100 browser tests including large text in the dark theme.
+- Not done: nobody reads the noted answers yet, and the one second has not been tried by a person.
+
 ## Where the app stands
 
 - Works: the first visit, the home map, lessons, unit checks, reviews and five conversations.
