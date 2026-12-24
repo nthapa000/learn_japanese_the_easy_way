@@ -32,3 +32,11 @@ it('finds repeated options', () =>
   expect(
     with_((x) => (x.exams[0]!.questions[0]!.options![1]!.text = x.exams[0]!.questions[0]!.options![0]!.text)),
   ).toContain('x0_01'))
+
+it('finds a lesson word that does not exist', () =>
+  expect(with_((x) => x.lessons[0]!.vocab_ids.push('v9999'))).toContain('no word v9999'))
+it('finds a word taught outside its unit', () =>
+  expect(with_((x) => x.lessons.at(-20)!.vocab_ids.push(x.units[0]!.vocab_ids[0]!))).toContain('not in its unit'))
+it('finds a lesson sign that its unit does not have', () =>
+  expect(with_((x) => x.lessons[0]!.kana.push('ん'))).toContain('not in its unit'))
+it('finds a repeated id', () => expect(with_((x) => x.vocab.push({ ...x.vocab[0]! }))).toContain('id used twice'))

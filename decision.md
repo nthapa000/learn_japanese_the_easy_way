@@ -214,3 +214,7 @@ Each entry gives what was weighed, what was picked and why, and what it costs. E
 - A card that has just opened waits behind cards already asked, and does not count as heard.
 - Testing out records nothing for recall until hearing has opened. Left as it is until the test-out screen is built, when what it should open can be decided.
 
+**Review of the content checks (PR 1).**
+- Added: every word, grammar point, kanji and sign in a lesson must exist and belong to the lesson's unit, and ids may not repeat.
+- C-03 also asks for "no text from the checking corpora in the pack". It was marked done without it. Weighed: a committed list of sentence hashes, or leaving it out. Left out for now: the corpora are not in the repository, and short everyday lines match published sentences by chance (46 of 559), so a plain match would mostly raise false alarms. C-03 is marked partly done.
+

@@ -7,6 +7,24 @@ export function problems(d: Pack): string[] {
   const words = new Map(d.vocab.map((v) => [v.id, v]))
   const gram = new Set(d.grammar.map((g) => g.id))
   const sents = new Set(d.sentences.map((s) => s.id))
+  for (const [name, list] of [
+    ['word', d.vocab],
+    ['grammar', d.grammar],
+    ['sentence', d.sentences],
+    ['lesson', d.lessons],
+  ] as const)
+    need(new Set(list.map((x) => x.id)).size === list.length, `${name}: id used twice`)
+  // a lesson may only teach what its own unit holds, or the app cannot build it
+  for (const l of d.lessons) {
+    const u = d.units.find((x) => x.unit === l.unit)
+    for (const i of l.vocab_ids) {
+      need(words.has(i), `lesson ${l.id}: no word ${i}`)
+      need(u?.vocab_ids.includes(i), `lesson ${l.id}: word ${i} is not in its unit`)
+    }
+    for (const g of l.grammar_ids) need(u?.grammar_ids.includes(g), `lesson ${l.id}: grammar ${g} is not in its unit`)
+    for (const k of l.kanji) need(u?.kanji.includes(k), `lesson ${l.id}: kanji ${k} is not in its unit`)
+    for (const k of l.kana) need(u?.kana.includes(k), `lesson ${l.id}: sign ${k} is not in its unit`)
+  }
   for (const u of d.units) {
     for (const i of u.vocab_ids)
       need(words.get(i)?.unit === u.unit, `unit ${u.unit}: word ${i} is missing or in another unit`)
