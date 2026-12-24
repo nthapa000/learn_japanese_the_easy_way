@@ -51,14 +51,16 @@ const TWIN: Record<string, string> = { お: 'う', え: 'い' }
 const SAID: Record<string, string> = { は: 'わ', へ: 'え' }
 const SAME: Record<string, string> = { を: 'お', ぢ: 'じ', づ: 'ず' }
 
-// は and へ sound different only as particles, which end a word group. はは is mother
+// は and へ sound different only as particles: at the end of a word group, or in では, には, とは, へも and へは.
+// はは is mother
 function particles(raw: string): Set<number> {
   const g = raw.trim().split(/\s+/).map(flat).filter(Boolean)
   const out = new Set<number>()
   let at = 0
   for (const x of g) {
+    if (x !== 'はは' && (x.length > 1 || g.length > 1)) out.add(at + x.length - 1)
+    for (const m of x.matchAll(/(?<=[でにと])は|へ(?=[もは])/g)) out.add(at + m.index)
     at += x.length
-    if (x !== 'はは' && (x.length > 1 || g.length > 1)) out.add(at - 1)
   }
   return out
 }
@@ -102,6 +104,8 @@ function dist(a: string, b: string): number {
 function kindOf(got: string, want: string): Miss {
   const g = ear(got)
   const w = ear(want)
+  // only a は or へ written by ear where it is no particle
+  if (g === w) return 'word'
   if (short(g) === short(w)) return 'long'
   if (g.replaceAll('っ', '') === w.replaceAll('っ', '')) return 'tsu'
   if (g.length === w.length && [...g].sort().join() === [...w].sort().join()) return 'order'

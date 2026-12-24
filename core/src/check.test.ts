@@ -102,3 +102,18 @@ describe('not too kind', () => {
     expect(check('がっこう え いきます', ['がっこう へ いきます']).ok).toBe(true)
   })
 })
+
+describe('particles inside a group, and honest reasons', () => {
+  it.each([
+    ['きょうは にちようびでわありません', 'きょうは にちようびではありません'],
+    ['nichiyoubi dewa arimasen', 'にちようびでは ありません'],
+    ['きのうは どこえも いかなかった', 'きのうは どこへも いかなかった'],
+  ])('takes %s', (got, want) => expect(check(got, [want]).ok).toBe(true))
+  it.each([
+    ['かは', 'かわ'],
+    ['はるい', 'わるい'],
+    ['へき', 'えき'],
+  ])('does not blame a long sound when %s is typed for %s', (got, want) =>
+    expect(check(got, [want])).toMatchObject({ ok: false, miss: 'word' }),
+  )
+})
