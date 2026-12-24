@@ -1,2 +1,2 @@
-// the name of the sound store, set when the app is built
+// marks the recordings the app was built with
 declare const __SOUND__: string

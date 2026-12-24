@@ -5,19 +5,18 @@ import { readdirSync, readFileSync } from 'node:fs'
 import { defineConfig } from 'vite'
 import { VitePWA } from 'vite-plugin-pwa'
 
-// sound keeps its name when a recording is bettered, so the store is named after the recordings
-function soundName() {
+// sound keeps its name when a recording is bettered, so saved clips are marked with this
+function soundVersion() {
   const h = createHash('sha256')
   for (const d of ['ja', 'fx', 'hi']) {
     const at = new URL(`../content/audio/${d}/`, import.meta.url)
     for (const f of readdirSync(at).sort()) h.update(`${d}/${f}`).update(readFileSync(new URL(f, at)))
   }
-  return `sound-${h.digest('hex').slice(0, 8)}`
+  return h.digest('hex').slice(0, 8)
 }
-const SOUND = soundName()
 
 export default defineConfig({
-  define: { __SOUND__: JSON.stringify(SOUND) },
+  define: { __SOUND__: JSON.stringify(soundVersion()) },
   plugins: [
     react(),
     tailwindcss(),
@@ -41,35 +40,18 @@ export default defineConfig({
         ],
       },
       workbox: {
-        // the app itself and the map of the course, saved at install
+        // the app and the whole course text, saved at install, so no update can leave a unit missing
         // effects are not listed: only the sound store can answer a request for part of a file
-        globPatterns: ['**/*.{js,css,html,woff2,svg,png}', 'c/index.json'],
+        globPatterns: ['**/*.{js,css,html,woff2,svg,png}', 'c/*.json'],
         navigateFallback: '/index.html',
         clientsClaim: true,
         cleanupOutdatedCaches: true,
         runtimeCaching: [
           {
-            // a content file never changes: a new one gets a new name
-            urlPattern: /\/c\/.+\.json$/,
-            handler: 'CacheFirst',
-            options: {
-              cacheName: 'course',
-              // a missing file answers with the app page, which would be kept for good
-              plugins: [
-                {
-                  cacheWillUpdate: async ({ response }) =>
-                    response.ok && response.headers.get('content-type')?.startsWith('application/json')
-                      ? response
-                      : null,
-                },
-              ],
-            },
-          },
-          {
             urlPattern: /\/a\/.+\.mp3$/,
             handler: 'CacheFirst',
             options: {
-              cacheName: SOUND,
+              cacheName: 'sound',
               rangeRequests: true,
               // an unknown name answers with the app page, which must not be saved as sound
               cacheableResponse: { statuses: [200], headers: { 'content-type': 'audio/mpeg' } },

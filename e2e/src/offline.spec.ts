@@ -44,17 +44,18 @@ test('the app can be installed', async ({ page }) => {
   expect([m.display, m.icons.length]).toEqual(['standalone', 3])
 })
 
-// the addresses held in one of the saved stores, by the first part of its name
-const held = (page: Page, name: string) =>
-  page.evaluate(async (name) => {
-    const full = (await caches.keys()).find((k) => k.startsWith(name))
-    return full ? (await (await caches.open(full)).keys()).map((r) => new URL(r.url).pathname) : []
-  }, name)
-
-test('the home screen saves units without a lesson being opened', async ({ page }) => {
+test('every unit file is saved at install, so an update can never leave one missing', async ({ page, context }) => {
   await page.goto('/')
   await controlled(page)
-  await expect.poll(async () => (await held(page, 'course')).filter((p) => p.includes('unit-')).length).toBe(2)
+  await context.setOffline(true)
+  await page.goto('/lesson/u10l01')
+  await expect(page.getByRole('progressbar')).toBeVisible()
+})
+
+test('the home screen saves sound without a lesson being opened', async ({ page }) => {
+  await page.goto('/')
+  await controlled(page)
+  await expect.poll(() => saved(page), { timeout: 30_000 }).toBeGreaterThan(30)
 })
 
 test('the app page is never saved as a unit', async ({ page }) => {
@@ -63,21 +64,41 @@ test('the app page is never saved as a unit', async ({ page }) => {
   // an old name after a new version answers with the app page
   expect(await page.evaluate(async () => (await fetch('/c/unit-1.gone.json')).status)).toBe(200)
   await page.waitForTimeout(500)
-  expect(await held(page, 'course')).not.toContain('/c/unit-1.gone.json')
+  expect(await page.evaluate(async () => !!(await caches.match('/c/unit-1.gone.json')))).toBe(false)
 })
 
-test('saved sound is named after the recordings, and effects play in parts too', async ({ page, context }) => {
+// the recordings a saved clip came from
+const version = (page: Page, url: string) =>
+  page.evaluate(async (url) => (await caches.match(url))?.headers.get('x-v') ?? null, url)
+
+test('old sound stays until a new recording has arrived', async ({ page, context }) => {
   await page.goto('/')
   await controlled(page)
-  await page.evaluate(() => caches.open('sound-old'))
+  const url = '/a/ja/v0001.mp3'
+  await expect.poll(() => version(page, url), { timeout: 30_000 }).toMatch(/^[0-9a-f]{8}$/)
+  const now = await version(page, url)
+  // as if saved by an earlier version
+  await page.evaluate(async (url) => {
+    const c = await caches.open('sound')
+    const body = await (await c.match(url))!.blob()
+    await c.put(url, new Response(body, { headers: { 'content-type': 'audio/mpeg', 'x-v': 'old' } }))
+  }, url)
+  await context.setOffline(true)
   await page.reload()
+  await expect(page.getByRole('link', { name: 'Start' })).toBeVisible()
+  await page.waitForTimeout(500)
+  expect(await version(page, url)).toBe('old')
+  await context.setOffline(false)
+  await page.reload()
+  await expect.poll(() => version(page, url), { timeout: 30_000 }).toBe(now)
+})
+
+test('effects play in parts too', async ({ page, context }) => {
+  await page.goto('/')
+  await controlled(page)
   await expect
-    .poll(async () => (await held(page, 'sound-')).includes('/a/fx/wrong.mp3'), { timeout: 30_000 })
+    .poll(() => page.evaluate(async () => !!(await caches.match('/a/fx/right.mp3'))), { timeout: 30_000 })
     .toBe(true)
-  // the reload saves again, which is when the old store goes
-  await expect
-    .poll(async () => (await page.evaluate(() => caches.keys())).filter((n) => n.startsWith('sound')))
-    .toEqual([expect.stringMatching(/^sound-[0-9a-f]{8}$/)])
   await context.setOffline(true)
   const got = await page.evaluate(
     async () => (await fetch('/a/fx/right.mp3', { headers: { range: 'bytes=0-99' } })).status,

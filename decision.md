@@ -295,9 +295,8 @@ Each entry gives what was weighed, what was picked and why, and what it costs. E
 
 **Install and offline (W-15).**
 - vite-plugin-pwa 2.0.0, the one plan.md names, with workbox-build and workbox-window beside it. All three are build tools; only the small registration code reaches the app.
-- App files, fonts and the course map are saved at install, about 2.2 MB. Units up to the one reached, the next one, and the effects are saved from the home screen and when a lesson opens. Weighed: only when a lesson opens (plan.md), which left saved units missing after an update; and all 49 MB of sound at install, which is too much on mobile data.
-- Content files are cache first because a changed file gets a new name. Only JSON is kept, so the app page can never be saved as a unit.
-- Sound keeps its name when a recording is bettered, so the sound store is named after a hash of all recordings. A new recording means the saved sound is fetched again. Weighed: refreshing in the background, which spent data and saved nothing. Cost: one changed clip re-downloads all saved sound.
+- App files, fonts and all the course text are saved at install, about 3.3 MB. Sound is saved from the home screen and when a lesson opens: every unit up to the one reached, the next one, and the effects. Weighed: saving unit files as they are reached (plan.md), which let an update applied offline empty the saved course; and all 49 MB of sound at install, which is too much on mobile data.
+- Each saved clip is marked with a hash of all recordings. When that changes, clips are fetched again one by one and the old copy stays until the new one arrives. Weighed: a new sound store per version, which lost all sound if the update landed offline. Cost: one changed recording fetches every saved clip again.
 - The update notice is on the home screen only, so it never cuts into a lesson.
 - Browser tests block the service worker, except the two offline tests, so a saved answer cannot hide what another test sets up.
 - The sound list test was written first. The first browser tests were written together with the code; those for the review findings failed first.
