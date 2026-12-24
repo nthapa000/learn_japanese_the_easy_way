@@ -251,7 +251,7 @@ Checks: 213 unit tests and 32 browser tests pass. Review of [#8](https://github.
 
 - The unit check now plays a line from the unit's conversation and asks what you would reply.
 - Each grammar lesson has one sentence to say along with the voice. Nothing is recorded.
-- When you miss a grammar question, the lesson then asks which rule the sentence used.
+- When you miss a sentence question, the lesson then asks which rule the sentence used. It is left out where another rule might be the one you broke.
 - Checks: 305 unit tests, the build, and 3 new browser tests in light, dark and 200% text.
 - Not done: no listening by a person, so whether every wrong reply is clearly wrong is untested.
 

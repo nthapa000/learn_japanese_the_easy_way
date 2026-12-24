@@ -466,4 +466,6 @@ Each entry gives what was weighed, what was picked and why, and what it costs. E
 - "Say it with the voice" comes once in each grammar lesson, after the sentence is met. It is never marked and nothing is recorded. Weighed: recording and playing back, which needs a microphone permission; that belongs to the speaking tasks. Lessons with no sentences (units 1 to 8) do not have it.
 - "Which rule was it?" follows the first miss on a grammar question in a lesson, after the question is finished. It is not scored and not asked again. Weighed: asking before the answer is shown, which gets in the way of the second try. Reviews do not ask it, so a review stays one question per card.
 - The conversation lines are now saved for offline use with the rest of a unit.
+- After review: "Which rule was it?" never offers a rule the sentence also uses, and is left out for a particle question whose counted rule does not mention that particle. Weighed: naming a rule for each particle, which the content does not hold. Cost: many particle questions have no follow-up.
+- A lesson left half done across this update may replay its saved answers slightly out of step. Left, as nobody is using the app yet.
 
