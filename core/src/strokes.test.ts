@@ -9,6 +9,8 @@ const TEST = [...'あいうえおきさたぬはむめをアシツソン日三�
 // a hand is never exact
 const shaky = (pts: Pt[]): Pt[] => pts.map(([x, y], i) => [x + (i % 3) * 1.5 - 1, y + (i % 2) * 2 - 1])
 
+const moved = (pts: Pt[], to: Pt): Pt[] => pts.map(([x, y]) => [x - pts[0]![0] + to[0], y - pts[0]![1] + to[1]])
+
 describe('stroke judge', () => {
   it('has twenty characters to try', () => expect(TEST.filter((c) => strokes[c])).toHaveLength(TEST.length))
   it('reads every path in the course', () => {
@@ -60,6 +62,35 @@ describe('stroke judge', () => {
     const bent = pts.map(([x, y], i) => [x, y - Math.sin((i / 31) * Math.PI) * 30] as Pt)
     expect(judgeStroke(bent, of('三'), 2)?.why).toBe('shape')
     expect(judgeStroke([pts[0]!], of('三'), 2)?.say).toBe('Make it longer')
+  })
+  it('tells the short strokes of シ and ツ apart', () => {
+    for (const [x, y] of [
+      ['シ', 'ツ'],
+      ['ツ', 'シ'],
+    ] as const)
+      for (const tol of [1, 1.3]) {
+        // the first stroke of one, moved to where the other starts
+        const pts = moved(pointsOf(of(x)[0]!), pointsOf(of(y)[0]!)[0]!)
+        expect(judgeStroke(pts, of(y), 0, tol), `${x} as ${y}`).not.toBeNull()
+      }
+  })
+  // their first strokes lean almost alike, and the second goes down in one and up in the other
+  it('tells ソ and ン apart by the second stroke', () => {
+    for (const [x, y] of [
+      ['ソ', 'ン'],
+      ['ン', 'ソ'],
+    ] as const)
+      expect(judgeStroke(pointsOf(of(x)[1]!), of(y), 1, 1.3), `${x} as ${y}`).not.toBeNull()
+  })
+  it('does not take a level line for a slanted dot', () => {
+    const [from] = pointsOf(of('ソ')[0]!)
+    const flat = Array.from({ length: 12 }, (_, i) => [from![0] + i * 2, from![1]] as Pt)
+    expect(judgeStroke(flat, of('ソ'), 0)).not.toBeNull()
+  })
+  it('gives advice about a ring that can be followed', () => {
+    const ring = pointsOf(of('ぱ').at(-1)!)
+    expect(judgeStroke(ring, of('ぱ'), of('ぱ').length - 1)).toBeNull()
+    expect(judgeStroke([...ring].reverse(), of('ぱ'), of('ぱ').length - 1)?.say).toBe('Go round the other way')
   })
   it('is stricter when asked', () => {
     const off = pointsOf(of('三')[2]!).map(([x, y]) => [x, y + 10] as Pt)

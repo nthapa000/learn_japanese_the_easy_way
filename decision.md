@@ -325,4 +325,5 @@ Each entry gives what was weighed, what was picked and why, and what it costs. E
 - The pad is an SVG over the stroke paths. Weighed: a canvas, which needs its own redraw code and cannot be read by tests.
 - The pad replaces the placeholder in lessons now, so it can be used. Tracing twice, the fading guide and writing in reviews are W-09.
 - The strictness numbers are a first guess and have not been tried with a real finger.
+- Review round 1 (PR 15): strokes shorter than 35 units are also held to their slant (within 30 degrees); a ring is told "Go round the other way"; only one contact draws at a time; writing from memory names the script. Left as they are: swapped dakuten ticks pass, and the first strokes of ソ and ン lean too much alike to tell apart by hand (the second stroke does it).
 

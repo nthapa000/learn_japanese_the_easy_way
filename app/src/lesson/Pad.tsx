@@ -1,6 +1,6 @@
 // draw a character stroke by stroke, with help that can be taken away
 import { judgeStroke, type Pt } from '@n5/core'
-import { useRef, useState, type PointerEvent } from 'react'
+import { useEffect, useRef, useState, type PointerEvent } from 'react'
 
 export type Help = 'trace' | 'memory'
 interface Props {
@@ -18,7 +18,14 @@ export function Pad({ ch, paths, help, onDone }: Props) {
   const [say, setSay] = useState('')
   const [fails, setFails] = useState(0)
   const [watch, setWatch] = useState(0) // counts the replays
-  const pts = useRef<Pt[] | null>(null)
+  // one contact draws at a time, so a palm cannot add to the line of a pen
+  const pen = useRef<{ id: number; type: string; pts: Pt[] } | null>(null)
+  // from memory, the strokes shown by Watch are taken away again
+  useEffect(() => {
+    if (!watch || help !== 'memory') return
+    const t = setTimeout(() => setWatch(0), paths.length * 800 + 1500)
+    return () => clearTimeout(t)
+  }, [watch, help, paths.length])
   const all = done === paths.length
   // two misses bring the stroke back, however little help was asked for
   const hint = !all && (help === 'trace' || fails >= 2)
@@ -29,23 +36,24 @@ export function Pad({ ch, paths, help, onDone }: Props) {
   }
   const down = (e: PointerEvent<SVGSVGElement>) => {
     if (all || !e.isPrimary || e.button > 0) return
+    // a pen takes over from a hand already down, and nothing else takes over
+    if (pen.current && !(e.pointerType === 'pen' && pen.current.type === 'touch')) return
     e.currentTarget.setPointerCapture(e.pointerId)
     setWatch(0)
-    pts.current = [at(e)]
-    setLine(pts.current)
+    pen.current = { id: e.pointerId, type: e.pointerType, pts: [at(e)] }
+    setLine(pen.current.pts)
   }
   const move = (e: PointerEvent<SVGSVGElement>) => {
-    if (!pts.current || !e.isPrimary) return
-    pts.current = [...pts.current, at(e)]
-    setLine(pts.current)
+    if (pen.current?.id !== e.pointerId) return
+    pen.current.pts = [...pen.current.pts, at(e)]
+    setLine(pen.current.pts)
   }
   const up = (e: PointerEvent<SVGSVGElement>) => {
-    const drawn = pts.current
-    if (!drawn || !e.isPrimary) return
-    pts.current = null
-    setLine([])
-    // a tap is not a stroke
-    if (drawn.length < 2) return
+    if (pen.current?.id !== e.pointerId) return
+    const drawn = pen.current.pts
+    drop(e)
+    // a tap is not a stroke, even one that slips a little
+    if (!drawn.some((p) => Math.hypot(p[0] - drawn[0]![0], p[1] - drawn[0]![1]) > 2)) return
     const fault = judgeStroke(drawn, paths, done, help === 'trace' ? 1.3 : 1)
     if (fault) {
       setFails(fails + 1)
@@ -57,8 +65,9 @@ export function Pad({ ch, paths, help, onDone }: Props) {
     setSay(`${ch} is done`)
     onDone()
   }
-  const drop = () => {
-    pts.current = null
+  const drop = (e: PointerEvent<SVGSVGElement>) => {
+    if (pen.current?.id !== e.pointerId) return
+    pen.current = null
     setLine([])
   }
 

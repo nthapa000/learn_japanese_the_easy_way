@@ -134,7 +134,9 @@ Checks: 213 unit tests and 32 browser tests pass. Review of [#8](https://github.
 
 ![Second stroke of あ being traced](img/w-08-pad.png)
 
-- Checks: 249 unit tests and 62 browser tests.
+- Review round 1 found that short strokes accepted almost any slant, that a resting palm could spoil a pen stroke, and that writing from memory did not say which script. All fixed.
+
+- Checks: 254 unit tests and 63 browser tests.
 - Not done: not tried with a real finger or pen, so the strictness may need tuning. Tracing twice, the fading guide and writing in reviews come next.
 
 ## Where the app stands

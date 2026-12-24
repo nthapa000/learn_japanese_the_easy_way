@@ -83,8 +83,12 @@ function against(drawn: readonly Pt[], model: readonly Pt[], tol: number): Fault
   const back = [...model].reverse()
   const off = apart(pts, model)
   const rev = apart(pts, back)
+  const chord = gap(model[0]!, model.at(-1)!)
+  // a ring ends where it starts, so it has no left or right to name
+  const ring = chord < 8 && long(model) > 12
   // checked first: a reversed stroke also starts in the wrong place
   if (rev < off * 0.7 && rev < 16 * tol) {
+    if (ring) return { why: 'direction', say: 'Go round the other way' }
     const [a, b] = side(model[0]!, model.at(-1)!)
     return { why: 'direction', say: `Draw from ${a} to ${b}` }
   }
@@ -92,14 +96,23 @@ function against(drawn: readonly Pt[], model: readonly Pt[], tol: number): Fault
     const dx = model[0]![0] - pts[0]![0]
     const dy = model[0]![1] - pts[0]![1]
     const to = Math.abs(dx) > Math.abs(dy) ? (dx > 0 ? 'further right' : 'further left') : dy > 0 ? 'lower' : 'higher'
-    return { why: 'start', say: `Start ${to}` }
+    return { why: 'start', say: ring ? 'Start at the dot' : `Start ${to}` }
   }
   // before shape, so a short stroke is told it is short
   const share = long(line) / long(steady(model))
   if (share < 1 - 0.45 * tol || share > 1 + 0.6 * tol)
     return { why: 'length', say: share < 1 ? 'Make it longer' : 'Make it shorter' }
-  if (off > 9 * tol) return { why: 'shape', say: 'Follow the shape more closely' }
+  // a short stroke fits the other limits at almost any slant, so the slant is held to account
+  const tilted = !ring && chord < 35 && turn(pts, model) > 30 * Math.min(tol, 1)
+  if (tilted || off > 9 * tol) return { why: 'shape', say: 'Follow the shape more closely' }
   return null
+}
+
+// degrees between the start-to-end lines of two strokes
+function turn(a: readonly Pt[], b: readonly Pt[]) {
+  const angle = (p: readonly Pt[]) => Math.atan2(p.at(-1)![1] - p[0]![1], p.at(-1)![0] - p[0]![0])
+  const d = Math.abs(angle(a) - angle(b)) % (2 * Math.PI)
+  return (Math.min(d, 2 * Math.PI - d) * 180) / Math.PI
 }
 
 // stroke number i of a character. A tolerance above 1 is kinder

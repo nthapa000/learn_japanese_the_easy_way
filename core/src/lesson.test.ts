@@ -307,3 +307,14 @@ describe('match pairs and sound-alike words', () => {
     }
   })
 })
+
+describe('writing from memory', () => {
+  it('says which script is wanted', () => {
+    for (const { l, u, steps } of built)
+      for (const s of steps) {
+        if (s.t !== 'trace' || s.guide) continue
+        const k = u.kana.find((x) => x.id === s.item)
+        if (k) expect(s.q.en, `${l.id} ${k.ch}`).toContain(k.script)
+      }
+  })
+})

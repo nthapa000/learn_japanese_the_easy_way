@@ -69,3 +69,31 @@ test('the pad has no accessibility faults and does not scroll the page', async (
   expect(await pad.evaluate((e) => getComputedStyle(e).touchAction)).toBe('none')
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(360)
 })
+
+test('a palm resting on the screen does not spoil a stroke', async ({ page }) => {
+  await reach(page)
+  const pts = await page.locator('[data-hint]').evaluate((p: SVGPathElement) => {
+    const m = p.getScreenCTM()!
+    return Array.from({ length: 24 }, (_, i) => {
+      const q = p.getPointAtLength((p.getTotalLength() * i) / 23).matrixTransform(m)
+      return { x: q.x, y: q.y }
+    })
+  })
+  await page.mouse.move(pts[0]!.x, pts[0]!.y)
+  await page.mouse.down()
+  for (const p of pts.slice(1, 12)) await page.mouse.move(p.x, p.y)
+  // a second contact, as a hand laid on the glass would be
+  await page.getByRole('img', { name: /^Writing pad/ }).evaluate((svg) => {
+    const r = svg.getBoundingClientRect()
+    const at = { bubbles: true, pointerId: 99, pointerType: 'touch', isPrimary: true }
+    for (const [type, f] of [
+      ['pointerdown', 0.9],
+      ['pointermove', 0.95],
+      ['pointerup', 0.95],
+    ] as const)
+      svg.dispatchEvent(new PointerEvent(type, { ...at, clientX: r.left + r.width * f, clientY: r.top + r.height * f }))
+  })
+  for (const p of pts.slice(12)) await page.mouse.move(p.x, p.y)
+  await page.mouse.up()
+  await expect(page.getByText(/^Stroke 2 of/)).toBeVisible()
+})
