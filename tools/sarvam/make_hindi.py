@@ -30,6 +30,11 @@ def casual(r):
     return r["kind"] == "line" and not re.search(r"(です|ます|ません|ました|ましょう|ください|ございます|でした|でしょう)", r["ja"])
 
 
+def spoken(t):
+    """A note in brackets is for reading. The voice does not say it."""
+    return " ".join(re.sub(r"\([^()]*\)", " ", t).split()).replace(" ;", ";").replace(" ?", "?")
+
+
 def main():
     a = argparse.ArgumentParser()
     a.add_argument("--count", action="store_true")
@@ -62,7 +67,7 @@ def main():
             same[k] = hi
             book[r["id"]] = {"ja": r["ja"], "en": r["en"], "hi": hi, "by": "hand" if r["id"] in fix else "sarvam"}
         if not a.no_sound:
-            to_sound(c, book[r["id"]]["hi"], r["sex"], SOUND / f"{r['id']}.mp3")
+            to_sound(c, spoken(book[r["id"]]["hi"]), r["sex"], SOUND / f"{r['id']}.mp3")
         # save after every line, so nothing is paid for twice
         BOOK.write_text(json.dumps(book, ensure_ascii=False, indent=1), "utf-8")
         if (i + 1) % 25 == 0 or i + 1 == len(todo):
