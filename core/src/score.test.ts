@@ -75,3 +75,10 @@ describe('a failed lesson', () => {
     expect(points([l(false, 1), l(true, 2)])).toBe(20)
   })
 })
+
+describe('the listening bar', () => {
+  it('counts a word only once it has been heard', () => {
+    const c = { ...review(undefined, 'v0001', 'hear', 3, D0), reps: 0 }
+    expect(bars([c], { signs: [], words: ['v0001'], kanji: [], gram: [] }).hear.met).toBe(0)
+  })
+})

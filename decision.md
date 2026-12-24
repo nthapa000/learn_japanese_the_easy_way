@@ -209,3 +209,8 @@ Each entry gives what was weighed, what was picked and why, and what it costs. E
 - A failed lesson earns no lesson points.
 - Left for later: the warm up, use and exit steps of a lesson (they come with the lesson screen, W-03), romaji with macrons, and the set of 300 hand-made answers in K-02.
 
+**Review round 2 of the engine (PR 2).**
+- The particle fix was too strict: では and へも written by ear were refused. They are now allowed inside a group, and a misplaced は or へ is no longer explained as a long vowel.
+- A card that has just opened waits behind cards already asked, and does not count as heard.
+- Testing out records nothing for recall until hearing has opened. Left as it is until the test-out screen is built, when what it should open can be decided.
+

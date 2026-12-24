@@ -38,3 +38,10 @@ describe('the daily list', () => {
     expect(due(many(3), addDays(D0, 3), { twins: tw }).list).toHaveLength(3)
   })
 })
+
+describe('a skill that has just opened', () => {
+  it('waits behind what the learner has already been asked', () => {
+    const fresh: CardS = { ...card('v0001', 'hear'), reps: 0 }
+    expect(due([fresh, card('v0002', 'recall')], addDays(D0, 40), { cap: 1 }).list[0]!.item).toBe('v0002')
+  })
+})

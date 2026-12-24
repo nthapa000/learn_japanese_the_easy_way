@@ -18,7 +18,8 @@ export function due(
   const open = [...cards].filter((c) => c.due <= day)
   // weakest memory first, and a fixed order when two are equal
   const weak = open
-    .map((c) => ({ c, p: chance(c, day) }))
+    // a card never asked is not a weak memory, so it waits its turn
+    .map((c) => ({ c, p: c.reps ? chance(c, day) : 1 }))
     .sort((a, b) => a.p - b.p || (a.c.key < b.c.key ? -1 : 1))
     .slice(0, cap)
     .map((x) => x.c)

@@ -74,7 +74,7 @@ export function bars(
   const ears = new Map<string, number>()
   for (const c of cards) {
     best.set(c.item, Math.max(best.get(c.item) ?? 0, c.gap))
-    if (c.skill === 'hear') ears.set(c.item, c.gap)
+    if (c.skill === 'hear' && c.reps) ears.set(c.item, c.gap)
   }
   const bar = (ids: string[], m = best): Bar => ({
     known: ids.filter((i) => (m.get(i) ?? 0) >= 7).length,
