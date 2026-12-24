@@ -1,11 +1,13 @@
 import AxeBuilder from '@axe-core/playwright'
 import { expect, test, type Page } from '@playwright/test'
+import { solve } from './pairs.ts'
 
 // answers by trying each choice, so the test does not need to know the lesson
 async function walk(page: Page, key: boolean) {
   for (let i = 0; i < 200; i++) {
     if (await page.getByRole('heading', { name: /Lesson done|Nearly there/ }).isVisible()) return
     const go = page.getByRole('button', { name: /^(Check|Continue)$/ })
+    if (await page.getByRole('group', { name: 'Meanings' }).isVisible()) await solve(page)
     if ((await go.textContent()) === 'Continue') {
       if (key) await go.press('Enter')
       else await go.click()

@@ -1,4 +1,5 @@
 import { expect, test, type Page } from '@playwright/test'
+import { solve } from './pairs.ts'
 
 test.use({ viewport: { width: 360, height: 760 } })
 
@@ -13,6 +14,7 @@ async function toTiles(page: Page) {
       if (await box.isVisible()) await box.fill(`x${i}`)
       else await page.locator('main button[aria-pressed]:enabled').first().click()
     }
+    if (await page.getByRole('group', { name: 'Meanings' }).isVisible()) await solve(page)
     await go.click()
   }
   await expect(head).toBeVisible()

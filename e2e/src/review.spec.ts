@@ -1,5 +1,6 @@
 import AxeBuilder from '@axe-core/playwright'
 import { expect, test, type Page } from '@playwright/test'
+import { solve } from './pairs.ts'
 
 test.use({ viewport: { width: 360, height: 760 } })
 
@@ -15,6 +16,7 @@ async function walk(page: Page, end: RegExp) {
       else if (await bank.count()) await bank.first().click()
       else await page.locator('main button[aria-pressed]:enabled').first().click()
     }
+    if (await page.getByRole('group', { name: 'Meanings' }).isVisible()) await solve(page)
     await go.click()
   }
   throw new Error('it did not end')
@@ -92,6 +94,7 @@ test('undo does not reach back past a skip', async ({ page }) => {
   for (let i = 0; i < 6 && !(await skip.isVisible()); i++) {
     const go = page.getByRole('button', { name: /^(Check|Continue)$/ })
     if ((await go.textContent()) === 'Check') await page.locator('main button[aria-pressed]:enabled').first().click()
+    if (await page.getByRole('group', { name: 'Meanings' }).isVisible()) await solve(page)
     await go.click()
   }
   await skip.click()

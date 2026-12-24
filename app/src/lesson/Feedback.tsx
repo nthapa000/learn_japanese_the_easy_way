@@ -5,7 +5,7 @@ import { Ja } from '../parts/Ja.tsx'
 const answerText = (t: string) =>
   /[ぁ-ヿ一-龥]/.test(t) ? <Ja m={t} furi="on" className="text-xl" /> : <span className="text-xl">{t}</span>
 
-export function Feedback({ s, phase }: { s: Exclude<Step, { t: 'meet' | 'trace' }>; phase: Play['phase'] }) {
+export function Feedback({ s, phase }: { s: Exclude<Step, { t: 'meet' | 'trace' | 'match' }>; phase: Play['phase'] }) {
   if (phase === 'ask') return null
   const answer = s.t === 'pick' ? (s.opts[s.ans]!.m ?? s.opts[s.ans]!.en!) : s.show
   const tone = phase === 'right' ? 'bg-good-bg text-good' : 'bg-miss-bg text-miss'

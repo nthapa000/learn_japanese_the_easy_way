@@ -1,4 +1,5 @@
 import { expect, test, type Page } from '@playwright/test'
+import { solve } from './pairs.ts'
 
 // walk until a question that wants Japanese
 async function toTyping(page: Page) {
@@ -12,6 +13,7 @@ async function toTyping(page: Page) {
         await box.fill((await page.locator('main [lang="ja"]:not([data-made])').first().textContent()) || 'x')
       else await page.locator('main button[aria-pressed]:enabled').first().click()
     }
+    if (await page.getByRole('group', { name: 'Meanings' }).isVisible()) await solve(page)
     await go.click()
   }
   await expect(head).toBeVisible()

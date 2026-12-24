@@ -6,6 +6,7 @@ import { Feedback } from '../lesson/Feedback.tsx'
 import { useStepFocus } from '../lesson/focus.ts'
 import { Ask, type Answer } from '../lesson/Ask.tsx'
 import { say } from '../lesson/Hear.tsx'
+import { Match } from '../lesson/Match.tsx'
 import { Meet } from '../lesson/Meet.tsx'
 import { Chochi } from '../parts/Chochi.tsx'
 import { Icon } from '../parts/Icon.tsx'
@@ -121,12 +122,15 @@ function Lesson({ id }: { id: string }) {
   if (!s) return <Summary play={play} title={d.row.title} />
 
   const open = play.phase === 'ask' || play.phase === 'hint'
-  const check = s.t !== 'meet' && s.t !== 'trace' && open
+  // these two are practice and are never marked
+  const check = s.t !== 'meet' && s.t !== 'trace' && s.t !== 'match' && open
+  const unjoined = s.t === 'match' && !(Array.isArray(val) && val.length === s.pairs.length)
   const empty = val === null || val === '' || (Array.isArray(val) && !val.length)
 
   const submit = (e: FormEvent) => {
     e.preventDefault()
     if (s.t === 'trace') return step('skip')
+    if (s.t === 'match') return void (!unjoined && step('skip'))
     if (s.t === 'meet' || !open) return step('next')
     if (empty || val === missed) return
     const right = judge(s, val)
@@ -162,14 +166,22 @@ function Lesson({ id }: { id: string }) {
               )}
               <p>The writing pad is not built yet. Draw it with a finger in the air, then continue.</p>
             </div>
+          ) : s.t === 'match' ? (
+            <Match s={s} val={Array.isArray(val) ? val : []} onVal={setVal} />
           ) : (
             <Ask s={s} phase={play.phase} val={val} missed={missed} onVal={setVal} />
           )}
         </div>
       </main>
       <footer className="sticky bottom-0 -mx-4 flex flex-col gap-2 bg-bg px-4 pt-2 pb-4">
-        <div aria-live="polite">{s.t !== 'meet' && s.t !== 'trace' && <Feedback s={s} phase={play.phase} />}</div>
-        <button type="submit" className="btn btn-main w-full" disabled={check && (empty || val === missed)}>
+        <div aria-live="polite">
+          {s.t !== 'meet' && s.t !== 'trace' && s.t !== 'match' && <Feedback s={s} phase={play.phase} />}
+        </div>
+        <button
+          type="submit"
+          className="btn btn-main w-full"
+          disabled={unjoined || (check && (empty || val === missed))}
+        >
           {check ? 'Check' : 'Continue'}
         </button>
       </footer>
