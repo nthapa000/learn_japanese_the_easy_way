@@ -245,3 +245,12 @@ Each entry gives what was weighed, what was picked and why, and what it costs. E
 - Weighed: the Web Audio API, or one audio element per clip. Picked: the element. It slows without changing pitch with one setting, and the browser's own cache keeps the files.
 - The plan says to start with the browser's voice. The clips already exist, so the clips play first and the browser's voice is used only when a clip cannot play. That also covers the Hindi clips still to be made.
 - Offline storage of clips is left to the offline task (W-15).
+
+**Lesson player (W-03).**
+- Owner, 24 December: "i want you to update progress.md after each PR!!!!" Added as a rule in CLAUDE.md.
+- The lesson is a pure state machine in `core`. What is saved is only the list of acts; the questions are rebuilt from the lesson id. Weighed: saving the whole screen state. Cost: saved acts are dropped when the course content changes.
+- A missed question comes back once at the end. Only the first try counts for reviews and the pass mark.
+- Every question type has a plain version now, so a full lesson can be done. W-04 to W-10 replace them. The writing step is skipped without a score until the pad exists.
+- The finished lesson and its review lines are written in one transaction on one shared connection. Writing line by line could keep half a lesson if the tab closed.
+- Cost: time taken is not measured yet, so a right answer is always graded 3.
+- The tests for the state machine and saving failed first. The browser tests for the screen were written after it.

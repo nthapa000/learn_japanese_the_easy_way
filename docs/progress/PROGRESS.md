@@ -38,8 +38,21 @@ Base parts, light and dark:
 | [#4](https://github.com/nthapa000/learn_japanese_the_easy_way/pull/4) | Progress saved on the device, export and import as one file | Imported lines were not fully checked. Fixed, then clean |
 | [#5](https://github.com/nthapa000/learn_japanese_the_easy_way/pull/5) | Hindi text for all 1,434 lines | Wrong meanings, wrong speaker gender, bracketed notes read aloud. Fixed |
 
+## 24 December: sound, then the first real screen
+
+| Pull request | What was built | What review found |
+|---|---|---|
+| [#6](https://github.com/nthapa000/learn_japanese_the_easy_way/pull/6) | Playing clips (also slowly), the device voice as a stand-in, speech listening. No screen of its own | Clips were not fully loaded before a tap, a missing clip counted as present, late speech was lost. Fixed, then clean. A tap started sound in 41 ms |
+
+**Lesson player (W-03).** A whole lesson can now be done: new item, question, hint, second try, summary. It opens again at the same question after closing, and a finished lesson is saved in one go.
+
+<img src="img/w-03-lesson.png" width="900">
+
+From left: a new letter, a question, after a wrong answer, the end; then the dark theme. The browser test answered by guessing, which is why it ends at "Nearly there".
+
 ## Where the app stands
 
-The engine works and is tested, but the screens are still empty. This is the home screen today. The lesson player is next.
-
-<img src="img/w-04-shell-0.png" width="300">
+- Works: lessons, opened by address (for example `/lesson/u01l01`).
+- Still plain: typing has no romaji to kana conversion yet, and the writing pad is a placeholder.
+- Not built: home map, reviews, scenes, exams, settings.
+- Not tried: a real screen reader, and sound heard by a person.
