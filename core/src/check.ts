@@ -1,4 +1,4 @@
-import { toHiragana } from 'wanakana'
+import { toHiragana, toKatakana } from 'wanakana'
 
 export type Miss = 'particle' | 'form' | 'long' | 'tsu' | 'order' | 'word'
 export type Result = { ok: true } | { ok: false; miss: Miss; near: string; say: string }
@@ -15,17 +15,19 @@ for (const [v, row] of Object.entries({
 
 const hira = (s: string) => s.replace(/[ァ-ヶ]/g, (c) => String.fromCharCode(c.charCodeAt(0) - 96))
 
+// romaji is read word by word, so "hon o" stays ほん お. The mark in kin'en keeps ん apart
+const roman = (s: string, to: (r: string) => string) =>
+  s
+    .normalize('NFKC')
+    .toLowerCase()
+    .replaceAll('’', "'")
+    .replace(/[a-z][a-z'-]*/g, (r) => to(r.replaceAll('-', 'ー').replace(/nn$/, 'n')))
+
+// what the learner sees under the box: the same reading of romaji that is checked
+export const asKana = (s: string, katakana = false) => roman(s, katakana ? toKatakana : toHiragana)
+
 // width, spaces, marks, romaji and katakana fold together. A long mark ー is left as typed
-function flat(s: string): string {
-  // romaji is read word by word, so "hon o" stays ほん お. The mark in kin'en keeps ん apart
-  return hira(
-    s
-      .normalize('NFKC')
-      .toLowerCase()
-      .replaceAll('’', "'")
-      .replace(/[a-z][a-z'-]*/g, (r) => toHiragana(r.replaceAll('-', 'ー').replace(/nn$/, 'n'))),
-  ).replace(/[\s、。.,!?「」・~〜']/g, '')
-}
+const flat = (s: string) => hira(roman(s, toHiragana)).replace(/[\s、。.,!?「」・~〜']/g, '')
 // ー becomes the vowel it holds
 function long(s: string): string {
   let out = ''
