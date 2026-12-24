@@ -1,0 +1,146 @@
+// one question. It shows the choices and hands the answer up; judging is done outside
+import { type Ask as Q, type Phase } from '@n5/core'
+import { Ja } from '../parts/Ja.tsx'
+import { Opt, type Mark } from '../parts/Opt.tsx'
+import { Hear, say } from './Hear.tsx'
+
+export type Answer = number | string | number[] | null
+
+interface Props {
+  s: Q
+  phase: Phase
+  val: Answer
+  missed: Answer
+  onVal: (v: Answer) => void
+}
+
+export function Ask({ s, phase, val, missed, onVal }: Props) {
+  const done = phase === 'right' || phase === 'wrong'
+  // the written word is the answer when the question is to hear it
+  const hidden = s.t === 'pick' && !done && /hear/i.test(s.ask)
+  const mark = (i: number, ans: number): Mark => {
+    if (done && i === ans) return 'good'
+    if (i === missed || (phase === 'wrong' && i === val)) return 'miss'
+    if (done) return 'dim'
+    return i === val ? 'pick' : 'none'
+  }
+  return (
+    <div className="flex flex-col gap-4">
+      <div className="card flex flex-col items-center gap-2 text-center">
+        {s.q.m &&
+          !hidden &&
+          (s.q.big ? (
+            <span lang="ja" className="text-8xl" style={{ fontFamily: 'var(--font-klee)' }}>
+              {s.q.m}
+            </span>
+          ) : (
+            <Ja m={s.q.m} className="text-3xl" />
+          ))}
+        {s.q.en && <p className="text-2xl">{s.q.en}</p>}
+        {s.q.hi && (
+          <p lang="hi" className="text-lg">
+            {s.q.hi}
+          </p>
+        )}
+        {s.q.snd && <Hear id={s.q.snd} />}
+      </div>
+
+      {s.t === 'pick' && (
+        <div className="flex flex-col gap-3">
+          {s.opts.map((o, i) => (
+            <Opt
+              key={o.id}
+              num={i + 1}
+              mark={mark(i, s.ans)}
+              disabled={done || i === missed}
+              onPick={() => {
+                if (o.snd) say(o.snd)
+                onVal(i)
+              }}
+              {...(o.m && { lang: 'ja' })}
+            >
+              {o.m ? <Ja m={o.m} className="text-2xl" /> : o.en}
+              {o.hi && (
+                <span lang="hi" className="block text-base text-mute">
+                  {o.hi}
+                </span>
+              )}
+            </Opt>
+          ))}
+        </div>
+      )}
+
+      {s.t === 'part' && (
+        <>
+          <p lang="ja" className="text-center text-2xl">
+            <Ja m={s.before} gap />{' '}
+            <span className="inline-block min-w-12 border-b-4 border-ink">
+              {typeof val === 'number' ? s.opts[val] : ''}
+            </span>{' '}
+            <Ja m={s.after} gap />
+          </p>
+          <div className="grid grid-cols-3 gap-3">
+            {s.opts.map((o, i) => (
+              <Opt key={o} mark={mark(i, s.ans)} disabled={done || i === missed} onPick={() => onVal(i)} lang="ja">
+                {o}
+              </Opt>
+            ))}
+          </div>
+        </>
+      )}
+
+      {s.t === 'type' && (
+        <label className="flex flex-col gap-2">
+          <span className="font-head font-semibold">Your answer</span>
+          <input
+            className="touch w-full bg-card px-4 text-2xl"
+            value={typeof val === 'string' ? val : ''}
+            onChange={(e) => onVal(e.target.value)}
+            readOnly={done}
+            autoFocus
+            autoComplete="off"
+            autoCapitalize="off"
+            autoCorrect="off"
+            spellCheck={false}
+          />
+        </label>
+      )}
+
+      {s.t === 'tiles' && <Tiles tiles={s.tiles} val={Array.isArray(val) ? val : []} done={done} onVal={onVal} />}
+    </div>
+  )
+}
+
+const bare = (m: string) => m.replace(/[。、]/g, '')
+
+function Tiles({
+  tiles,
+  val,
+  done,
+  onVal,
+}: {
+  tiles: string[]
+  val: number[]
+  done: boolean
+  onVal: (v: number[]) => void
+}) {
+  const tile = (i: number, on: () => void) => (
+    <button key={i} type="button" className="touch bg-card px-4 text-xl" disabled={done} onClick={on}>
+      <Ja m={bare(tiles[i]!)} />
+    </button>
+  )
+  return (
+    <>
+      <div
+        aria-label="Your sentence"
+        role="group"
+        className="flex min-h-16 flex-wrap gap-2 border-b-2 border-line pb-2"
+      >
+        {val.map((i) => tile(i, () => onVal(val.filter((x) => x !== i))))}
+      </div>
+      <div aria-label="Words to use" role="group" className="flex flex-wrap gap-2">
+        {tiles.map((_, i) => (val.includes(i) ? null : tile(i, () => onVal([...val, i]))))}
+      </div>
+    </>
+  )
+}

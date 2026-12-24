@@ -57,19 +57,28 @@ export async function openStore(name = 'n5') {
 
   const all = async () => sortEvs(await db.evs.toArray())
 
+  const stamp = (e: NewEv, ms: number, cv: string): Ev => ({
+    ...e,
+    id: newId(ms),
+    dev,
+    at: new Date(ms).toISOString(),
+    day: dayOf(ms, new Date(ms).getTimezoneOffset()),
+    cv,
+  })
+
   return {
     all,
     async add(e: NewEv, ms: number, cv: string): Promise<Ev> {
-      const full: Ev = {
-        ...e,
-        id: newId(ms),
-        dev,
-        at: new Date(ms).toISOString(),
-        day: dayOf(ms, new Date(ms).getTimezoneOffset()),
-        cv,
-      }
+      const full = stamp(e, ms, cv)
       await db.evs.add(full)
       return full
+    },
+    // all or nothing, so a closed tab cannot keep half a lesson
+    async finish(es: NewEv[], key: string, ms: number, cv: string): Promise<void> {
+      await db.transaction('rw', db.evs, db.set, async () => {
+        await db.evs.bulkAdd(es.map((e, i) => stamp(e, ms + i, cv)))
+        await db.set.put({ k: key, v: null })
+      })
     },
     async get<T>(k: string, or: T): Promise<T> {
       const r = await db.set.get(k)
@@ -102,3 +111,8 @@ export async function openStore(name = 'n5') {
   }
 }
 export type Store = Awaited<ReturnType<typeof openStore>>
+
+// one connection for the whole app, never closed, so a screen change cannot cut a write short
+let shared: Promise<Store | null> | undefined
+// null when the browser refuses storage: the app still works, but forgets
+export const store = () => (shared ??= openStore().catch(() => null))
