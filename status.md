@@ -32,7 +32,7 @@ Updated with every pull request. The task details are in `plan.md`, the reasons 
 | F-08 | Look and base parts | Done |
 | C-01 | Bring in the content pack | Done |
 | C-02 | Shapes and unit bundles | Done |
-| C-03 | Content checks in CI | Done |
+| C-03 | Content checks in CI | Partly. The corpus text rule is left out, see decision.md |
 | C-07 | Mini scenes for the kana units | Done |
 | K-01 | Actions and the learner's day | Done |
 | K-02 | Answer checker | Done |
