@@ -1,3 +1,139 @@
+import { dayOf, home, type LessonState } from '@n5/core'
+import { useEffect, useState } from 'react'
+import { Link } from 'react-router'
+import { index } from '../data.ts'
+import { Chochi } from '../parts/Chochi.tsx'
+import { Icon } from '../parts/Icon.tsx'
+import { store } from '../store.ts'
+
+type Home = ReturnType<typeof home>
+
 export function Component() {
-  return <h1>Home</h1>
+  const [h, setH] = useState<Home | 'fail' | null>(null)
+  useEffect(() => {
+    let off = false
+    void (async () => {
+      try {
+        const ix = await index()
+        const db = await store()
+        const evs = db ? await db.all() : []
+        const now = Date.now()
+        if (!off) setH(home(ix, evs, dayOf(now, new Date(now).getTimezoneOffset())))
+      } catch {
+        if (!off) setH('fail')
+      }
+    })()
+    return () => {
+      off = true
+    }
+  }, [])
+
+  if (!h || h === 'fail')
+    return (
+      <main className="page justify-center text-center">
+        <h1>Learn Japanese</h1>
+        {h ? (
+          <>
+            <p>The course did not load. Check the connection.</p>
+            <button type="button" className="btn btn-main" onClick={() => location.reload()}>
+              Try again
+            </button>
+          </>
+        ) : (
+          <p role="status">Loading</p>
+        )}
+      </main>
+    )
+
+  return (
+    <main className="page">
+      <header className="flex items-center justify-between gap-3">
+        <h1>Learn Japanese</h1>
+        {h.days > 0 && (
+          <p className="flex items-center gap-1 font-head text-lg font-bold">
+            <Icon n="flame" fill /> {h.days} <span className="sr-only">days in a row</span>
+          </p>
+        )}
+      </header>
+
+      <section className="card flex flex-col items-center gap-3 text-center" aria-label="What to do now">
+        <Chochi pose={h.fresh ? 'hello' : 'happy'} size={120} sway />
+        {h.next ? (
+          <>
+            <p className="text-lg">{h.next.title}</p>
+            <Link className="btn btn-main w-full text-xl" to={`/lesson/${h.next.id}`}>
+              {h.fresh ? 'Start' : 'Continue'}
+            </Link>
+          </>
+        ) : (
+          <p className="text-lg">Every lesson so far is done. Well done.</p>
+        )}
+        {h.due > 0 && <p className="text-mute">{h.due} reviews are waiting. The review screen is coming.</p>}
+      </section>
+
+      <section className="flex flex-col gap-1">
+        <label className="flex flex-col gap-1">
+          <span className="font-head font-semibold">
+            N5 remembered: {h.known} of {h.total}
+          </span>
+          <progress
+            className="h-3 w-full appearance-none overflow-hidden rounded-full bg-soft [&::-moz-progress-bar]:bg-main [&::-webkit-progress-bar]:bg-soft [&::-webkit-progress-value]:bg-main"
+            value={h.known}
+            max={h.total}
+          />
+        </label>
+        <p className="text-sm text-mute">An item counts once you still know it a week later.</p>
+      </section>
+
+      {h.worlds.map((w) => (
+        <section key={w.name} className="flex flex-col gap-3">
+          <h2>{w.name}</h2>
+          {w.units.map((u) => (
+            <details key={u.n} className="card !p-0" open={u.lessons.some((l) => l.state === 'next')}>
+              <summary className="flex min-h-12 cursor-pointer items-center gap-3 p-4 font-head font-semibold">
+                <span className="min-w-0 flex-1">
+                  {u.n}. {u.title}
+                </span>
+                {u.why && <Icon n="lock" />}
+                {u.lessons.every((l) => l.state === 'done' || l.state === 'soon') && <Icon n="check" />}
+              </summary>
+              <div className="flex flex-col gap-2 px-4 pb-4">
+                {u.why && <p className="text-mute">{u.why}</p>}
+                <ol className="flex flex-col gap-2">
+                  {u.lessons.map((l) => (
+                    <li key={l.id}>
+                      <Lesson id={l.id} n={l.n} kind={l.kind} state={l.state} />
+                    </li>
+                  ))}
+                </ol>
+              </div>
+            </details>
+          ))}
+        </section>
+      ))}
+    </main>
+  )
+}
+
+const KIND = { new: 'Lesson', check: 'Unit check', story: 'Scene and game', exam: 'Exam' }
+const NOTE: Record<LessonState, string> = { done: 'Done', next: 'Next', open: '', locked: 'Locked', soon: 'Coming' }
+
+function Lesson({ id, n, kind, state }: { id: string; n: number; kind: keyof typeof KIND; state: LessonState }) {
+  const body = (
+    <>
+      <span className="flex-1">
+        {n}. {KIND[kind]}
+      </span>
+      {state === 'done' && <Icon n="check" />}
+      <span className="text-sm">{NOTE[state]}</span>
+    </>
+  )
+  const look = 'flex min-h-12 items-center gap-2 rounded-2xl px-4'
+  // only what can be opened gets the ink outline
+  if (state === 'locked' || state === 'soon') return <span className={`${look} bg-soft text-mute`}>{body}</span>
+  return (
+    <Link className={`${look} touch ${state === 'next' ? 'btn-sun' : ''}`} to={`/lesson/${id}`}>
+      {body}
+    </Link>
+  )
 }
