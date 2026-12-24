@@ -52,9 +52,15 @@ From left: a new letter, a question, after a wrong answer, the end; then the dar
 
 Review of [#7](https://github.com/nthapa000/learn_japanese_the_easy_way/pull/7), round 1: the hint gave the answer away, a shown answer lost its reading, keyboard focus got lost, a unit check said "Lesson done" without asking anything, and a failed load looked like a missing lesson. All fixed; most have a test that failed first (not the shown reading, tile focus or summary focus). Round 2: ready to merge. Unit checks now ask their 12 questions; scene lessons say "Not built yet".
 
+**Home and map (W-13).** The front page has one large Start or Continue button, a bar for how much of N5 is remembered, and all 36 units in 9 worlds. A locked unit says what opens it.
+
+<img src="img/w-13-home.png" width="800">
+
+Left to right: home, further down the map, then the dark theme. Not done: the plan's test with three people who have never seen it.
+
 ## Where the app stands
 
-- Works: lessons, opened by address (for example `/lesson/u01l01`).
+- Works: the home map, lessons and unit checks.
 - Still plain: typing has no romaji to kana conversion yet, and the writing pad is a placeholder.
-- Not built: home map, reviews, scenes, exams, settings.
+- Not built: reviews, scenes, exams, settings.
 - Not tried: a real screen reader, and sound heard by a person.

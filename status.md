@@ -47,3 +47,4 @@ Updated with every pull request. The task details are in `plan.md`, the reasons 
 | C-13 | Hindi for the whole course | Text done, 382 clips to make |
 | W-02 | Web sound and speech | Done, not yet heard in a real browser |
 | W-03 | Lesson player | Done. Not yet tried with a real screen reader |
+| W-13 | Home and map | Done, not yet tried with three new people |
