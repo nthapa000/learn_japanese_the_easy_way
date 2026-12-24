@@ -159,7 +159,7 @@ Checks: 213 unit tests and 32 browser tests pass. Review of [#8](https://github.
 <img src="img/w-11-memory.png" width="300"> <img src="img/w-11-curtain.png" width="300">
 
 - Found while building: on a small phone the word tiles hid under the buttons, two sentences could be glued into one tile, and large text ran past the edge. All fixed.
-- Review round 1 found that "Start take 2" repeated take 1 after a wrong answer, a wrong tense was praised as clear, a failed save left "Saving" on screen, partners cheered failed turns, and large text let the bottom bar cover the screen. All fixed.
+- Review round 1 found that "Start take 2" repeated take 1 after a wrong answer, a wrong tense was praised as clear, a failed save left "Saving" on screen, partners cheered failed turns, and large text let the bottom bar cover the screen. Round 2 found a wrong count on the curtain. All fixed.
 - Not done: not tried with a real microphone or by ear. The other 38 scenes come with W-27.
 
 ## Where the app stands

@@ -153,18 +153,22 @@ function Theatre({ t, v, db, english: was }: Ready) {
     else if (free) head.current?.focus({ preventScroll: true })
   }, [key, turn.shown])
   useEffect(() => {
-    if (turn.bad.length && document.activeElement === document.body)
+    const on = document.activeElement
+    if (turn.bad.length && (on === document.body || on?.matches(':disabled')))
       answers.current?.querySelector<HTMLButtonElement>('button:enabled')?.focus({ preventScroll: true })
   }, [turn.bad.length])
 
   const finish = async (n: SceneS) => {
     say('fx/scene')
     if (!db) return setEnd({ due: null, lost: true })
+    let saved = false
     try {
       await db.add({ kind: 'scene', item: t.id, data: { pass: true, right: n.right, tried: n.tried } }, Date.now(), v)
+      saved = true
       setEnd({ due: sceneDue(await db.all(), t.id).due })
     } catch {
-      setEnd({ due: null, lost: true })
+      // a play that was written but not read back is still saved, only its date is unknown
+      setEnd(saved ? { due: null } : { due: null, lost: true })
     }
   }
 
@@ -173,7 +177,7 @@ function Theatre({ t, v, db, english: was }: Ready) {
     P.audio.stop()
     P.speech.stop()
     const n = step(s, ok)
-    if (ok === false && b) setMissed(new Set(missed).add(b.id))
+    if (ok === false && b && b.k !== 'ask') setMissed(new Set(missed).add(b.id))
     setS(n)
     setTurn(FRESH)
     if (n.done) void finish(n)

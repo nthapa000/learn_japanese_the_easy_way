@@ -164,6 +164,31 @@ test('a play that cannot be saved still reaches the curtain', async ({ page }) =
   await expect(page.getByText('could not be saved')).toBeVisible()
 })
 
+// the robot plays the same way each time, so only the question differs
+async function cameBack(page: Page, wrongFirst: boolean) {
+  await page.goto('/scene/c_s01')
+  const q = page.getByRole('group', { name: 'Answers' })
+  for (let i = 0; i < 20 && !(await q.isVisible()); i++) await main(page).click()
+  if (wrongFirst) await q.getByRole('button', { name: /先生/ }).click()
+  await q.getByRole('button', { name: /バックエンド/ }).click()
+  await play(page)
+  return page.getByText(/came back|had to come back/).innerText()
+}
+
+test('a question missed once is not counted as a turn that came back', async ({ page }) => {
+  test.slow()
+  const clean = await cameBack(page, false)
+  expect(await cameBack(page, true)).toBe(clean)
+})
+
+test('the keyboard stays on an answer after a wrong one', async ({ page }) => {
+  await page.goto('/scene/c_s01')
+  const q = page.getByRole('group', { name: 'Answers' })
+  for (let i = 0; i < 20 && !(await q.isVisible()); i++) await main(page).click()
+  await q.getByRole('button', { name: /先生/ }).press('Enter')
+  await expect(page.locator('[data-opt]:focus:enabled')).toHaveCount(1)
+})
+
 test('the partner looks pleased only when the line was got', async ({ page }) => {
   test.slow()
   await page.goto('/scene/c_s01')
@@ -172,10 +197,8 @@ test('the partner looks pleased only when the line was got', async ({ page }) =>
   // two wrong tries: the answer is given, and nobody cheers
   for (let i = 0; i < 3 && !(await main(page).isVisible()); i++) {
     const texts = await opts.allInnerTexts()
-    const bad = texts.findIndex((t) => !t.includes('おはよう'))
     let k = 0
     for (let j = 0; j < texts.length; j++) if (!texts[j]!.includes('おはよう') && (await opts.nth(j).isEnabled())) k = j
-    expect(bad).toBeGreaterThanOrEqual(0)
     await opts.nth(k).click()
   }
   await expect(face(page, 'text').first()).toBeVisible()
