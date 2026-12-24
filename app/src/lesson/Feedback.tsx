@@ -1,6 +1,7 @@
 import { given, whyWrong, type Play, type Step } from '@n5/core'
 import { useState } from 'react'
 import { Ja } from '../parts/Ja.tsx'
+import { Meaning } from '../parts/Meaning.tsx'
 
 // Japanese keeps its reading above it and is read in a Japanese voice; the rest is plain
 const answerText = (t: string) =>
@@ -18,7 +19,8 @@ interface Props {
 export function Feedback({ s, phase, missed, onDispute }: Props) {
   const [noted, setNoted] = useState('')
   if (phase === 'ask') return null
-  const answer = s.t === 'pick' ? (s.opts[s.ans]!.m ?? s.opts[s.ans]!.en!) : s.show
+  const pick = s.t === 'pick' ? s.opts[s.ans]! : null
+  const answer = pick ? pick.m : (s as { show: string }).show
   const right = phase === 'right'
   const tone = right ? 'bg-good-bg text-good' : 'bg-miss-bg text-miss'
   // the memory aid names the answer, so it waits until the question is over
@@ -30,7 +32,11 @@ export function Feedback({ s, phase, missed, onDispute }: Props) {
       <p className="font-head text-lg font-bold">
         {right ? 'Right' : phase === 'hint' ? 'Not quite. Try once more.' : 'Here is the answer'}
       </p>
-      {phase !== 'hint' && <p>{answerText(answer)}</p>}
+      {phase !== 'hint' && (
+        <div>
+          {answer ? answerText(answer) : <Meaning en={pick!.en!} {...(pick!.hi && { hi: pick!.hi })} cls="text-xl" />}
+        </div>
+      )}
       {why && <p>{why}</p>}
       {!right && onDispute && key && (s.t === 'type' || s.t === 'tiles') && (
         <p>

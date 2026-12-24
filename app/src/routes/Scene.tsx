@@ -282,17 +282,20 @@ function Theatre({ t, v, db, english: was }: Ready) {
           <h1 ref={head} tabIndex={-1} className="min-w-0 text-xl outline-none [overflow-wrap:anywhere]">
             {TAKE[take.name]}
           </h1>
-          <button
-            type="button"
-            className="btn !px-3 text-base aria-pressed:bg-soft"
-            aria-pressed={english}
-            onClick={() => {
-              setEnglish(!english)
-              void db?.set('english', !english)
-            }}
-          >
-            Meaning
-          </button>
+          {/* only where there is a meaning to show or hide */}
+          {(take.name === 'watch' || b.k === 'ask' || turn.shown) && (
+            <button
+              type="button"
+              className="btn !px-3 text-base aria-pressed:bg-soft"
+              aria-pressed={english}
+              onClick={() => {
+                setEnglish(!english)
+                void db?.set('english', !english)
+              }}
+            >
+              Meaning
+            </button>
+          )}
         </div>
         <Stage t={t} who={speaker} mood={turn.mood} />
 

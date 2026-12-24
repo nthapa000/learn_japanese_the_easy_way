@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, it } from 'vitest'
-import { getMeaning, inChosen, setMeaning } from './meaning.ts'
+import { getMeaning, inChosen, setMeaning, spoken } from './meaning.ts'
 
 const x = { en: 'water', hi: 'पानी' }
 
@@ -16,5 +16,13 @@ describe('meaning', () => {
   it('falls back to English where there is no Hindi', () => {
     setMeaning('hi')
     expect(inChosen('water')).toEqual({ en: 'water' })
+  })
+})
+
+describe('what a device voice is given', () => {
+  // Japanese is joined up for the voice, but Hindi words need their spaces
+  it('keeps the spaces of Hindi', () => {
+    expect(spoken('hi/v0001', 'माफ़ कीजिए')).toBe('माफ़ कीजिए')
+    expect(spoken('v0001', 'よろしく おねがいします')).toBe('よろしくおねがいします')
   })
 })

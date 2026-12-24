@@ -1,4 +1,6 @@
 // which language meanings are shown in. Kept apart from progress, so it is known at once
+import { kana } from '@n5/core'
+
 export type Lang = 'en' | 'hi' | 'both'
 
 export const LANGS: [Lang, string][] = [
@@ -28,6 +30,9 @@ export function setMeaning(v: Lang) {
     // held for this visit only
   }
 }
+
+// text for a device voice: Japanese is joined up, Hindi keeps its spaces
+export const spoken = (id: string, text: string) => (id.startsWith('hi/') ? text : kana(text))
 
 // what to show of one meaning. English stands in where there is no Hindi
 export function inChosen(en: string, hi?: string): { en?: string; hi?: string } {

@@ -66,3 +66,43 @@ test.describe('large text on a small phone', () => {
         .toBeLessThanOrEqual(0)
     })
 })
+
+test('with Hindi alone, the answer is given in Hindi', async ({ page }) => {
+  await page.goto('/settings')
+  await page.getByRole('radio', { name: 'Hindi', exact: true }).check()
+  await page.goto('/lesson/u01l01')
+  const main = page.locator('footer .btn-main')
+  const opt = page.locator('main button:has([lang="hi"])').first()
+  const any = page.locator('main button[aria-pressed]:enabled').first()
+  // questions with Japanese choices come first; they are answered until one is in Hindi
+  for (let i = 0; i < 60 && !(await opt.isVisible()); i++) {
+    await main.or(any).first().waitFor()
+    if (await main.isEnabled()) await main.click({ timeout: 700 }).catch(() => {})
+    else await any.click({ timeout: 700 }).catch(() => {})
+  }
+  await opt.click()
+  await main.click()
+  const sheet = page.locator('[data-waits]')
+  await expect(sheet).toBeVisible()
+  if (await sheet.getByText('Not quite').isVisible()) {
+    await page.locator('main button:has([lang="hi"]):enabled').first().click()
+    await main.click()
+  }
+  await expect(sheet.locator('[lang="hi"]')).toHaveText(HINDI)
+})
+
+test('after the first take, a line that is heard keeps its meaning back', async ({ page }) => {
+  test.slow()
+  await page.goto('/scene/c_s01')
+  const main = page.locator('footer .btn-main')
+  const second = page.getByRole('heading', { name: /Take 2/ })
+  const opt = page.locator('main [data-opt]:enabled:not([aria-pressed="true"])').first()
+  for (let i = 0; i < 80 && !(await second.isVisible()); i++) {
+    await main.or(opt).first().waitFor()
+    if (await opt.isVisible()) await opt.click()
+    else await main.click()
+  }
+  await expect(second).toBeVisible()
+  await expect(page.locator('main [lang="ja"]').first()).toBeVisible()
+  await expect(page.locator('main [lang="hi"]')).toHaveCount(0)
+})

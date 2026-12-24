@@ -417,4 +417,6 @@ Each entry gives what was weighed, what was picked and why, and what it costs. E
 - A Hindi recording that does not exist yet is read by the device's Hindi voice.
 - A new check: a Hindi line may hold no Japanese that its English line does not, so it cannot give an answer away. Five lines name a particle in both, which is fine.
 - Not done: the short word lists in conversations and the comprehension questions have no Hindi in the pack. The Hindi grammar row comes with W-17.
+- After review: two words with the same Hindi are never offered together. Where a word to type shares its Hindi with another, the English prompt is shown instead, because Hindi alone could not say which is wanted. Weighed: new Hindi for those words, which would need their recordings remade.
+- The "Meaning" button in a conversation shows only where there is a meaning to show or hide.
 

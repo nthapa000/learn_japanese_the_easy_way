@@ -206,6 +206,7 @@ Checks: 213 unit tests and 32 browser tests pass. Review of [#8](https://github.
 - Asked once at the start, and changeable in the new Settings page.
 - In conversations, takes 2 to 4 hide the meaning until you answer.
 - Found on the way: the Play and Slow buttons spilled off a small screen at large text. Fixed.
+- Review found three faults, now fixed with tests: the device voice ran Hindi words together, Hindi-only showed some answers in English, and two choices could read the same.
 - Not done: 382 Hindi recordings are still to be made (`python tools\sarvam\make_hindi.py`), and nobody has heard them on a real phone.
 
 | Settings | Conversation | New word |

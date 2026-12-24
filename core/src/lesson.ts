@@ -78,6 +78,8 @@ const clash = (a: Word, b: Word) =>
   a.same.includes(b.id) ||
   clean(a.k) === clean(b.k) ||
   a.w === b.w ||
+  // a learner may read the Hindi alone
+  (!!a.hi && a.hi === b.hi) ||
   parts(a.en).some((p) => parts(b.en).includes(p))
 
 // wrong options: same word class, nearest in the course first, never a second right answer
@@ -263,7 +265,8 @@ export function maker(u: UnitFile, pool: Pool, r: Rnd) {
       skill: 'recall',
       recall: true,
       ask: 'Type it in Japanese',
-      q: { en: w.en, ...asked(w) },
+      // Hindi shared with another word cannot say which one to type, so English does
+      q: { en: w.en, ...(!pool.words.some((x) => x.id !== w.id && x.hi === w.hi) && asked(w)) },
       ok: [w.w, w.k].map((x) => x.replaceAll('〜', '')),
       show: wm(w),
       snd: w.id,
@@ -441,7 +444,7 @@ export function maker(u: UnitFile, pool: Pool, r: Rnd) {
     }),
     mean: (s: Sent): Ask => {
       const bad = mix(
-        u.sents.filter((x) => x.en !== s.en),
+        u.sents.filter((x) => x.en !== s.en && !(s.hi && x.hi === s.hi)),
         r,
       ).slice(0, 2)
       const { opts, ans } = place(s, bad, r)
