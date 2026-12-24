@@ -57,7 +57,9 @@ export const given = (s: Ask, a: number | string | number[]) =>
 export function whyWrong(s: Ask, a: number | string | number[]): string | undefined {
   if (s.t !== 'type' && s.t !== 'tiles') return
   const r = check(given(s, a), s.t === 'type' ? s.ok : [s.ok])
-  return r.ok || r.miss === 'word' ? undefined : r.say
+  // inside one word a letter left out is a typo, not a particle
+  if (r.ok || r.miss === 'word') return
+  return r.miss === 'particle' && s.t === 'type' && !s.sent ? undefined : r.say
 }
 
 export function results(p: Play, lesson: string): Pick<Ev, 'kind' | 'item' | 'skill' | 'grade' | 'data'>[] {

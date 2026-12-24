@@ -33,7 +33,8 @@ export interface Pair {
 export type Step =
   | { t: 'meet'; id: string; of: 'kana' | 'word' | 'kanji' | 'gram'; item: string }
   | (Base & { t: 'pick'; ask: string; q: Q; opts: Opt[]; ans: number })
-  | (Base & { t: 'type'; ask: string; q: Q; ok: string[]; show: string; snd?: string })
+  // sent marks a whole sentence, the only typed answer that can miss a particle
+  | (Base & { t: 'type'; ask: string; q: Q; ok: string[]; show: string; snd?: string; sent?: boolean })
   | (Base & { t: 'tiles'; ask: string; q: Q; tiles: string[]; ok: string; show: string; snd?: string })
   | (Base & {
       t: 'part'
@@ -431,6 +432,7 @@ export function maker(u: UnitFile, pool: Pool, r: Rnd) {
       ask: 'Say it in Japanese',
       q: { en: s.en, ...hi(s) },
       ok: [plain(s.m), spaced(s.m)],
+      sent: true,
       show: s.m,
       snd: s.id,
     }),

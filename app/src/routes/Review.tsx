@@ -259,7 +259,11 @@ export function Component() {
       </main>
       <footer className="sticky bottom-0 -mx-4 flex flex-col gap-2 bg-bg px-4 pt-2 pb-4">
         {/* capped, so large text cannot push the question off the screen */}
-        <div aria-live="polite" tabIndex={0} className="max-h-[40vh] overflow-y-auto empty:hidden">
+        <div
+          aria-live="polite"
+          tabIndex={play.phase === 'ask' ? undefined : 0}
+          className="max-h-[40vh] overflow-y-auto"
+        >
           <Feedback s={s} phase={play.phase} missed={missed} onDispute={dispute} />
         </div>
         <button type="submit" className="btn btn-main w-full" disabled={open && (empty || val === missed)}>

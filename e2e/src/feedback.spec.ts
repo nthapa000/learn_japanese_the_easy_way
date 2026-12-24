@@ -48,7 +48,11 @@ async function typed(page: Page) {
   const box = page.getByRole('textbox')
   for (let i = 0; i < 120; i++) {
     await go.waitFor()
-    if (await box.isVisible()) return box
+    if (await box.isVisible()) {
+      // the area that is read aloud is there before it has anything to say
+      await expect(page.locator('footer [aria-live]')).not.toHaveCSS('display', 'none')
+      return box
+    }
     if (await page.getByRole('group', { name: 'Meanings' }).isVisible()) await solve(page)
     if ((await go.textContent()) !== 'Check') {
       await go.click({ timeout: 2000 }).catch(() => {})

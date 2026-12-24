@@ -15,5 +15,9 @@ describe('why an answer was wrong', () => {
   it('names a small っ left out', () => expect(whyWrong(type, 'がこう')).toContain('small っ'))
   it('names words in another order', () => expect(whyWrong(tiles, [1, 0, 2])).toContain('order'))
   it('says nothing when it would only repeat the answer', () => expect(whyWrong(type, 'zzz')).toBeUndefined())
+  it('does not call a typo in one word a particle mistake', () =>
+    expect(whyWrong({ ...type, ok: ['たべもの'] }, 'たべも')).toBeUndefined())
+  it('still names a particle in a typed sentence', () =>
+    expect(whyWrong({ ...type, sent: true, ok: ['ほんをよみます'] }, 'ほんがよみます')).toContain('small word'))
   it('says nothing for a choice', () => expect(whyWrong({ ...base, t: 'pick', opts: [], ans: 0 }, 1)).toBeUndefined())
 })
