@@ -114,6 +114,14 @@ Answers to the follow-up questions:
 
 > also one more question if we running test on browser then should be run these long test on github too and these long test arent consuming any sarvam api na?? just need discussion from you first
 
+**P18, 25 December 2026**
+
+> how much is completed??
+
+**P19, 25 December 2026**
+
+> from now you multiagent together 3 at max / do independent task parallely
+
 ## 2. Decisions
 
 | No. | Decision | Why | From |
@@ -445,6 +453,11 @@ Each entry gives what was weighed, what was picked and why, and what it costs. E
 - No guide and no replay until the character is done. One hint, when asked. Weighed: hints without limit, which turns it back into tracing. Two misses still bring the stroke back, so nobody is stuck.
 - Afterwards the learner's own lines sit on the model, one stroke at a time. Weighed: two pads side by side, too small on a phone. Cost: one tap for each stroke.
 - Writing is still not scored and makes no review card.
+
+### Working with several agents (from 25 December)
+
+- At most three agents at once, builders and reviewers together. Builders work on tasks that touch different screens, each in its own copy of the code and on its own test port. Pull requests, review posts and merges stay one at a time.
+- Cost: the machine has two processors, so browser tests run slower side by side, and a later merge may need conflicts sorted out.
 
 ### Reply, repeat aloud, say why (W-20)
 
