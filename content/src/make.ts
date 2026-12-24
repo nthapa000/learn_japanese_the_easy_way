@@ -205,6 +205,7 @@ export function make(d: Pack): Made {
           w: f.word,
           k: f.kana,
           type: f.type,
+          alt: [f.forms['negative_alt'], f.kana_forms['negative_alt']].flatMap((x) => (Array.isArray(x) ? x : [])),
           f: Object.fromEntries(
             Object.entries(f.forms).flatMap(([k, v]) => {
               const r = f.kana_forms[k]

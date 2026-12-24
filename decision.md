@@ -429,3 +429,10 @@ Each entry gives what was weighed, what was picked and why, and what it costs. E
 - Waiting on a right grammar answer costs one tap each time. Weighed: keeping the automatic move and losing the chance to open the note.
 - After review: in checks and reviews the note leaves out any sentence that a later question asks about, so it can show one sentence or none.
 
+### Change the form, find the star (W-18)
+
+- Form questions are typed. They join the lessons and unit checks of the 20 grammar points that change a verb or adjective, and now and then a review. Weighed: a separate drill screen. Picked this because the form is practised where it is taught. Cost: those lessons are longer by up to two questions.
+- Other right spellings are accepted by rule (じゃ and では, くないです and くありません, the other "have to" endings). They are only accepted, never shown.
+- The noun negative point (unit 9) has no form question: the pack has no forms for nouns.
+- Star questions are the four in practice paper x0, in unit 34's "Find the star". Weighed: making more from course sentences. Not done, as Japanese word order often allows two answers. Cost: only four so far. The other two papers are kept for the mock exams.
+- A star answer counts in the score and makes no review card.

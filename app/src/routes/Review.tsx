@@ -51,6 +51,7 @@ async function load(): Promise<Ready | 'none'> {
   const { units, v } = await loadUnits(Math.max(0, ...[...taken].map(unitOf)))
   const pool = {
     words: units.flatMap((u) => u.words),
+    forms: units.flatMap((u) => u.forms),
     kana: new Set(units.flatMap((u) => u.lessons.filter((l) => taken.has(l.id)).flatMap((l) => l.kana))),
     kanji: units.flatMap((u) => u.kanji),
   }

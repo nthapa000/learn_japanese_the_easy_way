@@ -228,3 +228,11 @@ Checks: 213 unit tests and 32 browser tests pass. Review of [#8](https://github.
 - Works: the first visit, the home map, lessons, unit checks, reviews and five conversations.
 - Not built: the other 38 conversations, exams, settings.
 - Not tried: a real screen reader, and sound heard by a person.
+
+## 25 December: change the form, find the star
+
+- Grammar lessons, unit checks and some reviews now ask you to type a new form of a word, such as the て form.
+- "Find the star" in unit 34 works, in the exam's own layout.
+- Not done: there are only four star questions until the exam papers are built. Not tried with a real Japanese keyboard.
+
+<img src="img/w18-star.png" width="220" alt="find the star">
