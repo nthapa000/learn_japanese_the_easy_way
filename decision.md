@@ -122,6 +122,10 @@ Answers to the follow-up questions:
 
 > from now you multiagent together 3 at max / do independent task parallely
 
+**P20, 25 December 2026**
+
+> you can work upto 5 agents parallely its fine
+
 ## 2. Decisions
 
 | No. | Decision | Why | From |
@@ -454,9 +458,26 @@ Each entry gives what was weighed, what was picked and why, and what it costs. E
 - Afterwards the learner's own lines sit on the model, one stroke at a time. Weighed: two pads side by side, too small on a phone. Cost: one tap for each stroke.
 - Writing is still not scored and makes no review card.
 
+### Hindi beside each grammar point (W-46)
+
+- The Hindi comparison is open for people who chose Hindi or both, and closed but one tap away for English only. Weighed: always open, or hidden for English only. Cost: closing it is not remembered.
+- Headings, the "same or not" line and the note stay in English even for Hindi only, because the map has no Hindi note and none may be written.
+- Two boxes side by side that wrap when text is large. Weighed: a two-column grid, too narrow at 200% text.
+- Each Japanese or Hindi run gets its own language tag by script, for the right font and screen reader voice. Weighed: one tag for each box, wrong for mixed lines.
+- "These work the same way" and "These two do not match" are said in words, not colour, since blue and orange already mean right and wrong.
+- The map's own example sentence is not shown; the card already has two.
+
+### Tap to look up, and search (W-22)
+
+- Tapped words are found by the longest match against the course's words and verb and adjective forms. Weighed: word ids in the content (conversation lines have none) or a tokenizer package (too big). Cost: only course words are tappable, and a word written in kana can be read as another that sounds the same.
+- Words cannot be tapped before a question is answered, or in a scene while the meaning is hidden, so answers are not given away.
+- "Add to my reviews" makes the word due the next day. Words and kanji are asked to read, grammar to produce. A review of a word from a later unit may ask kanji not yet taught.
+- Search reads all the unit files already saved on the device. Verb and adjective forms match from their start, never from the middle, or an ending like ます would match every verb.
+- The 50 ms limit is kept. After review the timed test runs alone, after the other browser tests, with no retries. It measures a test machine, not a phone.
+
 ### Working with several agents (from 25 December)
 
-- At most three agents at once, builders and reviewers together. Builders work on tasks that touch different screens, each in its own copy of the code and on its own test port. Pull requests, review posts and merges stay one at a time.
+- At most five agents at once (three at first, raised the same day), builders and reviewers together. Builders work on tasks that touch different screens, each in its own copy of the code and on its own test port. Pull requests, review posts and merges stay one at a time.
 - Cost: the machine has two processors, so browser tests run slower side by side, and a later merge may need conflicts sorted out.
 
 ### Reply, repeat aloud, say why (W-20)
@@ -466,4 +487,6 @@ Each entry gives what was weighed, what was picked and why, and what it costs. E
 - "Say it with the voice" comes once in each grammar lesson, after the sentence is met. It is never marked and nothing is recorded. Weighed: recording and playing back, which needs a microphone permission; that belongs to the speaking tasks. Lessons with no sentences (units 1 to 8) do not have it.
 - "Which rule was it?" follows the first miss on a grammar question in a lesson, after the question is finished. It is not scored and not asked again. Weighed: asking before the answer is shown, which gets in the way of the second try. Reviews do not ask it, so a review stays one question per card.
 - The conversation lines are now saved for offline use with the rest of a unit.
+- After review: "Which rule was it?" never offers a rule the sentence also uses, and is left out for a particle question whose counted rule does not mention that particle. Weighed: naming a rule for each particle, which the content does not hold. Cost: many particle questions have no follow-up.
+- A lesson left half done across this update may replay its saved answers slightly out of step. Left, as nobody is using the app yet.
 

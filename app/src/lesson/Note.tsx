@@ -4,6 +4,7 @@ import { bits, type Point } from '@n5/core'
 import { useRef } from 'react'
 import { Meaning } from '../parts/Meaning.tsx'
 import { Tap } from '../parts/Tap.tsx'
+import { Bridge } from './Bridge.tsx'
 import { Hear } from './Hear.tsx'
 
 const Example = ({ s }: { s: Sent }) => (
@@ -27,6 +28,7 @@ export function Note({ g, ex }: Point) {
       </p>
       <p className="font-head text-xl font-bold">{g.en}</p>
       <p>{g.form}</p>
+      {g.hi && <Bridge hi={g.hi} />}
       <p data-trap>
         <span className="font-head font-semibold">Watch out: </span>
         {/* readings above, and the English left to wrap as English */}

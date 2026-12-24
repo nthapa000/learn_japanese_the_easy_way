@@ -31,7 +31,13 @@ const gram = (id: string): Gram => ({
   sents: [],
   refs: [],
 })
-const sent = (id: string, g: string): Sent => ({ id, m: 'わたし は がくせい です。', en: `en ${id}`, g, words: [] })
+const sent = (id: string, g: string): Sent => ({
+  id,
+  m: '{私|わたし}は {学生|がくせい}です。',
+  en: `en ${id}`,
+  g,
+  words: [],
+})
 const unit: UnitFile = {
   n: 9,
   world: '',
@@ -92,7 +98,21 @@ describe('which rule was it', () => {
     const f = p.steps[p.at] as Pick
     expect(f.ask).toBe('Which rule was it?')
     expect(f.opts).toHaveLength(3)
-    expect(f.opts[f.ans]!.en).toContain('rule g1')
+    expect(f.opts[f.ans]).toMatchObject({ pat: 'pat g1', en: 'rule g1' })
+  })
+  it('never offers a rule the sentence also uses', () => {
+    const all = [gram('g1'), { ...gram('g2'), pat: 'A は B です' }, gram('g3'), gram('g4')]
+    for (const seed of ['a', 'b', 'c', 'd', 'e']) {
+      const steps = newLesson(unit.lessons[0]!, { ...unit, gram: all }, { ...pool, gram: all }, seed)
+      for (const s of steps)
+        if ('then' in s && s.then?.t === 'pick') expect(s.then.opts.map((o) => o.pat)).not.toContain('A は B です')
+    }
+  })
+  it('does not call it a rule about another particle', () => {
+    const u = { ...unit, gram: [{ ...gram('g1'), pat: 'ここ / そこ' }, gram('g2'), gram('g3')] }
+    const steps = newLesson(unit.lessons[0]!, u, { ...pool, gram: u.gram })
+    expect(steps.some((s) => s.t === 'part')).toBe(true)
+    for (const s of steps) if (s.t === 'part') expect(s.then).toBeUndefined()
   })
   it('does not follow a right answer', () => {
     const p = restore(two(q()), ['ok', 'next'])

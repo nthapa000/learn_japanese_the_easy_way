@@ -251,8 +251,28 @@ Checks: 213 unit tests and 32 browser tests pass. Review of [#8](https://github.
 
 - The unit check now plays a line from the unit's conversation and asks what you would reply.
 - Each grammar lesson has one sentence to say along with the voice. Nothing is recorded.
-- When you miss a grammar question, the lesson then asks which rule the sentence used.
-- Checks: 305 unit tests, the build, and 3 new browser tests in light, dark and 200% text.
+- When you miss a sentence question, the lesson then asks which rule the sentence used. It is left out where another rule might be the one you broke.
+- Checks: 308 unit tests, the build, and 3 new browser tests in light, dark and 200% text.
+- The review found that the rule question could mark the rule you really broke as wrong. Fixed, and the second review was clean.
 - Not done: no listening by a person, so whether every wrong reply is clearly wrong is untested.
 
 ![say it, which rule, reply](img/w20-talk.png)
+
+## 25 December: Hindi beside grammar
+
+- Built by a second agent working in parallel. The grammar card compares the Japanese and Hindi patterns and says whether they match.
+- 32 points have a Hindi map; 11 are marked as different.
+- Checks: `pnpm check` and the grammar browser tests. The review asked for these notes and found no code problem.
+- Not done: the Hindi still has no second reader.
+
+<img src="img/w46-card.png" width="220" alt="Hindi beside a grammar point">
+
+## 25 December: tap a word, and search
+
+- Built by a second agent. Tap a word in a sentence to see its reading and meaning and add it to your reviews.
+- Search by kana, kanji, latin letters or English, with a page for each word and kanji.
+- The first review found three problems, all fixed: the search box broke Japanese typing, forms like 食べます found nothing, and the speed test would have failed at random.
+- Not done: speed is measured on a test machine, not a phone.
+
+<img src="img/w22-look-up.png" width="660" alt="looking a word up">
+
