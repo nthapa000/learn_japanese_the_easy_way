@@ -1,5 +1,6 @@
 import type { IndexFile } from '@n5/content'
 import type { Ev } from './events.ts'
+import { session } from './review.ts'
 import { replay } from './sched.ts'
 import { finished, nextLesson, streak } from './score.ts'
 
@@ -38,7 +39,7 @@ export function home(ix: IndexFile, evs: readonly Ev[], today: string) {
   return {
     worlds,
     next: at ? ix.units.flatMap((u) => u.lessons).find((l) => l.id === at)! : null,
-    due: cards.filter((c) => c.due <= today).length,
+    due: session(evs, today).cards.length,
     // remembered means it came back right after a week or more
     known: new Set(cards.filter((c) => c.held >= 7).map((c) => c.item)).size,
     total: ix.units.reduce((n, u) => n + u.size.reduce((a, b) => a + b, 0), 0),

@@ -71,9 +71,9 @@ export function Component() {
           <p className="text-lg">Every lesson so far is done. Well done.</p>
         )}
         {h.due > 0 && (
-          <p className="text-mute">
-            {h.due === 1 ? '1 review is' : `${h.due} reviews are`} waiting. The review screen is coming.
-          </p>
+          <Link className="btn w-full" to="/review">
+            Review {h.due === 1 ? '1 card' : `${h.due} cards`}
+          </Link>
         )}
       </section>
 

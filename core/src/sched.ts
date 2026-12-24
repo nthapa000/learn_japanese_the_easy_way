@@ -1,5 +1,5 @@
 import { createEmptyCard, fsrs, type Card, type Grade as FGrade, type State } from 'ts-fsrs'
-import { addDays, gapDays, sortEvs, type Ev, type Grade, type Skill } from './events.ts'
+import { addDays, gapDays, live, sortEvs, type Ev, type Grade, type Skill } from './events.ts'
 
 // 90% recall target, never more than 45 days, and no same-day steps: the lesson does those
 const F = fsrs({ request_retention: 0.9, maximum_interval: 45, enable_short_term: false, enable_fuzz: false })
@@ -44,6 +44,7 @@ export function review(old: CardS | undefined, item: string, skill: Skill, grade
 }
 
 export type Cards = Map<string, CardS>
+const NEVER = '9999-12-31'
 
 // for words, skills open in turn: otherwise daily reviews grow four times as fast
 const NEXT: Partial<Record<Skill, Skill>> = { read: 'hear', hear: 'recall' }
@@ -76,7 +77,14 @@ export function replay(evs: readonly Ev[], today: string, from: Cards = new Map(
   const out: Cards = new Map(from)
   // an answer dated ahead comes from a wrong clock and would hide the card for years
   const last = addDays(today, 1)
-  for (const e of sortEvs(evs)) {
+  const known = new Set<string>()
+  for (const e of sortEvs(live(evs))) {
+    if (e.kind === 'setting' && e.item && e.data.known) known.add(e.item)
+    // skipped: the same card, a day later
+    if (e.kind === 'setting' && e.item && e.data.later) {
+      const next = addDays(e.day, 1)
+      for (const [k, c] of out) if (c.item === e.item && c.due < next) out.set(k, { ...c, due: next })
+    }
     if (e.kind !== 'review' || !e.item || !e.skill || !e.grade || e.day > last) continue
     const k = keyOf(e.item, e.skill)
     const before = isWord(e.item) ? BEFORE[e.skill] : undefined
@@ -87,6 +95,8 @@ export function replay(evs: readonly Ev[], today: string, from: Cards = new Map(
     if (next && card.ok >= OPENS && !out.has(keyOf(e.item, next)))
       out.set(keyOf(e.item, next), opened(e.item, next, e.day))
   }
+  // marked as known by the learner: never due, and not counted as remembered
+  for (const [k, c] of out) if (known.has(c.item)) out.set(k, { ...c, due: NEVER })
   return out
 }
 

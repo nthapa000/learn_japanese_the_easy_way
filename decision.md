@@ -281,3 +281,14 @@ Each entry gives what was weighed, what was picked and why, and what it costs. E
 - The "except in the exam format" rule waits for the exams.
 - Lessons changed, so a lesson left half done before this update may replay its answers against new questions.
 - Review round 1 (PR 10): a drag let go inside its own box counts as a tap, and letting go on the right half of a tile puts it behind that tile. が is not offered where へ is the answer. Weighed for the shaky tap: a larger drag threshold, which would still lose some taps. Cost: a drag shorter than the tile does nothing.
+
+**Review screen (W-12).**
+- Each answer is saved as soon as the first try is made, so leaving early loses nothing. Weighed: saving at the end, as lessons do.
+- Undo adds a line that names the answer to drop. The log is still never edited. "Skip today" and "I know this" are lines too.
+- "I know this" stops the item for every skill and does not count it as remembered, because nothing proved it.
+- The daily limit is 60 answered cards. Skipped cards do not count towards it.
+- Writing cards are left out until the pad exists.
+- Undo works on answers given since the screen was opened. It cannot undo a skip or "I know this". Cost: a wrong tap on "I know this" cannot be taken back yet.
+- The review logic and its tests were written together, not failing test first.
+- A browser test found that a lesson not passed left the review screen empty. Fixed before the pull request.
+- Review round 1 (PR 11): Undo now stops at the last skipped or known card, skip and know wake half a second after a card appears, and leaving every card says nothing is left for today. Weighed for the double tap: an "are you sure" box, which slows every use. Cost: a very fast learner waits half a second to skip.

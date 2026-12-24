@@ -45,3 +45,12 @@ export async function loadLesson(id: string) {
   const d = lessonData(units, id)
   return d && { ...d, v: ix.v }
 }
+
+// every unit the learner has reached, for reviews
+export async function loadUnits(upTo: number) {
+  const ix = await index()
+  const units = await Promise.all(
+    ix.units.filter((x) => x.n <= upTo).map((x) => json<UnitFile>(`/c/${ix.files[`unit-${x.n}`]}`)),
+  )
+  return { units, v: ix.v }
+}

@@ -49,4 +49,5 @@ Updated with every pull request. The task details are in `plan.md`, the reasons 
 | W-03 | Lesson player | Done. Not yet tried with a real screen reader |
 | W-06 | Typing in kana | Done, not yet tried with a real Japanese keyboard |
 | W-07 | Tiles and particles | Done, drag not yet tried with a finger |
+| W-12 | Review screen | Done. "I know this" cannot be undone yet |
 | W-13 | Home and map | Done, not yet tried with three new people |
