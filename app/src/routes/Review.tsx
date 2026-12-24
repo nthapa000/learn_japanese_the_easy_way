@@ -1,3 +1,4 @@
+import type { UnitFile } from '@n5/content'
 import {
   given,
   act,
@@ -17,6 +18,7 @@ import { loadUnits, unitOf } from '../data.ts'
 import { Ask, type Answer } from '../lesson/Ask.tsx'
 import { Feedback } from '../lesson/Feedback.tsx'
 import { useAuto } from '../lesson/auto.ts'
+import { NoteButton, noteFor } from '../lesson/Note.tsx'
 import { why } from '../lesson/why.ts'
 import { useStepFocus } from '../lesson/focus.ts'
 import { say } from '../lesson/Hear.tsx'
@@ -28,6 +30,7 @@ import { store, type Store } from '../store.ts'
 
 type Asked = Exclude<Q, { t: 'trace' | 'match' }>
 interface Ready {
+  units: UnitFile[]
   steps: Asked[]
   done: number // answered earlier today
   db: Store
@@ -57,7 +60,7 @@ async function load(): Promise<Ready | 'none'> {
     const q = u && reviewAsk(c.item, c.skill, u, pool, `${c.key}:${day}`)
     return q && q.t !== 'trace' && q.t !== 'match' ? [q as Asked] : []
   })
-  return { steps, done, db, v }
+  return { steps, done, db, v, units }
 }
 
 export function Component() {
@@ -96,7 +99,8 @@ export function Component() {
     return () => clearTimeout(t)
   }, [at])
 
-  const stray = useAuto(play?.phase, play?.at, !!why(play), () => next.current())
+  const note = ready && typeof ready === 'object' ? noteFor(ready.units, play) : null
+  const stray = useAuto(play?.phase, play?.at, !!why(play) || !!note, () => next.current())
 
   if (ready === 'fail' || ready === 'none')
     return (
@@ -266,6 +270,7 @@ export function Component() {
         >
           <Feedback s={s} phase={play.phase} missed={missed} onDispute={dispute} />
         </div>
+        {note && <NoteButton key={s.id} {...note} />}
         <button type="submit" className="btn btn-main w-full" disabled={open && (empty || val === missed)}>
           {open ? 'Check' : 'Continue'}
         </button>

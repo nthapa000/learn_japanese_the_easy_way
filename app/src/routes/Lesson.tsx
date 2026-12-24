@@ -22,6 +22,7 @@ import { Ask, type Answer } from '../lesson/Ask.tsx'
 import { say } from '../lesson/Hear.tsx'
 import { Match } from '../lesson/Match.tsx'
 import { Meet } from '../lesson/Meet.tsx'
+import { NoteButton, noteFor } from '../lesson/Note.tsx'
 import { Write } from '../lesson/Write.tsx'
 import { Chochi } from '../parts/Chochi.tsx'
 import { Icon } from '../parts/Icon.tsx'
@@ -79,7 +80,9 @@ function Lesson({ id }: { id: string }) {
   useStepFocus(form, head, at, phase)
   // `next` is made further down, once the lesson has loaded
   const next = useRef(() => {})
-  const stray = useAuto(phase, at, !!why(play), () => next.current())
+  // a grammar answer has a note to read, so it waits like any sheet with something on it
+  const note = ready && typeof ready === 'object' ? noteFor([ready.d.u], play) : null
+  const stray = useAuto(phase, at, !!why(play) || !!note, () => next.current())
 
   if (ready === 'fail')
     return (
@@ -213,6 +216,7 @@ function Lesson({ id }: { id: string }) {
             <Feedback s={s} phase={play.phase} missed={missed} onDispute={db ? dispute : undefined} />
           )}
         </div>
+        {note && <NoteButton key={s.id} {...note} />}
         <button
           type="submit"
           className="btn btn-main w-full"
