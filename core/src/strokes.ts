@@ -84,11 +84,10 @@ function against(drawn: readonly Pt[], model: readonly Pt[], tol: number): Fault
   const off = apart(pts, model)
   const rev = apart(pts, back)
   const chord = gap(model[0]!, model.at(-1)!)
-  // a ring ends where it starts, so it has no left or right to name
-  const ring = chord < 8 && long(model) > 12
+  // a ring ends where it starts, so it has no start, left or right to hold it to
+  if (chord < 8 && long(model) > 12) return ringFault(drawn, model, tol)
   // checked first: a reversed stroke also starts in the wrong place
   if (rev < off * 0.7 && rev < 16 * tol) {
-    if (ring) return { why: 'direction', say: 'Go round the other way' }
     const [a, b] = side(model[0]!, model.at(-1)!)
     return { why: 'direction', say: `Draw from ${a} to ${b}` }
   }
@@ -96,14 +95,14 @@ function against(drawn: readonly Pt[], model: readonly Pt[], tol: number): Fault
     const dx = model[0]![0] - pts[0]![0]
     const dy = model[0]![1] - pts[0]![1]
     const to = Math.abs(dx) > Math.abs(dy) ? (dx > 0 ? 'further right' : 'further left') : dy > 0 ? 'lower' : 'higher'
-    return { why: 'start', say: ring ? 'Start at the dot' : `Start ${to}` }
+    return { why: 'start', say: `Start ${to}` }
   }
   // before shape, so a short stroke is told it is short
   const share = long(line) / long(steady(model))
   if (share < 1 - 0.45 * tol || share > 1 + 0.6 * tol)
     return { why: 'length', say: share < 1 ? 'Make it longer' : 'Make it shorter' }
   // a short stroke fits the other limits at almost any slant, so the slant is held to account
-  const tilted = !ring && chord < 35 && turn(pts, model) > 30 * Math.min(tol, 1)
+  const tilted = chord < 35 && turn(pts, model) > 30 * Math.min(tol, 1)
   if (tilted || off > 9 * tol) return { why: 'shape', say: 'Follow the shape more closely' }
   return null
 }
@@ -113,6 +112,27 @@ function turn(a: readonly Pt[], b: readonly Pt[]) {
   const angle = (p: readonly Pt[]) => Math.atan2(p.at(-1)![1] - p[0]![1], p.at(-1)![0] - p[0]![0])
   const d = Math.abs(angle(a) - angle(b)) % (2 * Math.PI)
   return (Math.min(d, 2 * Math.PI - d) * 180) / Math.PI
+}
+
+// twice the area inside a line: the sign says which way round it goes
+const round = (p: readonly Pt[]) =>
+  p.reduce((n, a, i) => n + a[0] * p[(i + 1) % p.length]![1] - p[(i + 1) % p.length]![0] * a[1], 0)
+
+// a ring may be started anywhere, so it is judged by place, size and which way it goes
+function ringFault(drawn: readonly Pt[], model: readonly Pt[], tol: number): Fault | null {
+  const line = steady(drawn)
+  const share = long(line) / long(steady(model))
+  if (share < 1 - 0.45 * tol || share > 1 + 0.6 * tol)
+    return { why: 'length', say: share < 1 ? 'Make it longer' : 'Make it shorter' }
+  const a = even(line)
+  const mid = (p: readonly Pt[]): Pt => [
+    p.reduce((n, q) => n + q[0], 0) / p.length,
+    p.reduce((n, q) => n + q[1], 0) / p.length,
+  ]
+  if (gap(mid(a), mid(model)) > 14 * tol) return { why: 'start', say: 'Draw it where the ring belongs' }
+  if (Math.abs(round(a)) < Math.abs(round(model)) * 0.35) return { why: 'shape', say: 'Make a round ring' }
+  if (round(a) > 0 !== round(model) > 0) return { why: 'direction', say: 'Go round the other way' }
+  return null
 }
 
 // stroke number i of a character. A tolerance above 1 is kinder

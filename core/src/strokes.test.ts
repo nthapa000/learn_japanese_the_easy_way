@@ -92,6 +92,25 @@ describe('stroke judge', () => {
     expect(judgeStroke(ring, of('ぱ'), of('ぱ').length - 1)).toBeNull()
     expect(judgeStroke([...ring].reverse(), of('ぱ'), of('ぱ').length - 1)?.say).toBe('Go round the other way')
   })
+  it('judges a ring by which way round it goes, wherever it is started', () => {
+    const paths = of('ぱ')
+    const i = paths.length - 1
+    const m = pointsOf(paths[i]!).slice(0, -1)
+    const cx = m.reduce((n, p) => n + p[0], 0) / m.length
+    const cy = m.reduce((n, p) => n + p[1], 0) / m.length
+    const r = m.reduce((n, p) => n + Math.hypot(p[0] - cx, p[1] - cy), 0) / m.length
+    // the screen's y grows downwards, so a rising angle is clockwise
+    const circle = (from: number, way: 1 | -1) =>
+      Array.from({ length: 30 }, (_, k): Pt => {
+        const a = ((from + (way * 360 * k) / 29) * Math.PI) / 180
+        return [cx + r * Math.cos(a), cy + r * Math.sin(a)]
+      })
+    for (let from = 0; from < 360; from += 30)
+      for (const tol of [1, 1.3]) {
+        expect(judgeStroke(circle(from, 1), paths, i, tol), `clockwise from ${from}`).toBeNull()
+        expect(judgeStroke(circle(from, -1), paths, i, tol)?.say, `back from ${from}`).toBe('Go round the other way')
+      }
+  })
   it('is stricter when asked', () => {
     const off = pointsOf(of('三')[2]!).map(([x, y]) => [x, y + 10] as Pt)
     expect(judgeStroke(off, of('三'), 2, 1.3)).toBeNull()
