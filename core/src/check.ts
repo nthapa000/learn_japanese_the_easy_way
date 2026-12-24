@@ -44,7 +44,7 @@ const isLong = (a: string, b: string) => {
   const v = ROW[a]
   return !!v && 'あいうえお'.includes(b) && (b === v || (v === 'お' && b === 'う') || (v === 'え' && b === 'い'))
 }
-const short = (s: string) => {
+export const short = (s: string) => {
   let out = ''
   for (const c of s) if (!isLong(out.at(-1) ?? '', c)) out += c
   return out

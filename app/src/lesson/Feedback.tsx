@@ -1,11 +1,11 @@
 import { given, whyWrong, type Play, type Step } from '@n5/core'
 import { useState } from 'react'
-import { Ja } from '../parts/Ja.tsx'
 import { Meaning } from '../parts/Meaning.tsx'
+import { Tap } from '../parts/Tap.tsx'
 
 // Japanese keeps its reading above it and is read in a Japanese voice; the rest is plain
 const answerText = (t: string) =>
-  /[ぁ-ヿ一-龥]/.test(t) ? <Ja m={t} furi="on" className="text-xl" /> : <span className="text-xl">{t}</span>
+  /[ぁ-ヿ一-龥]/.test(t) ? <Tap m={t} furi="on" className="text-xl" /> : <span className="text-xl">{t}</span>
 
 interface Props {
   s: Exclude<Step, { t: 'meet' | 'echo' | 'trace' | 'match' }>
