@@ -1,0 +1,53 @@
+import type { IndexFile } from '@n5/content'
+import type { Ev } from './events.ts'
+import { replay } from './sched.ts'
+import { finished, nextLesson, streak } from './score.ts'
+
+export type LessonState = 'done' | 'next' | 'open' | 'locked' | 'soon'
+type Row = IndexFile['units'][number]['lessons'][number]
+// scenes, games and exams have no screen yet, so they never hold a learner back
+const BUILT = new Set<Row['kind']>(['new', 'check'])
+
+export function home(ix: IndexFile, evs: readonly Ev[], today: string) {
+  const done = finished(evs)
+  const order = ix.units.flatMap((u) => u.lessons.filter((l) => BUILT.has(l.kind)).map((l) => l.id))
+  const at = nextLesson(order, done)
+  const limit = at ? order.indexOf(at) : order.length
+  const state = (l: Row): LessonState => {
+    if (!BUILT.has(l.kind)) return 'soon'
+    if (done.has(l.id)) return 'done'
+    if (l.id === at) return 'next'
+    return order.indexOf(l.id) < limit ? 'open' : 'locked'
+  }
+
+  const worlds: { name: string; units: Unit[] }[] = []
+  let before = ''
+  for (const u of ix.units) {
+    const lessons = u.lessons.map((l) => ({ ...l, state: state(l) }))
+    const shut = lessons.every((l) => l.state === 'locked' || l.state === 'soon')
+    const unit: Unit = { n: u.n, title: u.title, lessons, ...(shut && { why: `Finish ${before} to open this.` }) }
+    before = u.title
+    const w = worlds.at(-1)
+    if (w?.name === u.world) w.units.push(unit)
+    else worlds.push({ name: u.world, units: [unit] })
+  }
+
+  const cards = [...replay(evs, today).values()]
+  return {
+    worlds,
+    next: at ? ix.units.flatMap((u) => u.lessons).find((l) => l.id === at)! : null,
+    due: cards.filter((c) => c.due <= today).length,
+    // remembered means it came back right after a week or more
+    known: new Set(cards.filter((c) => c.gap >= 7).map((c) => c.item)).size,
+    total: ix.units.reduce((n, u) => n + u.size.reduce((a, b) => a + b, 0), 0),
+    days: streak(evs, today).days,
+    fresh: !done.size,
+  }
+}
+
+interface Unit {
+  n: number
+  title: string
+  why?: string
+  lessons: (Row & { state: LessonState })[]
+}
