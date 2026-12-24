@@ -117,3 +117,14 @@ describe('stroke judge', () => {
     expect(judgeStroke(off, of('三'), 2, 0.6)).not.toBeNull()
   })
 })
+
+describe('writing from memory', () => {
+  // the done-when of W-19: the right strokes pass for every character there is
+  it('accepts the model strokes of all 259 characters, with no help on screen', () => {
+    expect(Object.keys(strokes)).toHaveLength(259)
+    const bad: string[] = []
+    for (const [c, paths] of Object.entries(strokes))
+      paths.forEach((d, i) => judgeStroke(pointsOf(d), paths, i) && bad.push(`${c} ${i + 1}`))
+    expect(bad).toEqual([])
+  })
+})

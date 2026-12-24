@@ -1,44 +1,10 @@
 import AxeBuilder from '@axe-core/playwright'
 import { expect, test, type Page } from '@playwright/test'
-import { solve } from './pairs.ts'
+import { draw, drawFaint, reach } from './pen.ts'
 
 test.use({ viewport: { width: 360, height: 760 } })
 
-async function reach(page: Page) {
-  await page.goto('/lesson/u01l01')
-  await expect(page.getByRole('progressbar')).toBeVisible()
-  const title = page.getByRole('heading', { name: 'Trace it' })
-  const go = page.getByRole('button', { name: /^(Check|Continue|Skip writing)$/ })
-  for (let i = 0; i < 100 && !(await title.isVisible()); i++) {
-    if ((await go.textContent()) === 'Check') {
-      const box = page.getByRole('textbox')
-      if (await box.isVisible()) await box.fill(`x${i}`)
-      else await page.locator('main button[aria-pressed]:enabled').first().click()
-    }
-    if (await page.getByRole('group', { name: 'Meanings' }).isVisible()) await solve(page)
-    await go.click()
-  }
-  await expect(title).toBeVisible()
-  await page.getByRole('img', { name: /^Writing pad/ }).scrollIntoViewIfNeeded()
-}
-
 const step = (page: Page) => page.getByRole('progressbar').getAttribute('aria-valuenow')
-
-// follows the stroke that is being asked for with the mouse
-async function draw(page: Page, back = false) {
-  const pts = await page.locator('[data-hint]').evaluate((p: SVGPathElement) => {
-    const m = p.getScreenCTM()!
-    return Array.from({ length: 24 }, (_, i) => {
-      const q = p.getPointAtLength((p.getTotalLength() * i) / 23).matrixTransform(m)
-      return { x: q.x, y: q.y }
-    })
-  })
-  if (back) pts.reverse()
-  await page.mouse.move(pts[0]!.x, pts[0]!.y)
-  await page.mouse.down()
-  for (const p of pts.slice(1)) await page.mouse.move(p.x, p.y)
-  await page.mouse.up()
-}
 
 test('a character is traced stroke by stroke', async ({ page }) => {
   await reach(page)
@@ -97,25 +63,6 @@ test('a palm resting on the screen does not spoil a stroke', async ({ page }) =>
   await page.mouse.up()
   await expect(page.getByText(/^Stroke 2 of/)).toBeVisible()
 })
-
-// follows the next stroke of the faint shape, which is not marked out
-async function drawFaint(page: Page) {
-  const at = await page.locator('[data-done]').count()
-  const pts = await page
-    .locator('[data-guide]')
-    .nth(at)
-    .evaluate((p: SVGPathElement) => {
-      const m = p.getScreenCTM()!
-      return Array.from({ length: 24 }, (_, i) => {
-        const q = p.getPointAtLength((p.getTotalLength() * i) / 23).matrixTransform(m)
-        return { x: q.x, y: q.y }
-      })
-    })
-  await page.mouse.move(pts[0]!.x, pts[0]!.y)
-  await page.mouse.down()
-  for (const p of pts.slice(1)) await page.mouse.move(p.x, p.y)
-  await page.mouse.up()
-}
 
 test('a new sign is traced twice, then with a fading guide', async ({ page }) => {
   await reach(page)

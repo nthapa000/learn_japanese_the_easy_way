@@ -18,6 +18,12 @@ export function Pad({ ch, paths, help, onDone }: Props) {
   const [say, setSay] = useState('')
   const [fails, setFails] = useState(0)
   const [watch, setWatch] = useState(0) // counts the replays
+  // from memory: one hint if asked for, and the lines drawn are kept to set beside the model
+  const [asked, setAsked] = useState<number | null>(null)
+  const [mine, setMine] = useState<Pt[][]>([])
+  const [show, setShow] = useState(0)
+  const status = useRef<HTMLParagraphElement>(null)
+  const beside = useRef<HTMLDivElement>(null)
   // one contact draws at a time, so a palm cannot add to the line of a pen
   const pen = useRef<{ id: number; type: string; pts: Pt[] } | null>(null)
   // without the guide, the strokes shown by Watch are taken away again
@@ -28,7 +34,13 @@ export function Pad({ ch, paths, help, onDone }: Props) {
   }, [watch, help, paths.length])
   const all = done === paths.length
   // two misses bring the stroke back, however little help was asked for
-  const hint = !all && (help === 'trace' || fails >= 2)
+  const hint = !all && (help === 'trace' || fails >= 2 || asked === done)
+  const compare = all && help === 'memory'
+
+  // it opens low on a short screen, under the bar at the bottom
+  useEffect(() => {
+    if (compare) beside.current?.scrollIntoView({ block: 'nearest' })
+  }, [compare])
 
   const at = (e: PointerEvent<SVGSVGElement>): Pt => {
     const r = e.currentTarget.getBoundingClientRect()
@@ -60,6 +72,7 @@ export function Pad({ ch, paths, help, onDone }: Props) {
       return setSay(fault.say)
     }
     setFails(0)
+    setMine([...mine, drawn])
     setDone(done + 1)
     if (done + 1 < paths.length) return setSay(`Stroke ${done + 2} of ${paths.length}`)
     setSay(`${ch} is done`)
@@ -76,6 +89,7 @@ export function Pad({ ch, paths, help, onDone }: Props) {
       <svg
         viewBox="0 0 109 109"
         role="img"
+        data-ch={ch}
         aria-label={`Writing pad for ${help === 'memory' ? 'the character asked for' : ch}`}
         className="card aspect-square w-full max-w-80 touch-none p-0 select-none"
         onPointerDown={down}
@@ -96,9 +110,15 @@ export function Pad({ ch, paths, help, onDone }: Props) {
           ))}
         {hint && <path d={paths[done]} data-hint {...LINE} className="stroke-mute opacity-60" />}
         {hint && <Dot d={paths[done]!} />}
-        {paths.slice(0, done).map((d) => (
-          <path key={d} d={d} data-done {...LINE} className="stroke-ink" />
-        ))}
+        {!compare && paths.slice(0, done).map((d) => <path key={d} d={d} data-done {...LINE} className="stroke-ink" />)}
+        {/* the model in red under the learner's own line, one stroke picked out at a time */}
+        {compare &&
+          paths.map((d, i) => (
+            <g key={d} className={i === show ? '' : 'opacity-20'}>
+              <path d={d} {...LINE} strokeWidth={7} className="stroke-main opacity-60" />
+              <polyline data-mine points={mine[i]!.join(' ')} {...LINE} strokeWidth={3} className="stroke-ink" />
+            </g>
+          ))}
         {watch > 0 &&
           paths.map((d, i) => (
             <path
@@ -112,12 +132,43 @@ export function Pad({ ch, paths, help, onDone }: Props) {
           ))}
         {line.length > 1 && <polyline points={line.join(' ')} {...LINE} className="stroke-ink" />}
       </svg>
-      <p aria-live="polite" className="min-h-7 text-center">
+      <p ref={status} tabIndex={-1} aria-live="polite" className="min-h-7 text-center outline-none">
         {say || `Stroke 1 of ${paths.length}`}
       </p>
-      <button type="button" className="btn-bare min-h-12 underline" onClick={() => setWatch(watch + 1)}>
-        Watch how it is drawn
-      </button>
+      {help === 'memory' && !all && asked === null && (
+        <button
+          type="button"
+          className="btn-bare min-h-12 underline"
+          onClick={() => {
+            setAsked(done)
+            // the button goes, so the keyboard is given somewhere to be
+            status.current?.focus()
+          }}
+        >
+          Show a hint
+        </button>
+      )}
+      {compare && (
+        <div ref={beside} className="flex scroll-mb-28 flex-col items-center gap-1 text-center">
+          <p aria-live="polite">
+            Comparing stroke {show + 1} of {paths.length}. Yours is the thin line, the model is the wide red one.
+          </p>
+          {paths.length > 1 && (
+            <button
+              type="button"
+              className="btn-bare min-h-12 underline"
+              onClick={() => setShow((show + 1) % paths.length)}
+            >
+              Next stroke
+            </button>
+          )}
+        </div>
+      )}
+      {(help !== 'memory' || all) && (
+        <button type="button" className="btn-bare min-h-12 underline" onClick={() => setWatch(watch + 1)}>
+          Watch how it is drawn
+        </button>
+      )}
     </div>
   )
 }
