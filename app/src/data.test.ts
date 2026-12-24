@@ -7,7 +7,8 @@ const unit = (n: number, kana: string[][]) =>
     n,
     words: [{ id: `v${n}` }],
     kanji: [],
-    lessons: kana.map((k, i) => ({ id: `u0${n}l0${i + 1}`, kana: k })),
+    forms: [],
+    lessons: kana.map((k, i) => ({ id: `u0${n}l0${i + 1}`, kana: k, words: [] })),
   }) as unknown as UnitFile
 
 describe('lesson data', () => {

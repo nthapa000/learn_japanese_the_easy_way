@@ -3,8 +3,9 @@ import { resolve } from 'node:path'
 import { describe, expect, it } from 'vitest'
 import { load, make } from '../../content/src/make.ts'
 import { check } from './check.ts'
-import { FORMS, formAsks, spellings, starSteps } from './forms.ts'
-import { checkLesson, newLesson, type Pool } from './lesson.ts'
+import { FORMS, formAsks, formsOf, spellings, starSteps } from './forms.ts'
+import { home } from './home.ts'
+import { checkLesson, newLesson, reviewAsk, type Pool } from './lesson.ts'
 import { act, judge, results, start } from './player.ts'
 import { seeded } from './rnd.ts'
 
@@ -46,6 +47,58 @@ describe('change the form', () => {
     expect(newLesson(row, u, poolAt(u.n)).some(form)).toBe(true)
     const test = u.lessons.find((l) => l.kind === 'check')!
     expect(checkLesson(u, poolAt(u.n), test.id).some(form)).toBe(true)
+  })
+})
+
+describe('what the form questions accept', () => {
+  const all = units.flatMap((u) => u.forms)
+  const answers = (word: string, gram: string) => {
+    const f = all.filter((x) => x.f.dictionary?.[1] === word || x.f.plain?.[1] === word)
+    return formAsks(gram, { forms: f, words: [] }, seeded('a'), 1)[0]!.ok
+  }
+  it('takes the kanji spelling of a word the course writes in kana', () => {
+    expect(check('美味しくないです', answers('おいしい', 'i_adj')).ok).toBe(true)
+    expect(check('出来て', answers('できる', 'te_kudasai')).ok).toBe(true)
+  })
+  it('takes "do not have to" with or without です', () => {
+    expect(spellings('たべなくてもいいです')).toEqual(
+      expect.arrayContaining(['たべなくてもいい', 'たべなくてもよいです']),
+    )
+  })
+})
+
+describe('words not yet taught', () => {
+  it('are never asked about in a new lesson', () => {
+    const bad: string[] = []
+    const taken: UnitFile['lessons'] = []
+    for (const u of units)
+      for (const row of u.lessons) {
+        taken.push(row)
+        if (row.kind !== 'new') continue
+        const known = new Set(taken.flatMap((l) => l.words))
+        const pool = { ...poolAt(u.n), forms: formsOf(units.slice(0, u.n), taken) }
+        for (const s of newLesson(row, u, pool)) {
+          if (!/^f\d/.test(s.id) || s.t !== 'type') continue
+          const word = pool.words.find((w) => s.q.en === w.en && known.has(w.id))
+          if (!word) bad.push(`${row.id} ${s.q.m}`)
+        }
+      }
+    expect(bad).toEqual([])
+  })
+})
+
+describe('forms in reviews, and the star on the home map', () => {
+  it('sometimes brings the form back for a grammar card', () => {
+    const u = unitWith('te_kudasai')
+    const asks = Array.from({ length: 30 }, (_, i) => reviewAsk('te_kudasai', 'recall', u, poolAt(u.n), `s${i}`)!)
+    expect(asks.some((q) => q.ask.startsWith('Change to'))).toBe(true)
+  })
+  it('opens the star part and leaves the other exam parts for later', () => {
+    const rows = home(index, [], '2026-12-25')
+      .worlds.flatMap((w) => w.units)
+      .find((x) => x.n === 34)!.lessons
+    expect(rows.find((l) => l.id === 'u34l02')!.state).not.toBe('soon')
+    expect(rows.find((l) => l.id === 'u34l01')!.state).toBe('soon')
   })
 })
 

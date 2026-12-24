@@ -233,6 +233,7 @@ Checks: 213 unit tests and 32 browser tests pass. Review of [#8](https://github.
 
 - Grammar lessons, unit checks and some reviews now ask you to type a new form of a word, such as the て form.
 - "Find the star" in unit 34 works, in the exam's own layout.
+- The review found some right kanji spellings marked wrong, and a few questions on words not yet taught. Both fixed, with tests.
 - Not done: there are only four star questions until the exam papers are built. Not tried with a real Japanese keyboard.
 
 <img src="img/w18-star.png" width="220" alt="find the star">

@@ -60,15 +60,19 @@ export function Ask({ s, phase, val, missed, onVal }: Props) {
       {s.t === 'star' && (
         <>
           {/* the exam's own layout: the sentence with four blanks, one of them starred */}
-          <p lang="ja" className="card flex flex-wrap items-end justify-center gap-x-2 gap-y-3 text-2xl">
+          <p lang="ja" className="card flex flex-wrap items-end justify-center gap-x-1 gap-y-3 text-2xl">
             <Ja m={s.before} gap />
             {[0, 1, 2, 3].map((i) => (
-              <span key={i} data-blank className="inline-block min-w-14 border-b-4 border-ink text-center">
+              <span key={i} data-blank className="inline-block min-w-10 border-b-4 border-ink text-center">
                 {i === s.star ? (
-                  typeof val === 'number' ? (
-                    <Ja m={s.opts[val]!} />
+                  // once it is over, the star holds the right piece
+                  done || typeof val === 'number' ? (
+                    <Ja m={s.opts[done ? s.ans : (val as number)]!} />
                   ) : (
-                    <span aria-label="star">★</span>
+                    <>
+                      <span aria-hidden="true">★</span>
+                      <span className="sr-only">star</span>
+                    </>
                   )
                 ) : (
                   '\u00a0'

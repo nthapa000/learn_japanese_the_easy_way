@@ -24,6 +24,7 @@ export const FORMS: Record<string, Want> = {
   i_adj_past: adj(I, 'past', 'past_negative'),
   na_adj_past: adj(NA, 'past', 'past_negative'),
   tai: verb('tai'),
+  mashou: verb('mashou'),
   te_kudasai: verb('te'),
   te_sequence: verb('te'),
   te_iru_now: verb('te'),
@@ -44,6 +45,7 @@ const LABEL: Record<string, string> = {
   masen: 'polite negative, ません',
   mashita: 'polite past, ました',
   masendeshita: 'polite past negative',
+  mashou: 'ましょう form, let us',
   negative: 'polite negative',
   past: 'polite past',
   past_negative: 'polite past negative',
@@ -69,6 +71,8 @@ const SAME: [RegExp, string][] = [
   [/くありませんでした$/, 'くなかったです'],
   [/(じゃ|では)ありませんでした$/, '$1なかったです'],
   [/(じゃ|では)ありません$/, '$1ないです'],
+  [/なくてもいいです$/, 'なくてもいい'],
+  [/なくてもいい/, 'なくてもよい'],
   [/なければなりません$/, 'なくてはいけません'],
   [/なければなりません$/, 'なければいけません'],
   [/なければなりません$/, 'なくてはなりません'],
@@ -81,6 +85,24 @@ export function spellings(form: string): string[] {
       if (!all.includes(t)) all.push(t)
     }
   return all
+}
+
+// verbs and adjectives of the lessons taken so far, so no question asks for a word not met
+export function formsOf(units: readonly UnitFile[], lessons: readonly { words: readonly string[] }[]): Forms[] {
+  const met = new Set(lessons.flatMap((l) => l.words))
+  return units.flatMap((u) => u.forms).filter((f) => met.has(f.id))
+}
+
+// the same form in the dictionary's kanji: おいしくて is also 美味しくて
+function inKanji(f: Forms, kana: string): string[] {
+  const base = (f.f.dictionary ?? f.f.plain)?.[1]
+  if (!f.h || !base) return []
+  // the last kana of a verb or い adjective changes with the form
+  const cut = f.type === 'na_adjective' ? 0 : 1
+  const head = f.h.slice(0, f.h.length - cut)
+  const stem = base.slice(0, base.length - cut)
+  if (cut && f.h.at(-1) !== base.at(-1)) return []
+  return stem && /[一-龥]/.test(head) && kana.startsWith(stem) ? [head + kana.slice(stem.length)] : []
 }
 
 const mark = ([w, k]: [string, string]) => (w === k || !/[一-龥々]/.test(w) ? w : `{${w}|${k}}`)
@@ -118,7 +140,7 @@ export function formAsks(
           ...(word && { en: word.en }),
           ...(word?.hi && { hi: word.hi, of: word.id }),
         },
-        ok: [...new Set([w, k, ...other].flatMap(spellings))],
+        ok: [...new Set([w, k, ...other, ...inKanji(f, k)].flatMap(spellings))],
         show: mark([w, k]),
       }
     })

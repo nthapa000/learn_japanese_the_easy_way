@@ -205,6 +205,7 @@ export function make(d: Pack): Made {
           w: f.word,
           k: f.kana,
           type: f.type,
+          h: d.vocab.find((v) => v.id === f.vocab_id)!.word,
           alt: [f.forms['negative_alt'], f.kana_forms['negative_alt']].flatMap((x) => (Array.isArray(x) ? x : [])),
           f: Object.fromEntries(
             Object.entries(f.forms).flatMap(([k, v]) => {

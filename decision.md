@@ -436,3 +436,6 @@ Each entry gives what was weighed, what was picked and why, and what it costs. E
 - The noun negative point (unit 9) has no form question: the pack has no forms for nouns.
 - Star questions are the four in practice paper x0, in unit 34's "Find the star". Weighed: making more from course sentences. Not done, as Japanese word order often allows two answers. Cost: only four so far. The other two papers are kept for the mock exams.
 - A star answer counts in the score and makes no review card.
+- After review: a word the course writes in kana may also be typed in its kanji, and "do not have to" is accepted without です. Form questions use only words from lessons taken so far, so a few early lessons have none.
+- The ましょう point asks for the form too.
+

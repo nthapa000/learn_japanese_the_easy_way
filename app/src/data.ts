@@ -1,6 +1,6 @@
 // loads the lesson files. Their names change with their content, so index.json is asked first
 import type { ExamFile, IndexFile, LessonRow, UnitFile } from '@n5/content'
-import { STAR_ROW, type Pool } from '@n5/core'
+import { formsOf, STAR_ROW, type Pool } from '@n5/core'
 
 export const unitOf = (lesson: string) => Number(/^u(\d+)l/.exec(lesson)?.[1] ?? 0)
 
@@ -23,7 +23,7 @@ export function lessonData(units: UnitFile[], id: string): LessonData | null {
       words: units.flatMap((x) => x.words),
       kana: new Set(before.flatMap((l) => l.kana)),
       kanji: units.flatMap((x) => x.kanji),
-      forms: units.flatMap((x) => x.forms),
+      forms: formsOf(units, [...before, u.lessons[at]!]),
     },
   }
 }

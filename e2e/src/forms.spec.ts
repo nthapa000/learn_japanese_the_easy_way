@@ -8,11 +8,11 @@ test('find the star: four blanks, one starred, and the lesson can be finished', 
   await page.setViewportSize({ width: 360, height: 640 })
   await page.goto('/lesson/u34l02')
   await expect(page.locator('[data-blank]')).toHaveCount(4)
-  await expect(page.getByLabel('star', { exact: true })).toBeVisible()
+  await expect(page.getByText('star', { exact: true })).toHaveCount(1)
   expect((await new AxeBuilder({ page }).analyze()).violations).toEqual([])
   // a number key puts that piece on the star
   await page.keyboard.press('1')
-  await expect(page.getByLabel('star', { exact: true })).toHaveCount(0)
+  await expect(page.getByText('star', { exact: true })).toHaveCount(0)
   await page.evaluate(() => (document.documentElement.style.fontSize = '200%'))
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(360)
   await page.evaluate(() => (document.documentElement.style.fontSize = ''))

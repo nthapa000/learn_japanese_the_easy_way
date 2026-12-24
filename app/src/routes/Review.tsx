@@ -12,6 +12,7 @@ import {
   type Ev,
   type Play,
   noteFor,
+  formsOf,
 } from '@n5/core'
 import { useEffect, useRef, useState, type FormEvent } from 'react'
 import { Link } from 'react-router'
@@ -51,7 +52,10 @@ async function load(): Promise<Ready | 'none'> {
   const { units, v } = await loadUnits(Math.max(0, ...[...taken].map(unitOf)))
   const pool = {
     words: units.flatMap((u) => u.words),
-    forms: units.flatMap((u) => u.forms),
+    forms: formsOf(
+      units,
+      units.flatMap((u) => u.lessons.filter((l) => taken.has(l.id))),
+    ),
     kana: new Set(units.flatMap((u) => u.lessons.filter((l) => taken.has(l.id)).flatMap((l) => l.kana))),
     kanji: units.flatMap((u) => u.kanji),
   }
