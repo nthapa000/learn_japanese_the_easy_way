@@ -103,7 +103,8 @@ Checks: 213 unit tests and 32 browser tests pass. Review of [#8](https://github.
 
 - Review round 1 found the check failing on GitHub, saved units going missing after an update, and three faults in how files were saved. All are fixed.
 - Review round 2 found that an update applied while offline could empty the saved lessons. Fixed: an update now waits for all lesson text, and old sound stays until the new sound arrives.
-- Checks: 235 unit tests and 50 browser tests, seven of them for offline use.
+- Review round 3 found that saving an early unit could delete saved sound of later units. Fixed: saved sound is only ever replaced.
+- Checks: 235 unit tests and 51 browser tests, eight of them for offline use.
 - Not done: scenes are not built, so they are not saved yet. No button to download other units. Not installed on a real phone. The update notice has not been seen with a real second version.
 
 ## Where the app stands

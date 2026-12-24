@@ -17,12 +17,6 @@ async function keep(cache: Cache, url: string) {
     await cache.put(url, new Response(await r.blob(), { headers: { 'content-type': type, 'x-v': __SOUND__ } }))
 }
 
-// old recordings nobody asked for again
-async function sweep(cache: Cache) {
-  for (const r of await cache.keys())
-    if ((await cache.match(r))?.headers.get('x-v') !== __SOUND__) await cache.delete(r)
-}
-
 // this unit first, then the next, then the earlier ones for reviews and checks
 export async function saveUnits(n: number) {
   if (!('caches' in window)) return
@@ -38,6 +32,4 @@ export async function saveUnits(n: number) {
     const file = (await (await fetch(`/c/${ix.files[`unit-${u.n}`]}`)).json()) as UnitFile
     await clips(clipsOf(file).map((id) => `/a/ja/${id}.mp3`))
   }
-  // reached only when everything above was saved, so never with the network off
-  await sweep(cache)
 }

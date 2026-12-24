@@ -300,3 +300,4 @@ Each entry gives what was weighed, what was picked and why, and what it costs. E
 - The update notice is on the home screen only, so it never cuts into a lesson.
 - Browser tests block the service worker, except the two offline tests, so a saved answer cannot hide what another test sets up.
 - The sound list test was written first. The first browser tests were written together with the code; those for the review findings failed first.
+- Review round 3 (PR 12): nothing deletes saved sound. An old copy is only ever replaced by a new one. Weighed: a sweep after each save, which removed clips the save had not replaced. Cost: clips later dropped from the course stay on the device. The owner approved this fix and merging without a fourth review.

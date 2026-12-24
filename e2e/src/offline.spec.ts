@@ -105,3 +105,25 @@ test('effects play in parts too', async ({ page, context }) => {
   )
   expect(got).toBe(206)
 })
+
+test('opening an early lesson never removes sound saved for a later one', async ({ page }) => {
+  await page.goto('/')
+  await controlled(page)
+  await page.evaluate(async () => {
+    const c = await caches.open('sound')
+    // a clip no unit up to 2 asks for, saved by an earlier version
+    await c.put('/a/ja/later.mp3', new Response('x', { headers: { 'content-type': 'audio/mpeg', 'x-v': 'old' } }))
+  })
+  await page.goto('/lesson/u01l01')
+  await expect(page.getByRole('progressbar')).toBeVisible()
+  // wait until the save has finished: the count stops growing
+  let last = 0
+  const still = async () => {
+    const was = last
+    last = await saved(page)
+    return last > 30 && last === was
+  }
+  await expect.poll(still, { intervals: [1000], timeout: 30_000 }).toBe(true)
+  await page.waitForTimeout(1000)
+  expect(await version(page, '/a/ja/later.mp3')).toBe('old')
+})
