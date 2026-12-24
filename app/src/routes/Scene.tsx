@@ -18,6 +18,7 @@ import { Tiles } from '../lesson/Ask.tsx'
 import { say } from '../lesson/Hear.tsx'
 import { Icon } from '../parts/Icon.tsx'
 import { Ja } from '../parts/Ja.tsx'
+import { Meaning } from '../parts/Meaning.tsx'
 import { Lanterns } from '../parts/Lanterns.tsx'
 import { P } from '../platform.ts'
 import { Curtain } from '../scene/Curtain.tsx'
@@ -281,17 +282,20 @@ function Theatre({ t, v, db, english: was }: Ready) {
           <h1 ref={head} tabIndex={-1} className="min-w-0 text-xl outline-none [overflow-wrap:anywhere]">
             {TAKE[take.name]}
           </h1>
-          <button
-            type="button"
-            className="btn !px-3 text-base aria-pressed:bg-soft"
-            aria-pressed={english}
-            onClick={() => {
-              setEnglish(!english)
-              void db?.set('english', !english)
-            }}
-          >
-            English
-          </button>
+          {/* only where there is a meaning to show or hide */}
+          {(take.name === 'watch' || b.k === 'ask' || turn.shown) && (
+            <button
+              type="button"
+              className="btn !px-3 text-base aria-pressed:bg-soft"
+              aria-pressed={english}
+              onClick={() => {
+                setEnglish(!english)
+                void db?.set('english', !english)
+              }}
+            >
+              Meaning
+            </button>
+          )}
         </div>
         <Stage t={t} who={speaker} mood={turn.mood} />
 
@@ -311,7 +315,9 @@ function Theatre({ t, v, db, english: was }: Ready) {
             ) : (
               <p className="text-2xl">?</p>
             )}
-            <p>{b.p.en}</p>
+            <p>
+              <Meaning en={b.p.en} {...(b.p.hi && { hi: b.p.hi, of: b.p.id })} />
+            </p>
             {turn.shown && b.p.note && <p className="text-sm text-mute">{b.p.note}</p>}
           </Bubble>
         ) : (
@@ -319,14 +325,21 @@ function Theatre({ t, v, db, english: was }: Ready) {
             {secret ? (
               <>
                 <p className="text-sm text-mute">Your line. Say this in Japanese:</p>
-                <p className="text-lg font-semibold">{b.line.en}</p>
+                <p className="text-lg font-semibold">
+                  <Meaning en={b.line.en} {...(b.line.hi && { hi: b.line.hi, of: b.line.id })} />
+                </p>
               </>
             ) : (
               <>
                 <p className="text-xl leading-loose">
                   <Ja m={b.line.m} gap />
                 </p>
-                {english && (take.name !== 'memory' || turn.shown) && <p className="text-mute">{b.line.en}</p>}
+                {/* after the first take, the meaning waits for the answer */}
+                {english && (take.name === 'watch' || turn.shown) && (
+                  <p className="text-mute">
+                    <Meaning en={b.line.en} {...(b.line.hi && { hi: b.line.hi, of: b.line.id })} />
+                  </p>
+                )}
               </>
             )}
           </Bubble>

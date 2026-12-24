@@ -104,6 +104,10 @@ export function Component() {
         <p className="text-sm text-mute">An item counts once you can do the same task with it after a week away.</p>
       </section>
 
+      <Link className="btn-bare min-h-12 justify-center underline" to="/settings">
+        Settings
+      </Link>
+
       {h.worlds.map((w) => (
         <section key={w.name} className="flex flex-col gap-3">
           <h2>{w.name}</h2>

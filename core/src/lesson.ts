@@ -17,6 +17,7 @@ export interface Q {
   hi?: string
   snd?: string
   big?: boolean // one character, drawn large in the handwriting font
+  of?: string // the recording of the Hindi prompt
 }
 interface Base {
   id: string
@@ -61,6 +62,8 @@ export interface Pool {
 const wm = (w: Word) => (w.w === w.k || !/[一-龥々]/.test(w.w) ? w.w : `{${w.w}|${w.k}}`)
 export const wordMark = wm
 const hi = (x: { hi?: string }) => (x.hi ? { hi: x.hi } : {})
+// a prompt also names its recording
+const asked = (x: { id: string; hi?: string }) => (x.hi ? { hi: x.hi, of: x.id } : {})
 
 // two meanings clash when any part of them is the same: "I, me" and "I, me (very formal)"
 const parts = (en: string) =>
@@ -75,6 +78,8 @@ const clash = (a: Word, b: Word) =>
   a.same.includes(b.id) ||
   clean(a.k) === clean(b.k) ||
   a.w === b.w ||
+  // a learner may read the Hindi alone
+  (!!a.hi && a.hi === b.hi) ||
   parts(a.en).some((p) => parts(b.en).includes(p))
 
 // wrong options: same word class, nearest in the course first, never a second right answer
@@ -248,7 +253,7 @@ export function maker(u: UnitFile, pool: Pool, r: Rnd) {
         skill: 'recall',
         recall: true,
         ask: 'How do you say it?',
-        q: { en: w.en, ...hi(w) },
+        q: { en: w.en, ...asked(w) },
         opts: opts.map((o) => ({ id: o.id, m: wm(o), snd: o.id })),
         ans,
       }
@@ -260,7 +265,8 @@ export function maker(u: UnitFile, pool: Pool, r: Rnd) {
       skill: 'recall',
       recall: true,
       ask: 'Type it in Japanese',
-      q: { en: w.en, ...hi(w) },
+      // Hindi shared with another word cannot say which one to type, so English does
+      q: { en: w.en, ...(!pool.words.some((x) => x.id !== w.id && x.hi === w.hi) && asked(w)) },
       ok: [w.w, w.k].map((x) => x.replaceAll('〜', '')),
       show: wm(w),
       snd: w.id,
@@ -393,7 +399,7 @@ export function maker(u: UnitFile, pool: Pool, r: Rnd) {
           skill: 'recall',
           recall: true,
           ask: 'Which small word fits?',
-          q: { en: s.en, ...hi(s) },
+          q: { en: s.en, ...asked(s) },
           ...g,
           show: s.m,
           snd: s.id,
@@ -416,7 +422,7 @@ export function maker(u: UnitFile, pool: Pool, r: Rnd) {
         skill: 'recall',
         recall: true,
         ask: 'Build the sentence',
-        q: { en: s.en, ...hi(s) },
+        q: { en: s.en, ...asked(s) },
         tiles: m,
         ok: plain(s.m).replace(/[。、]/g, ''),
         show: s.m,
@@ -430,7 +436,7 @@ export function maker(u: UnitFile, pool: Pool, r: Rnd) {
       skill: 'recall',
       recall: true,
       ask: 'Say it in Japanese',
-      q: { en: s.en, ...hi(s) },
+      q: { en: s.en, ...asked(s) },
       ok: [plain(s.m), spaced(s.m)],
       sent: true,
       show: s.m,
@@ -438,7 +444,7 @@ export function maker(u: UnitFile, pool: Pool, r: Rnd) {
     }),
     mean: (s: Sent): Ask => {
       const bad = mix(
-        u.sents.filter((x) => x.en !== s.en),
+        u.sents.filter((x) => x.en !== s.en && !(s.hi && x.hi === s.hi)),
         r,
       ).slice(0, 2)
       const { opts, ans } = place(s, bad, r)

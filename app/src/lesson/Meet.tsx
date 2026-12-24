@@ -2,6 +2,7 @@
 import type { UnitFile } from '@n5/content'
 import { wordMark, type Step } from '@n5/core'
 import { Ja } from '../parts/Ja.tsx'
+import { Meaning } from '../parts/Meaning.tsx'
 import { Hear } from './Hear.tsx'
 
 export function Meet({ s, u }: { s: Extract<Step, { t: 'meet' }>; u: UnitFile }) {
@@ -23,12 +24,9 @@ export function Meet({ s, u }: { s: Extract<Step, { t: 'meet' }>; u: UnitFile })
     return (
       <div className="card flex flex-col items-center gap-3 text-center">
         <Ja m={wordMark(w)} className="text-4xl" />
-        <p className="font-head text-2xl font-bold">{w.en}</p>
-        {w.hi && (
-          <p lang="hi" className="text-lg">
-            {w.hi}
-          </p>
-        )}
+        <div className="font-head text-2xl font-bold">
+          <Meaning en={w.en} {...(w.hi && { hi: w.hi, of: w.id })} />
+        </div>
         <Hear id={w.id} text={w.k} />
       </div>
     )
@@ -58,7 +56,9 @@ export function Meet({ s, u }: { s: Extract<Step, { t: 'meet' }>; u: UnitFile })
       {ex && (
         <div className="rounded-2xl bg-soft p-3">
           <Ja m={ex.m} gap className="text-xl" />
-          <p>{ex.en}</p>
+          <p>
+            <Meaning en={ex.en} {...(ex.hi && { hi: ex.hi, of: ex.id })} />
+          </p>
           <Hear id={ex.id} text={ex.m} />
         </div>
       )}

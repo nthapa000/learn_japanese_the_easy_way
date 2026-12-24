@@ -2,6 +2,7 @@
 import type { Step } from '@n5/core'
 import { useEffect, useRef, useState } from 'react'
 import { Ja } from '../parts/Ja.tsx'
+import { Meaning } from '../parts/Meaning.tsx'
 import { Opt, type Mark } from '../parts/Opt.tsx'
 import { store } from '../store.ts'
 
@@ -56,12 +57,9 @@ export function Match({ s, val, onVal }: Props) {
         <div role="group" aria-label="Meanings" className="flex flex-col gap-3">
           {s.right.map((i) => (
             <Opt key={i} mark={mark(i, miss?.[1] === i)} disabled={val.includes(i)} onPick={() => join(i)}>
-              <span className="[overflow-wrap:anywhere]">{s.pairs[i]!.en}</span>
-              {s.pairs[i]!.hi && (
-                <span lang="hi" className="block text-base text-mute">
-                  {s.pairs[i]!.hi}
-                </span>
-              )}
+              <span className="[overflow-wrap:anywhere]">
+                <Meaning en={s.pairs[i]!.en} {...(s.pairs[i]!.hi && { hi: s.pairs[i]!.hi })} />
+              </span>
             </Opt>
           ))}
         </div>

@@ -1,14 +1,14 @@
-import { kana } from '@n5/core'
 import { Icon } from '../parts/Icon.tsx'
+import { spoken } from '../meaning.ts'
 import { P } from '../platform.ts'
 
 // text is read by the device voice when there is no clip
 export const say = (id: string, text?: string, slow?: boolean) =>
-  void P.audio.play(id, { ...(slow && { slow }), ...(text && { text: kana(text) }) }).catch(() => {})
+  void P.audio.play(id, { ...(slow && { slow }), ...(text && { text: spoken(id, text) }) }).catch(() => {})
 
 export function Hear({ id, text }: { id: string; text?: string }) {
   return (
-    <span className="flex justify-center gap-3">
+    <span className="flex flex-wrap justify-center gap-3">
       <button type="button" className="btn btn-sun" onClick={() => say(id, text)}>
         <Icon n="play" fill /> Play
       </button>

@@ -200,6 +200,19 @@ Checks: 213 unit tests and 32 browser tests pass. Review of [#8](https://github.
 - Checks: all passed. Review round 1 found nothing that had to change; a test was added so the scroll fix cannot be lost unnoticed.
 - Not done: three passing runs in a row on GitHub are counted over several pushes, not one run.
 
+## 24 December: meaning in Hindi
+
+- Meanings show in Hindi, English or both, with a button that speaks the Hindi.
+- Asked once at the start, and changeable in the new Settings page.
+- In conversations, takes 2 to 4 hide the meaning until you answer.
+- Found on the way: the Play and Slow buttons spilled off a small screen at large text. Fixed.
+- Review found three faults, now fixed with tests: the device voice ran Hindi words together, Hindi-only showed some answers in English, and two choices could read the same.
+- Not done: 382 Hindi recordings are still to be made (`python tools\sarvam\make_hindi.py`), and nobody has heard them on a real phone.
+
+| Settings | Conversation | New word |
+|---|---|---|
+| <img src="img/w45-settings.png" width="220" alt="settings"> | <img src="img/w45-scene.png" width="220" alt="conversation with Hindi"> | <img src="img/w45-word.png" width="220" alt="word with Hindi"> |
+
 ## Where the app stands
 
 - Works: the first visit, the home map, lessons, unit checks, reviews and five conversations.

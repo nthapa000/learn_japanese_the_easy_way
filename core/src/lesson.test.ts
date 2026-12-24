@@ -318,3 +318,31 @@ describe('writing from memory', () => {
       }
   })
 })
+
+describe('a learner who reads Hindi only', () => {
+  const same = (xs: (string | undefined)[]) => {
+    const had = xs.filter(Boolean)
+    return new Set(had).size < had.length
+  }
+  it('is never offered two choices or pairs that read the same', () => {
+    const bad = built.flatMap(({ l, steps }) =>
+      steps.flatMap((s) =>
+        (s.t === 'pick' && same(s.opts.map((o) => o.hi))) || (s.t === 'match' && same(s.pairs.map((p) => p.hi)))
+          ? [`${l.id} ${s.id}`]
+          : [],
+      ),
+    )
+    expect(bad).toEqual([])
+  })
+  // "evening" has two words; with one Hindi for both, the English has to tell them apart
+  it('is not asked to type a word from Hindi that two words share', () => {
+    const bad = built.flatMap(({ l, u, steps }) =>
+      steps.flatMap((s) => {
+        if (s.t !== 'type' || !s.q.hi || s.sent) return []
+        const n = poolOf(u.n).words.filter((w) => w.hi === s.q.hi).length
+        return n > 1 ? [`${l.id} ${s.q.hi}`] : []
+      }),
+    )
+    expect(bad).toEqual([])
+  })
+})
