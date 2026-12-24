@@ -19,6 +19,8 @@ export default defineConfig({
       cookies: [],
       origins: [{ origin: 'http://localhost:4173', localStorage: [{ name: 'started', value: '1' }] }],
     },
+    // entrance animations only make each touch wait
+    contextOptions: { reducedMotion: 'reduce' },
     trace: 'retain-on-failure',
     // the offline tests turn this on; elsewhere it would answer before a test's own routes
     serviceWorkers: 'block',
