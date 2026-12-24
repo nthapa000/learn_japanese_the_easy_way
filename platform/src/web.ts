@@ -20,7 +20,9 @@ interface Rec {
 // what the browser gives. Passed in, so tests need no browser
 export interface Env {
   clip(src: string): Clip
-  fetch(url: string): Promise<{ ok: boolean }>
+  fetch(url: string): Promise<{ ok: boolean; headers: { get(n: string): string | null }; blob(): Promise<Blob> }>
+  // an address for bytes already in memory
+  hold(b: Blob): string
   say(text: string, lang: string, rate: number): Promise<void>
   hush(): void
   Rec?: new () => Rec
@@ -28,20 +30,24 @@ export interface Env {
 }
 
 const SLOW = 0.75
+// how long a recogniser may take to hand over its words after being told to stop
+const GRACE = 1500
 const path = (id: string) => `/a/${id.includes('/') ? '' : 'ja/'}${id}.mp3`
 
 export function web(env: Env): Platform {
   let stop = () => {}
   let rec: Rec | null = null
-  const got = new Set<string>()
   const kept = new Map<string, string>()
 
+  // the whole clip is held in memory, so a tap never waits for the network
   async function load(id: string) {
-    if (got.has(id)) return true
+    if (kept.has(id)) return true
     try {
-      const ok = (await env.fetch(path(id))).ok
-      if (ok) got.add(id)
-      return ok
+      const r = await env.fetch(path(id))
+      // an unknown path answers with the app page, so the type is checked too
+      if (!r.ok || !r.headers.get('content-type')?.startsWith('audio')) return false
+      kept.set(id, env.hold(await r.blob()))
+      return true
     } catch {
       return false
     }
@@ -96,14 +102,20 @@ export function web(env: Env): Platform {
         rec = r
         return new Promise<Heard>((done) => {
           let out: Heard = { err: 'none' }
+          let over = false
+          let late: ReturnType<typeof setTimeout>
           const finish = () => {
+            if (over) return
+            over = true
             clearTimeout(t)
-            rec = null
+            clearTimeout(late)
+            if (rec === r) rec = null
             done(out)
           }
+          // at the time limit, ask it to stop and wait a little for the words
           const t = setTimeout(() => {
+            late = setTimeout(finish, GRACE)
             r.stop()
-            finish()
           }, ms)
           r.lang = 'ja-JP'
           r.maxAlternatives = 5
@@ -151,6 +163,7 @@ export function browser(): Env {
   return {
     clip: (src) => new Audio(src),
     fetch: (u) => fetch(u),
+    hold: (b) => URL.createObjectURL(b),
     say: (text, lang, rate) =>
       new Promise((done) => {
         if (!('speechSynthesis' in window)) return done()

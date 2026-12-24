@@ -25,7 +25,13 @@ function env(extra: Partial<Env> = {}) {
   const said: { text: string; lang: string; rate: number }[] = []
   const e: Env = {
     clip: (src) => new Clip(src),
-    fetch: vi.fn(async (u: string) => ({ ok: !u.includes('missing') })),
+    // an unknown path gets the app page back, with 200
+    fetch: vi.fn(async (u: string) => {
+      const page = u.includes('missing')
+      const type = page ? 'text/html' : 'audio/mpeg'
+      return { ok: true, headers: { get: () => type }, blob: async () => new Blob([u]) }
+    }),
+    hold: vi.fn(() => 'blob:held'),
     say: async (text, lang, rate) => void said.push({ text, lang, rate }),
     hush: vi.fn(),
     ...extra,
@@ -99,6 +105,24 @@ describe('loading a unit', () => {
     expect(e.fetch).toHaveBeenCalledTimes(2)
     expect(await p.audio.has('a')).toBe(true)
   })
+  it('plays a loaded clip from memory, with no new request', async () => {
+    const p = web(env().e)
+    await p.audio.get(['a'])
+    void p.audio.play('a')
+    expect(last().src).toBe('blob:held')
+  })
+  it('is not done until the whole clip has arrived', async () => {
+    let send: (b: Blob) => void = () => {}
+    const body = new Promise<Blob>((r) => (send = r))
+    const p = web(env({ fetch: async () => ({ ok: true, headers: { get: () => 'audio/mpeg' }, blob: () => body }) }).e)
+    let done = false
+    void p.audio.get(['a']).then(() => (done = true))
+    await tick()
+    expect(done).toBe(false)
+    send(new Blob())
+    await tick()
+    expect(done).toBe(true)
+  })
   it('carries on past a clip that is not there', async () => {
     const p = web(env().e)
     await p.audio.get(['missing', 'b'])
@@ -143,6 +167,27 @@ describe('listening', () => {
       r.onend!()
     })
     expect(await web(env({ Rec: R }).e).speech.listen(100)).toEqual({ err: 'denied' })
+  })
+  it('keeps what arrives as the time runs out', async () => {
+    const R = rec(() => {})
+    R.prototype.stop = function () {
+      setTimeout(() => {
+        this.onresult!({ results: [[{ transcript: 'みず' }]] })
+        this.onend!()
+      }, 5)
+    }
+    expect(await web(env({ Rec: R }).e).speech.listen(10)).toEqual({ text: ['みず'] })
+  })
+  it('a late ending cannot free the next listener', async () => {
+    const made: { onend: (() => void) | null }[] = []
+    const R = rec((r) => void made.push(r))
+    R.prototype.stop = () => {}
+    const p = web(env({ Rec: R }).e)
+    await p.speech.listen(5)
+    void p.speech.listen(10_000)
+    made[0]!.onend!()
+    expect(await p.speech.listen(5)).toEqual({ err: 'busy' })
+    made[1]!.onend!()
   })
   it('gives up after the time allowed', async () => {
     expect(await web(env({ Rec: rec(() => {}) }).e).speech.listen(10)).toEqual({ err: 'none' })
