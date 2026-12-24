@@ -1,3 +1,211 @@
+import { act, dayOf, judge, restore, reviewAsk, session, type Act, type Ask as Q, type Ev, type Play } from '@n5/core'
+import { useEffect, useRef, useState, type FormEvent } from 'react'
+import { Link } from 'react-router'
+import { loadUnits, unitOf } from '../data.ts'
+import { Ask, type Answer } from '../lesson/Ask.tsx'
+import { Feedback } from '../lesson/Feedback.tsx'
+import { useStepFocus } from '../lesson/focus.ts'
+import { say } from '../lesson/Hear.tsx'
+import { Chochi } from '../parts/Chochi.tsx'
+import { Icon } from '../parts/Icon.tsx'
+import { Lanterns } from '../parts/Lanterns.tsx'
+import { P } from '../platform.ts'
+import { store, type Store } from '../store.ts'
+
+type Asked = Exclude<Q, { t: 'trace' }>
+interface Ready {
+  steps: Asked[]
+  done: number // answered earlier today
+  db: Store
+  v: string
+}
+
+const today = () => dayOf(Date.now(), new Date().getTimezoneOffset())
+
+async function load(): Promise<Ready | 'none'> {
+  const db = await store()
+  if (!db) return 'none'
+  const evs: Ev[] = await db.all()
+  const day = today()
+  const { cards, done } = session(evs, day)
+  // a lesson that was not passed still made cards, so every lesson taken counts
+  const taken = new Set(evs.flatMap((e) => (e.kind === 'lesson' && e.item ? [e.item] : [])))
+  const { units, v } = await loadUnits(Math.max(0, ...[...taken].map(unitOf)))
+  const pool = {
+    words: units.flatMap((u) => u.words),
+    kana: new Set(units.flatMap((u) => u.lessons.filter((l) => taken.has(l.id)).flatMap((l) => l.kana))),
+    kanji: units.flatMap((u) => u.kanji),
+  }
+  const steps = cards.flatMap((c) => {
+    const u = units.find(
+      (x) => [...x.words, ...x.kana, ...x.kanji].some((i) => i.id === c.item) || x.sents.some((s) => s.g === c.item),
+    )
+    const q = u && reviewAsk(c.item, c.skill, u, pool, `${c.key}:${day}`)
+    return q && q.t !== 'trace' ? [q as Asked] : []
+  })
+  return { steps, done, db, v }
+}
+
 export function Component() {
-  return <h1>Review</h1>
+  const [ready, setReady] = useState<Ready | 'none' | 'fail' | null>(null)
+  const [acts, setActs] = useState<Act[]>([])
+  const [val, setVal] = useState<Answer>(null)
+  const [missed, setMissed] = useState<Answer>(null)
+  // one entry for each answer written, so it can be taken back
+  const [written, setWritten] = useState<{ from: number; ev: Promise<Ev> }[]>([])
+  const head = useRef<HTMLHeadingElement>(null)
+  const form = useRef<HTMLFormElement>(null)
+
+  useEffect(() => {
+    let off = false
+    void load()
+      .catch(() => 'fail' as const)
+      .then((r) => !off && setReady(r))
+    return () => {
+      off = true
+      P.audio.stop()
+    }
+  }, [])
+
+  const play = ready && typeof ready === 'object' ? restore(ready.steps, acts) : null
+  useStepFocus(form, head, play?.at, play?.phase)
+
+  if (ready === 'fail' || ready === 'none')
+    return (
+      <main className="page items-center justify-center text-center">
+        <h1>Reviews did not open</h1>
+        <p>{ready === 'none' ? 'This browser is not saving progress.' : 'Check the connection.'}</p>
+        <button type="button" className="btn btn-main w-full" onClick={() => location.reload()}>
+          Try again
+        </button>
+        <Link className="btn w-full" to="/">
+          Go home
+        </Link>
+      </main>
+    )
+  if (!ready || !play)
+    return (
+      <main className="page justify-center text-center">
+        <h1>Review</h1>
+        <p role="status">Loading</p>
+      </main>
+    )
+
+  const { db, v } = ready
+  const s = play.steps[play.at] as Asked | undefined
+  const fresh = () => {
+    setVal(null)
+    setMissed(null)
+    P.audio.stop()
+  }
+
+  const step = (a: Act) => {
+    const p: Play = act(play, a)
+    setActs([...acts, a])
+    if (p.at !== play.at) fresh()
+    // the first try is the honest one, and it is saved at once
+    const first = p.log.length > play.log.length ? p.log.at(-1) : undefined
+    if (!first) return
+    const ev = db.add(
+      { kind: 'review', item: first.item, skill: first.skill, grade: first.right ? 3 : 1, data: { due: true } },
+      Date.now(),
+      v,
+    )
+    setWritten([...written, { from: acts.length, ev }])
+  }
+
+  const undo = () => {
+    const last = written.at(-1)
+    if (!last) return
+    setWritten(written.slice(0, -1))
+    setActs(acts.slice(0, last.from))
+    fresh()
+    void last.ev.then((e) => db.add({ kind: 'setting', data: { undo: e.id } }, Date.now(), v))
+  }
+
+  // leave this card out, for today or for good
+  const pass = (data: { later: true } | { known: true }) => {
+    if (!s) return
+    void db.add({ kind: 'setting', item: s.item, data }, Date.now(), v)
+    step('skip')
+  }
+
+  const back = written.length > 0 && (
+    <button type="button" className="btn-bare min-h-12 underline" onClick={undo}>
+      Undo last answer
+    </button>
+  )
+
+  if (!s) {
+    const n = ready.done + written.length
+    return (
+      <main className="page items-center justify-center text-center">
+        <Chochi pose={n ? 'cheer' : 'sleep'} size={160} sway />
+        <h1 ref={(h) => h?.focus()} tabIndex={-1} className="outline-none">
+          {n ? 'You are done for today' : 'Nothing to review yet'}
+        </h1>
+        <p className="text-xl">
+          {n ? `${n === 1 ? '1 card' : `${n} cards`} reviewed today.` : 'Cards come back the day after a lesson.'}
+        </p>
+        <Link className="btn btn-main w-full" to="/">
+          Go home
+        </Link>
+        {back}
+      </main>
+    )
+  }
+
+  const open = play.phase === 'ask' || play.phase === 'hint'
+  const empty = val === null || val === '' || (Array.isArray(val) && !val.length)
+
+  const submit = (e: FormEvent) => {
+    e.preventDefault()
+    if (!open) return step('next')
+    if (empty || val === missed) return
+    const right = judge(s, val)
+    P.haptic(right ? 'good' : 'miss')
+    say(right ? 'fx/right' : 'fx/wrong')
+    if (!right) setMissed(val)
+    step(right ? 'ok' : 'bad')
+  }
+
+  return (
+    <form ref={form} className="page" onSubmit={submit}>
+      <header className="flex items-center gap-3">
+        <Link to="/" className="btn-bare" aria-label="Leave reviews">
+          <Icon n="close" />
+        </Link>
+        <Lanterns done={play.at} all={play.steps.length} label="Review progress" />
+      </header>
+      <main className="flex flex-1 flex-col gap-4">
+        <h1 ref={head} tabIndex={-1} className="text-2xl outline-none">
+          {s.ask}
+        </h1>
+        <div key={s.id} className="rise">
+          <Ask s={s} phase={play.phase} val={val} missed={missed} onVal={setVal} />
+        </div>
+        <div className="flex flex-wrap justify-center gap-x-4">
+          {play.phase === 'ask' && !s.id.endsWith('~') && (
+            <>
+              <button type="button" className="btn-bare min-h-12 underline" onClick={() => pass({ later: true })}>
+                Skip today
+              </button>
+              <button type="button" className="btn-bare min-h-12 underline" onClick={() => pass({ known: true })}>
+                I know this
+              </button>
+            </>
+          )}
+          {back}
+        </div>
+      </main>
+      <footer className="sticky bottom-0 -mx-4 flex flex-col gap-2 bg-bg px-4 pt-2 pb-4">
+        <div aria-live="polite">
+          <Feedback s={s} phase={play.phase} />
+        </div>
+        <button type="submit" className="btn btn-main w-full" disabled={open && (empty || val === missed)}>
+          {open ? 'Check' : 'Continue'}
+        </button>
+      </footer>
+    </form>
+  )
 }

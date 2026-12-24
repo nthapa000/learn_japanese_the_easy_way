@@ -2,9 +2,10 @@ import { act, checkLesson, judge, newLesson, restore, results, score, type Act, 
 import { useEffect, useRef, useState, type FormEvent } from 'react'
 import { Link, useParams } from 'react-router'
 import { loadLesson } from '../data.ts'
+import { Feedback } from '../lesson/Feedback.tsx'
+import { useStepFocus } from '../lesson/focus.ts'
 import { Ask, type Answer } from '../lesson/Ask.tsx'
 import { say } from '../lesson/Hear.tsx'
-import { Ja } from '../parts/Ja.tsx'
 import { Meet } from '../lesson/Meet.tsx'
 import { Chochi } from '../parts/Chochi.tsx'
 import { Icon } from '../parts/Icon.tsx'
@@ -56,18 +57,7 @@ function Lesson({ id }: { id: string }) {
   const play = ready && typeof ready === 'object' ? restore(ready.steps, acts) : null
   const at = play?.at
   const phase = play?.phase
-  // the keyboard goes where the next thing to do is
-  useEffect(() => {
-    const f = form.current
-    if (!f) return
-    const to =
-      phase === 'right' || phase === 'wrong'
-        ? f.querySelector<HTMLElement>('button[type=submit]')
-        : (f.querySelector<HTMLElement>('input') ??
-          (phase === 'hint' ? f.querySelector<HTMLElement>('main button[aria-pressed]:enabled') : null) ??
-          head.current)
-    to?.focus()
-  }, [at, phase])
+  useStepFocus(form, head, at, phase)
 
   if (ready === 'fail')
     return (
@@ -181,26 +171,6 @@ function Lesson({ id }: { id: string }) {
         </button>
       </footer>
     </form>
-  )
-}
-
-// Japanese keeps its reading above it and is read in a Japanese voice; the rest is plain
-const answerText = (t: string) =>
-  /[ぁ-ヿ一-龥]/.test(t) ? <Ja m={t} furi="on" className="text-xl" /> : <span className="text-xl">{t}</span>
-
-function Feedback({ s, phase }: { s: Exclude<Step, { t: 'meet' | 'trace' }>; phase: Play['phase'] }) {
-  if (phase === 'ask') return null
-  const answer = s.t === 'pick' ? (s.opts[s.ans]!.m ?? s.opts[s.ans]!.en!) : s.show
-  const tone = phase === 'right' ? 'bg-good-bg text-good' : 'bg-miss-bg text-miss'
-  return (
-    <div className={`rounded-2xl p-3 ${tone}`}>
-      <p className="font-head text-lg font-bold">
-        {phase === 'right' ? 'Right' : phase === 'hint' ? 'Not quite. Try once more.' : 'Here is the answer'}
-      </p>
-      {phase === 'wrong' && <p>{answerText(answer)}</p>}
-      {/* the memory aid names the answer, so it waits until the question is over */}
-      {phase !== 'hint' && s.why && <p>{s.why}</p>}
-    </div>
   )
 }
 
