@@ -9,7 +9,7 @@ import { Hear, say } from './Hear.tsx'
 export type Answer = number | string | number[] | null
 
 interface Props {
-  s: Q
+  s: Exclude<Q, { t: 'match' }>
   phase: Phase
   val: Answer
   missed: Answer

@@ -25,6 +25,11 @@ interface Base {
   recall: boolean // the learner must produce it, with nothing to copy
   why?: string
 }
+export interface Pair {
+  m: string
+  en: string
+  hi?: string
+}
 export type Step =
   | { t: 'meet'; id: string; of: 'kana' | 'word' | 'kanji' | 'gram'; item: string }
   | (Base & { t: 'pick'; ask: string; q: Q; opts: Opt[]; ans: number })
@@ -42,6 +47,8 @@ export type Step =
       snd?: string
     })
   | (Base & { t: 'trace'; ask: string; ch: string; guide: boolean; q: Q })
+  // practice only: it never counts for or against anyone
+  | (Base & { t: 'match'; ask: string; q: Q; pairs: Pair[]; right: number[] })
 export type Ask = Exclude<Step, { t: 'meet' }>
 
 export interface Pool {
@@ -216,7 +223,7 @@ export function maker(u: UnitFile, pool: Pool, r: Rnd) {
     }),
   }
   const wq = {
-    mean: (w: Word): Ask => {
+    mean: (w: Word): Extract<Ask, { t: 'pick' }> => {
       const { opts, ans } = place(w, wrong(w, pool.words, 2, r), r)
       return {
         t: 'pick',
@@ -295,6 +302,23 @@ export function maker(u: UnitFile, pool: Pool, r: Rnd) {
     },
   }
   const produce = (w: Word) => (canRead(w.k, pool.kana) ? wq.type(w) : wq.word(w))
+  // two words one sound apart, said by one of two voices
+  const twin = (w: Word): Ask | null => {
+    const other = pool.words.find((x) => w.twin?.includes(x.id))
+    if (!other) return null
+    const { opts, ans } = place(w, [other], r)
+    return {
+      t: 'pick',
+      id: `tw${id()}`,
+      item: w.id,
+      skill: 'hear',
+      recall: false,
+      ask: 'Which one do you hear?',
+      q: { snd: r() < 0.5 ? w.id : `${w.id}-b` },
+      opts: opts.map((o) => ({ id: o.id, m: wm(o), en: o.en })),
+      ans,
+    }
+  }
   const badKanji = (k: KanjiC) => {
     const all = [...new Map([...u.kanji, ...(pool.kanji ?? [])].map((x) => [x.id, x])).values()]
     const ok = all.filter((x) => x.id !== k.id && !x.en.some((e) => k.en.includes(e)))
@@ -428,7 +452,7 @@ export function maker(u: UnitFile, pool: Pool, r: Rnd) {
       }
     },
   }
-  return { kq, wq, jq, gq, produce, silent }
+  return { kq, wq, jq, gq, produce, silent, twin }
 }
 
 // a new item, with the questions about it in the order they get harder
@@ -471,7 +495,7 @@ export function newLesson(row: LessonRow, u: UnitFile, pool: Pool, seed = row.id
     const typed = m.produce(w).t === 'type'
     plans.push({
       meet: meet('word', i),
-      notice: [m.wq.mean(w)],
+      notice: [m.wq.mean(w), m.twin(w)].filter((q) => q !== null),
       one: m.wq.word(w),
       two: typed ? m.wq.type(w) : m.wq.word(w),
     })
@@ -518,6 +542,8 @@ export function newLesson(row: LessonRow, u: UnitFile, pool: Pool, seed = row.id
   // the last group waits behind the writing and the sentences
   const ones = wait.map((p) => p.one)
   out.push(...(later.length ? later : []), ...ones)
+  const pairs = matchOf(row, u, pool, r)
+  if (pairs) out.push(pairs)
   const twos = mix(
     plans.map((p) => p.two),
     r,
@@ -527,6 +553,35 @@ export function newLesson(row: LessonRow, u: UnitFile, pool: Pool, seed = row.id
   if (twos.length > 2 && (twos[0] as Ask).item === lastItem) twos.push(twos.shift()!)
   out.push(...twos)
   return spread(out)
+}
+
+// five pairs from this lesson, filled up from what came before
+function matchOf(row: LessonRow, u: UnitFile, pool: Pool, r: Rnd): Ask | null {
+  const signs = row.kana.flatMap((c) => u.kana.filter((k) => k.ch === c && k.kind !== 'mark'))
+  const own = row.words.map((i) => u.words.find((w) => w.id === i)!)
+  const later = new Set(u.lessons.slice(u.lessons.findIndex((l) => l.id === row.id) + 1).flatMap((l) => l.words))
+  const before = pool.words.filter((w) => !later.has(w.id))
+  const all: (Pair & { item: string; word?: Word })[] =
+    signs.length >= 5
+      ? mix(signs, r).map((k) => ({ item: k.id, m: k.ch, en: k.ro }))
+      : [...mix(own, r), ...mix(before, r)].map((w) => ({ item: w.id, m: wm(w), en: w.en, word: w, ...hi(w) }))
+  const five: typeof all = []
+  // two words that could answer for each other are never both on the screen
+  const taken = (p: (typeof all)[number]) =>
+    five.some((o) => o.m === p.m || o.en === p.en || (o.word && p.word && clash(o.word, p.word)))
+  for (const p of all) if (five.length < 5 && !taken(p)) five.push(p)
+  if (five.length < 5 || !(signs.length || own.length)) return null
+  return {
+    t: 'match',
+    id: 'match',
+    item: five[0]!.item,
+    skill: 'read',
+    recall: false,
+    ask: 'Match the pairs',
+    q: {},
+    pairs: five.map((p) => ({ m: p.m, en: p.en, ...hi(p) })),
+    right: mix([0, 1, 2, 3, 4], r),
+  }
 }
 
 // at least two other questions between two about the same item

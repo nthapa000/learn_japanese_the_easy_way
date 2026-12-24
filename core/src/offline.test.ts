@@ -17,3 +17,9 @@ it('lists every sound of a unit, and each one has a file', () => {
     for (const id of ids) expect(existsSync(resolve(root, `content/audio/ja/${id}.mp3`)), id).toBe(true)
   }
 })
+
+it('saves the second voice of sound-alike words too', () => {
+  const u = units[3]!
+  const twin = u.words.find((w) => w.twin)!
+  expect(clipsOf(u)).toContain(`${twin.id}-b`)
+})

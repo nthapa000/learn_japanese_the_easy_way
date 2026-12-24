@@ -12,7 +12,7 @@ import { Lanterns } from '../parts/Lanterns.tsx'
 import { P } from '../platform.ts'
 import { store, type Store } from '../store.ts'
 
-type Asked = Exclude<Q, { t: 'trace' }>
+type Asked = Exclude<Q, { t: 'trace' | 'match' }>
 interface Ready {
   steps: Asked[]
   done: number // answered earlier today
@@ -41,7 +41,7 @@ async function load(): Promise<Ready | 'none'> {
       (x) => [...x.words, ...x.kana, ...x.kanji].some((i) => i.id === c.item) || x.sents.some((s) => s.g === c.item),
     )
     const q = u && reviewAsk(c.item, c.skill, u, pool, `${c.key}:${day}`)
-    return q && q.t !== 'trace' ? [q as Asked] : []
+    return q && q.t !== 'trace' && q.t !== 'match' ? [q as Asked] : []
   })
   return { steps, done, db, v }
 }

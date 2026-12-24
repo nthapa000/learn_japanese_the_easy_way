@@ -81,6 +81,12 @@ def extra():
         new = c.get("new_words", [])
         for i in range(len(new)):
             out.append({"id": f"{c['id']}-w{i + 1}", "ja": new[i]["ja"], "kana": new[i]["kana"], "voice": "a", "kind": "word"})
+    # sound-alike words are also said by a second voice, so the ear cannot lean on one
+    words = {v["id"]: v for v in load("vocab")}
+    twins = json.loads((ROOT / "content" / "twins.json").read_text("utf-8"))["pairs"]
+    for i in sorted({i for p in twins for i in p}):
+        v = words[i]
+        out.append({"id": f"{i}-b", "ja": v["word"], "kana": v["kana"], "en": v["meaning"], "voice": "b", "kind": "word", "pitch": v["pitch"]})
     for s in load("mock_exams")["sets"]:
         for q in s["questions"]:
             if q["paper"] != "Listening":

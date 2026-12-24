@@ -9,7 +9,7 @@ Updated with every pull request. The task details are in `plan.md`, the reasons 
 | Phase | 2, first usable web app |
 | Live site | None yet. F-09 needs a Cloudflare account |
 | Hindi | Text for all 1,434 lines. 382 clips still to make |
-| Japanese sound | Starter voice, 2,075 clips |
+| Japanese sound | Starter voice, 2,098 clips |
 
 ## Waiting for the owner
 
@@ -48,6 +48,7 @@ Updated with every pull request. The task details are in `plan.md`, the reasons 
 | W-02 | Web sound and speech | Done, not yet heard in a real browser |
 | W-03 | Lesson player | Done. Not yet tried with a real screen reader |
 | W-04 | Choose and hear | Done |
+| W-05 | Match pairs and sound-alikes | Done, sound-alikes not yet heard by a person |
 | W-06 | Typing in kana | Done, not yet tried with a real Japanese keyboard |
 | W-07 | Tiles and particles | Done, drag not yet tried with a finger |
 | W-15 | Install and offline | Units and reviews work offline. Scenes wait for W-11. Download of other units (11.6) not built |

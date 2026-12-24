@@ -308,3 +308,13 @@ Each entry gives what was weighed, what was picked and why, and what it costs. E
 **Number keys (W-04).**
 - The four modes (meaning, reading, word, sound) were already built with W-03, so this adds keys 1 to 4. After a number, focus moves to Check, so Enter finishes. Weighed: moving focus to the chosen option, where Enter would only pick it again.
 - Cost of the three ideas: more screens to build and test before the app is complete. The Hindi in the grammar map has not had a second reader. Cost of number keys: single-key shortcuts cannot be turned off yet, which the settings screen should allow (WCAG 2.1.4), and particle choices have no number keys.
+
+**Match pairs and sound-alike words (W-05).**
+- One "Match the pairs" step per lesson when five pairs can be made: kana to romaji when the lesson has at least five signs with a sound, words to meanings otherwise.
+- It is practice and is never scored. Weighed: scoring each pair, where the last pairs are right by elimination and would teach the review schedule something false.
+- The clock counts up and never runs out. "Hide clock" is remembered. Weighed: waiting for the settings screen for calm mode.
+- The sound-alike words are a list of 12 pairs of word ids in content/twins.json, built from words already in the course. Weighed: finding them by a rule, which also pairs words nobody confuses.
+- The second voice is one extra clip for each word in the list (23 files, made with the free voice). Weighed: two voices for every word, which adds far more to what is saved for offline use.
+- Logic tests were written first. Browser tests were written with the screen.
+- Review round 1 (PR 14): pairs now skip words that could answer for each other (the same rule as wrong choices) and words from later lessons; focus moves to the next sign after a pair. Left as they are: two older units ask a sound-alike before its partner is met, and the pairs screen has no number keys.
+

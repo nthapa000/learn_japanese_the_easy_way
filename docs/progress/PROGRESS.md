@@ -116,6 +116,17 @@ Checks: 213 unit tests and 32 browser tests pass. Review of [#8](https://github.
 - Checks: 235 unit tests and 54 browser tests.
 - Not done: turning number keys off.
 
+## 24 December: match the pairs
+
+- Lessons now have a "Match the pairs" step: five signs or words, joined to their reading or meaning. A wrong pair costs nothing.
+- A clock counts up. It never runs out and can be hidden for good.
+- "Which did you hear?" now also asks sound-alike words such as いえ and いいえ, in two voices.
+
+![Five pairs waiting to be joined](img/w-05-match.png)
+
+- Checks: 238 unit tests, and the browser tests including dark theme and large text for this screen.
+- Not done: the sound has not been heard by a person, and the pair screen has not been tried with a screen reader.
+
 ## Where the app stands
 
 - Works: the home map, lessons, unit checks and reviews.
