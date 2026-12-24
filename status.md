@@ -57,3 +57,4 @@ Updated with every pull request. The task details are in `plan.md`, the reasons 
 | W-11 | Scene theatre | Done for five scenes. Not yet tried with a real microphone |
 | W-12 | Review screen | Done. "I know this" cannot be undone yet |
 | W-13 | Home and map | Done, not yet tried with three new people |
+| W-14 | First ten minutes | Done. Not yet timed with a new person |

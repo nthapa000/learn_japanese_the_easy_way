@@ -94,6 +94,10 @@ Answers to the follow-up questions:
 
 > hey remember you have to complete on your own... keep on working i wont say continue again and again  work step by step... work end to end
 
+**P13, 24 December 2026** (while the check on pull request 17 was failing)
+
+> why is ci failing??
+
 ## 2. Decisions
 
 | No. | Decision | Why | From |
@@ -351,4 +355,13 @@ Each entry gives what was weighed, what was picked and why, and what it costs. E
 - Review round 1 (PR 17): the question is asked once, since its answer is shown before moving on. Only the whole line is "Heard you clearly". A play that cannot be saved still reaches the curtain and says so. The partner's face follows the result, not the message. The message sits in the page instead of the bottom bar, so large text leaves room. Left for later: the key phrase evidence in the sources panel, and Hint not counting as a try.
 - Review round 2 (PR 17): a question missed once is not counted on the curtain as a turn that came back, the keyboard stays on an answer after a wrong one, and a play that was written but could not be read back is not called lost.
 - CI on PR 17 ran out of time: GitHub's browser offers speech recognition and the test robot pressed "Speak" for ever. The scene tests now remove the recogniser unless they bring their own. The browser tests also stop by themselves after 11 minutes, so their traces are kept when a run is too slow.
+
+**First ten minutes (W-14).**
+- The first screen is the sound of あ and three signs. Nothing is asked before the first right answer. A browser may hold sound back until a touch, so there is a Play button as well.
+- A newcomer on the home page is sent to `/start` once. Somebody with any progress is not. Skip is on every step.
+- "Been here" is one flag in the browser's local storage. Weighed: reading the whole progress log, which is slower and still cannot tell that somebody pressed Skip. If storage is off, nobody is sent to `/start`, so it cannot loop.
+- Pace is 5, 10 or 20 minutes. plan.md gives no numbers. It is only saved now; the settings screen and the daily goal will use it.
+- The chosen set of conversations is shown first in the list. Nothing is hidden.
+- The kana check is ten basic signs, five of each script, three choices each, eight to pass. It marks units 1 to 8 (the kana worlds) as done. This lesson work pays no points. Weighed: reusing the unit test-out of W-26, which does not exist yet.
+- The meaning language question (W-45) is left for W-45, so the first screen does not offer a choice that does nothing.
 
