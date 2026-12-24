@@ -28,15 +28,28 @@ export function act(p: Play, a: Act): Play {
     const at = p.at + 1
     return { ...p, at, phase: at < p.steps.length ? 'ask' : 'done' }
   }
-  if (!open || s.t === 'meet') return p
+  if (!open || s.t === 'meet' || s.t === 'echo') return p
   const log =
-    p.phase === 'ask' && !again(s)
-      ? [...p.log, { item: s.item, skill: s.skill, right: a === 'ok', ...(s.t === 'star' && { once: true as const }) }]
+    p.phase === 'ask' && !again(s) && !s.free
+      ? [
+          ...p.log,
+          {
+            item: s.item,
+            skill: s.skill,
+            right: a === 'ok',
+            ...((s.t === 'star' || s.once) && { once: true as const }),
+          },
+        ]
       : p.log
   if (a === 'ok') return { ...p, log, phase: 'right' }
-  if (p.phase === 'ask') return { ...p, log, phase: 'hint' }
+  if (p.phase === 'ask') {
+    // the first miss brings its follow-up right behind it
+    const steps = s.then ? [...p.steps.slice(0, p.at + 1), s.then, ...p.steps.slice(p.at + 1)] : p.steps
+    return { ...p, steps, log, phase: 'hint' }
+  }
   // missed twice: shown now, asked once more at the end
-  const steps = again(s) ? p.steps : [...p.steps, { ...s, id: `${s.id}~` }]
+  const bare = { ...s, then: undefined }
+  const steps = again(s) || s.free ? p.steps : [...p.steps, { ...bare, id: `${s.id}~` }]
   return { ...p, steps, phase: 'wrong' }
 }
 

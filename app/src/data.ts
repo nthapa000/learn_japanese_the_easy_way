@@ -23,6 +23,7 @@ export function lessonData(units: UnitFile[], id: string): LessonData | null {
       words: units.flatMap((x) => x.words),
       kana: new Set(before.flatMap((l) => l.kana)),
       kanji: units.flatMap((x) => x.kanji),
+      gram: units.flatMap((x) => x.gram),
       forms: formsOf(units, [...before, u.lessons[at]!]),
     },
   }

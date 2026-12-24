@@ -446,3 +446,11 @@ Each entry gives what was weighed, what was picked and why, and what it costs. E
 - Afterwards the learner's own lines sit on the model, one stroke at a time. Weighed: two pads side by side, too small on a phone. Cost: one tap for each stroke.
 - Writing is still not scored and makes no review card.
 
+### Reply, repeat aloud, say why (W-20)
+
+- "Hear it and reply" uses the unit's own conversation: the answer is the next line, the other two choices are other lines of it. It sits in the unit check, two at most. Weighed: writing new reply lines, which would be Japanese with no source. Cost: now and then a wrong line could pass as a reply.
+- It counts in the score of the check but makes no review card, like the star question.
+- "Say it with the voice" comes once in each grammar lesson, after the sentence is met. It is never marked and nothing is recorded. Weighed: recording and playing back, which needs a microphone permission; that belongs to the speaking tasks. Lessons with no sentences (units 1 to 8) do not have it.
+- "Which rule was it?" follows the first miss on a grammar question in a lesson, after the question is finished. It is not scored and not asked again. Weighed: asking before the answer is shown, which gets in the way of the second try. Reviews do not ask it, so a review stays one question per card.
+- The conversation lines are now saved for offline use with the rest of a unit.
+
