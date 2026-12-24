@@ -88,7 +88,7 @@ export function Component() {
             max={h.total}
           />
         </label>
-        <p className="text-sm text-mute">An item counts once you remember it after a week away from it.</p>
+        <p className="text-sm text-mute">An item counts once you can do the same task with it after a week away.</p>
       </section>
 
       {h.worlds.map((w) => (
@@ -101,11 +101,12 @@ export function Component() {
               open={u.lessons.some((l) => l.state === 'next')}
             >
               <summary className="flex min-h-12 cursor-pointer items-center gap-3 p-4 font-head font-semibold">
-                <span className="min-w-0 flex-1">
+                <span className="min-w-0 flex-1 [overflow-wrap:anywhere]">
                   {u.n}. {u.title}
+                  {/* under the title, so large text never prints over it */}
+                  {u.soon && <span className="block text-sm font-normal text-mute">Coming</span>}
                 </span>
                 {u.why && <Mark icon="lock" says="Locked" />}
-                {u.soon && <span className="text-sm text-mute">Coming</span>}
                 {!u.soon && u.lessons.every((l) => l.state === 'done' || l.state === 'soon') && (
                   <Mark icon="check" says="Done" />
                 )}
@@ -154,7 +155,7 @@ function Lesson({ id, n, kind, state }: { id: string; n: number; kind: keyof typ
       <span className="text-sm">{NOTE[state]}</span>
     </>
   )
-  const look = 'flex min-h-12 flex-wrap items-center gap-2 rounded-2xl px-4'
+  const look = 'flex min-h-12 flex-wrap items-center gap-2 rounded-2xl px-4 py-2'
   // only what can be opened gets the ink outline
   if (state === 'locked' || state === 'soon') return <span className={`${look} bg-soft text-mute`}>{body}</span>
   return (

@@ -58,7 +58,7 @@ Review of [#7](https://github.com/nthapa000/learn_japanese_the_easy_way/pull/7),
 
 Left to right: home, further down the map, then the dark theme. Not done: the plan's test with three people who have never seen it.
 
-Checks: 213 unit tests and 31 browser tests pass. Review of [#8](https://github.com/nthapa000/learn_japanese_the_easy_way/pull/8), round 1: the exam units asked you to finish something that could not be finished, an item counted as remembered after one day, folded units did not look tappable, and a screen reader did not hear "Locked". All fixed.
+Checks: 213 unit tests and 32 browser tests pass. Review of [#8](https://github.com/nthapa000/learn_japanese_the_easy_way/pull/8), round 1: the exam units asked you to finish something that could not be finished, an item counted as remembered after one day, folded units did not look tappable, and a screen reader did not hear "Locked". Round 2: at very large text "Coming" was printed over a title. All fixed.
 
 ## Where the app stands
 

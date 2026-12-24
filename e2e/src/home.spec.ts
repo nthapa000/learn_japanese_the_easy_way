@@ -39,3 +39,16 @@ test('units say in words whether they are locked or coming', async ({ page }) =>
   await expect(page.locator('summary', { hasText: /^33\./ })).toContainText('Coming')
   await expect(page.locator('summary', { hasText: /^33\./ })).not.toContainText('Locked')
 })
+
+test('nothing in a unit heading overlaps at 200% text', async ({ page }) => {
+  await page.goto('/')
+  await page.getByRole('link', { name: 'Start' }).waitFor()
+  await page.addStyleTag({ content: 'html{font-size:200%}' })
+  // a child wider than its box is printing over its neighbour
+  const over = await page.evaluate(() =>
+    [...document.querySelectorAll('summary > span:first-child')]
+      .filter((e) => e.scrollWidth > e.clientWidth + 1)
+      .map((e) => e.textContent),
+  )
+  expect(over).toEqual([])
+})
