@@ -2,6 +2,7 @@ import type { UnitFile } from '@n5/content'
 import {
   given,
   act,
+  dailyCap,
   dayOf,
   judge,
   restore,
@@ -18,6 +19,7 @@ import { useEffect, useRef, useState, type FormEvent } from 'react'
 import { Link } from 'react-router'
 import { loadUnits, unitOf } from '../data.ts'
 import { Ask, type Answer } from '../lesson/Ask.tsx'
+import { Cant } from '../lesson/Cant.tsx'
 import { Feedback } from '../lesson/Feedback.tsx'
 import { useAuto } from '../lesson/auto.ts'
 import { NoteButton } from '../lesson/Note.tsx'
@@ -46,7 +48,7 @@ async function load(): Promise<Ready | 'none'> {
   if (!db) return 'none'
   const evs: Ev[] = await db.all()
   const day = today()
-  const { cards, done } = session(evs, day)
+  const { cards, done } = session(evs, day, dailyCap(await db.get('pace', 0)))
   // a lesson that was not passed still made cards, so every lesson taken counts
   const taken = new Set(evs.flatMap((e) => (e.kind === 'lesson' && e.item ? [e.item] : [])))
   const { units, v } = await loadUnits(Math.max(0, ...[...taken].map(unitOf)))
@@ -140,7 +142,10 @@ export function Component() {
   const step = (a: Act) => {
     const p: Play = act(play, a)
     setActs([...acts, a])
-    if (p.at !== play.at) fresh()
+    const swap = a === 'noEar' || a === 'noVoice'
+    // the button that was pressed is gone, so the new question takes the keyboard
+    if (swap) queueMicrotask(() => head.current?.focus())
+    if (p.at !== play.at || swap) fresh()
     // the first try is the honest one, and it is saved at once
     const first = p.log.length > play.log.length ? p.log.at(-1) : undefined
     if (!first) return
@@ -192,19 +197,28 @@ export function Component() {
 
   if (!s) {
     const n = ready.done + written.length
+    // swapped cards are still due, so the day is not called done
+    const deaf = acts.includes('noEar')
     return (
       <main className="page items-center justify-center text-center">
         <Chochi pose={n ? 'cheer' : 'sleep'} size={160} sway />
         <h1 ref={(h) => h?.focus()} tabIndex={-1} className="outline-none">
-          {n ? 'You are done for today' : play.steps.length ? 'Nothing left for today' : 'Nothing to review yet'}
+          {deaf
+            ? 'Done for now'
+            : n
+              ? 'You are done for today'
+              : play.steps.length
+                ? 'Nothing left for today'
+                : 'Nothing to review yet'}
         </h1>
         <p className="text-xl">
           {n
             ? `${n === 1 ? '1 card' : `${n} cards`} reviewed today.`
             : play.steps.length
-              ? 'What you skipped comes back tomorrow.'
+              ? !deaf && 'What you skipped comes back tomorrow.'
               : 'Cards come back the day after a lesson.'}
         </p>
+        {deaf && <p>Listening cards wait until you can hear them.</p>}
         <Link className="btn btn-main w-full" to="/">
           Go home
         </Link>
@@ -244,6 +258,7 @@ export function Component() {
           <Ask s={s} phase={play.phase} val={val} missed={missed} onVal={setVal} />
         </div>
         <div className="flex flex-wrap justify-center gap-x-4">
+          {play.phase === 'ask' && <Cant s={s} on={step} off={armed !== play.at} />}
           {play.phase === 'ask' && !s.id.endsWith('~') && (
             <>
               <button

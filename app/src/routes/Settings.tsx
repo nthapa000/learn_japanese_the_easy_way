@@ -1,9 +1,67 @@
-import { useState } from 'react'
+// each choice works at once, and the sample line at the top shows what it does
+import type { Talk } from '@n5/content'
+import { dailyCap } from '@n5/core'
+import { useEffect, useState } from 'react'
 import { Link } from 'react-router'
+import { index } from '../data.ts'
+import { Hear } from '../lesson/Hear.tsx'
 import { getMeaning, LANGS, setMeaning } from '../meaning.ts'
+import { Ja } from '../parts/Ja.tsx'
+import { Meaning } from '../parts/Meaning.tsx'
+import { setPrefs, usePrefs, type Prefs } from '../prefs.ts'
+import { store } from '../store.ts'
+
+const FURI: [Prefs['furi'], string][] = [
+  ['on', 'Always'],
+  ['tap', 'When I tap'],
+  ['off', 'Never'],
+]
+const SPEED: [Prefs['speed'], string][] = [
+  [0.8, 'Slower'],
+  [1, 'Normal'],
+  [1.2, 'Faster'],
+]
+const THEME: [Prefs['theme'], string][] = [
+  ['auto', 'Same as this device'],
+  ['light', 'Light'],
+  ['dark', 'Dark'],
+]
+const PACE: [number, string][] = [5, 10, 20].map((n) => [n, `${n} minutes, up to ${dailyCap(n)} reviews`])
+
+// a line from the first conversation, one with a reading to show or hide
+async function sample() {
+  const ix = await index()
+  const t = (await (await fetch(`/c/${ix.files['c_s01']}`)).json()) as Talk
+  return t.lines.find((l) => l.m.includes('{')) ?? t.lines[0]!
+}
 
 export function Component() {
-  const [v, setV] = useState(getMeaning)
+  const p = usePrefs()
+  const [lang, setLang] = useState(getMeaning)
+  // these two are kept with progress. Null until read
+  const [kept, setKept] = useState<{ pace: number; english: boolean } | null>(null)
+  const [line, setLine] = useState<Talk['lines'][number] | null>(null)
+
+  useEffect(() => {
+    let off = false
+    void (async () => {
+      const db = await store()
+      const pace = (await db?.get('pace', 0)) ?? 0
+      const english = (await db?.get('english', true)) ?? true
+      if (!off) setKept({ pace, english })
+    })()
+    // with no line there is just no sample
+    void sample()
+      .then((l) => !off && setLine(l))
+      .catch(() => {})
+    return () => void (off = true)
+  }, [])
+
+  const keep = (k: 'pace' | 'english', v: number | boolean) => {
+    setKept((o) => o && { ...o, [k]: v })
+    void store().then((db) => db?.set(k, v))
+  }
+
   return (
     <main className="page">
       <header className="flex flex-wrap items-center justify-between gap-3">
@@ -12,24 +70,137 @@ export function Component() {
           Home
         </Link>
       </header>
-      <fieldset className="card flex flex-col gap-2">
-        <legend className="float-left w-full font-head font-semibold">Show meanings in</legend>
-        {LANGS.map(([k, label]) => (
-          <label key={k} className="flex min-h-12 items-center gap-3">
-            <input
-              type="radio"
-              name="meaning"
-              className="size-5 accent-good"
-              checked={v === k}
-              onChange={() => {
-                setMeaning(k)
-                setV(k)
-              }}
-            />
-            {label}
-          </label>
-        ))}
-      </fieldset>
+
+      {line && (
+        <section className="card flex flex-col items-center gap-2 text-center" aria-label="Sample line">
+          <Ja m={line.m} gap className="text-3xl" />
+          {kept?.english !== false && (
+            <p className="text-mute">
+              <Meaning en={line.en} {...(line.hi && { hi: line.hi })} />
+            </p>
+          )}
+          <Hear id={line.id} text={line.m} />
+        </section>
+      )}
+
+      <h2>Reading help</h2>
+      <Radios
+        title="Furigana, the small reading above kanji"
+        name="furi"
+        opts={FURI}
+        value={p.furi}
+        onPick={(furi) => setPrefs({ furi })}
+      />
+      <div className="card flex flex-col gap-2">
+        <Check
+          label="Romaji"
+          note="Latin letters under Japanese."
+          on={p.romaji}
+          set={(romaji) => setPrefs({ romaji })}
+        />
+        <Check
+          label="Meaning in conversations"
+          note="Shown under a line once it is not the answer."
+          on={kept?.english ?? true}
+          off={!kept}
+          set={(v) => keep('english', v)}
+        />
+      </div>
+      <Radios
+        title="Show meanings in"
+        name="meaning"
+        opts={LANGS}
+        value={lang}
+        onPick={(k) => {
+          setMeaning(k)
+          setLang(k)
+        }}
+      />
+
+      <h2>Sound</h2>
+      <Radios title="Voice speed" name="speed" opts={SPEED} value={p.speed} onPick={(speed) => setPrefs({ speed })} />
+      <div className="card">
+        <Check label="Sound effects" note="The chimes for right and wrong." on={p.fx} set={(fx) => setPrefs({ fx })} />
+      </div>
+
+      <h2>Study and screen</h2>
+      {/* with no choice made, the limit in use is the ten minute one */}
+      <Radios title="Each day" name="pace" opts={PACE} value={kept?.pace || 10} onPick={(n) => keep('pace', n)} />
+      <div className="card">
+        <Check
+          label="Calm mode"
+          note="No movement, no clock, and nothing moves on by itself."
+          on={p.calm}
+          set={(calm) => setPrefs({ calm })}
+        />
+      </div>
+      <Radios title="Theme" name="theme" opts={THEME} value={p.theme} onPick={(theme) => setPrefs({ theme })} />
     </main>
+  )
+}
+
+function Radios<T extends string | number>({
+  title,
+  name,
+  opts,
+  value,
+  onPick,
+}: {
+  title: string
+  name: string
+  opts: readonly (readonly [T, string])[]
+  value: T
+  onPick: (v: T) => void
+}) {
+  return (
+    <fieldset className="card flex min-w-0 flex-col gap-2">
+      <legend className="float-left w-full font-head font-semibold">{title}</legend>
+      {opts.map(([k, label]) => (
+        <label key={k} className="flex min-h-12 items-center gap-3">
+          <input
+            type="radio"
+            name={name}
+            className="size-5 shrink-0 accent-good"
+            checked={value === k}
+            onChange={() => onPick(k)}
+          />
+          <span className="min-w-0 [overflow-wrap:anywhere]">{label}</span>
+        </label>
+      ))}
+    </fieldset>
+  )
+}
+
+function Check({
+  label,
+  note,
+  on,
+  off,
+  set,
+}: {
+  label: string
+  note: string
+  on: boolean
+  off?: boolean
+  set: (v: boolean) => void
+}) {
+  const id = `n-${label.replaceAll(' ', '-')}`
+  return (
+    <div>
+      <label className="flex min-h-12 items-center gap-3 font-head font-semibold">
+        <input
+          type="checkbox"
+          className="size-5 shrink-0 accent-good"
+          checked={on}
+          disabled={off}
+          aria-describedby={id}
+          onChange={(e) => set(e.target.checked)}
+        />
+        <span className="min-w-0 [overflow-wrap:anywhere]">{label}</span>
+      </label>
+      <p id={id} className="text-sm text-mute">
+        {note}
+      </p>
+    </div>
   )
 }

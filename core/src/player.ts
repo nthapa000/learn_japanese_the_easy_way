@@ -3,7 +3,7 @@ import type { Ev, Skill } from './events.ts'
 import { plain } from './ja.ts'
 import { PASS, type Ask, type Step } from './lesson.ts'
 
-export type Act = 'ok' | 'bad' | 'next' | 'skip'
+export type Act = 'ok' | 'bad' | 'next' | 'skip' | 'noEar' | 'noVoice'
 export type Phase = 'ask' | 'hint' | 'right' | 'wrong' | 'done'
 export interface Play {
   steps: Step[]
@@ -21,6 +21,18 @@ const again = (s: Step) => s.id.endsWith('~')
 export function act(p: Play, a: Act): Play {
   const s = p.steps[p.at]
   if (!s || p.phase === 'done') return p
+  // the swap is an act like any other, so a lesson opened again keeps it
+  if (a === 'noEar' || a === 'noVoice') {
+    const other = (x: Step) =>
+      a === 'noEar' ? ('noEar' in x ? x.noEar : undefined) : 'noVoice' in x ? x.noVoice : undefined
+    if (p.phase !== 'ask' || !other(s)) return p
+    const swap = (x: Step): Step => {
+      const o = other(x)
+      // a repeat stays a repeat, so it is not scored twice
+      return !o ? x : again(x) ? { ...o, id: `${o.id}~` } : o
+    }
+    return { ...p, steps: [...p.steps.slice(0, p.at), ...p.steps.slice(p.at).map(swap)] }
+  }
   const open = p.phase === 'ask' || p.phase === 'hint'
   // skip leaves a step that cannot be judged yet, without a score
   if (a === 'next' || a === 'skip') {
