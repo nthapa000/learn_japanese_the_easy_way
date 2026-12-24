@@ -176,6 +176,12 @@ Checks: 213 unit tests and 32 browser tests pass. Review of [#8](https://github.
 - Review round 1 found that the chosen conversations could be lost by leaving at once, a double tap answered two signs or saved twice, and a dropped network threw away a passed check. The check on GitHub caught the first one too. All fixed. Round 2 found that two taps on a slow network could leave the check stuck, also fixed.
 - Not done: the 60 seconds has not been timed with a real new person. The minutes chosen are saved but nothing uses them yet. No question about English or Hindi until that setting exists.
 
+## 24 December: a faster check
+
+- The browser tests on GitHub now run two at a time, because one at a time had grown to 7 of the 11 minutes allowed.
+- Result on GitHub: 7.2 to 6.4 minutes, all 96 passed, and the review found nothing to fix. Smaller than the gain on a local machine.
+- Not done: new tests will use up the margin. Splitting into two jobs is the next step if so.
+
 ## Where the app stands
 
 - Works: the first visit, the home map, lessons, unit checks, reviews and five conversations.

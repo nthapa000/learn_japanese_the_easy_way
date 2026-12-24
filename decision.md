@@ -98,6 +98,14 @@ Answers to the follow-up questions:
 
 > why is ci failing??
 
+**P14, 24 December 2026**
+
+> why our check timing has increase by a lot??
+
+**P15, 24 December 2026**
+
+> how much percentage of app is done??
+
 ## 2. Decisions
 
 | No. | Decision | Why | From |
@@ -367,3 +375,10 @@ Each entry gives what was weighed, what was picked and why, and what it costs. E
 - Cost of the test-out: units 1 to 7 also teach words, and those lessons are marked done without being taught. The words come back only if the learner opens the lesson again.
 - Review round 1 (PR 18): a choice is written before the next step shows; answer buttons wake 0.4 seconds after a sign appears, as in reviews, and each sign counts once; the units are kept from the start of the check, so a lost network cannot lose a pass. Cost: a very fast reader waits a moment on each sign.
 - Review round 2 (PR 18): a second tap on "Yes, check me" is ignored while the check loads.
+
+**Faster check.**
+- The check took 9 minutes, 7.2 of them in browser tests running one at a time on GitHub's two core machine. The limit is 11 minutes.
+- Two tests now run at once there. Locally, on two cores, the suite went from 8.2 to 5.8 minutes with all 96 passing.
+- On GitHub the gain was smaller: browser tests 7.2 to 6.4 minutes, whole check 8.6 to 7.6, one run each.
+- Weighed: splitting into two jobs, which spends more of the monthly GitHub minutes, and cutting tests, which loses cover. Cost: two tests share the machine, so a test that depends on timing could fail more often.
+

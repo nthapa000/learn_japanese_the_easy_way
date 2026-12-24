@@ -7,6 +7,7 @@ Updated with every pull request. The task details are in `plan.md`, the reasons 
 | | |
 |---|---|
 | Phase | 2, first usable web app |
+| Check on GitHub | About 8 minutes. Browser tests run two at a time |
 | Live site | None yet. F-09 needs a Cloudflare account |
 | Hindi | Text for all 1,434 lines. 382 clips still to make |
 | Japanese sound | Starter voice, 2,098 clips |
