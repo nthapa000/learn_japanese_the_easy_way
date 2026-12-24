@@ -439,3 +439,10 @@ Each entry gives what was weighed, what was picked and why, and what it costs. E
 - After review: a word the course writes in kana may also be typed in its kanji, and "do not have to" is accepted without です. Form questions use only words from lessons taken so far, so a few early lessons have none.
 - The ましょう point asks for the form too.
 
+### Write from memory (W-19)
+
+- After the guided rounds, "Try it from memory" is offered. Continue is already on, so it is a choice. Weighed: making it a fourth round for everyone, which lengthens every writing step.
+- No guide and no replay until the character is done. One hint, when asked. Two misses still bring the stroke back, so nobody is stuck.
+- Afterwards the learner's own lines sit on the model, one stroke at a time.
+- Writing is still not scored and makes no review card.
+

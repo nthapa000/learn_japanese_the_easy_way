@@ -19,7 +19,13 @@ const MEMORY: typeof ROUNDS = [{ help: 'memory', say: '', next: '' }]
 
 export function Write({ s, strokes, onDone }: Props) {
   const rounds = s.guide ? ROUNDS : MEMORY
-  const turns = [...s.ch].filter((c) => strokes[c]).flatMap((c) => rounds.map((r) => ({ ...r, c })))
+  const chars = [...s.ch].filter((c) => strokes[c])
+  const guided = chars.flatMap((c) => rounds.map((r) => ({ ...r, c })))
+  // after tracing, writing it unaided is there for whoever wants it
+  const [extra, setExtra] = useState(false)
+  const turns = extra
+    ? [...guided, ...chars.flatMap((c) => MEMORY.map((r) => ({ ...r, c, say: 'From memory' })))]
+    : guided
   const [i, setI] = useState(0)
   const [drawn, setDrawn] = useState(false)
   const t = turns[i]
@@ -37,7 +43,8 @@ export function Write({ s, strokes, onDone }: Props) {
   }, [i])
   return (
     <div className="flex flex-col items-center gap-2">
-      {!s.guide && <p className="text-center text-2xl">{s.q.en}</p>}
+      {/* with nothing to trace, the question says which character is wanted */}
+      {t?.help === 'memory' && <p className="text-center text-2xl">{s.q.en}</p>}
       {t ? (
         <>
           <p ref={label} tabIndex={-1} className="text-mute outline-none">
@@ -48,7 +55,10 @@ export function Write({ s, strokes, onDone }: Props) {
             ch={t.c}
             paths={strokes[t.c]!}
             help={t.help}
-            onDone={() => (i + 1 < turns.length ? setDrawn(true) : onDone())}
+            onDone={() => {
+              if (i + 1 >= guided.length) onDone()
+              setDrawn(i + 1 < turns.length || (!!s.guide && !extra))
+            }}
           />
         </>
       ) : (
@@ -60,11 +70,12 @@ export function Write({ s, strokes, onDone }: Props) {
           type="button"
           className="btn w-full scroll-mb-28"
           onClick={() => {
+            if (i + 1 >= turns.length) setExtra(true)
             setI(i + 1)
             setDrawn(false)
           }}
         >
-          {turns[i + 1]!.next || 'Next character'}
+          {turns[i + 1] ? turns[i + 1]!.next || 'Next character' : 'Try it from memory'}
         </button>
       )}
     </div>
