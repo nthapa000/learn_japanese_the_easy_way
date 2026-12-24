@@ -1,4 +1,4 @@
-import { addDays, gapDays, type Ev } from './events.ts'
+import { addDays, gapDays, live, type Ev } from './events.ts'
 import type { CardS } from './sched.ts'
 
 export interface Streak {
@@ -49,7 +49,7 @@ function pauses(evs: readonly Ev[]) {
 export function points(evs: readonly Ev[]): number {
   let n = 0
   const seen = new Set<string>()
-  for (const e of evs) {
+  for (const e of live(evs)) {
     if (e.kind === 'review' && (e.grade ?? 0) > 1) n += e.data.due ? 10 : 4
     if ((e.kind === 'lesson' || e.kind === 'scene') && e.data.pass !== false) {
       const first = !seen.has(`${e.kind}${e.item}`)

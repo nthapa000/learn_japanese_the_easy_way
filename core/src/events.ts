@@ -35,3 +35,9 @@ export function newId(ms: number, rnd: () => number = Math.random): string {
 // one order on every device, however the lines arrive
 export const sortEvs = (evs: readonly Ev[]) =>
   [...evs].sort((a, b) => (a.at < b.at ? -1 : a.at > b.at ? 1 : a.id < b.id ? -1 : a.id > b.id ? 1 : 0))
+
+// the log is never edited, so taking an answer back is a line of its own
+export function live(evs: readonly Ev[]): Ev[] {
+  const gone = new Set(evs.map((e) => e.data.undo).filter(Boolean))
+  return evs.filter((e) => !gone.has(e.id))
+}
