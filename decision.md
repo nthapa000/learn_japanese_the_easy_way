@@ -379,5 +379,6 @@ Each entry gives what was weighed, what was picked and why, and what it costs. E
 **Faster check.**
 - The check took 9 minutes, 7.2 of them in browser tests running one at a time on GitHub's two core machine. The limit is 11 minutes.
 - Two tests now run at once there. Locally, on two cores, the suite went from 8.2 to 5.8 minutes with all 96 passing.
+- On GitHub the gain was smaller: browser tests 7.2 to 6.4 minutes, whole check 8.6 to 7.6, one run each.
 - Weighed: splitting into two jobs, which spends more of the monthly GitHub minutes, and cutting tests, which loses cover. Cost: two tests share the machine, so a test that depends on timing could fail more often.
 

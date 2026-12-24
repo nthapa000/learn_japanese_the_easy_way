@@ -179,6 +179,8 @@ Checks: 213 unit tests and 32 browser tests pass. Review of [#8](https://github.
 ## 24 December: a faster check
 
 - The browser tests on GitHub now run two at a time, because one at a time had grown to 7 of the 11 minutes allowed.
+- Result on GitHub: 7.2 to 6.4 minutes, all 96 passed, and the review found nothing to fix. Smaller than the gain on a local machine.
+- Not done: new tests will use up the margin. Splitting into two jobs is the next step if so.
 
 ## Where the app stands
 
