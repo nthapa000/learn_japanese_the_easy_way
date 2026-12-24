@@ -47,13 +47,16 @@ describe('store', () => {
     expect(await a.load(file.replaceAll('v0001', 'v0999'))).toBe(0)
     expect((await a.all())[0]!.item).toBe('v0001')
   })
-  it.each(['', 'not json', '{}', '{"app":"n5","v":1,"evs":[{"id":1}],"set":{}}', '{"app":"n5","v":9,"evs":[],"set":{}}'])(
-    'refuses a broken file and keeps what is there: %s',
-    async (bad) => {
-      const a = await fresh()
-      await a.add(ans('v0001'), now, 'c1')
-      await expect(a.load(bad)).rejects.toThrow('not a progress file')
-      expect(await a.all()).toHaveLength(1)
-    },
-  )
+  it.each([
+    '',
+    'not json',
+    '{}',
+    '{"app":"n5","v":1,"evs":[{"id":1}],"set":{}}',
+    '{"app":"n5","v":9,"evs":[],"set":{}}',
+  ])('refuses a broken file and keeps what is there: %s', async (bad) => {
+    const a = await fresh()
+    await a.add(ans('v0001'), now, 'c1')
+    await expect(a.load(bad)).rejects.toThrow('not a progress file')
+    expect(await a.all()).toHaveLength(1)
+  })
 })

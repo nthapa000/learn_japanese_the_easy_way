@@ -11,7 +11,10 @@ interface Row {
 const KINDS = ['seen', 'review', 'lesson', 'scene', 'exam', 'setting']
 const isObj = (x: unknown): x is Record<string, unknown> => !!x && typeof x === 'object' && !Array.isArray(x)
 const isEv = (e: unknown) =>
-  isObj(e) && ['id', 'dev', 'at', 'day', 'cv'].every((k) => typeof e[k] === 'string') && KINDS.includes(e.kind as string) && isObj(e.data)
+  isObj(e) &&
+  ['id', 'dev', 'at', 'day', 'cv'].every((k) => typeof e[k] === 'string') &&
+  KINDS.includes(e.kind as string) &&
+  isObj(e.data)
 
 // checks the whole file before anything is written
 function read(json: string): { evs: Ev[]; set: Record<string, unknown> } {
@@ -21,7 +24,8 @@ function read(json: string): { evs: Ev[]; set: Record<string, unknown> } {
   } catch {
     f = null
   }
-  if (!isObj(f) || f.app !== 'n5' || f.v !== 1 || !Array.isArray(f.evs) || !f.evs.every(isEv) || !isObj(f.set)) throw new Error('not a progress file')
+  if (!isObj(f) || f.app !== 'n5' || f.v !== 1 || !Array.isArray(f.evs) || !f.evs.every(isEv) || !isObj(f.set))
+    throw new Error('not a progress file')
   return { evs: f.evs as Ev[], set: f.set }
 }
 
@@ -44,7 +48,14 @@ export async function openStore(name = 'n5') {
   return {
     all,
     async add(e: NewEv, ms: number, cv: string): Promise<Ev> {
-      const full: Ev = { ...e, id: newId(ms), dev, at: new Date(ms).toISOString(), day: dayOf(ms, new Date(ms).getTimezoneOffset()), cv }
+      const full: Ev = {
+        ...e,
+        id: newId(ms),
+        dev,
+        at: new Date(ms).toISOString(),
+        day: dayOf(ms, new Date(ms).getTimezoneOffset()),
+        cv,
+      }
       await db.evs.add(full)
       return full
     },
@@ -65,7 +76,11 @@ export async function openStore(name = 'n5') {
         const have = new Set(await db.evs.toCollection().primaryKeys())
         const fresh = [...new Map(f.evs.filter((e) => !have.has(e.id)).map((e) => [e.id, e])).values()]
         await db.evs.bulkAdd(fresh)
-        await db.set.bulkPut(Object.entries(f.set).filter(([k]) => k !== 'dev').map(([k, v]) => ({ k, v })))
+        await db.set.bulkPut(
+          Object.entries(f.set)
+            .filter(([k]) => k !== 'dev')
+            .map(([k, v]) => ({ k, v })),
+        )
         return fresh.length
       })
     },
