@@ -45,3 +45,4 @@ Updated with every pull request. The task details are in `plan.md`, the reasons 
 | W-01 | Save on the device | Done |
 | C-12 | First Hindi call | Done |
 | C-13 | Hindi for the whole course | Text done, 382 clips to make |
+| W-02 | Web sound and speech | Done, not yet heard in a real browser |

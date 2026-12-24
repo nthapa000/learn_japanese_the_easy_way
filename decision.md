@@ -240,3 +240,8 @@ Each entry gives what was weighed, what was picked and why, and what it costs. E
 **Progress log.**
 - Asked: a file with screenshots that shows the build step by step.
 - Picked: `docs/progress/PROGRESS.md`. Screenshots come from a headless Chrome in the build workspace, because the Chrome extension is not connected and the desktop browser cannot open a local build.
+
+**Web sound and speech (W-02).**
+- Weighed: the Web Audio API, or one audio element per clip. Picked: the element. It slows without changing pitch with one setting, and the browser's own cache keeps the files.
+- The plan says to start with the browser's voice. The clips already exist, so the clips play first and the browser's voice is used only when a clip cannot play. That also covers the Hindi clips still to be made.
+- Offline storage of clips is left to the offline task (W-15).

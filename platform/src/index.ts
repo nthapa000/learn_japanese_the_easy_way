@@ -4,7 +4,8 @@ export interface Platform {
   kind: 'web' | 'android'
   audio: {
     // ends when the clip ends. id is a clip name such as 'v0101', 'hi/v0101' or 'fx/right'
-    play(id: string, o?: { slow?: boolean }): Promise<void>
+    // text is read by the device's own voice if the clip cannot play
+    play(id: string, o?: { slow?: boolean; text?: string }): Promise<void>
     stop(): void
     // keeps the sound of a unit for offline use
     get(ids: string[], onPct?: (p: number) => void): Promise<void>
@@ -18,3 +19,4 @@ export interface Platform {
 }
 
 export { fake } from './fake.ts'
+export { browser, web, type Env } from './web.ts'
