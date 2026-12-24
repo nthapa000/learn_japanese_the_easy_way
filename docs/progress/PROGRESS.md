@@ -89,7 +89,8 @@ Checks: 213 unit tests and 32 browser tests pass. Review of [#8](https://github.
 
 ![Home with reviews due, and a review card](img/w-12-review.png)
 
-- Checks: 234 unit tests and 41 browser tests. The browser tests caught an empty review screen after a lesson not passed.
+- Review round 1 found three faults: Undo reached back past a skip, a double tap could mark two items as known, and skipping everything said there was nothing to review yet. All are fixed.
+- Checks: 234 unit tests and 43 browser tests. The browser tests caught an empty review screen after a lesson not passed.
 - Not done: "I know this" cannot be taken back. Writing cards wait for the pad.
 
 ## Where the app stands

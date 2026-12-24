@@ -291,3 +291,4 @@ Each entry gives what was weighed, what was picked and why, and what it costs. E
 - Undo works on answers given since the screen was opened. It cannot undo a skip or "I know this". Cost: a wrong tap on "I know this" cannot be taken back yet.
 - The review logic and its tests were written together, not failing test first.
 - A browser test found that a lesson not passed left the review screen empty. Fixed before the pull request.
+- Review round 1 (PR 11): Undo now stops at the last skipped or known card, skip and know wake half a second after a card appears, and leaving every card says nothing is left for today. Weighed for the double tap: an "are you sure" box, which slows every use. Cost: a very fast learner waits half a second to skip.
