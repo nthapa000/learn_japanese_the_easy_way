@@ -270,3 +270,4 @@ Each entry gives what was weighed, what was picked and why, and what it costs. E
 - Enter does nothing while a Japanese keyboard is converting.
 - Cost: the learner sees latin letters in the box and kana below, not kana in the box.
 - Not done: trying it with a real Japanese keyboard on a phone. The test sends the same key event a browser would.
+- Review round 1 (PR 9): `tch` is read as `cch`, so `kotchi` gives こっち. Weighed: leaving it, since `kocchi` already worked. Picked because learners see it spelled `kotchi`. Cost: one more spelling rule before the conversion library. The `tch` test failed first.

@@ -67,7 +67,8 @@ Checks: 213 unit tests and 32 browser tests pass. Review of [#8](https://github.
 
 ![Typing in latin letters](img/w-06-typing.png)
 
-- Checks: 216 unit tests and 34 browser tests.
+- Review round 1 asked for one fix: a browser test waited a fixed time, and now waits for the save itself. Small fixes too: `kotchi` now reads as こっち, full width letters show a preview, and the hint is linked to the box.
+- Checks: 217 unit tests and 34 browser tests.
 - Not done: not tried with a real Japanese keyboard.
 
 ## Where the app stands
