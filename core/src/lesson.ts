@@ -1,7 +1,7 @@
 import type { Gram, KanaC, KanjiC, LessonRow, Sent, UnitFile, Word } from '@n5/content'
 import { clean } from './check.ts'
 import type { Skill } from './events.ts'
-import { groups, kana, plain } from './ja.ts'
+import { groups, plain, spaced } from './ja.ts'
 import { mix, seeded, type Rnd } from './rnd.ts'
 
 export interface Opt {
@@ -205,7 +205,7 @@ export function maker(u: UnitFile, pool: Pool, r: Rnd) {
         t: 'pick',
         id: id(),
         item: w.id,
-        skill: 'hear',
+        skill: 'read',
         recall: false,
         ask: 'What does it mean?',
         q: { m: wm(w), snd: w.id },
@@ -252,16 +252,18 @@ export function maker(u: UnitFile, pool: Pool, r: Rnd) {
       snd: w.id,
     }),
     read: (w: Word): Ask => {
-      const { opts, ans } = place(
-        w,
-        wrong(
-          w,
-          pool.words.filter((x) => /[一-龥]/.test(x.w)),
-          2,
-          r,
-        ),
-        r,
-      )
+      const kanji = /[一-龥]/
+      const bad = kanji.test(w.w)
+        ? wrong(
+            w,
+            pool.words.filter((x) => kanji.test(x.w)),
+            2,
+            r,
+          )
+        : []
+      // a word in kana reads as it looks, so ask what it means, without the sound
+      if (!bad.length) return { ...wq.mean(w), q: { m: wm(w) } }
+      const { opts, ans } = place(w, bad, r)
       return {
         t: 'pick',
         id: id(),
@@ -372,7 +374,7 @@ export function maker(u: UnitFile, pool: Pool, r: Rnd) {
       recall: true,
       ask: 'Say it in Japanese',
       q: { en: s.en, ...hi(s) },
-      ok: [plain(s.m), kana(s.m)],
+      ok: [plain(s.m), spaced(s.m)],
       show: s.m,
       snd: s.id,
     }),

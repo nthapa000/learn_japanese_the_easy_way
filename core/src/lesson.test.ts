@@ -151,3 +151,25 @@ it('can ask about every item again on a later day', () => {
       for (const s of ['recall', 'hear', 'read'] as Skill[])
         expect(reviewAsk(i, s, u, poolOf(u.n), 'day'), `${i} ${s}`).not.toBeNull()
 })
+
+describe('a review never shows its own answer', () => {
+  it('asks every word to be read, with a real choice', () => {
+    for (const u of units)
+      for (const w of u.words) {
+        const q = reviewAsk(w.id, 'read', u, poolOf(u.n), 'x')
+        expect(q?.t, w.id).toBe('pick')
+        if (q?.t !== 'pick') continue
+        expect(q.opts.length, w.id).toBeGreaterThan(1)
+        expect(q.opts[q.ans]!.m, w.id).not.toBe(q.q.m)
+        // hearing it would answer a reading question
+        expect(q.q.snd, w.id).toBeUndefined()
+      }
+  })
+  it('files the meaning question of a new word under read', () => {
+    const seen = built
+      .flatMap((b) => asks(b.steps))
+      .filter((a) => a.item.startsWith('v') && a.ask === 'What does it mean?')
+    expect(seen.length).toBeGreaterThan(700)
+    expect(new Set(seen.map((a) => a.skill))).toEqual(new Set(['read']))
+  })
+})
