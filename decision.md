@@ -307,3 +307,4 @@ Each entry gives what was weighed, what was picked and why, and what it costs. E
 
 **Number keys (W-04).**
 - The four modes (meaning, reading, word, sound) were already built with W-03, so this adds keys 1 to 4. After a number, focus moves to Check, so Enter finishes. Weighed: moving focus to the chosen option, where Enter would only pick it again.
+- Cost of the three ideas: more screens to build and test before the app is complete. The Hindi in the grammar map has not had a second reader. Cost of number keys: single-key shortcuts cannot be turned off yet, which the settings screen should allow (WCAG 2.1.4), and particle choices have no number keys.

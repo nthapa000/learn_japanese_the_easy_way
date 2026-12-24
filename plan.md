@@ -1213,7 +1213,7 @@ Size S. Needs: A-02, A-03, A-04, A-05.
 
 **Gate:** A tester plays units 1 to 32 with no open problem.
 
-**Order:** W-17 + W-18 + W-19 + W-20 + W-21 + W-22 + W-26 + W-27 + W-29 + W-32, then W-23 + W-28, then W-24, then W-25, then W-30 + W-31.
+**Order:** W-17 + W-18 + W-19 + W-20 + W-21 + W-22 + W-26 + W-27 + W-29 + W-32, then W-23 + W-28, then W-24, then W-25, then W-30 + W-31, then W-46 + W-47 + W-48.
 
 #### W-17 Grammar notes
 
@@ -1247,9 +1247,9 @@ Size M. Needs: W-12, W-17.
 
 Size S. Needs: W-12, K-03.
 
-- [ ] A button on a card brings it back the next day without counting it as wrong.
+- [ ] A button on a card brings it back more often for a while, without counting it as wrong. "Skip today" only moves it to tomorrow and changes nothing after that.
 
-**Done when:** A marked card is due tomorrow and its history is unchanged.
+**Done when:** A marked card comes back sooner than an unmarked one with the same history.
 
 #### W-18 Change the form, find the star
 

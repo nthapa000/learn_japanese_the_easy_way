@@ -31,3 +31,11 @@ test('a number with Control or Alt is left to the browser', async ({ page }) => 
   await page.keyboard.press('Alt+2')
   await expect(opts.nth(1)).toHaveAttribute('aria-pressed', 'false')
 })
+
+test('pressing the number of the choice already picked still lets Enter check', async ({ page }) => {
+  const opts = await firstPick(page)
+  await opts.nth(1).click()
+  await page.keyboard.press('2')
+  await page.keyboard.press('Enter')
+  await expect(page.locator('footer [aria-live]')).not.toBeEmpty()
+})

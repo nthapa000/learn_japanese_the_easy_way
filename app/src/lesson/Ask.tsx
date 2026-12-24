@@ -1,6 +1,7 @@
 // one question. It shows the choices and hands the answer up; judging is done outside
 import { asKana, kana, type Ask as Q, type Phase, drop } from '@n5/core'
 import { useEffect, useRef, useId, type PointerEvent } from 'react'
+import { flushSync } from 'react-dom'
 import { Ja } from '../parts/Ja.tsx'
 import { Opt, type Mark } from '../parts/Opt.tsx'
 import { Hear, say } from './Hear.tsx'
@@ -103,23 +104,17 @@ export function Ask({ s, phase, val, missed, onVal }: Props) {
 
 // keys 1 to 4 pick a choice. Focus then goes to Check, so Enter finishes the job
 function useNumbers(count: number, missed: Answer, pick: (i: number) => void) {
-  const chose = useRef(false)
   useEffect(() => {
     const on = (e: KeyboardEvent) => {
       const i = Number(e.key) - 1
       if (e.ctrlKey || e.metaKey || e.altKey || e.repeat || !Number.isInteger(i)) return
       if (i < 0 || i >= count || i === missed) return
-      chose.current = true
-      pick(i)
+      // drawn at once, as Check is off until something is picked
+      flushSync(() => pick(i))
+      document.querySelector<HTMLButtonElement>('button[type=submit]')?.focus()
     }
     addEventListener('keydown', on)
     return () => removeEventListener('keydown', on)
-  })
-  // after the screen has drawn, as Check is off until something is picked
-  useEffect(() => {
-    if (!chose.current) return
-    chose.current = false
-    document.querySelector<HTMLButtonElement>('button[type=submit]')?.focus()
   })
 }
 
