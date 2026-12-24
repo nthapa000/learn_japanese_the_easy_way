@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import { addDays, type Ev, type Kind } from './events.ts'
 import { review } from './sched.ts'
-import { bars, finished, nextLesson, points, streak } from './score.ts'
+import { bars, finished, nextLesson, points, streak, streakUp } from './score.ts'
 
 const D0 = '2026-12-24'
 let n = 0
@@ -28,6 +28,16 @@ describe('the streak', () => {
     expect(streak(e, D0).days).toBe(4)
   })
   it('does not count opening the settings', () => expect(streak([ev('setting', 0)], D0).days).toBe(0))
+})
+
+describe('work that makes the streak longer', () => {
+  it('gives the new count on the first work of a day', () => expect(streakUp(days(1, 2), D0)).toBe(3))
+  it('gives nothing when today is counted already', () => expect(streakUp(days(0, 1), D0)).toBe(0))
+  it('gives nothing on a first day, or after a long gap', () => {
+    expect(streakUp([], D0)).toBe(0)
+    expect(streakUp(days(9), D0)).toBe(0)
+  })
+  it('keeps counting over a forgiven day', () => expect(streakUp(days(2, 3), D0)).toBe(3))
 })
 
 describe('points', () => {
