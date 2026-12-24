@@ -149,8 +149,20 @@ Checks: 213 unit tests and 32 browser tests pass. Review of [#8](https://github.
 - Writing still does not come back in reviews. The plan makes that a choice, which the settings screen will offer.
 - Checks: 255 unit tests and 66 browser tests.
 
+## 24 December: the scene theatre
+
+- Five conversations can be played: first day, stand-up, convenience store, online call and asking for help. Each goes through four takes with less help each time, then the key phrases.
+- The curtain says when to play it again and shows what the scene rests on.
+
+<img src="img/w-11-watch.png" width="300"> <img src="img/w-11-build.png" width="300">
+
+<img src="img/w-11-memory.png" width="300"> <img src="img/w-11-curtain.png" width="300">
+
+- Found while building: on a small phone the word tiles hid under the buttons, two sentences could be glued into one tile, and large text ran past the edge. All fixed.
+- Not done: not tried with a real microphone or by ear. The other 38 scenes come with W-27.
+
 ## Where the app stands
 
-- Works: the home map, lessons, unit checks and reviews.
-- Not built: scenes, exams, settings.
+- Works: the home map, lessons, unit checks, reviews and five conversations.
+- Not built: the other 38 conversations, exams, settings.
 - Not tried: a real screen reader, and sound heard by a person.

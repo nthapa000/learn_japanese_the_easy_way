@@ -53,6 +53,7 @@ Updated with every pull request. The task details are in `plan.md`, the reasons 
 | W-07 | Tiles and particles | Done, drag not yet tried with a finger |
 | W-08 | Stroke pad and judge | Done, not yet tried with a finger or pen |
 | W-09 | Trace exercise | Done |
-| W-15 | Install and offline | Units and reviews work offline. Scenes wait for W-11. Download of other units (11.6) not built |
+| W-15 | Install and offline | Units and reviews work offline. Five scenes' sound is saved. Download of other units (11.6) not built |
+| W-11 | Scene theatre | Done for five scenes. Not yet tried with a real microphone |
 | W-12 | Review screen | Done. "I know this" cannot be undone yet |
 | W-13 | Home and map | Done, not yet tried with three new people |
