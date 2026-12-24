@@ -78,7 +78,8 @@ Checks: 213 unit tests and 32 browser tests pass. Review of [#8](https://github.
 
 ![Building a sentence, and a particle blank](img/w-07-tiles.png)
 
-- Checks: 226 unit tests and 36 browser tests.
+- Review round 1 found two drag faults: a shaky tap moved a tile, and two tiles could not be swapped by dragging rightwards. Both are fixed.
+- Checks: 229 unit tests and 38 browser tests.
 - Not done: dragging with a real finger.
 
 ## Where the app stands

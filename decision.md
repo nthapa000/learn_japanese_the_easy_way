@@ -280,3 +280,4 @@ Each entry gives what was weighed, what was picked and why, and what it costs. E
 - Every drag has a tap way. Dragging is tested with a mouse in the browser, not yet with a finger.
 - The "except in the exam format" rule waits for the exams.
 - Lessons changed, so a lesson left half done before this update may replay its answers against new questions.
+- Review round 1 (PR 10): a drag let go inside its own box counts as a tap, and letting go on the right half of a tile puts it behind that tile. が is not offered where へ is the answer. Weighed for the shaky tap: a larger drag threshold, which would still lose some taps. Cost: a drag shorter than the tile does nothing.
