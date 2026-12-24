@@ -41,3 +41,24 @@ export const romaji = (m: string) =>
 
 // word groups, each still with its marks
 export const groups = (m: string) => m.split(' ').filter(Boolean)
+
+export interface Run {
+  t: string
+  lang?: 'ja' | 'hi'
+}
+
+// Japanese punctuation, kana and kanji; or Devanagari words with the spaces between them
+const SCRIPT = /([\u3001-\u30ff\u3400-\u9fff]+)|([\u0900-\u097f]+(?: +[\u0900-\u097f]+)*)/g
+
+// a font and a screen reader go by the language, so a mixed line names each part
+export function byScript(s: string): Run[] {
+  const out: Run[] = []
+  let i = 0
+  for (const x of s.matchAll(SCRIPT)) {
+    if (x.index > i) out.push({ t: s.slice(i, x.index) })
+    out.push({ t: x[0], lang: x[1] ? 'ja' : 'hi' })
+    i = x.index + x[0].length
+  }
+  if (i < s.length) out.push({ t: s.slice(i) })
+  return out
+}

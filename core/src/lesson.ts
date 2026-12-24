@@ -11,6 +11,7 @@ export interface Opt {
   en?: string
   hi?: string
   snd?: string // a clip to play when it is touched
+  pat?: string // a Japanese pattern, shown before the meaning
 }
 export interface Q {
   m?: string
@@ -518,13 +519,23 @@ export function replies(u: UnitFile, r: Rnd): Ask[] {
   })
 }
 
+// the Japanese pieces a pattern is made of
+const pieces = (pat: string): string[] => pat.match(/[ぁ-ヿ一-龥]+/g) ?? []
+
 // after a missed grammar question: name the rule it was built on
 function ruled(q: Ask, g: Gram, all: readonly Gram[], r: Rnd): Ask {
+  if (q.t === 'match' || !('show' in q)) return q
+  // a particle that the rule does not mention was broken by another rule
+  if (q.t === 'part' && !pieces(g.pat).includes(q.opts[q.ans]!)) return q
+  const said = plain(q.show)
+  // a wrong choice must not be something the sentence also does
   const bad = mix(
-    [...new Map(all.map((x) => [x.id, x])).values()].filter((x) => x.id !== g.id && x.en !== g.en),
+    [...new Map(all.map((x) => [x.id, x])).values()].filter(
+      (x) => x.id !== g.id && x.en !== g.en && !pieces(x.pat).some((p) => said.includes(p)),
+    ),
     r,
   ).slice(0, 2)
-  if (bad.length < 2 || q.t === 'match' || !('show' in q)) return q
+  if (bad.length < 2) return q
   const { opts, ans } = place(g, bad, r)
   const then: Ask = {
     t: 'pick',
@@ -535,7 +546,7 @@ function ruled(q: Ask, g: Gram, all: readonly Gram[], r: Rnd): Ask {
     free: true,
     ask: 'Which rule was it?',
     q: { m: q.show },
-    opts: opts.map((o) => ({ id: o.id, en: `${o.pat}: ${o.en}` })),
+    opts: opts.map((o) => ({ id: o.id, pat: o.pat, en: o.en })),
     ans,
   }
   return { ...q, then }
