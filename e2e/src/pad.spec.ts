@@ -135,3 +135,28 @@ test('a new sign is traced twice, then with a fading guide', async ({ page }) =>
   await all(() => drawFaint(page))
   await expect(page.getByRole('button', { name: 'Continue' })).toBeEnabled()
 })
+
+test('the next round is in sight and takes the keyboard', async ({ page }) => {
+  await page.setViewportSize({ width: 360, height: 640 })
+  await reach(page)
+  for (let i = 0; i < 6 && !(await page.getByText(/is done$/).isVisible()); i++) await draw(page)
+  const next = page.getByRole('button', { name: 'Trace again' })
+  await expect(next).toBeFocused()
+  const bottom = (await next.boundingBox())!
+  const bar = (await page.locator('footer').boundingBox())!
+  expect(bottom.y + bottom.height).toBeLessThanOrEqual(bar.y)
+  await page.keyboard.press('Enter')
+  await expect(page.getByText('Trace 2 of 2')).toBeFocused()
+})
+
+test('a finished drawing leads on with Continue', async ({ page }) => {
+  await reach(page)
+  const rounds = [() => draw(page), () => draw(page), () => drawFaint(page)]
+  for (const [n, one] of rounds.entries()) {
+    for (let i = 0; i < 6 && !(await page.getByText(/is done$/).isVisible()); i++) await one()
+    if (n < 2) await page.getByRole('button', { name: /^(Trace again|Try with a faint guide)$/ }).click()
+  }
+  const was = await step(page)
+  await page.getByRole('button', { name: 'Continue' }).click()
+  await expect.poll(() => step(page)).not.toBe(was)
+})

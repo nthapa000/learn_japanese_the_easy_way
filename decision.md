@@ -332,4 +332,5 @@ Each entry gives what was weighed, what was picked and why, and what it costs. E
 - A traced shape is done three times: twice over a clear guide, then over a faint one. The next round starts with a button, not a timer.
 - From memory is one round.
 - Writing is not scored and makes no review card. plan.md says writing in reviews is a choice, so it waits for the settings screen. This corrects the W-08 note that writing in reviews was W-09.
+- Review round 1 (PR 16): the next-round button is scrolled clear of the bottom bar and takes the keyboard; the round name takes it after the press.
 

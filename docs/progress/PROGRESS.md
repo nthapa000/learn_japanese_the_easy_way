@@ -145,8 +145,9 @@ Checks: 213 unit tests and 32 browser tests pass. Review of [#8](https://github.
 
 ![The faint guide round](img/w-09-faint.png)
 
+- Review found that on a short phone the next-round button hid under the bottom bar. Fixed, and the keyboard now follows the rounds.
 - Writing still does not come back in reviews. The plan makes that a choice, which the settings screen will offer.
-- Checks: 255 unit tests and 64 browser tests.
+- Checks: 255 unit tests and 66 browser tests.
 
 ## Where the app stands
 
