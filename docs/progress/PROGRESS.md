@@ -96,12 +96,13 @@ Checks: 213 unit tests and 32 browser tests pass. Review of [#8](https://github.
 ## 24 December: install and offline
 
 - The app can be installed from the browser.
-- Opening a lesson saves that unit and the next one, with their sound. They then work with no network.
+- Everything up to your current unit, and the next one, is saved with its sound. It then works with no network.
 - A new version is offered on the home screen only, never in the middle of a lesson.
 
 ![A unit 2 lesson opened with the network off](img/w-15-offline.png)
 
-- Checks: 235 unit tests and 45 browser tests, two of them with the network switched off.
+- Review round 1 found the check failing on GitHub, saved units going missing after an update, and three faults in how files were saved. All are fixed.
+- Checks: 235 unit tests and 48 browser tests, five of them for offline use.
 - Not done: scenes are not built, so they are not saved yet. No button to download other units. Not installed on a real phone. The update notice has not been seen with a real second version.
 
 ## Where the app stands

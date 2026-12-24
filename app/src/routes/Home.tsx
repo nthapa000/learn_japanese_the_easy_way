@@ -1,7 +1,8 @@
 import { dayOf, home, type LessonState } from '@n5/core'
 import { useEffect, useState } from 'react'
 import { Link } from 'react-router'
-import { index } from '../data.ts'
+import { index, unitOf } from '../data.ts'
+import { saveUnits } from '../offline.ts'
 import { Chochi } from '../parts/Chochi.tsx'
 import { Icon } from '../parts/Icon.tsx'
 import { Update } from '../parts/Update.tsx'
@@ -22,6 +23,8 @@ export function Component() {
         const made = home(ix, evs, dayOf(now, new Date(now).getTimezoneOffset()))
         const half = made.next && (await db?.get<unknown>(`play:${made.next.id}`, null))
         if (!off) setH({ ...made, fresh: made.fresh && !half })
+        // not awaited. Also run here, because a new version brings new files
+        void saveUnits(made.next ? unitOf(made.next.id) : ix.units.length).catch(() => {})
       } catch {
         if (!off) setH('fail')
       }

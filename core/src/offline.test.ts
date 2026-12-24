@@ -14,6 +14,6 @@ it('lists every sound of a unit, and each one has a file', () => {
     const ids = clipsOf(u)
     expect(ids.length).toBe(new Set(ids).size)
     expect(ids).toEqual(expect.arrayContaining([...u.words.map((w) => w.id), ...u.sents.map((s) => s.id)]))
-    for (const id of ids) expect(existsSync(resolve(root, `app/public/a/ja/${id}.mp3`)), id).toBe(true)
+    for (const id of ids) expect(existsSync(resolve(root, `content/audio/ja/${id}.mp3`)), id).toBe(true)
   }
 })

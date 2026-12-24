@@ -295,8 +295,9 @@ Each entry gives what was weighed, what was picked and why, and what it costs. E
 
 **Install and offline (W-15).**
 - vite-plugin-pwa 2.0.0, the one plan.md names, with workbox-build and workbox-window beside it. All three are build tools; only the small registration code reaches the app.
-- App files, fonts, effects and the course map are saved at install, about 2.3 MB. Unit files and their sound are saved when a lesson of that unit opens, plus the next unit. Weighed: saving all 49 MB of sound at install, which is too much for a phone on mobile data.
-- Content files are cache first because a changed file gets a new name. Sound keeps its name, so the saved copy plays at once and is refreshed when online.
+- App files, fonts and the course map are saved at install, about 2.2 MB. Units up to the one reached, the next one, and the effects are saved from the home screen and when a lesson opens. Weighed: only when a lesson opens (plan.md), which left saved units missing after an update; and all 49 MB of sound at install, which is too much on mobile data.
+- Content files are cache first because a changed file gets a new name. Only JSON is kept, so the app page can never be saved as a unit.
+- Sound keeps its name when a recording is bettered, so the sound store is named after a hash of all recordings. A new recording means the saved sound is fetched again. Weighed: refreshing in the background, which spent data and saved nothing. Cost: one changed clip re-downloads all saved sound.
 - The update notice is on the home screen only, so it never cuts into a lesson.
 - Browser tests block the service worker, except the two offline tests, so a saved answer cannot hide what another test sets up.
-- The sound list test was written first. The browser tests were written together with the code.
+- The sound list test was written first. The first browser tests were written together with the code; those for the review findings failed first.
