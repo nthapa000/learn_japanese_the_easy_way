@@ -3,6 +3,7 @@ import { clean } from './check.ts'
 import type { Skill } from './events.ts'
 import { formAsks, type Forms } from './forms.ts'
 import { groups, plain, spaced } from './ja.ts'
+import { otherOrders } from './order.ts'
 import { mix, seeded, type Rnd } from './rnd.ts'
 
 export interface Opt {
@@ -41,7 +42,8 @@ export type Step =
   | (Base & { t: 'pick'; ask: string; q: Q; opts: Opt[]; ans: number })
   // sent marks a whole sentence, the only typed answer that can miss a particle
   | (Base & { t: 'type'; ask: string; q: Q; ok: string[]; show: string; snd?: string; sent?: boolean })
-  | (Base & { t: 'tiles'; ask: string; q: Q; tiles: string[]; ok: string; show: string; snd?: string })
+  // also holds the other word orders that are just as right
+  | (Base & { t: 'tiles'; ask: string; q: Q; tiles: string[]; ok: string; also?: string[]; show: string; snd?: string })
   | (Base & {
       t: 'part'
       ask: string
@@ -101,6 +103,10 @@ const clash = (a: Word, b: Word) =>
   // a learner may read the Hindi alone
   (!!a.hi && a.hi === b.hi) ||
   parts(a.en).some((p) => parts(b.en).includes(p))
+
+// another word for the whole of this meaning. A note on this one, such as (very formal), allows no other
+const also = (w: Word, x: Word) =>
+  w.same.includes(x.id) && (x.en === w.en || (!x.en.includes('(before') && x.en.replace(/ *\([^)]*\)/g, '') === w.en))
 
 // wrong options: same word class, nearest in the course first, never a second right answer
 export function wrong(w: Word, pool: readonly Word[], n: number, r: Rnd): Word[] {
@@ -287,7 +293,8 @@ export function maker(u: UnitFile, pool: Pool, r: Rnd) {
       ask: 'Type it in Japanese',
       // Hindi shared with another word cannot say which one to type, so English does
       q: { en: w.en, ...(!pool.words.some((x) => x.id !== w.id && x.hi === w.hi) && asked(w)) },
-      ok: [w.w, w.k].map((x) => x.replaceAll('〜', '')),
+      // the question shows only the meaning, so every word for it is right
+      ok: [w, ...pool.words.filter((x) => also(w, x))].flatMap((x) => [x.w, x.k]).map((x) => x.replaceAll('〜', '')),
       show: wm(w),
       snd: w.id,
     }),
@@ -445,6 +452,7 @@ export function maker(u: UnitFile, pool: Pool, r: Rnd) {
         q: { en: s.en, ...asked(s) },
         tiles: m,
         ok: plain(s.m).replace(/[。、]/g, ''),
+        also: otherOrders(s.m, s.g).map((x) => plain(x).replace(/[。、]/g, '')),
         show: s.m,
         snd: s.id,
       }
@@ -457,7 +465,7 @@ export function maker(u: UnitFile, pool: Pool, r: Rnd) {
       recall: true,
       ask: 'Say it in Japanese',
       q: { en: s.en, ...asked(s) },
-      ok: [plain(s.m), spaced(s.m)],
+      ok: [s.m, ...otherOrders(s.m, s.g)].flatMap((x) => [plain(x), spaced(x)]),
       sent: true,
       show: s.m,
       snd: s.id,
@@ -492,6 +500,12 @@ export function maker(u: UnitFile, pool: Pool, r: Rnd) {
   return { kq, wq, jq, gq, produce, silent, twin, echo }
 }
 
+// the sentences in a line, to see that two lines share one
+const said = (m: string) =>
+  plain(m)
+    .split(/[。？?！!]/)
+    .filter(Boolean)
+
 // hear a line of the unit's conversation and pick what comes next
 export function replies(u: UnitFile, r: Rnd): Ask[] {
   const lines = u.talk?.lines ?? []
@@ -499,8 +513,10 @@ export function replies(u: UnitFile, r: Rnd): Ask[] {
     const b = lines[i + 1]!
     if (a.who === b.who) return []
     const seen = new Set([plain(a.m), plain(b.m)])
+    // a line that repeats a greeting of either would be a fair reply too
+    const near = new Set([...said(a.m), ...said(b.m)])
     const bad = mix(lines, r)
-      .filter((x) => !seen.has(plain(x.m)) && seen.add(plain(x.m)))
+      .filter((x) => !said(x.m).some((s) => near.has(s)) && !seen.has(plain(x.m)) && seen.add(plain(x.m)))
       .slice(0, 2)
     if (bad.length < 2) return []
     const { opts, ans } = place(b, bad, r)
@@ -531,7 +547,9 @@ function ruled(q: Ask, g: Gram, all: readonly Gram[], r: Rnd): Ask {
   // a wrong choice must not be something the sentence also does
   const bad = mix(
     [...new Map(all.map((x) => [x.id, x])).values()].filter(
-      (x) => x.id !== g.id && x.en !== g.en && !pieces(x.pat).some((p) => said.includes(p)),
+      // the present form of a past rule is in the sentence too
+      (x) =>
+        x.id !== g.id && !g.id.startsWith(`${x.id}_`) && x.en !== g.en && !pieces(x.pat).some((p) => said.includes(p)),
     ),
     r,
   ).slice(0, 2)
