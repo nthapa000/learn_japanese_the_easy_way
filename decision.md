@@ -218,3 +218,9 @@ Each entry gives what was weighed, what was picked and why, and what it costs. E
 - Added: every word, grammar point, kanji and sign in a lesson must exist and belong to the lesson's unit, and ids may not repeat.
 - C-03 also asks for "no text from the checking corpora in the pack". It was marked done without it. Weighed: a committed list of sentence hashes, or leaving it out. Left out for now: the corpora are not in the repository, and short everyday lines match published sentences by chance (46 of 559), so a plain match would mostly raise false alarms. C-03 is marked partly done.
 
+**Saving on the device (W-01).**
+- Weighed: browser localStorage, raw IndexedDB, or Dexie over IndexedDB.
+- Picked: Dexie, as the plan says. localStorage is small and blocks the screen while it writes.
+- Built two tables, not four. The card snapshot and the sent marker wait until speed or sync needs them, and Dexie can add a table later.
+- The export file leaves out the device id, so two devices are still two after a copy. Importing adds only new lines and never changes one. A broken file is refused before anything is written.
+
