@@ -364,4 +364,6 @@ Each entry gives what was weighed, what was picked and why, and what it costs. E
 - The chosen set of conversations is shown first in the list. Nothing is hidden.
 - The kana check is ten basic signs, five of each script, three choices each, eight to pass. It marks units 1 to 8 (the kana worlds) as done. This lesson work pays no points. Weighed: reusing the unit test-out of W-26, which does not exist yet.
 - The meaning language question (W-45) is left for W-45, so the first screen does not offer a choice that does nothing.
+- Cost of the test-out: units 1 to 7 also teach words, and those lessons are marked done without being taught. The words come back only if the learner opens the lesson again.
+- Review round 1 (PR 18): a choice is written before the next step shows; answer buttons wake 0.4 seconds after a sign appears, as in reviews, and each sign counts once; the units are kept from the start of the check, so a lost network cannot lose a pass. Cost: a very fast reader waits a moment on each sign.
 

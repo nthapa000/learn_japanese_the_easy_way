@@ -75,6 +75,8 @@ test('the chosen conversations come first', async ({ page }) => {
   await press(page, 'Continue')
   await press(page, '5 minutes')
   await press(page, 'Daily life')
+  // leaving before the choice is written would lose it
+  await page.getByRole('heading', { name: 'Can you already read kana?' }).waitFor()
   await page.goto('/scenes')
   await expect(page.getByRole('listitem').first()).toContainText('At the convenience store')
 })
@@ -125,4 +127,70 @@ test('a browser that keeps nothing is told so, not told it is saved', async ({ p
     await press(page, new RegExp(`^${sounds[await page.locator('[data-sign]').innerText()]}$`))
   }
   await expect(page.getByText('This browser would not save it')).toBeVisible()
+})
+
+// starts the check and gives the sound of each sign
+async function startCheck(page: Page) {
+  await toKanaQuestion(page)
+  await press(page, 'Yes, check me')
+  await page.getByText('Sign 1 of 10').waitFor()
+  return page.evaluate(async () => {
+    const ix = await (await fetch('/c/index.json')).json()
+    const out: Record<string, string> = {}
+    for (let n = 1; n <= 8; n++)
+      for (const k of (await (await fetch(`/c/${ix.files[`unit-${n}`]}`)).json()).kana) out[k.ch] = k.ro
+    return out
+  })
+}
+
+async function answerUpTo(page: Page, sounds: Record<string, string>, last: number) {
+  for (let i = 1; i <= last; i++) {
+    await expect(page.getByText(`Sign ${i} of 10`)).toBeVisible()
+    await press(page, new RegExp(`^${sounds[await page.locator('[data-sign]').innerText()]}$`))
+  }
+}
+
+// lesson lines in the log
+const lines = (page: Page) =>
+  page.evaluate(
+    () =>
+      new Promise<number>((done) => {
+        indexedDB.open('n5').onsuccess = (e) => {
+          const db = (e.target as IDBOpenDBRequest).result
+          const q = db.transaction('evs').objectStore('evs').getAll()
+          q.onsuccess = () => done(q.result.filter((x: { kind: string }) => x.kind === 'lesson').length)
+        }
+      }),
+  )
+
+test('a double tap answers one sign only', async ({ page }) => {
+  await startCheck(page)
+  await page.getByRole('button', { name: 'I do not know' }).dblclick()
+  await page.waitForTimeout(700)
+  await expect(page.getByText('Sign 2 of 10')).toBeVisible()
+})
+
+test('a double tap on the last sign saves once', async ({ page }) => {
+  const sounds = await startCheck(page)
+  await answerUpTo(page, sounds, 9)
+  await expect(page.getByText('Sign 10 of 10')).toBeVisible()
+  const ch = await page.locator('[data-sign]').innerText()
+  await page.getByRole('button', { name: new RegExp(`^${sounds[ch]}$`) }).dblclick()
+  await expect(page.getByRole('heading', { name: 'You can read kana' })).toBeVisible()
+  const out = await page.evaluate(async () => {
+    const ix = await (await fetch('/c/index.json')).json()
+    return ix.units.filter((u: { n: number }) => u.n <= 8).flatMap((u: { lessons: unknown[] }) => u.lessons).length
+  })
+  await page.waitForTimeout(500)
+  expect(await lines(page)).toBe(out)
+})
+
+test.describe('a lost network', () => {
+  test.use({ serviceWorkers: 'block' })
+  test('a passed check is kept when the network drops during it', async ({ page }) => {
+    const sounds = await startCheck(page)
+    await page.route('**/c/**', (r) => r.abort())
+    await answerUpTo(page, sounds, 10)
+    await expect(page.getByText('The kana lessons are marked done')).toBeVisible()
+  })
 })

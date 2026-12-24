@@ -1,4 +1,5 @@
 // the first ten minutes: hear あ and tap it, before anything is asked
+import type { UnitFile } from '@n5/content'
 import { kanaCheck, knowsKana, testOut, type KanaQ } from '@n5/core'
 import { useEffect, useRef, useState, type ReactNode } from 'react'
 import { Link, useNavigate } from 'react-router'
@@ -26,18 +27,40 @@ const FIRST = '/lesson/u01l01'
 
 type At = 'hear' | 'pace' | 'track' | 'kana' | 'check' | 'passed' | 'begin'
 
-const keep = async (k: string, v: unknown) => (await store())?.set(k, v)
+// a choice that cannot be written is not worth stopping for
+const keep = (k: string, v: unknown) =>
+  store()
+    .then((db) => db?.set(k, v))
+    .catch(() => {})
+
+// the units are kept from the start of the check, so a lost network cannot lose the result
+interface Quiz {
+  qs: KanaQ[]
+  i: number
+  right: number
+  units: UnitFile[]
+  v: string
+}
 
 export function Component() {
   const go = useNavigate()
   const [at, setAt] = useState<At>('hear')
   const [tapped, setTapped] = useState<string | null>(null)
-  const [quiz, setQuiz] = useState<{ qs: KanaQ[]; i: number; right: number } | null>(null)
+  const [quiz, setQuiz] = useState<Quiz | null>(null)
   const [fail, setFail] = useState(false)
   const [lost, setLost] = useState(false)
   const head = useRef<HTMLHeadingElement>(null)
   const next = useRef<HTMLButtonElement>(null)
   const got = tapped === 'あ'
+  // answers wake a moment after a sign appears, so a double tap cannot reach the next one
+  const [armed, setArmed] = useState(-1)
+  const taken = useRef(-1)
+  const sign = quiz?.i
+  useEffect(() => {
+    if (sign === undefined) return
+    const t = setTimeout(() => setArmed(sign), 400)
+    return () => clearTimeout(t)
+  }, [sign])
 
   // a browser may hold back sound until the first touch, so there is a button too
   useEffect(() => say(A, 'あ'), [])
@@ -56,8 +79,10 @@ export function Component() {
   const check = async () => {
     setFail(false)
     try {
-      const { units } = await loadUnits(KANA_UNITS)
-      setQuiz({ qs: kanaCheck(units, String(Date.now())), i: 0, right: 0 })
+      const { units, v } = await loadUnits(KANA_UNITS)
+      setArmed(-1)
+      taken.current = -1
+      setQuiz({ qs: kanaCheck(units, String(Date.now())), i: 0, right: 0, units, v })
       setAt('check')
     } catch {
       setFail(true)
@@ -65,16 +90,16 @@ export function Component() {
   }
 
   const answer = async (pick: number) => {
-    if (!quiz) return
+    if (!quiz || taken.current === quiz.i) return
+    taken.current = quiz.i
     const right = quiz.right + (pick === quiz.qs[quiz.i]!.ans ? 1 : 0)
     if (quiz.i + 1 < quiz.qs.length) return setQuiz({ ...quiz, i: quiz.i + 1, right })
     setStarted()
     if (!knowsKana(right)) return setAt('begin')
     try {
-      const { units, v } = await loadUnits(KANA_UNITS)
       const db = await store()
       if (!db) throw new Error('no store')
-      await db.finish(testOut(units), 'start', Date.now(), v)
+      await db.finish(testOut(quiz.units), 'start', Date.now(), quiz.v)
     } catch {
       setLost(true)
     }
@@ -136,9 +161,18 @@ export function Component() {
               ))}
             </div>
             <p role="status" className="min-h-14 text-center text-lg font-semibold">
-              {got
-                ? 'Yes. That is あ, your first Japanese sign.'
-                : tapped && `That one is ${tapped}, said "${SIGNS.find(([c]) => c === tapped)![1]}". Listen again.`}
+              {got ? (
+                <>
+                  Yes. That is <span lang="ja">あ</span>, your first Japanese sign.
+                </>
+              ) : (
+                tapped && (
+                  <>
+                    That one is <span lang="ja">{tapped}</span>, said "{SIGNS.find(([c]) => c === tapped)![1]}". Listen
+                    again.
+                  </>
+                )
+              )}
             </p>
             {got && (
               <button ref={next} type="button" className="btn btn-main w-full" onClick={() => setAt('pace')}>
@@ -152,8 +186,7 @@ export function Component() {
             {title('How long on most days?')}
             {PACE.map((n) =>
               choice(`${n} minutes`, () => {
-                void keep('pace', n)
-                setAt('track')
+                void keep('pace', n).then(() => setAt('track'))
               }),
             )}
           </>
@@ -163,8 +196,7 @@ export function Component() {
             {title('Which conversations first?')}
             {TRACKS.map(([k, label]) =>
               choice(label, () => {
-                void keep('track', k)
-                setAt('kana')
+                void keep('track', k).then(() => setAt('kana'))
               }),
             )}
           </>
@@ -188,11 +220,22 @@ export function Component() {
               {q.ch}
             </p>
             {q.opts.map((o, i) => (
-              <button key={`${quiz.i}-${o}`} type="button" className="btn w-full" onClick={() => void answer(i)}>
+              <button
+                key={`${quiz.i}-${o}`}
+                type="button"
+                className="btn w-full"
+                disabled={armed !== quiz.i}
+                onClick={() => void answer(i)}
+              >
                 {o}
               </button>
             ))}
-            <button type="button" className="btn-bare min-h-12 justify-center" onClick={() => void answer(-1)}>
+            <button
+              type="button"
+              className="btn-bare min-h-12 justify-center"
+              disabled={armed !== quiz.i}
+              onClick={() => void answer(-1)}
+            >
               I do not know
             </button>
           </>

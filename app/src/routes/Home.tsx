@@ -25,7 +25,7 @@ export function Component() {
         const made = home(ix, evs, dayOf(now, new Date(now).getTimezoneOffset()))
         const half = made.next && (await db?.get<unknown>(`play:${made.next.id}`, null))
         // a newcomer hears あ first, before the map
-        if (!off && made.fresh && !half && !started()) return void go('/start', { replace: true })
+        if (!off && !evs.length && !half && !started()) return void go('/start', { replace: true })
         if (!off) setH({ ...made, fresh: made.fresh && !half })
         // not awaited. Also run here, because a new version brings new files
         void saveUnits(made.next ? unitOf(made.next.id) : ix.units.length).catch(() => {})
