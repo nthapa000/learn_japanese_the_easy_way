@@ -21,6 +21,7 @@ const roman = (s: string, to: (r: string) => string) =>
     .normalize('NFKC')
     .toLowerCase()
     .replaceAll('’', "'")
+    .replaceAll('tch', 'cch')
     .replace(/[a-z][a-z'-]*/g, (r) => to(r.replaceAll('-', 'ー').replace(/nn$/, 'n')))
 
 // what the learner sees under the box: the same reading of romaji that is checked

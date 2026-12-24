@@ -129,3 +129,10 @@ describe('kana shown while typing', () => {
   it('writes katakana for a katakana answer', () => expect(asKana('ko-hi-', true)).toBe('コーヒー'))
   it('leaves a Japanese keyboard alone', () => expect(asKana('切手です')).toBe('切手です'))
 })
+
+describe('tch', () => {
+  it('reads as a small stop before ch', () => {
+    expect(asKana('kotchi')).toBe('こっち')
+    expect(clean('matcha')).toBe(clean('まっちゃ'))
+  })
+})
