@@ -19,7 +19,7 @@ test('number keys pick an option, and Enter checks it', async ({ page }) => {
   await page.keyboard.press('9')
   await expect(opts.nth(1)).toHaveAttribute('aria-pressed', 'true')
   await page.keyboard.press('Enter')
-  await expect(page.getByRole('button', { name: /^(Check|Continue)$/ })).toBeVisible()
+  await expect(page.getByRole('button', { name: /^(Check|Continue|Skip writing)$/ })).toBeVisible()
   await expect(page.locator('footer [aria-live]')).not.toBeEmpty()
   // the choices stay where they were
   expect(await opts.allTextContents()).toEqual(order.map((t) => expect.stringContaining(t.trim())))

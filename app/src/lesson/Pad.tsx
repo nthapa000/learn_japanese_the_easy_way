@@ -1,0 +1,111 @@
+// draw a character stroke by stroke, with help that can be taken away
+import { judgeStroke, type Pt } from '@n5/core'
+import { useRef, useState, type PointerEvent } from 'react'
+
+export type Help = 'trace' | 'memory'
+interface Props {
+  ch: string
+  paths: readonly string[] // one per stroke, in order, in a 109 by 109 box
+  help: Help
+  onDone: () => void
+}
+
+const LINE = { fill: 'none', strokeWidth: 4, strokeLinecap: 'round', strokeLinejoin: 'round' } as const
+
+export function Pad({ ch, paths, help, onDone }: Props) {
+  const [done, setDone] = useState(0)
+  const [line, setLine] = useState<Pt[]>([])
+  const [say, setSay] = useState('')
+  const [fails, setFails] = useState(0)
+  const [watch, setWatch] = useState(0) // counts the replays
+  const pts = useRef<Pt[] | null>(null)
+  const all = done === paths.length
+  // two misses bring the stroke back, however little help was asked for
+  const hint = !all && (help === 'trace' || fails >= 2)
+
+  const at = (e: PointerEvent<SVGSVGElement>): Pt => {
+    const r = e.currentTarget.getBoundingClientRect()
+    return [((e.clientX - r.left) / r.width) * 109, ((e.clientY - r.top) / r.height) * 109]
+  }
+  const down = (e: PointerEvent<SVGSVGElement>) => {
+    if (all || !e.isPrimary || e.button > 0) return
+    e.currentTarget.setPointerCapture(e.pointerId)
+    setWatch(0)
+    pts.current = [at(e)]
+    setLine(pts.current)
+  }
+  const move = (e: PointerEvent<SVGSVGElement>) => {
+    if (!pts.current || !e.isPrimary) return
+    pts.current = [...pts.current, at(e)]
+    setLine(pts.current)
+  }
+  const up = (e: PointerEvent<SVGSVGElement>) => {
+    const drawn = pts.current
+    if (!drawn || !e.isPrimary) return
+    pts.current = null
+    setLine([])
+    // a tap is not a stroke
+    if (drawn.length < 2) return
+    const fault = judgeStroke(drawn, paths, done, help === 'trace' ? 1.3 : 1)
+    if (fault) {
+      setFails(fails + 1)
+      return setSay(fault.say)
+    }
+    setFails(0)
+    setDone(done + 1)
+    if (done + 1 < paths.length) return setSay(`Stroke ${done + 2} of ${paths.length}`)
+    setSay(`${ch} is done`)
+    onDone()
+  }
+  const drop = () => {
+    pts.current = null
+    setLine([])
+  }
+
+  return (
+    <div className="flex flex-col items-center gap-2">
+      <svg
+        viewBox="0 0 109 109"
+        role="img"
+        aria-label={`Writing pad for ${help === 'memory' ? 'the character asked for' : ch}`}
+        className="card aspect-square w-full max-w-80 touch-none p-0 select-none"
+        onPointerDown={down}
+        onPointerMove={move}
+        onPointerUp={up}
+        onPointerCancel={drop}
+      >
+        <path d="M54.5 4V105M4 54.5H105" className="stroke-line" strokeDasharray="3 4" fill="none" />
+        {help === 'trace' && paths.map((d) => <path key={d} d={d} {...LINE} className="stroke-mute opacity-25" />)}
+        {hint && <path d={paths[done]} data-hint {...LINE} className="stroke-mute opacity-60" />}
+        {hint && <Dot d={paths[done]!} />}
+        {paths.slice(0, done).map((d) => (
+          <path key={d} d={d} data-done {...LINE} className="stroke-ink" />
+        ))}
+        {watch > 0 &&
+          paths.map((d, i) => (
+            <path
+              key={`${watch}-${d}`}
+              d={d}
+              pathLength={1}
+              {...LINE}
+              className="stroke-main draw"
+              style={{ animationDelay: `${i * 0.8}s` }}
+            />
+          ))}
+        {line.length > 1 && <polyline points={line.join(' ')} {...LINE} className="stroke-ink" />}
+      </svg>
+      <p aria-live="polite" className="min-h-7 text-center">
+        {say || `Stroke 1 of ${paths.length}`}
+      </p>
+      <button type="button" className="btn-bare min-h-12 underline" onClick={() => setWatch(watch + 1)}>
+        Watch how it is drawn
+      </button>
+    </div>
+  )
+}
+
+// where the next stroke starts
+function Dot({ d }: { d: string }) {
+  const [, x, y] = /M\s*([\d.]+)[\s,]*([\d.]+)/.exec(d)!
+  return <circle cx={x} cy={y} r={4} className="fill-main" />
+}

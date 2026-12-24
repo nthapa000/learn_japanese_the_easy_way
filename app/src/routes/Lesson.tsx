@@ -8,6 +8,7 @@ import { Ask, type Answer } from '../lesson/Ask.tsx'
 import { say } from '../lesson/Hear.tsx'
 import { Match } from '../lesson/Match.tsx'
 import { Meet } from '../lesson/Meet.tsx'
+import { Write } from '../lesson/Write.tsx'
 import { Chochi } from '../parts/Chochi.tsx'
 import { Icon } from '../parts/Icon.tsx'
 import { Lanterns } from '../parts/Lanterns.tsx'
@@ -156,16 +157,7 @@ function Lesson({ id }: { id: string }) {
           {s.t === 'meet' ? (
             <Meet s={s} u={d.u} />
           ) : s.t === 'trace' ? (
-            <div className="card flex flex-col items-center gap-2 text-center">
-              {s.guide ? (
-                <span lang="ja" className="text-8xl" style={{ fontFamily: 'var(--font-klee)' }}>
-                  {s.ch}
-                </span>
-              ) : (
-                <p className="text-2xl">{s.q.en}</p>
-              )}
-              <p>The writing pad is not built yet. Draw it with a finger in the air, then continue.</p>
-            </div>
+            <Write s={s} strokes={d.u.strokes} onDone={() => setVal('drawn')} />
           ) : s.t === 'match' ? (
             <Match s={s} val={Array.isArray(val) ? val : []} onVal={setVal} />
           ) : (
@@ -182,7 +174,7 @@ function Lesson({ id }: { id: string }) {
           className="btn btn-main w-full"
           disabled={unjoined || (check && (empty || val === missed))}
         >
-          {check ? 'Check' : 'Continue'}
+          {check ? 'Check' : s.t === 'trace' && val !== 'drawn' ? 'Skip writing' : 'Continue'}
         </button>
       </footer>
     </form>
