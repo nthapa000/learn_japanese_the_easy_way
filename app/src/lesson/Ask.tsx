@@ -125,6 +125,10 @@ function Tiles({
   done: boolean
   onVal: (v: number[]) => void
 }) {
+  const move = (v: number[]) => {
+    used.current = true
+    onVal(v)
+  }
   const tile = (i: number, on: () => void) => (
     <button key={i} type="button" className="touch bg-card px-4 text-xl" disabled={done} onClick={on}>
       <Ja m={bare(tiles[i]!)} />
@@ -132,8 +136,9 @@ function Tiles({
   )
   const bank = useRef<HTMLDivElement>(null)
   // the tile that was pressed has gone, so hand the keyboard to the next one
+  const used = useRef(false)
   useEffect(() => {
-    if (!val.length || document.activeElement !== document.body) return
+    if (!used.current || document.activeElement !== document.body) return
     const next = bank.current?.querySelector('button')
     ;(next ?? document.querySelector<HTMLButtonElement>('button[type=submit]'))?.focus()
   }, [val])
@@ -144,10 +149,10 @@ function Tiles({
         role="group"
         className="flex min-h-16 flex-wrap gap-2 border-b-2 border-line pb-2"
       >
-        {val.map((i) => tile(i, () => onVal(val.filter((x) => x !== i))))}
+        {val.map((i) => tile(i, () => move(val.filter((x) => x !== i))))}
       </div>
       <div ref={bank} aria-label="Words to use" role="group" className="flex flex-wrap gap-2">
-        {tiles.map((_, i) => (val.includes(i) ? null : tile(i, () => onVal([...val, i]))))}
+        {tiles.map((_, i) => (val.includes(i) ? null : tile(i, () => move([...val, i]))))}
       </div>
     </>
   )
