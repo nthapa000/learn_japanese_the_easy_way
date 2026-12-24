@@ -94,3 +94,14 @@ describe('a file that would break later', () => {
     expect(await a.load(JSON.stringify({ app: 'n5', v: 1, evs: [line], set: {} }))).toBe(1)
   })
 })
+
+describe('finishing a lesson', () => {
+  it('writes its lines and clears the saved answers in one go', async () => {
+    const s = await openStore('finish')
+    await s.set('play:x', { acts: ['ok'] })
+    await s.finish([{ kind: 'lesson', item: 'x', data: { pass: true } }], 'play:x', Date.now(), 'v')
+    expect((await s.all()).map((e) => e.item)).toEqual(['x'])
+    expect(await s.get('play:x', 'gone')).toBeNull()
+    s.close()
+  })
+})

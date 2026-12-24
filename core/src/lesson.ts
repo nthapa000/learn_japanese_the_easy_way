@@ -47,6 +47,7 @@ export type Ask = Exclude<Step, { t: 'meet' }>
 export interface Pool {
   words: readonly Word[] // everything taught up to here
   kana: ReadonlySet<string> // kana the learner can read
+  kanji?: readonly KanjiC[] // taught up to here, for wrong choices
 }
 
 const wm = (w: Word) => (w.w === w.k || !/[一-龥々]/.test(w.w) ? w.w : `{${w.w}|${w.k}}`)
@@ -195,7 +196,7 @@ export function maker(u: UnitFile, pool: Pool, r: Rnd) {
       ask: guide ? 'Trace it' : 'Write it from memory',
       ch: k.ch,
       guide,
-      q: { snd: sound(k), en: k.ro },
+      q: silent(k) ? { en: k.ro } : { snd: sound(k), en: k.ro },
     }),
   }
   const wq = {
@@ -278,12 +279,25 @@ export function maker(u: UnitFile, pool: Pool, r: Rnd) {
     },
   }
   const produce = (w: Word) => (canRead(w.k, pool.kana) ? wq.type(w) : wq.word(w))
+  const badKanji = (k: KanjiC) => {
+    const all = [...new Map([...u.kanji, ...(pool.kanji ?? [])].map((x) => [x.id, x])).values()]
+    const ok = all.filter((x) => x.id !== k.id && !x.en.some((e) => k.en.includes(e)))
+    // this unit first, as they were just met
+    const own = mix(
+      ok.filter((x) => u.kanji.some((y) => y.id === x.id)),
+      r,
+    )
+    return [
+      ...own,
+      ...mix(
+        ok.filter((x) => !own.includes(x)),
+        r,
+      ),
+    ].slice(0, 2)
+  }
   const jq = {
     mean: (k: KanjiC): Ask => {
-      const bad = mix(
-        u.kanji.filter((x) => x.id !== k.id && !x.en.some((e) => k.en.includes(e))),
-        r,
-      ).slice(0, 2)
+      const bad = badKanji(k)
       const { opts, ans } = place(k, bad, r)
       return {
         t: 'pick',
@@ -299,10 +313,7 @@ export function maker(u: UnitFile, pool: Pool, r: Rnd) {
       }
     },
     pick: (k: KanjiC): Ask => {
-      const bad = mix(
-        u.kanji.filter((x) => x.id !== k.id && !x.en.some((e) => k.en.includes(e))),
-        r,
-      ).slice(0, 2)
+      const bad = badKanji(k)
       const { opts, ans } = place(k, bad, r)
       return {
         t: 'pick',
