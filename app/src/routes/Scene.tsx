@@ -1,3 +1,468 @@
+// the theatre: four takes, each with less help, then the key phrases alone
+import type { Talk } from '@n5/content'
+import {
+  beat,
+  closeness,
+  plain,
+  sceneDue,
+  startScene,
+  step,
+  verdict,
+  type Beat,
+  type SceneS,
+  type TakeName,
+} from '@n5/core'
+import { useEffect, useRef, useState } from 'react'
+import { Link, useParams } from 'react-router'
+import { Tiles } from '../lesson/Ask.tsx'
+import { say } from '../lesson/Hear.tsx'
+import { Icon } from '../parts/Icon.tsx'
+import { Ja } from '../parts/Ja.tsx'
+import { Lanterns } from '../parts/Lanterns.tsx'
+import { P } from '../platform.ts'
+import { Curtain } from '../scene/Curtain.tsx'
+import { loadScene } from '../scene/data.ts'
+import { Bubble, who } from '../scene/Line.tsx'
+import { Stage } from '../scene/Stage.tsx'
+import { store, type Store } from '../store.ts'
+
+const TAKE: Record<TakeName, string> = {
+  watch: 'Take 1. Watch and listen',
+  choose: 'Take 2. Choose your line',
+  build: 'Take 3. Build your line',
+  memory: 'Take 4. Say it from memory',
+  encore: 'Encore. The key phrases',
+}
+const LISTEN = 8000
+const SAID = { clear: 'Heard you clearly', close: 'Close. I heard', other: 'I heard something else' }
+
+interface Ready {
+  t: Talk
+  v: string
+  db: Store | null
+  english: boolean
+}
+
 export function Component() {
-  return <h1>Scene</h1>
+  const { id = '' } = useParams()
+  return <Loader key={id} id={id} />
+}
+
+function Loader({ id }: { id: string }) {
+  const [ready, setReady] = useState<Ready | 'none' | 'fail' | null>(null)
+
+  useEffect(() => {
+    let off = false
+    void (async () => {
+      const d = await loadScene(id).catch(() => 'fail' as const)
+      if (!d || d === 'fail') return void (!off && setReady(d ?? 'none'))
+      const db = await store()
+      const english = (await db?.get('english', true)) ?? true
+      if (!off) setReady({ ...d, db, english })
+    })()
+    return () => {
+      off = true
+      P.audio.stop()
+      P.speech.stop()
+    }
+  }, [id])
+
+  if (ready && typeof ready === 'object') return <Theatre {...ready} />
+  return (
+    <main className="page items-center justify-center text-center">
+      {ready === null ? (
+        <p role="status">Loading</p>
+      ) : (
+        <>
+          <h1>{ready === 'none' ? 'No such scene' : 'The scene did not load'}</h1>
+          <Link className="btn btn-main w-full" to="/scenes">
+            All scenes
+          </Link>
+        </>
+      )}
+    </main>
+  )
+}
+
+// what the learner has done on the turn in front of them
+interface Turn {
+  tries: number
+  bad: number[]
+  tiles: number[]
+  shown: boolean // the line or answer is on screen
+  msg: string
+  mood: 'good' | 'puzzled' | null
+  listening: boolean
+}
+const FRESH: Turn = { tries: 0, bad: [], tiles: [], shown: false, msg: '', mood: null, listening: false }
+
+const soundOf = (b: Beat, t: Talk) =>
+  b.k === 'phrase'
+    ? { id: b.p.id, text: b.p.m }
+    : b.k === 'ask'
+      ? { id: `${t.id}-q`, text: t.q.m }
+      : { id: b.line.id, text: b.line.m }
+
+function Theatre({ t, v, db, english: was }: Ready) {
+  const [s, setS] = useState<SceneS>(() => startScene(t))
+  const [turn, setTurn] = useState<Turn>(FRESH)
+  const [english, setEnglish] = useState(was)
+  const [mic, setMic] = useState(false)
+  const [end, setEnd] = useState<{ due: string | null; lost?: true } | null>(null)
+  const [missed, setMissed] = useState<ReadonlySet<string>>(new Set())
+  const head = useRef<HTMLHeadingElement>(null)
+  const main = useRef<HTMLButtonElement>(null)
+  const answers = useRef<HTMLDivElement>(null)
+  const said = useRef<HTMLParagraphElement>(null)
+  const foot = useRef<HTMLElement>(null)
+  // an answer that arrives after the turn has passed is dropped
+  const at = useRef(0)
+  const b = beat(s)
+  const key = `${s.t}-${s.i}`
+  const take = s.takes[Math.min(s.t, s.takes.length - 1)]!
+
+  useEffect(() => void P.speech.ready().then(setMic), [])
+
+  // a line that is only listened to plays by itself
+  useEffect(() => {
+    if (b?.k === 'line') say(b.line.id, b.line.m)
+    // only a new turn starts a sound
+  }, [key]) // eslint-disable-line react-hooks/exhaustive-deps
+
+  // scrolls only as far as needed to sit above the bottom bar
+  const reveal = (el: HTMLElement) => {
+    el.style.scrollMarginBottom = `${(foot.current?.offsetHeight ?? 0) + 8}px`
+    el.scrollIntoView({ block: 'nearest' })
+  }
+
+  // a small screen moves just far enough to show what has to be answered
+  useEffect(() => {
+    scrollTo(0, 0)
+    if (answers.current?.childElementCount) reveal(answers.current)
+  }, [key])
+
+  // what was just said about the answer is brought into view
+  useEffect(() => {
+    if (turn.msg && said.current) reveal(said.current)
+  }, [turn.msg])
+
+  // the keyboard goes to the next thing to do
+  useEffect(() => {
+    const free = document.activeElement === document.body || !document.activeElement
+    if (main.current && !main.current.disabled) main.current.focus({ preventScroll: true })
+    else if (free) head.current?.focus({ preventScroll: true })
+  }, [key, turn.shown])
+  useEffect(() => {
+    const on = document.activeElement
+    if (turn.bad.length && (on === document.body || on?.matches(':disabled')))
+      answers.current?.querySelector<HTMLButtonElement>('button:enabled')?.focus({ preventScroll: true })
+  }, [turn.bad.length])
+
+  const finish = async (n: SceneS) => {
+    say('fx/scene')
+    if (!db) return setEnd({ due: null, lost: true })
+    let saved = false
+    try {
+      await db.add({ kind: 'scene', item: t.id, data: { pass: true, right: n.right, tried: n.tried } }, Date.now(), v)
+      saved = true
+      setEnd({ due: sceneDue(await db.all(), t.id).due })
+    } catch {
+      // a play that was written but not read back is still saved, only its date is unknown
+      setEnd(saved ? { due: null } : { due: null, lost: true })
+    }
+  }
+
+  const next = (ok?: boolean) => {
+    at.current++
+    P.audio.stop()
+    P.speech.stop()
+    const n = step(s, ok)
+    if (ok === false && b && b.k !== 'ask') setMissed(new Set(missed).add(b.id))
+    setS(n)
+    setTurn(FRESH)
+    if (n.done) void finish(n)
+  }
+
+  const again = () => {
+    at.current++
+    setEnd(null)
+    setMissed(new Set())
+    setTurn(FRESH)
+    setS(startScene(t))
+  }
+
+  if (!b)
+    return end ? (
+      <Curtain t={t} missed={missed.size} due={end.due} lost={!!end.lost} again={again} />
+    ) : (
+      <main className="page items-center justify-center">
+        <p role="status">Saving</p>
+      </main>
+    )
+
+  const set = (p: Partial<Turn>) => setTurn((o) => ({ ...o, ...p }))
+  const right = (msg: string) => {
+    P.haptic('good')
+    const x = soundOf(b, t)
+    if (x) say(x.id, x.text)
+    set({ shown: true, msg, mood: b.k === 'ask' || b.k === 'choose' || b.k === 'build' ? 'good' : null })
+  }
+  // one wrong try gets a hint, the second gets the answer
+  const wrong = (hint: string, more: Partial<Turn> = {}) => {
+    P.haptic('miss')
+    say('fx/wrong')
+    const tries = turn.tries + 1
+    set({
+      ...more,
+      tries,
+      mood: 'puzzled',
+      msg: tries === 1 ? hint : 'Here is the line. Say it once out loud.',
+      shown: tries > 1,
+    })
+  }
+
+  const listen = async (line: string) => {
+    const mine = at.current
+    set({ listening: true, msg: '' })
+    const h = await P.speech.listen(LISTEN)
+    if (mine !== at.current) return
+    if ('err' in h) {
+      if (h.err === 'denied') setMic(false)
+      return set({
+        listening: false,
+        msg:
+          h.err === 'denied'
+            ? 'The microphone is not allowed here. Say it, then show your line.'
+            : 'I did not catch that. Try again, or show your line.',
+      })
+    }
+    const c = closeness(h.text, line)
+    set({ listening: false, shown: true, msg: `${SAID[verdict(c.score)]}: ${c.text}` })
+  }
+
+  // the line the learner has to produce stays hidden until it is earned
+  const secret = (b.k === 'choose' || b.k === 'build' || b.k === 'say') && !turn.shown
+  const speaker = b.k === 'ask' ? null : b.k === 'phrase' ? t.me : b.line.who
+  const sound = soundOf(b, t)
+
+  const primary = (label: string, on: () => void, off = false) => (
+    <button ref={main} type="button" className="btn btn-main w-full" disabled={off} onClick={on}>
+      {label}
+    </button>
+  )
+  const other = (label: string, on: () => void) => (
+    <button type="button" className="btn w-full" onClick={on}>
+      {label}
+    </button>
+  )
+
+  return (
+    <div className="page">
+      <header className="flex items-center gap-3">
+        <Link to="/scenes" className="btn-bare" aria-label="Leave the scene">
+          <Icon n="close" />
+        </Link>
+        <Lanterns done={s.t} all={s.takes.length} label="Takes" />
+      </header>
+      <main className="flex flex-1 flex-col gap-3">
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <h1 ref={head} tabIndex={-1} className="min-w-0 text-xl outline-none [overflow-wrap:anywhere]">
+            {TAKE[take.name]}
+          </h1>
+          <button
+            type="button"
+            className="btn !px-3 text-base aria-pressed:bg-soft"
+            aria-pressed={english}
+            onClick={() => {
+              setEnglish(!english)
+              void db?.set('english', !english)
+            }}
+          >
+            English
+          </button>
+        </div>
+        <Stage t={t} who={speaker} mood={turn.mood} />
+
+        {b.k === 'ask' ? (
+          <Bubble name="Did you catch it?" {...(sound && { sound })}>
+            <p className="text-xl">
+              <Ja m={t.q.m} gap />
+            </p>
+            {english && t.q.en && <p className="text-mute">{t.q.en}</p>}
+          </Bubble>
+        ) : b.k === 'phrase' ? (
+          <Bubble name="Recall the phrase" {...(turn.shown && sound && { sound })}>
+            {turn.shown ? (
+              <p className="text-2xl">
+                <Ja m={b.p.m} gap />
+              </p>
+            ) : (
+              <p className="text-2xl">?</p>
+            )}
+            <p>{b.p.en}</p>
+            {turn.shown && b.p.note && <p className="text-sm text-mute">{b.p.note}</p>}
+          </Bubble>
+        ) : (
+          <Bubble name={who(t, b.line.who)} {...(!secret && sound && { sound })}>
+            {secret ? (
+              <>
+                <p className="text-sm text-mute">Your line. Say this in Japanese:</p>
+                <p className="text-lg font-semibold">{b.line.en}</p>
+              </>
+            ) : (
+              <>
+                <p className="text-xl leading-loose">
+                  <Ja m={b.line.m} gap />
+                </p>
+                {english && (take.name !== 'memory' || turn.shown) && <p className="text-mute">{b.line.en}</p>}
+              </>
+            )}
+          </Bubble>
+        )}
+
+        {take.name === 'watch' && b.k === 'line' && t.words.length > 0 && (
+          <details className="card !py-2">
+            <summary className="flex min-h-11 cursor-pointer items-center font-head font-semibold">
+              Words you may not know
+            </summary>
+            <ul className="flex flex-col gap-2 pb-2">
+              {t.words.map((w) => (
+                <li key={w.id} className="flex items-center gap-3">
+                  <button type="button" className="btn !px-3" onClick={() => say(w.id, w.m)}>
+                    <Icon n="play" fill /> <span className="sr-only">Play</span>
+                  </button>
+                  <span className="min-w-0 [overflow-wrap:anywhere]">
+                    <Ja m={w.m} /> {w.en}
+                  </span>
+                </li>
+              ))}
+            </ul>
+          </details>
+        )}
+
+        <div ref={answers} data-answers className="flex flex-col gap-2">
+          {b.k === 'ask' && (
+            <div className="flex flex-col gap-2" role="group" aria-label="Answers">
+              {b.opts.map((o, i) => (
+                <button
+                  key={o}
+                  type="button"
+                  data-opt
+                  className="btn w-full text-left aria-pressed:border-good aria-pressed:bg-soft"
+                  aria-pressed={turn.shown && i === b.ans}
+                  disabled={turn.bad.includes(i) || (turn.shown && i !== b.ans)}
+                  onClick={() => {
+                    if (turn.shown) return
+                    if (i === b.ans) return right('Yes. Now it is your turn to speak.')
+                    say('fx/wrong')
+                    set({ bad: [...turn.bad, i], tries: turn.tries + 1, msg: 'Not that one. Think back to the scene.' })
+                  }}
+                >
+                  <Ja m={o} />
+                </button>
+              ))}
+            </div>
+          )}
+
+          {b.k === 'choose' && (
+            <div className="flex flex-col gap-2" role="group" aria-label="Your line">
+              {b.opts.map((o, i) => (
+                <button
+                  key={o.id}
+                  type="button"
+                  data-opt
+                  className="btn w-full text-left leading-loose aria-pressed:border-good aria-pressed:bg-soft"
+                  aria-pressed={turn.shown && i === b.ans}
+                  disabled={turn.bad.includes(i) || (turn.shown && i !== b.ans)}
+                  onClick={() => {
+                    if (turn.shown) return
+                    if (i === b.ans) return right(turn.tries ? 'That is it.' : 'Clear. They understood you at once.')
+                    const first = b.line.m.split(' ')[0]!
+                    wrong(`They look puzzled. Your line starts with ${plain(first)}`, { bad: [...turn.bad, i] })
+                  }}
+                >
+                  <Ja m={o.m} />
+                </button>
+              ))}
+            </div>
+          )}
+
+          {b.k === 'build' && !turn.shown && b.rest && (
+            <p className="text-lg leading-loose">
+              <Ja m={b.rest} gap />
+            </p>
+          )}
+          {b.k === 'build' && !turn.shown && (
+            <Tiles key={key} tiles={b.tiles} val={turn.tiles} done={false} onVal={(tiles) => set({ tiles })} />
+          )}
+
+          {b.k === 'say' && !turn.shown && (
+            <p className="text-mute">
+              Say it out loud, with the picture in your head.
+              {mic && ' If you press Speak, your browser may send the sound to its speech service to read it.'}
+            </p>
+          )}
+        </div>
+        <p ref={said} role="status" className="font-semibold">
+          {turn.msg}
+        </p>
+      </main>
+
+      <footer ref={foot} className="sticky bottom-0 -mx-4 flex flex-col gap-2 bg-bg px-4 pt-2 pb-4">
+        {b.k === 'line' &&
+          primary(take.name === 'watch' && take.beats[s.i + 1]?.k === 'ask' ? 'To the question' : 'Next line', () =>
+            next(),
+          )}
+        {b.k === 'ask' &&
+          (turn.shown ? primary('Start take 2', () => next(turn.tries === 0)) : other('Hear the scene again', again))}
+        {b.k === 'choose' && turn.shown && primary('Next line', () => next(turn.tries === 0))}
+        {b.k === 'build' &&
+          (turn.shown ? (
+            primary('Next line', () => next(turn.tries === 0))
+          ) : (
+            <>
+              {primary(
+                'Check',
+                () => {
+                  const got = turn.tiles.map((i) => plain(b.tiles[i]!)).join('')
+                  if (got === b.ok) return right(turn.tries ? 'That is it.' : 'Clear. They understood you at once.')
+                  wrong('Not quite. Keep the verb last, and put each describing word before its noun.')
+                },
+                !turn.tiles.length,
+              )}
+              {other('Hint', () => {
+                const first = b.tiles.findIndex((x) => b.ok.startsWith(plain(x)))
+                set({ tiles: [first], msg: 'The first tile is in place.' })
+              })}
+            </>
+          ))}
+        {b.k === 'say' &&
+          (turn.shown ? (
+            <>
+              {primary('I had it', () => next(true))}
+              {other('Bring it back', () => next(false))}
+            </>
+          ) : (
+            <>
+              {mic && primary(turn.listening ? 'Listening' : 'Speak', () => void listen(b.line.m), turn.listening)}
+              {(mic ? other : primary)('Show my line', () => {
+                at.current++
+                P.speech.stop()
+                right('Compare it with what you said.')
+                set({ listening: false })
+              })}
+            </>
+          ))}
+        {b.k === 'phrase' &&
+          (turn.shown ? (
+            <>
+              {primary('I knew it', () => next(true))}
+              {other('Bring it back', () => next(false))}
+            </>
+          ) : (
+            primary('Show the phrase', () => right(''))
+          ))}
+      </footer>
+    </div>
+  )
 }

@@ -165,7 +165,7 @@ function Typing({ show, val, done, onVal }: { show: string; val: string; done: b
 
 const bare = (m: string) => m.replace(/[。、]/g, '')
 
-function Tiles({
+export function Tiles({
   tiles,
   val,
   done,

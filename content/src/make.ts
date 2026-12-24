@@ -108,7 +108,12 @@ export function make(d: Pack): Made {
     })),
     tip: c.tip,
     ...(c.change_the_scene && { change: c.change_the_scene }),
-    words: c.new_words.map((w) => ({ m: w.markup, en: w.en })),
+    words: c.new_words.map((w, i) => ({ id: `${c.id}-w${i + 1}`, m: w.markup, en: w.en })),
+    goals: c.goal_references.map((g) => ({ can: g.can_do, source: g.source, where: g.where, url: g.url })),
+    gram: c.grammar_ids.flatMap((id) => {
+      const g = gram.find((x) => x.id === id)
+      return g ? [{ pat: g.pat, en: g.en, refs: g.refs }] : []
+    }),
   })
   // a dialogue is a short scene: the learner plays B
   const talk = (n: number, id: string | null): Talk | null => {

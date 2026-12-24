@@ -1,7 +1,8 @@
 // saves the sound of what the learner has reached. The course itself is saved at install
-import type { UnitFile } from '@n5/content'
-import { clipsOf } from '@n5/core'
+import type { Talk, UnitFile } from '@n5/content'
+import { clipsOf, clipsOfTalk } from '@n5/core'
 import { index } from './data.ts'
+import { OPEN } from './scene/data.ts'
 
 // a few at a time, so a lesson that is being played is not held up
 const AT_ONCE = 6
@@ -31,5 +32,9 @@ export async function saveUnits(n: number) {
   for (const u of ix.units.filter((x) => x.n <= n + 1).sort((a, b) => far(a.n) - far(b.n))) {
     const file = (await (await fetch(`/c/${ix.files[`unit-${u.n}`]}`)).json()) as UnitFile
     await clips(clipsOf(file).map((id) => `/a/ja/${id}.mp3`))
+  }
+  for (const id of OPEN.filter((x) => ix.files[x])) {
+    const t = (await (await fetch(`/c/${ix.files[id]}`)).json()) as Talk
+    await clips(clipsOfTalk(t).map((c) => `/a/ja/${c}.mp3`))
   }
 }

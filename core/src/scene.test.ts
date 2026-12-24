@@ -56,6 +56,23 @@ describe('the takes', () => {
         expect(b.opts[b.ans]).toBe(b.line)
       }
   })
+  it('build one sentence at a time, and show the rest of the line around it', () => {
+    for (const t of all)
+      for (const b of takes(t)[2]!.beats)
+        if (b.k === 'build') {
+          // nothing from two sentences is glued into one tile
+          for (const x of b.tiles) expect(plain(x), t.id).not.toMatch(/[。？！?]./)
+          expect(b.rest === '' || b.rest.includes('___'), t.id).toBe(true)
+        }
+    const amit = takes(scenes.find((x) => x.id === 'c_s01')!)[2]!.beats.find((b) => b.k === 'build')!
+    expect(amit.k === 'build' && plain(amit.rest)).toContain('___')
+  })
+  it('asks the question once, even when the first answer was wrong', () => {
+    let s = startScene(scenes[0]!)
+    while (beat(s)!.k !== 'ask') s = step(s)
+    s = step(s, false)
+    expect([s.takes[s.t]!.name, s.tried, s.right]).toEqual(['choose', 1, 0])
+  })
   it('build each line from its own words', () => {
     for (const t of all)
       for (const b of takes(t)[2]!.beats)

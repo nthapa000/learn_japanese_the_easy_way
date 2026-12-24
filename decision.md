@@ -90,6 +90,10 @@ Answers to the follow-up questions:
 
 > keep on building the application --> try to build it fully and testing and everthing end to end.. also use chrome to add some screenshot of the application or work done so that i can understand how you worked step by step * also remember if the usage gets over or fully consumed it will be refilled in 6:40 AM so then once it is refilled start working on the project again * lets assume if you completed building the web app fully end to end * i did translation my free credit to sarvam are over so , and hindi trnaslaition was almost finished, remainign you can do it ohkay ( i have putten 100 credits in sarvam) so you can start transalting remaingin * [output of the run: 1375 of 1434, then "Sarvam said no (402, no credits left)"] * and remainig keep on building the app , i am sleeping now
 
+**P12, 24 December 2026**
+
+> hey remember you have to complete on your own... keep on working i wont say continue again and again  work step by step... work end to end
+
 ## 2. Decisions
 
 | No. | Decision | Why | From |
@@ -333,4 +337,18 @@ Each entry gives what was weighed, what was picked and why, and what it costs. E
 - From memory is one round.
 - Writing is not scored and makes no review card. plan.md says writing in reviews is a choice, so it waits for the settings screen. This corrects the W-08 note that writing in reviews was W-09.
 - Review round 1 (PR 16): the next-round button is scrolled clear of the bottom bar and takes the keyboard; the round name takes it after the press.
+
+**Scene theatre (W-11).**
+- The stage, puppets and the office, call and shop backgrounds come from the prototype as fixed SVG text in React. Weighed: rewriting each as components, which is a lot of code for drawings that never change.
+- Five scenes are open, the ones the task names. The other 38 need their backgrounds and belong to W-27.
+- Building a line uses one sentence, the one with the most words, with the rest of the line shown around it. Weighed: the whole line, which glued words from two sentences into one tile.
+- A short screen crops the stage and scrolls just far enough to show the answers. Weighed: a smaller stage everywhere.
+- Speaking is compared with the written and the read form, and is never the only way on: "Show my line" is always there. A line says the browser may send the sound to its speech service before Speak is pressed.
+- The curtain counts turns that came back. A play is saved as one `scene` action, and the replay days (1, 3, 7) are worked out from the log.
+- A scene left half way starts again. Lessons resume, but a scene is a few minutes long.
+- Scene sound is saved for offline use together with the units.
+- The engine tests for speech closeness and one-sentence building were written first, and so was the small-phone test. The other browser tests were written with the screens.
+- Review round 1 (PR 17): the question is asked once, since its answer is shown before moving on. Only the whole line is "Heard you clearly". A play that cannot be saved still reaches the curtain and says so. The partner's face follows the result, not the message. The message sits in the page instead of the bottom bar, so large text leaves room. Left for later: the key phrase evidence in the sources panel, and Hint not counting as a try.
+- Review round 2 (PR 17): a question missed once is not counted on the curtain as a turn that came back, the keyboard stays on an answer after a wrong one, and a play that was written but could not be read back is not called lost.
+- CI on PR 17 ran out of time: GitHub's browser offers speech recognition and the test robot pressed "Speak" for ever. The scene tests now remove the recogniser unless they bring their own. The browser tests also stop by themselves after 11 minutes, so their traces are kept when a run is too slow.
 

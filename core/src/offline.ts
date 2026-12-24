@@ -1,5 +1,5 @@
 // the sound files a unit needs, so they can be saved before the network goes
-import type { UnitFile } from '@n5/content'
+import type { Talk, UnitFile } from '@n5/content'
 
 export const clipsOf = (u: UnitFile): string[] => [
   ...new Set([
@@ -9,4 +9,9 @@ export const clipsOf = (u: UnitFile): string[] => [
     ...u.kana.filter((k) => k.kind !== 'mark').map((k) => `k_${k.ro}`),
     ...u.sents.map((s) => s.id),
   ]),
+]
+
+export const clipsOfTalk = (t: Talk): string[] => [
+  ...[...t.lines, ...t.phrases, ...t.words].map((x) => x.id),
+  `${t.id}-q`,
 ]

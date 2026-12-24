@@ -114,6 +114,10 @@ export const Scene = z.object({
   }),
   change_the_scene: z.string().optional(),
   tip: z.string(),
+  grammar_ids: z.array(id).default([]),
+  goal_references: z
+    .array(z.object({ can_do: z.string(), source: z.string(), where: z.string(), url: z.string() }))
+    .default([]),
   new_words: z.array(z.object({ markup: mk, en: z.string() })).default([]),
 })
 const Txt = z.object({ text: z.string(), markup: z.string().optional(), kana: z.string().optional() })
