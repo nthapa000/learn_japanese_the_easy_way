@@ -1,9 +1,23 @@
-import { act, dayOf, judge, restore, reviewAsk, session, type Act, type Ask as Q, type Ev, type Play } from '@n5/core'
+import {
+  given,
+  act,
+  dayOf,
+  judge,
+  restore,
+  reviewAsk,
+  session,
+  type Act,
+  type Ask as Q,
+  type Ev,
+  type Play,
+} from '@n5/core'
 import { useEffect, useRef, useState, type FormEvent } from 'react'
 import { Link } from 'react-router'
 import { loadUnits, unitOf } from '../data.ts'
 import { Ask, type Answer } from '../lesson/Ask.tsx'
 import { Feedback } from '../lesson/Feedback.tsx'
+import { useAuto } from '../lesson/auto.ts'
+import { why } from '../lesson/why.ts'
 import { useStepFocus } from '../lesson/focus.ts'
 import { say } from '../lesson/Hear.tsx'
 import { Chochi } from '../parts/Chochi.tsx'
@@ -59,6 +73,8 @@ export function Component() {
   const [armed, setArmed] = useState(-1)
   const head = useRef<HTMLHeadingElement>(null)
   const form = useRef<HTMLFormElement>(null)
+  // `next` is made further down, once the cards have loaded
+  const next = useRef(() => {})
 
   useEffect(() => {
     let off = false
@@ -79,6 +95,8 @@ export function Component() {
     const t = setTimeout(() => setArmed(at), 500)
     return () => clearTimeout(t)
   }, [at])
+
+  const stray = useAuto(play?.phase, play?.at, !!why(play), () => next.current())
 
   if (ready === 'fail' || ready === 'none')
     return (
@@ -122,6 +140,21 @@ export function Component() {
       v,
     )
     setWritten([...written, { from: acts.length, ev }])
+  }
+
+  next.current = () => step('next')
+
+  // the answer is kept as the learner gave it, with what it was about
+  const dispute = () => {
+    if (!s || missed === null) return
+    const said = given(s, missed)
+    void db.add({ kind: 'setting', item: s.item, skill: s.skill, data: { said, step: s.id } }, Date.now(), v)
+    const f = form.current
+    ;(
+      f?.querySelector('input') ??
+      f?.querySelector<HTMLElement>('button[type=submit]:enabled') ??
+      head.current
+    )?.focus()
   }
 
   const undo = () => {
@@ -175,6 +208,7 @@ export function Component() {
 
   const submit = (e: FormEvent) => {
     e.preventDefault()
+    if (stray()) return
     if (!open) return step('next')
     if (empty || val === missed) return
     const right = judge(s, val)
@@ -224,8 +258,13 @@ export function Component() {
         </div>
       </main>
       <footer className="sticky bottom-0 -mx-4 flex flex-col gap-2 bg-bg px-4 pt-2 pb-4">
-        <div aria-live="polite">
-          <Feedback s={s} phase={play.phase} />
+        {/* capped, so large text cannot push the question off the screen */}
+        <div
+          aria-live="polite"
+          tabIndex={play.phase === 'ask' ? undefined : 0}
+          className="max-h-[40vh] overflow-y-auto"
+        >
+          <Feedback s={s} phase={play.phase} missed={missed} onDispute={dispute} />
         </div>
         <button type="submit" className="btn btn-main w-full" disabled={open && (empty || val === missed)}>
           {open ? 'Check' : 'Continue'}

@@ -106,6 +106,14 @@ Answers to the follow-up questions:
 
 > how much percentage of app is done??
 
+**P16, 24 December 2026**
+
+> for android app you are doing in diff repo or same repo??
+
+**P17, 24 December 2026**
+
+> also one more question if we running test on browser then should be run these long test on github too and these long test arent consuming any sarvam api na?? just need discussion from you first
+
 ## 2. Decisions
 
 | No. | Decision | Why | From |
@@ -382,3 +390,12 @@ Each entry gives what was weighed, what was picked and why, and what it costs. E
 - On GitHub the gain was smaller: browser tests 7.2 to 6.4 minutes, whole check 8.6 to 7.6, one run each.
 - Weighed: splitting into two jobs, which spends more of the monthly GitHub minutes, and cutting tests, which loses cover. Cost: two tests share the machine, so a test that depends on timing could fail more often.
 
+**Feedback sheet (W-10).**
+- A right answer moves on after one second, as plan.md says, but only when there is no memory aid to read. Weighed: always moving on, which cuts the aid off, and never moving on. Cost: two behaviours, and a screen reader may be cut short. Calm mode (W-29) should turn the timer off.
+- A tap in the first 0.4 seconds after it moves on is ignored, so a tap meant for Continue cannot skip a new card.
+- "My answer should count" shows after a miss on typed and built answers only. It writes a line in the log with what was typed. Nobody reads these yet; export and sync will carry them.
+- The same sheet and rules are used in reviews.
+- Review round 1 (PR 20): a noted answer is logged with its item, skill and lesson, in words. After a second miss on a typed or built answer the line that says why comes from the answer checker; choices without a memory aid show only the answer. The sheet is at most 40% of the screen and scrolls, so large text cannot hide the question.
+- Review round 2 (PR 20): only a typed sentence can be told its particle is wrong; in a single word the same difference is a typo and gets no line. The area read aloud is always on the page.
+
+**When browser tests run on GitHub (not decided).** Asked on 24 December. Suggested: a quick check on every push, the full browser tests once when a pull request is ready to merge. Waiting for the owner; nothing changed.
