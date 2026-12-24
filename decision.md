@@ -223,4 +223,5 @@ Each entry gives what was weighed, what was picked and why, and what it costs. E
 - Picked: Dexie, as the plan says. localStorage is small and blocks the screen while it writes.
 - Built two tables, not four. The card snapshot and the sent marker wait until speed or sync needs them, and Dexie can add a table later.
 - The export file leaves out the device id, so two devices are still two after a copy. Importing adds only new lines and never changes one. A broken file is refused before anything is written.
+- Review round 1 (PR 4): every field of an imported line is checked, not only that it is there, because a bad line in a log that is never edited would stay for good.
 

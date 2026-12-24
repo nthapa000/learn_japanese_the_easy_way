@@ -10,10 +10,22 @@ interface Row {
 
 const KINDS = ['seen', 'review', 'lesson', 'scene', 'exam', 'setting']
 const isObj = (x: unknown): x is Record<string, unknown> => !!x && typeof x === 'object' && !Array.isArray(x)
+const SKILLS = ['read', 'hear', 'recall', 'write']
+const isStr = (x: unknown) => typeof x === 'string'
+// a date that exists, written exactly as we write it
+const isDay = (x: unknown) =>
+  isStr(x) && /^\d{4}-\d\d-\d\d$/.test(x as string) && new Date(x as string).toJSON()?.slice(0, 10) === x
+const isTime = (x: unknown) => isStr(x) && new Date(x as string).toJSON() === x
+// the log is never edited, so a bad line must not get in: it could not be taken out
 const isEv = (e: unknown) =>
   isObj(e) &&
-  ['id', 'dev', 'at', 'day', 'cv'].every((k) => typeof e[k] === 'string') &&
+  ['id', 'dev', 'cv'].every((k) => isStr(e[k])) &&
+  isTime(e.at) &&
+  isDay(e.day) &&
   KINDS.includes(e.kind as string) &&
+  (e.item === undefined || isStr(e.item)) &&
+  (e.skill === undefined || SKILLS.includes(e.skill as string)) &&
+  (e.grade === undefined || [1, 2, 3, 4].includes(e.grade as number)) &&
   isObj(e.data)
 
 // checks the whole file before anything is written
