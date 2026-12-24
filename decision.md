@@ -409,3 +409,12 @@ Each entry gives what was weighed, what was picked and why, and what it costs. E
 - The scroll fix has its own check: the test adds height under a finished turn and expects the answers to stay above the bar. It fails without the fix.
 - Left as they are: the shared walker keeps ignoring a missed touch (a button that never works still fails), and the conversation flow repeats a few lines of the conversation test.
 
+**Meaning in Hindi, English or both (W-45).**
+- Until a choice is made both are shown, which is what you asked for at the start. It is asked once in the first ten minutes and can be changed in Settings.
+- Where a line has no Hindi, English is shown even if Hindi alone was chosen, so a screen is never blank.
+- The choice is kept with the browser's simple storage, not with progress, so it is known before the first screen draws. Cost: the export of progress (W-29) must add it.
+- In conversations the meaning of a heard line shows in take 1, and in takes 2 to 4 only after answering. This applies to English too, so a Hindi learner and an English learner get the same help. Your own line to say still shows its meaning, as that is the task.
+- A Hindi recording that does not exist yet is read by the device's Hindi voice.
+- A new check: a Hindi line may hold no Japanese that its English line does not, so it cannot give an answer away. Five lines name a particle in both, which is fine.
+- Not done: the short word lists in conversations and the comprehension questions have no Hindi in the pack. The Hindi grammar row comes with W-17.
+

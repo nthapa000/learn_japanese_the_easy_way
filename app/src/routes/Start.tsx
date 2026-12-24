@@ -5,6 +5,7 @@ import { useEffect, useRef, useState, type ReactNode } from 'react'
 import { Link, useNavigate } from 'react-router'
 import { loadUnits } from '../data.ts'
 import { say } from '../lesson/Hear.tsx'
+import { LANGS, setMeaning } from '../meaning.ts'
 import { Chochi } from '../parts/Chochi.tsx'
 import { Icon } from '../parts/Icon.tsx'
 import { setStarted } from '../start.ts'
@@ -25,7 +26,7 @@ const TRACKS = [
 const KANA_UNITS = 8
 const FIRST = '/lesson/u01l01'
 
-type At = 'hear' | 'pace' | 'track' | 'kana' | 'check' | 'passed' | 'begin'
+type At = 'hear' | 'meaning' | 'pace' | 'track' | 'kana' | 'check' | 'passed' | 'begin'
 
 // a choice that cannot be written is not worth stopping for
 const keep = (k: string, v: unknown) =>
@@ -181,9 +182,20 @@ export function Component() {
               )}
             </p>
             {got && (
-              <button ref={next} type="button" className="btn btn-main w-full" onClick={() => setAt('pace')}>
+              <button ref={next} type="button" className="btn btn-main w-full" onClick={() => setAt('meaning')}>
                 Continue
               </button>
+            )}
+          </>
+        )}
+        {at === 'meaning' && (
+          <>
+            {title('Show meanings in')}
+            {LANGS.map(([k, label]) =>
+              choice(label, () => {
+                setMeaning(k)
+                setAt('pace')
+              }),
             )}
           </>
         )}

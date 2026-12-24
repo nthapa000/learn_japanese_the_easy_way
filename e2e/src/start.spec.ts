@@ -10,6 +10,7 @@ async function toKanaQuestion(page: Page) {
   await page.goto('/')
   await press(page, 'あ')
   await press(page, 'Continue')
+  await press(page, 'Hindi and English')
   await press(page, '10 minutes')
   await press(page, 'Software team')
 }
@@ -73,6 +74,7 @@ test('the chosen conversations come first', async ({ page }) => {
   await page.goto('/')
   await press(page, 'あ')
   await press(page, 'Continue')
+  await press(page, 'Hindi and English')
   await press(page, '5 minutes')
   await press(page, 'Daily life')
   // leaving before the choice is written would lose it
@@ -101,6 +103,7 @@ test.describe('large text', () => {
     await press(page, 'あ')
     await press(page, 'Continue')
     await check()
+    await press(page, 'Hindi and English')
     await press(page, '10 minutes')
     await check()
     await press(page, 'Software team')

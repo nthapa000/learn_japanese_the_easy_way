@@ -21,7 +21,14 @@ for (const [size, viewport] of Object.entries(SIZES))
         const bad: string[] = []
         page.on('pageerror', (e) => bad.push(e.message))
         await page.goto('/')
-        for (const name of ['あ', 'Continue', '10 minutes', 'Software team', 'No, start at the beginning'])
+        for (const name of [
+          'あ',
+          'Continue',
+          'Hindi and English',
+          '10 minutes',
+          'Software team',
+          'No, start at the beginning',
+        ])
           await page.getByRole('button', { name, exact: true }).click()
         await expect(bar(page)).toBeVisible()
         expect(await wide(page)).toBeLessThanOrEqual(0)

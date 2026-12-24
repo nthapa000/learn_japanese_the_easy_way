@@ -16,7 +16,13 @@ function soundVersion() {
 }
 
 export default defineConfig({
-  define: { __SOUND__: JSON.stringify(soundVersion()) },
+  define: {
+    __SOUND__: JSON.stringify(soundVersion()),
+    // the lines that have a Hindi recording, so no other is asked for
+    __HINDI__: JSON.stringify(
+      readdirSync(new URL('../content/audio/hi/', import.meta.url)).map((f) => f.replace('.mp3', '')),
+    ),
+  },
   plugins: [
     react(),
     tailwindcss(),

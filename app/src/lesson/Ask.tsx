@@ -3,6 +3,7 @@ import { asKana, kana, type Ask as Q, type Phase, drop } from '@n5/core'
 import { useEffect, useRef, useId, type PointerEvent } from 'react'
 import { flushSync } from 'react-dom'
 import { Ja } from '../parts/Ja.tsx'
+import { Meaning } from '../parts/Meaning.tsx'
 import { Opt, type Mark } from '../parts/Opt.tsx'
 import { Hear, say } from './Hear.tsx'
 
@@ -45,11 +46,10 @@ export function Ask({ s, phase, val, missed, onVal }: Props) {
           ) : (
             <Ja m={s.q.m} className="text-3xl" />
           ))}
-        {s.q.en && <p className="text-2xl">{s.q.en}</p>}
-        {s.q.hi && (
-          <p lang="hi" className="text-lg">
-            {s.q.hi}
-          </p>
+        {s.q.en && (
+          <div>
+            <Meaning en={s.q.en} {...(s.q.hi && { hi: s.q.hi })} {...(s.q.of && { of: s.q.of })} cls="text-2xl" />
+          </div>
         )}
         {s.q.snd && <Hear id={s.q.snd} />}
       </div>
@@ -65,12 +65,7 @@ export function Ask({ s, phase, val, missed, onVal }: Props) {
               onPick={() => pick(i)}
               {...(o.m && { lang: 'ja' })}
             >
-              {o.m ? <Ja m={o.m} className="text-2xl" /> : o.en}
-              {o.hi && (
-                <span lang="hi" className="block text-base text-mute">
-                  {o.hi}
-                </span>
-              )}
+              {o.m ? <Ja m={o.m} className="text-2xl" /> : <Meaning en={o.en!} {...(o.hi && { hi: o.hi })} />}
             </Opt>
           ))}
         </div>

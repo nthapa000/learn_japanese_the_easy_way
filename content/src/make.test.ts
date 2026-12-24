@@ -1,4 +1,4 @@
-import { mkdtempSync, writeFileSync } from 'node:fs'
+import { mkdtempSync, readFileSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join, resolve } from 'node:path'
 import { gzipSync } from 'node:zlib'
@@ -77,5 +77,17 @@ describe('a broken file', () => {
   it('stops the build and says where', () => {
     expect(bad({ kana: '漢字' })).toThrow('v.json at 0.kana: a reading may not hold kanji')
     expect(bad({ meaning: undefined })).toThrow('0.meaning')
+  })
+})
+
+describe('Hindi in the pack', () => {
+  // a Hindi prompt must not give away more than the English one does, such as the word asked for
+  it('has no Japanese that its English line has not', () => {
+    const book = JSON.parse(readFileSync(resolve(import.meta.dirname, '../hindi.json'), 'utf8')) as Record<
+      string,
+      { en: string; hi: string }
+    >
+    const ja = (t: string) => t.match(/[぀-ヿ一-龥]+/g) ?? []
+    expect(Object.keys(book).filter((k) => ja(book[k]!.hi).some((w) => !book[k]!.en.includes(w)))).toEqual([])
   })
 })

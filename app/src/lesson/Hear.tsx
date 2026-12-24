@@ -8,7 +8,7 @@ export const say = (id: string, text?: string, slow?: boolean) =>
 
 export function Hear({ id, text }: { id: string; text?: string }) {
   return (
-    <span className="flex justify-center gap-3">
+    <span className="flex flex-wrap justify-center gap-3">
       <button type="button" className="btn btn-sun" onClick={() => say(id, text)}>
         <Icon n="play" fill /> Play
       </button>
