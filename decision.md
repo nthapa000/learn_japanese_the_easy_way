@@ -826,6 +826,12 @@ Each entry gives what was weighed, what was picked and why, and what it costs. E
 | Question under a text | Centred, or from the left | From the left | It reads like the text above it | None |
 | Sets x1 and x2 | Open in lessons, or keep for mocks | Keep for mocks | A mock must be unseen | Checked in tests by swapping the file |
 
+### The list of Hindi clips (C-13)
+
+| Choice | What was weighed | Picked | Why | Cost |
+|---|---|---|---|---|
+| Lesson screen over 200 KB | Raise the limit, shorten the list, or load it later | Load it later | It is only needed while saving sound for offline use | One more small file |
+
 ### Reply, repeat aloud, say why (W-20)
 
 - "Hear it and reply" uses the unit's own conversation: the answer is the next line, the other two choices are other lines of it. It sits in the unit check, two at most. Weighed: writing new reply lines, which would be Japanese with no source. Cost: now and then a wrong line could pass as a reply.

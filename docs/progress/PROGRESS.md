@@ -483,4 +483,5 @@ Measured on a slowed phone and slow 4G, on a test server (not a real phone).
 
 - The owner ran the Sarvam tool for the 382 corrected lines. Every course line now has Hindi sound.
 - Checks: `python tools/content/check.py --hindi` finds no problem; the text is the same on the laptop and in the project.
+- The GitHub check found the lesson screen over its size limit with the longer clip list. The list now loads only when sound is saved (196 KB, was 200).
 - Not done: nobody has listened to the clips.
