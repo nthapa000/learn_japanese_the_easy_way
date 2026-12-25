@@ -584,6 +584,7 @@ Each entry gives what was weighed, what was picked and why, and what it costs. E
 | A word marked the same that carries a note | Accept it only if the note says how it is said (polite, casual, noun) | "film (for a camera)" or "to give (to me)" is another word | "four (things)" is not taken for "four" |
 | Other word orders in a typed answer | Accept them, never quote them | A miss must show only the course's sentence | A near miss in the other order is compared with the first |
 | Words that share the English but not the meaning, such as いつ and とき | A short list in core/src/lesson.ts | No rule in the data tells them apart | The list is in code, and a new clash has to be added by hand |
+| The browser tests passed 167 and were stopped at 11 minutes with 3 not run | Raise the limit, run them less often, or split into two jobs | Limit raised to 16 minutes (job 22). The same tests run at the same times | A push can now use more of GitHub's free minutes; the suite still needs to be made faster |
 | Where to cut a long tile | Only after "but" with a comma | That order is fixed | Other long tiles stay whole |
 
 ### Reply, repeat aloud, say why (W-20)
