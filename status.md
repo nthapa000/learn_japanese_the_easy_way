@@ -8,7 +8,7 @@ Updated with every pull request. The task details are in `plan.md`, the reasons 
 |---|---|
 | Phase | 2, first usable web app |
 | Check on GitHub | About 8 minutes. Browser tests run two at a time |
-| Live site | None yet. F-09 needs a Cloudflare account |
+| Live site | None yet. F-09 is set up for Azure and waits for the token |
 | Hindi | Text and sound for all 1,434 lines. Not heard by a person |
 | Japanese sound | Starter voice, 2,098 clips |
 
@@ -20,7 +20,7 @@ Updated with every pull request. The task details are in `plan.md`, the reasons 
 
 - [x] Put the Sarvam key in `.env`
 - [x] Run `python tools/sarvam/make_hindi.py` once more, to make the sound of the 382 corrected lines (C-13)
-- [ ] Cloudflare account and token, for a public preview (F-09)
+- [ ] When the app is done: Azure Static Web App (Free), its token as the repo secret `AZURE_STATIC_WEB_APPS_API_TOKEN`, then your domain (F-09)
 - [ ] Listen to a few clips and choose a better Japanese voice (C-04)
 
 ## Tasks
@@ -75,6 +75,7 @@ Updated with every pull request. The task details are in `plan.md`, the reasons 
 | W-41 | Particle switchyard game | Done. The voice has not been heard on a real device |
 | W-42 | て-form forge game | Done. Drag tried with a mouse only, not by touch |
 | W-43 | Konbini counter game | Done except three-item orders. A Japanese speaker should read the order lines |
+| F-09 | Preview for every pull request | Set up for Azure. Off until the token is added, not tried |
 | W-40 | Units 33 to 36 | Done. Exams, mistake review and final report are on Home. Not tried on a phone |
 | W-39 | Score report | Done. An estimate; only missed words go into reviews. Counts not rechecked (C-11) |
 | W-38 | Exam player | Done at /exam/x1 and /exam/x2, reached from unit 36. Not tried on a phone |

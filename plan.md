@@ -49,7 +49,7 @@ Work starts with the default. Change any of them before the task in the last col
 Claude prepares the text and files around them. The step itself is yours.
 
 - [ ] Make the GitHub repo and run `gh auth login` on your machine (F-01).
-- [ ] Make a Cloudflare account and add its token to GitHub secrets (F-09).
+- [ ] Make an Azure Static Web App and add its token to GitHub secrets (F-09).
 - [ ] Put your Sarvam key in `.env`, then run the two commands in section 10.2b (C-12, C-13).
 - [ ] Make a Google Cloud key for a better Japanese voice, and set a spending limit (C-04).
 - [ ] Make the Supabase project and add its keys (B-01).
@@ -799,7 +799,7 @@ Size M. Needs: F-04.
 
 Size S. Needs: F-04, F-06.
 
-- [ ] Cloudflare static hosting for `app/dist`, with a preview link on each pull request.
+- [ ] Azure Static Web Apps for `app/dist`, with a preview link on each pull request.
 - [ ] You create the account and add the token as a GitHub secret.
 
 **Done when:** Opening the preview link on a phone shows the pull request's version.

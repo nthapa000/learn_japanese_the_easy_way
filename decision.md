@@ -170,6 +170,28 @@ Done: two agents at most from here on.
 
 Done: pull requests 50, 51 and 46 merged, each with main brought in first and green checks.
 
+**P29, 25 December 2026**
+
+> By the way what the task which i should do so that the app is kinda complete
+
+Answered with the owner's list: hosting, Supabase, name and contact for the privacy page, a try on a phone, a listen to the clips, a check by someone who knows Japanese, a domain and testers.
+
+**P30, 25 December 2026**
+
+> what are we using cloudflare for??
+
+**P31, 25 December 2026**
+
+> Hey i want to deploy it using azure and i have my own domain
+
+Done: Azure Static Web Apps replaces Cloudflare (section 4).
+
+**P32, 26 December 2026**
+
+> azure deploy setup you can do but i ll create the azure app only after the whole app  is done
+
+Done: the deploy is set up and stays off until the token is added.
+
 ## 2. Decisions
 
 | No. | Decision | Why | From |
@@ -916,3 +938,14 @@ Each entry gives what was weighed, what was picked and why, and what it costs. E
 | Timed single paper | Pass marks, or a count | A count of right answers | One paper cannot be set against section pass marks | Less feedback than a mock |
 | When the lesson counts as done | Only on a pass, or on finishing | On finishing | An exam row should not block the path | A weak result still shows as Done |
 | A retaken mock | Show the old report until the retake ends, or lose it | Keep the last finished sitting apart | Opening a retake must not undo what was learned from the first | One more saved record |
+
+### Hosting on Azure (F-09)
+
+| Choice | What was weighed | Picked | Why | Cost |
+|---|---|---|---|---|
+| Host | Cloudflare as planned, or Azure Static Web Apps | Azure | The owner's choice; the free plan has SSL, previews and custom domains | Three preview places at once, and no rollback button |
+| Headers for the host | Write them twice, or build both files from one list | One list, written as `_headers` and `staticwebapp.config.json` | They cannot drift apart | Two files in the build |
+| Deploy before the app exists | Add it later, or add it now and skip without a token | Now, skipping | The owner creates the Azure app when the app is done | Not tried against Azure |
+| When it deploys | After the checks, or on each push and pull request | Each push and pull request | Previews are wanted early, and only green work is merged | A preview can show a change that fails its checks |
+| Way back | Re-run an old deploy, or revert on main | Re-run, revert if the run is gone | No build by hand | Old runs are kept for a limited time |
+
