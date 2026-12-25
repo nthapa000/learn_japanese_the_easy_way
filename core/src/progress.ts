@@ -30,7 +30,10 @@ export function weakest(cards: Iterable<CardS>, today: string, has: (item: strin
       (a, b) =>
         // a word missed last time leads: a long known one stays stable even after a miss
         Number(missed(b.c)) - Number(missed(a.c)) ||
-        a.c.c.stability - b.c.c.stability || b.c.lapses - a.c.lapses || a.p - b.p || (a.c.key < b.c.key ? -1 : 1),
+        a.c.c.stability - b.c.c.stability ||
+        b.c.lapses - a.c.lapses ||
+        a.p - b.p ||
+        (a.c.key < b.c.key ? -1 : 1),
     )
   const seen = new Set<string>()
   return sorted.flatMap(({ c }) => (seen.has(c.item) || seen.size === 10 ? [] : (seen.add(c.item), [c])))
