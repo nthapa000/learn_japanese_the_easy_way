@@ -668,9 +668,11 @@ Each entry gives what was weighed, what was picked and why, and what it costs. E
 | Verb mix | Pure random, or a turn per group | A turn per group, irregular once | Every furnace gets used, する/くる do not repeat | Not in proportion to the verbs met |
 | Review cards | Schedule them, or practice only | Practice only (`once`) | A game should not move the review plan | Misses here are not reviewed later |
 | When it opens | By unit files, or by the log | A unit 21+ lesson in the log | Home loads no unit files | A verb added by hand does not open it |
-| Counting the day | No line, new kind, or `lesson` line | `lesson` with `game_te` | No new event kind or database rule | Pays points like a lesson (20 first, 5 after), even with wrong answers |
+| Counting the day | No line, new kind, or `lesson` line | `lesson` with `game_te` | No new event kind or database rule | Pays points like a lesson (20 first, 5 after), only for a passed round |
 | Input | Drag only, or tap, keys and drag | All three | Keyboard and screen reader users can play | More code |
 | Drag with tap-for-reading | Ignore the word, or hold the pointer only after 8 px | Hold after 8 px | Tap and drag both work on the word | A flick that leaves the card before the first move does nothing |
+| "My answer should count" button | as in lessons; leave out | leave out | the game makes no review cards, so nothing is scheduled from a miss | a rightly typed answer judged wrong can cost the pass |
+| End sound and streak lantern | as the lesson end screen; leave out | leave out | a short game, not a lesson | the end screen is quieter |
 
 ### Reply, repeat aloud, say why (W-20)
 

@@ -7,6 +7,7 @@ import {
   judge,
   reach,
   restore,
+  results,
   score,
   type Act,
   type Ask as Q,
@@ -118,8 +119,9 @@ function Round({ forms, words, db, v, seed, again }: Ready & { seed: string; aga
     setVal(null)
     setMissed(null)
     P.audio.stop()
-    // one line for a finished round, so the day counts. Reviews are left as they were
-    if (p.phase === 'done') void db?.add({ kind: 'lesson', item: 'game_te', data: score(p) }, Date.now(), v)
+    // one line for a finished round, so the day counts. Points need a pass. Reviews are left as they were
+    if (p.phase === 'done')
+      void db?.add({ kind: 'lesson', item: 'game_te', data: results(p, 'game_te').at(-1)!.data }, Date.now(), v)
   }
   next.current = () => step('next')
 
@@ -241,6 +243,11 @@ function Furnaces({ s, phase, missed, onDrop }: FurnaceProps) {
         onPointerMove={(e) => {
           const g = grab.current
           if (g?.id !== e.pointerId) return
+          // let go off the card, before it was held: no pointerup came here
+          if (!e.buttons) {
+            grab.current = null
+            return
+          }
           const [x, y] = [e.clientX - g.x, e.clientY - g.y]
           // held only once it moves, so a plain tap on the word still reaches it
           if (!e.currentTarget.hasPointerCapture(e.pointerId)) {

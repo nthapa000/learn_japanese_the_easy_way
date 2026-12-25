@@ -364,6 +364,7 @@ Checks: 213 unit tests and 32 browser tests pass. Review of [#8](https://github.
 - A new game. Drop a verb into the furnace for its group (tap, keys 1 to 3, or drag), then type its て form.
 - It opens from Home after the first lesson of unit 21. It makes no review cards.
 - Checks: 498 code tests; the full browser suite passed before the last merge of main, and 19 tests for this game, talk and flows after it.
-- Not done: drag was tried with a mouse only, not on a phone. A finished round earns points even with wrong answers.
+- Review round 1 found two small faults, both fixed with a test that failed first: the verb could follow the mouse with no button held, and a round with everything wrong still earned points.
+- Not done: drag was tried with a mouse only, not on a phone.
 
 <img src="img/w42-forge.png" width="220" alt="The forge with a verb and three furnaces">

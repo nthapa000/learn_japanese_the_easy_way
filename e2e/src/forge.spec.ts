@@ -120,3 +120,47 @@ test('before the て form lesson the forge says when it opens', async ({ page })
   await expect(page.getByRole('heading', { name: 'The forge is still cold' })).toBeVisible()
   expect(await faults(page)).toEqual([])
 })
+
+// what the last finished round wrote down
+const line = (page: Page) =>
+  page.evaluate(
+    () =>
+      new Promise<{ pass?: boolean; right?: number; all?: number } | undefined>((done) => {
+        const open = indexedDB.open('n5')
+        open.onsuccess = () => {
+          const all = open.result.transaction('evs').objectStore('evs').getAll()
+          all.onsuccess = () => {
+            open.result.close()
+            done((all.result as { item?: string; data: object }[]).filter((e) => e.item === 'game_te').at(-1)?.data)
+          }
+        }
+      }),
+  )
+
+test('a round with little right is written down as not passed', async ({ page }) => {
+  test.slow()
+  await page.emulateMedia({ reducedMotion: 'reduce' })
+  await learner(page)
+  await page.getByRole('link', { name: 'て-form forge' }).click()
+  await expect(furnaces(page)).toHaveCount(3)
+  await play(page)
+  await expect.poll(() => line(page)).toMatchObject({ all: 12, pass: false })
+})
+
+test('the verb is not dragged once the button is let go outside the card', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' })
+  await learner(page)
+  await page.getByRole('link', { name: 'て-form forge' }).click()
+  await expect(furnaces(page)).toHaveCount(3)
+  const verb = page.locator('[data-verb]')
+  const b = (await verb.boundingBox())!
+  const [x, y] = [b.x + b.width / 2, b.y + 8]
+  // one jump off the card, so it never takes hold of the pointer
+  await page.mouse.move(x, y)
+  await page.mouse.down()
+  await page.mouse.move(2, 2)
+  await page.mouse.up()
+  await page.mouse.move(x, y, { steps: 3 })
+  await page.mouse.move(x + 40, y, { steps: 3 })
+  expect(await verb.evaluate((e) => e.style.transform)).toBe('')
+})
