@@ -3,7 +3,7 @@ import { existsSync, readFileSync } from 'node:fs'
 import { join } from 'node:path'
 import type { z } from 'zod'
 import * as S from './shapes.ts'
-import type { ExamFile, Gram, IndexFile, Talk, UnitFile, Word } from './types.ts'
+import type { ExamFile, Gram, IndexFile, Talk, TillFile, UnitFile, Word } from './types.ts'
 
 export interface Made {
   index: IndexFile
@@ -32,6 +32,8 @@ export function load(root: string) {
     minis: read(root, p('mini_scenes'), S.Scene.array().length(8)),
     exams: read(root, p('mock_exams'), S.Exams).sets,
     rules: read(root, p('kana_rules'), S.Rules),
+    counters: read(root, p('counters'), S.Counters),
+    numbers: read(root, p('numbers_dates'), S.Numbers),
     forms: read(root, p('conjugations'), S.Forms),
     strokes: read(root, p('strokes'), S.Strokes),
     bridge: read(root, 'hindi_bridge.json', S.Bridge).items,
@@ -232,6 +234,8 @@ export function make(d: Pack): Made {
   put('words', words)
   put('grammar', gram)
   put('rules', d.rules)
+  const { hundreds, thousands } = d.numbers
+  put('counters', { counters: d.counters, hundreds, thousands } satisfies TillFile)
   for (const c of d.scenes) put(c.id, scene(c))
   for (const e of d.exams) put(e.id, { id: e.id, title: e.title, qs: e.questions } satisfies ExamFile)
   const index: IndexFile = {

@@ -16,6 +16,7 @@ const SCREENS: Record<string, string> = {
   search: 'Search',
   forge: 'Forge',
   switchyard: 'Switchyard',
+  konbini: 'Konbini',
   me: 'Me',
   settings: 'Settings',
   doubts: 'Doubts',
@@ -26,7 +27,20 @@ const SCREENS: Record<string, string> = {
 // loaded with its screen when it is needed, so it counts towards that screen's limit
 const ALSO: Record<string, string> = { lesson: '/lesson/Write.tsx' }
 // these read the list of course files before they show anything
-const COURSE = ['', 'lesson', 'review', 'scenes', 'scene', 'look', 'search', 'forge', 'switchyard', 'doubts', 'me']
+const COURSE = [
+  '',
+  'lesson',
+  'review',
+  'scenes',
+  'scene',
+  'look',
+  'search',
+  'forge',
+  'switchyard',
+  'konbini',
+  'doubts',
+  'me',
+]
 
 export function firstLoad(): Plugin {
   return {
