@@ -78,7 +78,7 @@ export const groups = (m: string) => m.split(' ').filter(Boolean)
 
 // one sign alone may be the question itself, and an unread kanji cannot be written
 export const latin = (m: string) =>
-  /^.[ゃゅょャュョ]?$/.test(plain(m)) || !/[ぁ-ヿ]/.test(kana(m)) || /[一-龥々]/.test(kana(m)) ? '' : romaji(m)
+  /^[ぁ-ヿ][ゃゅょャュョ]?$/.test(plain(m)) || !/[ぁ-ヿ]/.test(kana(m)) || /[一-龥々]/.test(kana(m)) ? '' : romaji(m)
 
 export interface Run {
   t: string

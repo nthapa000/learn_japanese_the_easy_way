@@ -447,7 +447,7 @@ function Theatre({ t, v, short, next: after, db, english: was }: Ready) {
                     if (turn.shown) return
                     if (i === b.ans) return right(turn.tries ? 'That is it.' : 'Clear. They understood you at once.')
                     const first = b.line.m.split(' ')[0]!
-                    const read = latin ? ` (${romaji(first)})` : ''
+                    const read = latin || roma ? ` (${romaji(first)})` : ''
                     wrong(`They look puzzled. Your line starts with ${plain(first)}${read}`, { bad: [...turn.bad, i] })
                   }}
                 >

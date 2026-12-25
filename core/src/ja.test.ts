@@ -28,6 +28,9 @@ it('gives latin help for words, never for one sign or an unread kanji', () => {
   expect(latin('キャ')).toBe('')
   expect(latin('学生')).toBe('')
   expect(latin('A')).toBe('')
+  // one kanji with its reading is a word
+  expect(latin('{橋|はし}')).toBe('hashi')
+  expect(latin('{熱|ねつ}')).toBe('netsu')
 })
 
 // wanakana reads a small vowel as a sound of its own, so ファ came out as "fua"

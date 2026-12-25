@@ -117,6 +117,23 @@ test('with romaji on in settings, a scene writes each line in latin letters once
   await expect(page.getByRole('button', { name: 'Romaji' })).toHaveCount(0)
 })
 
+test('with romaji on, the hint after a wrong line is in latin letters too', async ({ page }) => {
+  await page.addInitScript(() => localStorage.setItem('prefs', '{"romaji":true}'))
+  await page.goto('/scene/c_d02')
+  const main = page.locator('footer .btn-main')
+  const hint = page.getByText('They look puzzled.')
+  const ask = page.getByRole('group', { name: 'Answers' })
+  const line = page.getByRole('group', { name: 'Your line' })
+  const left = '[data-opt]:enabled:not([aria-pressed="true"])'
+  for (let i = 0; i < 60 && !(await hint.isVisible()); i++) {
+    await main.or(ask).or(line).first().waitFor()
+    const opt = line.locator(left).or(ask.locator(left)).first()
+    if (await opt.isVisible()) await opt.click()
+    else await main.click()
+  }
+  await expect(hint).toHaveText(/starts with [^(]+ \([a-z', ]+\)/)
+})
+
 test('a scene at its unit has all four takes and no romaji', async ({ page }) => {
   await atUnit(page, 21)
   await page.goto('/scene/c_d02')
