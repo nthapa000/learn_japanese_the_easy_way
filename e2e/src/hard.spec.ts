@@ -112,6 +112,7 @@ test('undo from the end screen keeps the mark on the switch', async ({ page }) =
     }
     await page.waitForTimeout(300)
   }
+  await expect(end).toBeVisible()
   await undo.click()
   await expect(hard(page)).toBeChecked()
 })
