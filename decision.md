@@ -660,6 +660,18 @@ Each entry gives what was weighed, what was picked and why, and what it costs. E
 | Other kanji for a typed word | any word read the same with the same English; a short list | a list, 観る taken as 見る only | 暑い and 熱い, or 撮る and 取る, read the same and are two words | a new pair must be added by hand |
 | "(used as 一緒に)" | show the note; hide it and accept both | hide it when asking for Japanese, accept 一緒 and 一緒に | the note gave the answer away | only notes in this exact shape are read |
 
+### て-form forge (W-42)
+
+| Choice | Weighed | Picked | Why | Cost |
+|---|---|---|---|---|
+| Round size | All met verbs, or a short set | 6 verbs, 12 steps | A few minutes of play | Many verbs wait for later rounds |
+| Verb mix | Pure random, or a turn per group | A turn per group, irregular once | Every furnace gets used, する/くる do not repeat | Not in proportion to the verbs met |
+| Review cards | Schedule them, or practice only | Practice only (`once`) | A game should not move the review plan | Misses here are not reviewed later |
+| When it opens | By unit files, or by the log | A unit 21+ lesson in the log | Home loads no unit files | A verb added by hand does not open it |
+| Counting the day | No line, new kind, or `lesson` line | `lesson` with `game_te` | No new event kind or database rule | Pays points like a lesson (20 first, 5 after), even with wrong answers |
+| Input | Drag only, or tap, keys and drag | All three | Keyboard and screen reader users can play | More code |
+| Drag with tap-for-reading | Ignore the word, or hold the pointer only after 8 px | Hold after 8 px | Tap and drag both work on the word | A flick that leaves the card before the first move does nothing |
+
 ### Reply, repeat aloud, say why (W-20)
 
 - "Hear it and reply" uses the unit's own conversation: the answer is the next line, the other two choices are other lines of it. It sits in the unit check, two at most. Weighed: writing new reply lines, which would be Japanese with no source. Cost: now and then a wrong line could pass as a reply.
