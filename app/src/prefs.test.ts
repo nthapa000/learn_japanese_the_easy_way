@@ -4,7 +4,15 @@ import { DEFAULTS, getPrefs, onPrefs, setPrefs } from './prefs.ts'
 describe('the choices kept outside progress', () => {
   afterEach(() => setPrefs(DEFAULTS))
   it('starts with readings on and everything else quiet', () =>
-    expect(getPrefs()).toEqual({ furi: 'on', romaji: false, speed: 1, calm: false, fx: true, theme: 'auto' }))
+    expect(getPrefs()).toEqual({
+      furi: 'on',
+      romaji: false,
+      speed: 1,
+      calm: false,
+      fx: true,
+      keys: true,
+      theme: 'auto',
+    }))
   it('changes one at a time and tells whoever listens', () => {
     const heard = vi.fn()
     const off = onPrefs(heard)

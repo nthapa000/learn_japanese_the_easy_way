@@ -164,7 +164,13 @@ export function Component() {
                   key={c}
                   type="button"
                   lang="ja"
-                  className="btn !px-0 py-5 text-4xl aria-pressed:border-good aria-pressed:bg-soft"
+                  className={`btn flex-col !gap-0 !px-0 py-5 text-4xl ${
+                    tapped !== c
+                      ? ''
+                      : got
+                        ? '!border-good !bg-good-bg !text-good'
+                        : '!border-miss !bg-miss-bg !text-miss'
+                  }`}
                   aria-pressed={got && c === 'あ'}
                   onClick={() => {
                     if (got) return
@@ -173,6 +179,7 @@ export function Component() {
                   }}
                 >
                   {c}
+                  {tapped === c && <Icon n={got ? 'check' : 'cross'} />}
                 </button>
               ))}
             </div>

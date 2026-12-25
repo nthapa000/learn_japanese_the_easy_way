@@ -1,5 +1,6 @@
 import { given, whyWrong, type Play, type Step } from '@n5/core'
 import { useState } from 'react'
+import { Icon } from '../parts/Icon.tsx'
 import { Meaning } from '../parts/Meaning.tsx'
 import { Tap } from '../parts/Tap.tsx'
 
@@ -29,7 +30,8 @@ export function Feedback({ s, phase, missed, onDispute }: Props) {
   const key = missed === null ? '' : `${s.id}:${given(s, missed)}`
   return (
     <div className={`rounded-2xl p-3 ${tone}`} data-waits={!!why}>
-      <p className="font-head text-lg font-bold">
+      <p className="flex items-center gap-2 font-head text-lg font-bold">
+        <Icon n={right ? 'check' : 'cross'} />
         {right ? 'Right' : phase === 'hint' ? 'Not quite. Try once more.' : 'Here is the answer'}
       </p>
       {phase !== 'hint' && (
