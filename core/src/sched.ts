@@ -114,7 +114,12 @@ export function replay(evs: readonly Ev[], today: string, from: Cards = new Map(
     if (c.hard) hard.set(c.item, c.hard)
     if (c.plain) out.set(k, { ...c, due: c.plain })
   }
-  for (const e of sortEvs(live(evs))) {
+  const all = sortEvs(live(evs))
+  // answered in a question that day: a ladder, being help, gives way to it in whatever order they were written
+  const asked = new Set(
+    all.flatMap((e) => (e.kind === 'review' && e.grade && !e.data.ladder ? [`${e.item}:${e.skill} ${e.day}`] : [])),
+  )
+  for (const e of all) {
     if (e.kind === 'setting' && e.item && e.data.known) known.add(e.item)
     // asked for by the learner: a card from tomorrow, unless one is there already
     if (e.kind === 'setting' && e.item && e.data.add && e.day <= last) {
@@ -144,6 +149,8 @@ export function replay(evs: readonly Ev[], today: string, from: Cards = new Map(
     const k = keyOf(e.item, e.skill)
     const before = isWord(e.item) ? BEFORE[e.skill] : undefined
     if (before && !out.has(k)) continue
+    // and it never makes a card: a line of talk has no question to be asked with
+    if (e.data.ladder && (!out.has(k) || asked.has(`${k} ${e.day}`))) continue
     const card = review(out.get(k), e.item, e.skill, e.grade, e.day)
     out.set(k, card)
     const next = isWord(e.item) ? NEXT[e.skill] : undefined

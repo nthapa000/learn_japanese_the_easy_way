@@ -18,6 +18,8 @@ import {
   formsOf,
   reach,
   streakUp,
+  ladderLine,
+  ladderOf,
 } from '@n5/core'
 import { useEffect, useRef, useState, type FormEvent } from 'react'
 import { Link } from 'react-router'
@@ -31,6 +33,7 @@ import { NoteButton } from '../lesson/Note.tsx'
 import { why } from '../lesson/why.ts'
 import { Keep, Why } from '../lesson/Why.tsx'
 import { useStepFocus } from '../lesson/focus.ts'
+import { Ladder } from '../lesson/Ladder.tsx'
 import { say } from '../lesson/Hear.tsx'
 import { poseFor } from '../moment.ts'
 import { Buddy, Lit } from '../parts/Buddy.tsx'
@@ -124,7 +127,9 @@ export function Component() {
   const missedOne =
     play && (play.phase === 'wrong' || (play.phase === 'right' && missed !== null)) ? play.steps[play.at] : null
   const asked = ready && typeof ready === 'object' && missedOne ? noteOf(ready.units, missedOne.item) : null
-  const stray = useAuto(play?.phase, play?.at, !!why(play) || !!note || !!asked, () => next.current())
+  // missed by ear: the line can be taken again, step by step, once no try is left to spoil
+  const heard = ready && typeof ready === 'object' && missedOne ? ladderOf(ready.units, missedOne) : null
+  const stray = useAuto(play?.phase, play?.at, !!why(play) || !!note || !!asked || !!heard, () => next.current())
 
   if (ready === 'fail' || ready === 'none')
     return (
@@ -320,6 +325,13 @@ export function Component() {
           <div aria-live="polite">
             <Feedback s={s} phase={play.phase} missed={missed} onDispute={dispute} />
           </div>
+          {heard && (
+            <Ladder
+              key={`ear-${s.id}`}
+              line={heard}
+              onDone={() => void db.add(ladderLine(heard.item), Date.now(), v)}
+            />
+          )}
           {asked && <Keep key={`keep-${s.id}`} item={asked.item} db={db} v={v} />}
         </div>
         <button type="submit" className="btn btn-main w-full" disabled={open && (empty || val === missed)}>
