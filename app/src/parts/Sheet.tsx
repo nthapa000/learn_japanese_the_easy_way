@@ -23,7 +23,8 @@ export function Sheet({
     <dialog
       ref={ref}
       aria-label={title}
-      onClose={onClose}
+      // not the close of a sheet inside this one
+      onClose={(e) => e.target === e.currentTarget && onClose()}
       // closed by the dialog itself, which puts the keyboard back where it was. onClose follows
       onClick={(e) => e.target === ref.current && ref.current?.close()}
       className="rise mx-auto mt-auto mb-0 w-full max-w-xl rounded-t-3xl bg-card p-0 text-ink backdrop:bg-[#1d1a4b99]"

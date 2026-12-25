@@ -402,3 +402,29 @@ Checks: 213 unit tests and 32 browser tests pass. Review of [#8](https://github.
 - Review round 1 also found: a green or red mark on a line that nobody judged, the screen reader line in English for a Hindi learner, the keyboard lost after a failed Speak, and a matching test that could not fail. All fixed, with tests.
 
 <img src="img/w30-access.png" width="220" alt="A screen from the access check">
+
+## 25 December: "Why?" and My doubts
+
+- After a wrong answer in a lesson or a review, "Why?" opens the note for that kana, word, kanji or grammar pattern.
+- "Keep as a doubt" puts it on a new screen, My doubts, linked from Home. Each one can be opened and cleared.
+- Changed: after a right answer on the second try, the screen now waits for Continue.
+- Not done: no "Why?" for exam questions or talk replies. Not tried on a real phone.
+- Review and the GitHub check found: the note box went blank after looking up a word in it (this broke "Grammar note" too), and My doubts was not on the accessibility list. Both fixed, with tests.
+
+<img src="img/w47-doubts.png" width="220" alt="The My doubts screen">
+
+## 25 December: speed
+
+Measured on a slowed phone and slow 4G, on a test server (not a real phone).
+
+| Screen, first time | Before | After | Plan limit |
+|---|---|---|---|
+| First visit | 4.8 s | about 2.5 s | 2.5 s |
+| Lesson, unit 1 | 5.7 s | 4.2 s | 2.5 s |
+| Lesson, unit 10 | 6.9 s | 5.7 s | 2.5 s |
+| Any later visit | 0.4 s | 0.3 s | 2.5 s |
+
+- The build now fails if a screen needs more than 200 KB of code.
+- Not met: a lesson opened before anything is saved is over the limit, and the first visit sits right on it. The automatic test allows 3.2 s on the first visit, so that a slow test machine does not fail it at random.
+- Not tried on a real phone or the real host.
+

@@ -15,6 +15,7 @@ import {
   type Play,
   type Step,
   noteFor,
+  noteOf,
 } from '@n5/core'
 import { useEffect, useRef, useState, type FormEvent } from 'react'
 import { Link, useParams } from 'react-router'
@@ -30,6 +31,7 @@ import { say } from '../lesson/Hear.tsx'
 import { Match } from '../lesson/Match.tsx'
 import { Meet } from '../lesson/Meet.tsx'
 import { NoteButton } from '../lesson/Note.tsx'
+import { Keep, Why } from '../lesson/Why.tsx'
 import { poseFor } from '../moment.ts'
 import { Buddy } from '../parts/Buddy.tsx'
 import { Chochi } from '../parts/Chochi.tsx'
@@ -116,7 +118,10 @@ function Lesson({ id }: { id: string }) {
   const next = useRef(() => {})
   // a grammar answer has a note to read, so it waits like any sheet with something on it
   const note = ready && typeof ready === 'object' ? noteFor([ready.d.u], play) : null
-  const stray = useAuto(phase, at, !!why(play) || !!note, () => next.current())
+  // the note offered after a miss, also when the second try was right
+  const missedOne = play && (phase === 'wrong' || (phase === 'right' && missed !== null)) ? play.steps[play.at] : null
+  const asked = ready && typeof ready === 'object' && missedOne ? noteOf([ready.d.u], missedOne.item) : null
+  const stray = useAuto(phase, at, !!why(play) || !!note || !!asked, () => next.current())
 
   if (ready === 'fail')
     return (
@@ -265,12 +270,17 @@ function Lesson({ id }: { id: string }) {
       <footer className="sticky bottom-0 -mx-4 flex flex-col gap-2 bg-bg px-4 pt-2 pb-4">
         {/* capped, so large text cannot push the question off the screen */}
         <div tabIndex={play.phase === 'ask' ? undefined : 0} className="max-h-[40vh] overflow-y-auto">
-          {note && <NoteButton key={`note-${s.id}`} {...note} />}
+          {asked ? (
+            <Why key={`why-${s.id}`} n={asked} play={play} />
+          ) : (
+            note && <NoteButton key={`note-${s.id}`} {...note} />
+          )}
           <div aria-live="polite">
             {s.t !== 'meet' && s.t !== 'echo' && s.t !== 'trace' && s.t !== 'match' && (
               <Feedback s={s} phase={play.phase} missed={missed} onDispute={db ? dispute : undefined} />
             )}
           </div>
+          {asked && db && <Keep key={`keep-${s.id}`} item={asked.item} db={db} v={d.v} />}
         </div>
         <button
           type="submit"
