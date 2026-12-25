@@ -1,0 +1,116 @@
+// sitting a mock exam from start to end
+import { expect, test, type Page } from '@playwright/test'
+import AxeBuilder from '@axe-core/playwright'
+
+const narrow = () => document.documentElement.scrollWidth
+const count = (page: Page) => page.getByRole('heading', { name: /^Question \d+ of \d+$/ })
+const choice = (page: Page) => page.locator('main button[aria-pressed]:not(:has-text("Flag"))').first()
+const faults = async (page: Page) => (await new AxeBuilder({ page }).analyze()).violations
+
+// answers every question of the paper on screen and gives it in
+async function sit(page: Page) {
+  await expect(count(page)).toBeVisible()
+  const all = Number((await count(page).textContent())!.split(' of ')[1])
+  for (let i = 1; i <= all; i++) {
+    await expect(count(page)).toHaveText(`Question ${i} of ${all}`)
+    await choice(page).click()
+    await page
+      .getByRole('button', { name: i < all ? 'Next' : 'Finish this paper' })
+      .last()
+      .click()
+  }
+  return all
+}
+
+test.describe('with no network', () => {
+  test.use({ serviceWorkers: 'allow' })
+
+  test('a whole mock exam can be finished, sound and all', async ({ page, context }) => {
+    test.setTimeout(240_000)
+    await page.goto('/exam/x1')
+    await page.waitForFunction(() => !!navigator.serviceWorker.controller)
+    await expect(page.getByText('The sound is saved')).toBeVisible({ timeout: 90_000 })
+    await context.setOffline(true)
+    await page.reload()
+    let done = 0
+    for (const name of ['vocabulary', 'grammar and reading']) {
+      await page.getByRole('button', { name: `Start the ${name} paper` }).click()
+      done += await sit(page)
+    }
+    await page.getByRole('button', { name: 'Start the listening paper' }).click()
+    // the first talk is really played, from the saved copy
+    await expect(page.locator('[data-ear="over"]')).toBeVisible({ timeout: 90_000 })
+    done += await sit(page)
+    expect(done).toBe(67)
+    await expect(page.getByText('67 of 67 answered')).toBeVisible()
+  })
+})
+
+test('the clock keeps running, and time up hands the paper in', async ({ page }) => {
+  await page.clock.install()
+  await page.goto('/exam/x1')
+  await page.getByRole('button', { name: 'Start the vocabulary paper' }).click()
+  await expect(page.getByRole('timer')).toHaveText(/^(20:00|19:\d\d)$/)
+  await choice(page).click()
+  await page.clock.fastForward('16:00')
+  await expect(page.getByText('Less than 5 minutes left')).toBeVisible()
+  await page.reload()
+  await expect(page.getByRole('timer')).toHaveText(/^[34]:\d\d$/)
+  await expect(choice(page)).toHaveAttribute('aria-pressed', 'true')
+  await page.clock.fastForward('05:00')
+  await expect(page.getByRole('button', { name: 'Start the grammar and reading paper' })).toBeVisible()
+  await expect(page.getByText('not timed')).toBeVisible()
+})
+
+test('flags, the question list, no marks, and a warning for gaps', async ({ page }) => {
+  await page.setViewportSize({ width: 360, height: 640 })
+  await page.emulateMedia({ colorScheme: 'dark' })
+  await page.goto('/exam/x1')
+  await expect(page.getByRole('button', { name: /^Start the/ })).toBeVisible()
+  expect(await faults(page)).toEqual([])
+  await page.getByRole('button', { name: /^Start the/ }).click()
+  await choice(page).click()
+  await expect(page.getByRole('button', { name: 'Check' })).toHaveCount(0)
+  await page.getByRole('button', { name: 'Flag' }).click()
+  await page.getByText('All questions').click()
+  await expect(page.getByRole('button', { name: 'Question 1, answered, flagged' })).toBeVisible()
+  await page.getByRole('button', { name: 'Question 5, no answer' }).click()
+  await expect(count(page)).toHaveText(/^Question 5 of/)
+  await page.getByRole('button', { name: 'Previous question' }).click()
+  await expect(count(page)).toHaveText(/^Question 4 of/)
+  expect(await faults(page)).toEqual([])
+  await page.evaluate(() => (document.documentElement.style.fontSize = '200%'))
+  expect(await page.evaluate(narrow)).toBeLessThanOrEqual(360)
+  await page.screenshot({ path: '../docs/progress/img/w38-exam.png' })
+  await page.evaluate(() => (document.documentElement.style.fontSize = ''))
+  await page.screenshot({ path: '../docs/progress/img/w38-exam.png' })
+  await page.getByText('All questions').click()
+  const finish = page.getByRole('button', { name: 'Finish this paper' })
+  if (!(await finish.isVisible())) await page.getByText('All questions').click()
+  await finish.click()
+  await expect(page.getByText('without an answer')).toBeVisible()
+  await finish.click()
+  await expect(page.getByText('Paper 2 of 3')).toBeVisible()
+})
+
+test('a talk plays once, even after a reload', async ({ page }) => {
+  test.slow()
+  await page.goto('/exam/x1')
+  for (const name of ['vocabulary', 'grammar and reading']) {
+    await page.getByRole('button', { name: `Start the ${name} paper` }).click()
+    await page.getByText('All questions').click()
+    await page.getByRole('button', { name: 'Finish this paper' }).first().click()
+    await page.getByRole('button', { name: 'Finish this paper' }).first().click()
+  }
+  await page.getByRole('button', { name: 'Start the listening paper' }).click()
+  await expect(page.getByRole('button', { name: 'Previous question' })).toHaveCount(0)
+  await expect(page.locator('[data-ear="over"]')).toBeVisible({ timeout: 90_000 })
+  await page.reload()
+  await expect(page.locator('[data-ear="over"]')).toBeVisible()
+  await expect(page.getByRole('button', { name: /Play|Slow/ })).toHaveCount(0)
+})
+
+test('a paper that is not a mock is not offered', async ({ page }) => {
+  await page.goto('/exam/x0')
+  await expect(page.getByRole('heading', { name: 'There is no such exam' })).toBeVisible()
+})

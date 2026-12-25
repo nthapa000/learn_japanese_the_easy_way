@@ -8,6 +8,7 @@ import { Opt, type Mark } from '../parts/Opt.tsx'
 import { Tap } from '../parts/Tap.tsx'
 import { usePrefs } from '../prefs.ts'
 import { Hear, say } from './Hear.tsx'
+import type { Ear } from './Listen.tsx'
 import { Notice } from './Notice.tsx'
 
 // only the listening paper needs it, so it stays out of the first load
@@ -21,9 +22,10 @@ interface Props {
   val: Answer
   missed: Answer
   onVal: (v: Answer) => void
+  ear?: Ear | undefined
 }
 
-export function Ask({ s, phase, val, missed, onVal }: Props) {
+export function Ask({ s, phase, val, missed, onVal, ear }: Props) {
   const done = phase === 'right' || phase === 'wrong'
   // latin letters under an exam question would pick the answer
   const exam = !!s.q.gap
@@ -56,7 +58,7 @@ export function Ask({ s, phase, val, missed, onVal }: Props) {
           {s.q.notice && <Notice n={s.q.notice} />}
           {s.q.heard && (
             <Suspense>
-              <Listen ids={s.q.heard} script={s.q.script} done={done} missed={missed} />
+              <Listen ids={s.q.heard} script={s.q.script} done={done} missed={missed} ear={ear} />
             </Suspense>
           )}
           {s.q.m &&
