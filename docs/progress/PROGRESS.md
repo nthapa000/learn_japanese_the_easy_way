@@ -340,6 +340,9 @@ Checks: 213 unit tests and 32 browser tests pass. Review of [#8](https://github.
 ## 25 December: this one is hard
 
 - A review card has a "This one is hard" switch. For 30 days that item comes back twice as soon, without counting as wrong. You can turn it off.
+- Review round 1 found two faults, both fixed with a test that failed first: the switch forgot its mark after an undo from the end screen, and "I know this" could be lost when due days were worked out from a saved snapshot.
+- Checks: 474 code tests and the browser tests for this screen and for reviews pass.
 - Not done: the switch is not in lessons, and a card already due tomorrow cannot come sooner.
+- A shortened wait given inside the 30 days stays after they end.
 
 <img src="img/w48-hard.png" width="220" alt="A review card marked hard">
