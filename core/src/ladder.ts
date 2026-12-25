@@ -41,7 +41,7 @@ export function ladderOf(units: readonly UnitFile[], s: Step): Heard | null {
   return null
 }
 
-// replay counts it only on a day with no answer of its own (sched.ts)
+// logged as work done. replay never moves a card for it (sched.ts)
 export const ladderLine = (item: string): Pick<Ev, 'kind' | 'item' | 'skill' | 'grade' | 'data'> => ({
   kind: 'review',
   item,

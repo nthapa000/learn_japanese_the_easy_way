@@ -790,13 +790,13 @@ Each entry gives what was weighed, what was picked and why, and what it costs. E
 | Offer later (summary, progress page) | Also list missed lines later; only at the miss | Only at the miss | Smallest thing that meets the task | Once you press Continue it is gone |
 | Right on the second try | Move on after a second as before; wait | Wait | The button would vanish after one second | One more tap (Continue) |
 | What finishing writes | Nothing but a setting line; a review line with no grade; a review line, hear, grade 2 | Review, hear, grade 2 (heard with help), marked `ladder` | It is a real listening review in the log | Adds 4 points (points are not shown yet) |
-| Ladder and the miss on the same day | Ladder overrides; first line wins (old rule); the question's answer wins in any order | The answer wins, in `replay` | A lesson writes its answers when it ends, after the ladder, so "first wins" would have erased the miss | Offered only right after a miss, so in practice it does not move the card's due day. It counts when the answer is undone or there is none that day |
-| Line with no listening card (talk reply, word whose hearing is not open yet) | Make a card; make none | Make none | A card for a talk line can never be asked and would inflate the due count | For these the line is only a day of work and points |
+| What the ladder does to the card | count it when no answer that day; grade it as a miss; never schedule from it | never schedule from it | a lesson writes its answers at the end, so a ladder could be the only line and turn a miss into a success | a finished ladder does not move the due day |
+| Line with no listening card (talk reply, unopened word) | make a card; make none | make none | a talk line can never be asked | only a day of work and points |
 | Daily limit | Count it in today's reviews; do not | Do not (`due` not set) | It is extra practice, not a due card | Not in "cards reviewed today" |
 | Sound at each step | A button only; play when the step opens | Plays on the tap that opens the step, with "Play again" | Phones allow sound from a tap | A sound starts without a separate Play press |
 | Words in "normal again" | Keep on screen; hide | Hide (shown in "read" and "say aloud") | The step is for the ear | None known |
 | Climbing twice | Write each time; once per miss | Once per miss | No points for repeating | After a page reload it could write a second line; the schedule ignores it |
-| Loading | Lazy file; part of Lesson and Review | Part of them | Simple, and still under the limit | /lesson first load 197.0 to 198.1 KB of 200 KB |
+| Loading | part of Lesson and Review; fetched at the first miss | fetched at the first miss | /lesson was at 199.5 of 200 KB | a first visit gone offline before saving has no button |
 
 ### Reply, repeat aloud, say why (W-20)
 

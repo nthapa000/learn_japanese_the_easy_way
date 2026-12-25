@@ -57,24 +57,12 @@ const answer = (day: string, grade: 1 | 3, item = 'h_a') => ev(day, { item, skil
 const card = (evs: Ev[], key = 'h_a:hear') => replay(evs, '2026-03-20').get(key)
 
 describe('a finished ladder', () => {
-  it('is a listening review on a day with no answer of its own', () => {
-    const c = card([answer('2026-03-01', 3), heard('2026-03-10')])!
-    expect(c.last).toBe('2026-03-10')
-    expect(c.reps).toBe(2)
-  })
-  it('never takes the place of the answer given that day, in either order', () => {
+  // a lesson writes its answers only when it ends, so a ladder can be the one line of a missed day
+  it('never moves a card, so a miss cannot turn into a success', () => {
+    const before = card([answer('2026-03-01', 3)])
+    expect(card([answer('2026-03-01', 3), heard('2026-03-10')])).toEqual(before)
     const miss = answer('2026-03-10', 1)
-    const want = card([answer('2026-03-01', 3), miss])
-    expect(card([answer('2026-03-01', 3), miss, heard('2026-03-10')])).toEqual(want)
-    // a lesson writes its answers when it ends, after the ladder
-    expect(card([answer('2026-03-01', 3), heard('2026-03-10'), { ...miss, at: '2026-03-10T11:00:00.000Z' }])).toEqual(
-      want,
-    )
-  })
-  it('counts again once that answer is taken back', () => {
-    const miss = answer('2026-03-10', 1)
-    const undo = ev('2026-03-10', { kind: 'setting', data: { undo: miss.id } })
-    expect(card([answer('2026-03-01', 3), miss, heard('2026-03-10'), undo])!.lapses).toBe(0)
+    expect(card([answer('2026-03-01', 3), miss, heard('2026-03-10')])).toEqual(card([answer('2026-03-01', 3), miss]))
   })
   it('makes no card, as a line of talk could never be asked', () => {
     expect(card([heard('2026-03-10', 't-1')], 't-1:hear')).toBeUndefined()

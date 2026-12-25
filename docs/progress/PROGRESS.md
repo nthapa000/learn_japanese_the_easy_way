@@ -456,5 +456,6 @@ Measured on a slowed phone and slow 4G, on a test server (not a real phone).
 - Finishing it is saved as a listening review. Closing part way saves nothing.
 - No new Japanese. The words come from the course files.
 - Not done: scenes do not offer it, and nobody has listened to the clips at these speeds.
+- Review round 1 found: finishing the ladder and leaving a lesson could save a missed line as remembered. Fixed: the ladder is logged but never moves a card. It now loads only after a miss.
 
 <img src="img/w21-listening.png" width="220" alt="The listening ladder">
