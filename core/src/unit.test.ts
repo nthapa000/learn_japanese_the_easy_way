@@ -7,7 +7,7 @@ import { checkLesson, reviewAsk, type Ask, type Pool } from './lesson.ts'
 import { act, start, type Play } from './player.ts'
 import { replay } from './sched.ts'
 import { finished, nextLesson, points } from './score.ts'
-import { checkLines, testCheck, testId, testName, testSpan } from './unit.ts'
+import { checkLines, comesBack, testCheck, testId, testName, testSpan } from './unit.ts'
 
 const { index, files } = make(load(resolve(import.meta.dirname, '../../content')))
 const units = index.units.map((u) => JSON.parse(files[index.files[`unit-${u.n}`]!]!) as UnitFile)
@@ -184,5 +184,14 @@ describe('after a unit check', () => {
     const lines = checkLines(sit(q, 0), 'u09l09', [units[8]!], false)
     expect(lines.filter((e) => e.kind === 'lesson').map((e) => e.item)).toEqual(['u09l09'])
     expect(lines.at(-1)!.data.out).toBeUndefined()
+  })
+})
+
+describe('the promise on the result screen', () => {
+  it('is made only for a miss that gets a card', () => {
+    const miss = { item: 'a', skill: 'see' as const, right: false }
+    expect(comesBack([miss])).toBe(true)
+    expect(comesBack([{ ...miss, once: true }])).toBe(false)
+    expect(comesBack([{ ...miss, right: true }])).toBe(false)
   })
 })

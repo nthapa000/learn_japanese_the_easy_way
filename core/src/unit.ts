@@ -47,6 +47,9 @@ export function testCheck(units: readonly UnitFile[], pool: Pool, seed: string):
   return checkLesson(asked, pool, seed)
 }
 
+// a reply heard in a conversation is scored but has no card, so nothing of it comes back
+export const comesBack = (log: Play['log']) => log.some((l) => !l.right && !l.once)
+
 type Line = Pick<Ev, 'kind' | 'item' | 'skill' | 'grade' | 'data'>
 
 const holds = (u: UnitFile, i: string) => [u.kana, u.words, u.kanji, u.gram].some((l) => l.some((x) => x.id === i))

@@ -14,6 +14,7 @@ import {
   type Play,
   type Step,
   noteFor,
+  comesBack,
 } from '@n5/core'
 import { useEffect, useRef, useState, type FormEvent } from 'react'
 import { Link, useParams } from 'react-router'
@@ -274,6 +275,7 @@ function Summary({
   saved: boolean
 }) {
   const { right, all } = score(play)
+  const back = comesBack(play.log)
   const pass = !!results(play, '').at(-1)!.data.pass
   const test = kind === 'test'
   return (
@@ -292,7 +294,7 @@ function Summary({
         <p>{saved ? 'Its lessons are marked done.' : 'This browser would not save it, so the map will not change.'}</p>
       )}
       {test && !pass && <p>8 of 10 passes. Nothing on your map has changed.</p>}
-      {kind !== 'lesson' && saved && right < all && <p>What you missed comes back in your reviews tomorrow.</p>}
+      {kind !== 'lesson' && saved && back && <p>What you missed comes back in your reviews tomorrow.</p>}
       {!pass && kind === 'lesson' && <p>Do it once more to light this lantern.</p>}
       {!pass && kind === 'check' && <p>Your lessons stay done. Try the check again when you like.</p>}
       <Link className="btn btn-main w-full" to="/">
