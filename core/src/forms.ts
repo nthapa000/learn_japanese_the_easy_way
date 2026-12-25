@@ -76,6 +76,7 @@ const SAME: [RegExp, string][] = [
   [/なければなりません$/, 'なくてはいけません'],
   [/なければなりません$/, 'なければいけません'],
   [/なければなりません$/, 'なくてはなりません'],
+  [/なくてはいけません$/, 'なければなりません'],
 ]
 export function spellings(form: string): string[] {
   const all = [form]
@@ -86,6 +87,19 @@ export function spellings(form: string): string[] {
     }
   return all
 }
+
+// the parts of an English meaning, without the notes in brackets
+export const senses = (en: string) =>
+  en
+    .toLowerCase()
+    .replace(/\([^)]*\)/g, '')
+    .split(/[,;/]/)
+    .map((s) => s.trim())
+    .filter(Boolean)
+
+type Named = { k: string; en: string }
+// one word in two kanji, such as 観る and 見る: x is read the same and means all that w does
+export const rewrites = (w: Named, x: Named) => w.k === x.k && senses(w.en).every((p) => senses(x.en).includes(p))
 
 // verbs and adjectives of the lessons taken so far, so no question asks for a word not met
 export function formsOf(units: readonly UnitFile[], lessons: readonly { words: readonly string[] }[]): Forms[] {
@@ -110,7 +124,10 @@ const mark = ([w, k]: [string, string]) => (w === k || !/[一-龥々]/.test(w) ?
 // n typed questions on different words the learner knows
 export function formAsks(
   gram: string,
-  pool: { forms?: readonly Forms[]; words: readonly { id: string; en: string; hi?: string }[] },
+  pool: {
+    forms?: readonly Forms[]
+    words: readonly { id: string; w?: string; k?: string; en: string; hi?: string }[]
+  },
   r: Rnd,
   n: number,
 ): Extract<Ask, { t: 'type' }>[] {
@@ -128,6 +145,11 @@ export function formAsks(
       const [w, k] = f.f[key]!
       const other = key === 'negative' ? (f.alt ?? []) : []
       const word = pool.words.find((x) => x.id === f.id)
+      // the keyboard may offer the other kanji of the same word
+      const too = pool.words.filter(
+        (x) => word?.k && x.id !== f.id && x.w && rewrites({ k: word.k, en: word.en }, { k: x.k!, en: x.en }),
+      )
+      const written = [f.h, ...too.map((x) => x.w)].flatMap((h) => inKanji({ ...f, ...(h && { h }) }, k))
       return {
         t: 'type',
         id: `f${i}-${gram}`,
@@ -140,7 +162,7 @@ export function formAsks(
           ...(word && { en: word.en }),
           ...(word?.hi && { hi: word.hi, of: word.id }),
         },
-        ok: [...new Set([w, k, ...other, ...inKanji(f, k)].flatMap(spellings))],
+        ok: [...new Set([w, k, ...other, ...written].flatMap(spellings))],
         show: mark([w, k]),
       }
     })
