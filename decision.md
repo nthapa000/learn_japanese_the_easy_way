@@ -816,6 +816,16 @@ Each entry gives what was weighed, what was picked and why, and what it costs. E
 | Release list | A script, or a page | `docs/release.md` | The task asks for a list; the host steps are clicks | Followed by hand |
 | Way back | Redeploy old commit only, or host rollback first | Host rollback, rebuild as the fallback | No build needed, so fastest | Needs the dashboard; not tried |
 
+### Exam reading questions (C-09)
+
+| Choice | What was weighed | Picked | Why | Cost |
+|---|---|---|---|---|
+| New text or not | Write 15 new items, or use what is there | Use the 15 already in `mock_exams.json` | They were written and checked with the pack. No new Japanese | None |
+| Where they show | New screen, or the exam lessons | u34l04 (short and longer text), u34l05 (notice) | Same player as the other exam lessons | u34l05 has one question until exam mode |
+| Notice | List of lines, or a table | A real table; short cells never break | The task asks for a table; "9:10" split in two is unreadable | Smaller text inside the table |
+| Question under a text | Centred, or from the left | From the left | It reads like the text above it | None |
+| Sets x1 and x2 | Open in lessons, or keep for mocks | Keep for mocks | A mock must be unseen | Checked in tests by swapping the file |
+
 ### Reply, repeat aloud, say why (W-20)
 
 - "Hear it and reply" uses the unit's own conversation: the answer is the next line, the other two choices are other lines of it. It sits in the unit check, two at most. Weighed: writing new reply lines, which would be Japanese with no source. Cost: now and then a wrong line could pass as a reply.

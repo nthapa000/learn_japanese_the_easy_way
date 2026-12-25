@@ -20,12 +20,12 @@ const shown = (s: Ask) => {
   throw new Error(`${s.id} is a ${s.t}`)
 }
 
-describe('words and grammar questions', () => {
+describe('written questions', () => {
   const all = sets.map((x) => ({ x, steps: examSteps(x.qs, x.id) }))
 
-  it('loads 114, in the exam order', () => {
-    expect(all.flatMap((a) => a.steps)).toHaveLength(114)
-    for (const { x, steps } of all) expect(steps.map((s) => s.id)).toEqual(x.qs.slice(0, 38).map((q) => q.id))
+  it('loads 129, in the exam order', () => {
+    expect(all.flatMap((a) => a.steps)).toHaveLength(129)
+    for (const { x, steps } of all) expect(steps.map((s) => s.id)).toEqual(x.qs.slice(0, 43).map((q) => q.id))
   })
 
   it('lets the robot player get every one right', () => {
@@ -39,7 +39,7 @@ describe('words and grammar questions', () => {
         p = act(act(p, 'ok'), 'next')
       }
       // scored, with no review card: a question is not a thing to remember
-      expect(results(p, 'x')).toEqual([{ kind: 'lesson', item: 'x', data: { pass: true, right: 38, all: 38 } }])
+      expect(results(p, 'x')).toEqual([{ kind: 'lesson', item: 'x', data: { pass: true, right: 43, all: 43 } }])
     }
   })
 
@@ -79,8 +79,25 @@ describe('words and grammar questions', () => {
     expect(plain(s.show)).toBe('わたしはまいあさバスで学校へ行きます。')
   })
 
+  it('asks each reading question under its text or notice', () => {
+    for (const { x, steps } of all) {
+      const read = steps.slice(38)
+      expect(read).toHaveLength(5)
+      for (const s of read) {
+        const q = x.qs.find((y) => y.id === s.id)!
+        if (s.t !== 'pick') throw new Error(s.t)
+        expect(s.q.m).toBe(text(q.prompt!))
+        if (q.passage) expect(s.q.passage).toBe(text(q.passage))
+        else {
+          expect(s.q.notice!.title).toBe(text(q.notice!.title))
+          expect(s.q.notice!.rows).toEqual(q.notice!.rows.map((r) => r.map(text)))
+        }
+      }
+    }
+  })
+
   it('puts the text above its four gaps', () => {
-    const gaps = all[0]!.steps.filter((s) => s.t === 'pick' && s.q.passage)
+    const gaps = all[0]!.steps.filter((s) => s.t === 'pick' && s.q.passage && !s.q.m)
     expect(gaps.map((s) => (s as { ask: string }).ask)).toEqual([1, 2, 3, 4].map((n) => `What goes in (${n})?`))
   })
 })
@@ -92,15 +109,15 @@ describe('the exam lessons', () => {
       .flatMap((u) => u.lessons)
     const x0 = sets[0]!
     let n = 0
-    for (const [id, part] of Object.entries(EXAM_ROWS)) {
+    for (const [id, parts] of Object.entries(EXAM_ROWS)) {
       expect(rows.find((l) => l.id === id)!.state, id).not.toBe('soon')
       expect(rows.find((l) => l.id === id)!.title, id).toBeTruthy()
       n += examSteps(
-        x0.qs.filter((q) => q.part === part),
+        x0.qs.filter((q) => parts.includes(q.part)),
         id,
       ).length
     }
-    expect(n).toBe(38)
+    expect(n).toBe(43)
     expect(rows.find((l) => l.id === 'u33l05')!.state).toBe('soon')
   })
 })

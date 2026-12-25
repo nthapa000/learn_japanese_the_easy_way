@@ -1,4 +1,4 @@
-// the exam's words and grammar lessons
+// the exam's written lessons
 import { expect, test } from '@playwright/test'
 import AxeBuilder from '@axe-core/playwright'
 import { walk } from './walk.ts'
@@ -11,6 +11,8 @@ for (const [id, drawn] of [
   ['u33l03', 'main [lang=ja] span.border-b-4'],
   ['u33l04', 'main button[aria-pressed]'],
   ['u34l03', 'main .card p[lang=ja]'],
+  ['u34l04', 'main .card p[lang=ja]'],
+  ['u34l05', 'main table[lang=ja]'],
 ] as const)
   test(`exam lesson ${id}: fits, reads in the dark and at large text, and ends`, async ({ page }) => {
     test.slow()
@@ -47,6 +49,23 @@ test('the reason shows only after the answer', async ({ page }) => {
   await page.getByRole('button', { name: 'で', exact: true }).click()
   await check.click()
   await expect(why).toBeVisible()
+})
+
+// the lessons use the first paper, so the other two are put in its place
+test.describe('every notice', () => {
+  test.use({ serviceWorkers: 'block' })
+  for (const set of ['x1', 'x2'])
+    test(`the ${set} notice fits a narrow phone`, async ({ page, request }) => {
+      const ix = await (await request.get('/c/index.json')).json()
+      const other = await (await request.get(`/c/${ix.files[set]}`)).body()
+      await page.route(`**/c/${ix.files['x0']}`, (r) => r.fulfill({ contentType: 'application/json', body: other }))
+      await page.setViewportSize({ width: 360, height: 640 })
+      await page.goto('/lesson/u34l05')
+      const t = page.locator('main table')
+      await expect(t).toBeVisible()
+      expect(await t.evaluate((e) => e.scrollWidth <= e.parentElement!.clientWidth)).toBe(true)
+      expect(await page.evaluate(narrow)).toBeLessThanOrEqual(360)
+    })
 })
 
 // the right choice of a spelling question would be the one that reads like the prompt

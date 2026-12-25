@@ -55,7 +55,7 @@ export async function loadLesson(id: string): Promise<Loaded | null> {
   const d = lessonData(units, id)
   // the exam lessons practise from the practice paper, written for this course
   const part = EXAM_ROWS[id]
-  const exam = part ? (await json<ExamFile>(`/c/${ix.files['x0']}`)).qs.filter((q) => q.part === part) : undefined
+  const exam = part ? (await json<ExamFile>(`/c/${ix.files['x0']}`)).qs.filter((q) => part.includes(q.part)) : undefined
   return d && { ...d, v: ix.v, ...(exam && { exam }) }
 }
 

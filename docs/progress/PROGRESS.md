@@ -467,3 +467,13 @@ Measured on a slowed phone and slow 4G, on a test server (not a real phone).
 - Ten browser test files changed and one was added, as the new rules refuse the style tags they added.
 - Not done: nothing is on a real host yet, so going back in under five minutes is not proven. No screen changed.
 - Review round 1 found: a release that changed only the headers would not reach people who already have the app. Fixed, with a test.
+
+## 25 December: exam reading questions (C-09)
+
+- Short texts, one longer text and a notice now work in the exam lessons of unit 34.
+- Notices are real tables. All three fit a 360 px phone.
+
+<img src="img/c09-reading.png" width="660" alt="Three exam notices as tables on a narrow phone, each with its question and four choices">
+
+- Checks: 560 unit tests, exam and access browser tests.
+- Not done: exam mode with a clock (W-38), a native speaker's read.

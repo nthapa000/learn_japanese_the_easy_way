@@ -8,6 +8,7 @@ import { Opt, type Mark } from '../parts/Opt.tsx'
 import { Tap } from '../parts/Tap.tsx'
 import { usePrefs } from '../prefs.ts'
 import { Hear, say } from './Hear.tsx'
+import { Notice } from './Notice.tsx'
 
 export type Answer = number | string | number[] | null
 
@@ -48,6 +49,7 @@ export function Ask({ s, phase, val, missed, onVal }: Props) {
               <Ja m={s.q.passage} gap part />
             </p>
           )}
+          {s.q.notice && <Notice n={s.q.notice} />}
           {s.q.m &&
             !hidden &&
             (s.q.big ? (
@@ -58,7 +60,13 @@ export function Ask({ s, phase, val, missed, onVal }: Props) {
               // tapping a word would give the answer away, so only afterwards
               <Tap m={s.q.m} className="text-3xl" gap={exam} part={exam} />
             ) : (
-              <Ja m={s.q.m} className={exam ? 'text-2xl' : 'text-3xl'} gap={exam} part={exam} />
+              <Ja
+                m={s.q.m}
+                // a question under a text is read from the left, as the text is
+                className={s.q.passage || s.q.notice ? 'w-full text-left text-xl' : exam ? 'text-2xl' : 'text-3xl'}
+                gap={exam}
+                part={exam}
+              />
             ))}
           {s.q.en && (
             <div>
