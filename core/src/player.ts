@@ -63,7 +63,8 @@ export function judge(s: Ask, a: number | string | number[]): boolean {
   if (s.t === 'pick' || s.t === 'part' || s.t === 'star') return a === s.ans
   if (s.t === 'type') return check(String(a), s.ok).ok
   if (s.t !== 'tiles' || !Array.isArray(a)) return false
-  return plain(a.map((i) => s.tiles[i]).join(' ')).replace(/[。、]/g, '') === s.ok
+  const got = plain(a.map((i) => s.tiles[i]).join(' ')).replace(/[。、]/g, '')
+  return got === s.ok || !!s.also?.includes(got)
 }
 
 // the answer as words, to keep or to explain

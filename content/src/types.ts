@@ -61,6 +61,7 @@ export interface Line {
   m: string
   en: string
   hi?: string
+  fair?: string[] // other lines that answer this one as well as the next does
 }
 export interface Phrase {
   id: string

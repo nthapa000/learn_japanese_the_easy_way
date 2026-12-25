@@ -3,6 +3,7 @@ import { clean } from './check.ts'
 import type { Skill } from './events.ts'
 import { formAsks, type Forms } from './forms.ts'
 import { groups, plain, spaced } from './ja.ts'
+import { otherOrders } from './order.ts'
 import { mix, seeded, type Rnd } from './rnd.ts'
 
 export interface Opt {
@@ -41,7 +42,8 @@ export type Step =
   | (Base & { t: 'pick'; ask: string; q: Q; opts: Opt[]; ans: number })
   // sent marks a whole sentence, the only typed answer that can miss a particle
   | (Base & { t: 'type'; ask: string; q: Q; ok: string[]; show: string; snd?: string; sent?: boolean })
-  | (Base & { t: 'tiles'; ask: string; q: Q; tiles: string[]; ok: string; show: string; snd?: string })
+  // also holds the other word orders that are just as right
+  | (Base & { t: 'tiles'; ask: string; q: Q; tiles: string[]; ok: string; also?: string[]; show: string; snd?: string })
   | (Base & {
       t: 'part'
       ask: string
@@ -101,6 +103,15 @@ const clash = (a: Word, b: Word) =>
   // a learner may read the Hindi alone
   (!!a.hi && a.hi === b.hi) ||
   parts(a.en).some((p) => parts(b.en).includes(p))
+
+// another word that holds all of this meaning, such as "side, beside" for "beside".
+// A note on this one, such as (very formal), allows no other
+const also = (w: Word, x: Word) => {
+  if (w.same.includes(x.id) && x.en === w.en) return true
+  // the content marks which notes are about the same thing. An unmarked word with a note is another thing
+  const note = w.same.includes(x.id) ? '(before' : '('
+  return x !== w && !w.en.includes('(') && !x.en.includes(note) && parts(w.en).every((p) => parts(x.en).includes(p))
+}
 
 // wrong options: same word class, nearest in the course first, never a second right answer
 export function wrong(w: Word, pool: readonly Word[], n: number, r: Rnd): Word[] {
@@ -185,7 +196,10 @@ export function gapOf(s: Sent, r: Rnd): { before: string; after: string; opts: s
 
 // at most eight tiles of the sentence, and one spare, or the screen turns into a puzzle about fingers
 export function tilesOf(m: string, max = 8): string[] {
-  const g = groups(m).map((x) => x.replace(/[。、]/g, ''))
+  // two halves joined by "but" are two tiles, though the content writes them as one
+  const g = groups(m)
+    .flatMap((x) => x.split(/(?<=(?:が|けど|けれども)、)/))
+    .map((x) => x.replace(/[。、]/g, ''))
   while (g.length > max) {
     let k = 0
     for (let i = 1; i < g.length - 1; i++) if (plain(g[i]! + g[i + 1]!).length < plain(g[k]! + g[k + 1]!).length) k = i
@@ -287,7 +301,8 @@ export function maker(u: UnitFile, pool: Pool, r: Rnd) {
       ask: 'Type it in Japanese',
       // Hindi shared with another word cannot say which one to type, so English does
       q: { en: w.en, ...(!pool.words.some((x) => x.id !== w.id && x.hi === w.hi) && asked(w)) },
-      ok: [w.w, w.k].map((x) => x.replaceAll('〜', '')),
+      // the question shows only the meaning, so every word for it is right
+      ok: [w, ...pool.words.filter((x) => also(w, x))].flatMap((x) => [x.w, x.k]).map((x) => x.replaceAll('〜', '')),
       show: wm(w),
       snd: w.id,
     }),
@@ -445,6 +460,7 @@ export function maker(u: UnitFile, pool: Pool, r: Rnd) {
         q: { en: s.en, ...asked(s) },
         tiles: m,
         ok: plain(s.m).replace(/[。、]/g, ''),
+        also: otherOrders(s.m, s.g).map((x) => plain(x).replace(/[。、]/g, '')),
         show: s.m,
         snd: s.id,
       }
@@ -457,7 +473,7 @@ export function maker(u: UnitFile, pool: Pool, r: Rnd) {
       recall: true,
       ask: 'Say it in Japanese',
       q: { en: s.en, ...asked(s) },
-      ok: [plain(s.m), spaced(s.m)],
+      ok: [s.m, ...otherOrders(s.m, s.g)].flatMap((x) => [plain(x), spaced(x)]),
       sent: true,
       show: s.m,
       snd: s.id,
@@ -492,6 +508,12 @@ export function maker(u: UnitFile, pool: Pool, r: Rnd) {
   return { kq, wq, jq, gq, produce, silent, twin, echo }
 }
 
+// the sentences in a line, to see that two lines share one
+const said = (m: string) =>
+  plain(m)
+    .split(/[。？?！!]/)
+    .filter(Boolean)
+
 // hear a line of the unit's conversation and pick what comes next
 export function replies(u: UnitFile, r: Rnd): Ask[] {
   const lines = u.talk?.lines ?? []
@@ -499,10 +521,19 @@ export function replies(u: UnitFile, r: Rnd): Ask[] {
     const b = lines[i + 1]!
     if (a.who === b.who) return []
     const seen = new Set([plain(a.m), plain(b.m)])
+    // a line that repeats a greeting of either would be a fair reply too
+    const near = new Set([...said(a.m), ...said(b.m)])
     const bad = mix(lines, r)
-      .filter((x) => !seen.has(plain(x.m)) && seen.add(plain(x.m)))
+      .filter(
+        (x) =>
+          !a.fair?.includes(x.id) &&
+          !said(x.m).some((s) => near.has(s)) &&
+          !seen.has(plain(x.m)) &&
+          seen.add(plain(x.m)),
+      )
       .slice(0, 2)
-    if (bad.length < 2) return []
+    // a short talk may have one fair wrong line only, and two choices are better than none
+    if (!bad.length) return []
     const { opts, ans } = place(b, bad, r)
     return {
       t: 'pick' as const,
@@ -531,7 +562,9 @@ function ruled(q: Ask, g: Gram, all: readonly Gram[], r: Rnd): Ask {
   // a wrong choice must not be something the sentence also does
   const bad = mix(
     [...new Map(all.map((x) => [x.id, x])).values()].filter(
-      (x) => x.id !== g.id && x.en !== g.en && !pieces(x.pat).some((p) => said.includes(p)),
+      // the present form of a past rule is in the sentence too
+      (x) =>
+        x.id !== g.id && !g.id.startsWith(`${x.id}_`) && x.en !== g.en && !pieces(x.pat).some((p) => said.includes(p)),
     ),
     r,
   ).slice(0, 2)
