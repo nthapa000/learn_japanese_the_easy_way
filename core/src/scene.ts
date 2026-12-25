@@ -88,8 +88,9 @@ export interface SceneS {
   tried: number
   done: boolean
 }
-export const startScene = (t: Talk, seed?: string): SceneS => ({
-  takes: takes(t, seed),
+// n cuts the play short, for a scene that is only half open
+export const startScene = (t: Talk, seed?: string, n?: number): SceneS => ({
+  takes: takes(t, seed).slice(0, n),
   t: 0,
   i: 0,
   again: [],
@@ -136,7 +137,8 @@ export function sceneDue(evs: readonly Ev[], id: string): { plays: number; due: 
   let plays = 0
   let due: string | null = null
   for (const e of sortEvs(evs)) {
-    if (e.kind !== 'scene' || e.item !== id) continue
+    // a short play sets no replay days
+    if (e.kind !== 'scene' || e.item !== id || e.data.short) continue
     // playing early is welcome, but only a play that was due moves the plan on
     if (plays > 0 && (due === null || e.day < due)) continue
     due = plays < RETURN.length ? addDays(e.day, RETURN[plays]!) : null

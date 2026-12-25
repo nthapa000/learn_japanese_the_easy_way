@@ -1,4 +1,4 @@
-import { dayOf, home, testId, type LessonState } from '@n5/core'
+import { dailyCap, dayOf, home, testId, type LessonState } from '@n5/core'
 import { useEffect, useState } from 'react'
 import { Link, useNavigate } from 'react-router'
 import { index, unitOf } from '../data.ts'
@@ -22,7 +22,8 @@ export function Component() {
         const db = await store()
         const evs = db ? await db.all() : []
         const now = Date.now()
-        const made = home(ix, evs, dayOf(now, new Date(now).getTimezoneOffset()))
+        const cap = dailyCap(await db?.get('pace', 0))
+        const made = home(ix, evs, dayOf(now, new Date(now).getTimezoneOffset()), cap)
         const half = made.next && (await db?.get<unknown>(`play:${made.next.id}`, null))
         // a newcomer hears あ first, before the map
         if (!off && !evs.length && !half && !started()) return void go('/start', { replace: true })

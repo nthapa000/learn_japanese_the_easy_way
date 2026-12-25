@@ -1,5 +1,6 @@
 import AxeBuilder from '@axe-core/playwright'
 import { expect, test, type Page } from '@playwright/test'
+import { atUnit } from './seed.ts'
 
 const FIVE = [
   ['c_s01', 'First day on the team'],
@@ -15,6 +16,8 @@ test.beforeEach(async ({ page }) => {
   await page.addInitScript(() =>
     Object.assign(window, { SpeechRecognition: undefined, webkitSpeechRecognition: undefined }),
   )
+  // far enough on that these scenes have all their takes
+  await atUnit(page, 31)
 })
 
 // plays whatever the screen asks, not always rightly, until the curtain
@@ -49,11 +52,11 @@ for (const [id, title] of FIVE)
     await expect(page.getByText(/Play it again on/)).toBeVisible()
   })
 
-test('the list shows the five scenes, and a played one says when to come back', async ({ page }) => {
+test('a played scene says when to come back', async ({ page }) => {
   test.slow()
   await page.goto('/')
   await page.getByRole('link', { name: 'Conversations' }).click()
-  for (const [, title] of FIVE) await expect(page.getByRole('link', { name: title })).toBeVisible()
+  await page.getByRole('button', { name: 'Software team' }).click()
   await page.getByRole('link', { name: 'First day on the team' }).click()
   await play(page)
   await page.getByText('What this scene rests on').click()
@@ -85,7 +88,7 @@ const hears = (page: Page, say: string | null) =>
 
 async function toMemory(page: Page) {
   const main = page.locator('footer .btn-main')
-  const speak = page.getByRole('button', { name: 'Speak' })
+  const speak = page.getByRole('button', { name: 'Speak', exact: true })
   for (let n = 0; n < 300; n++) {
     if (await speak.isVisible()) return
     const opt = page.locator('main [data-opt]:enabled:not([aria-pressed="true"])').first()
@@ -102,7 +105,7 @@ test('take 4 says how close the spoken line was', async ({ page }) => {
   await page.goto('/scene/c_s02')
   await toMemory(page)
   await expect(page.getByText(/speech service/)).toBeVisible()
-  await page.getByRole('button', { name: 'Speak' }).click()
+  await page.getByRole('button', { name: 'Speak', exact: true }).click()
   await expect(page.getByRole('status')).toContainText('I heard something else: こんばんは')
   await expect(page.getByRole('button', { name: 'I had it' })).toBeVisible()
 })
@@ -111,9 +114,9 @@ test('take 4 carries on when the microphone is refused', async ({ page }) => {
   await hears(page, null)
   await page.goto('/scene/c_s02')
   await toMemory(page)
-  await page.getByRole('button', { name: 'Speak' }).click()
+  await page.getByRole('button', { name: 'Speak', exact: true }).click()
   await expect(page.getByRole('status')).toContainText('not allowed')
-  await expect(page.getByRole('button', { name: 'Speak' })).toHaveCount(0)
+  await expect(page.getByRole('button', { name: 'Speak', exact: true })).toHaveCount(0)
   await page.getByRole('button', { name: 'Show my line' }).click()
   await expect(page.getByRole('button', { name: 'I had it' })).toBeVisible()
 })
@@ -153,7 +156,7 @@ test('a wrong tense is not called clear', async ({ page }) => {
   await hears(page, 'はい昨日はログイン画面のバグを直します')
   await page.goto('/scene/c_s02')
   await toMemory(page)
-  await page.getByRole('button', { name: 'Speak' }).click()
+  await page.getByRole('button', { name: 'Speak', exact: true }).click()
   await expect(page.getByRole('status')).toContainText(/I heard/)
   await expect(page.getByRole('status')).not.toContainText('clearly')
 })

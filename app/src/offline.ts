@@ -3,7 +3,6 @@ import type { Talk, UnitFile } from '@n5/content'
 import { clipsOf, clipsOfTalk } from '@n5/core'
 import { index } from './data.ts'
 import { getMeaning } from './meaning.ts'
-import { OPEN } from './scene/data.ts'
 
 // a few at a time, so a lesson that is being played is not held up
 const AT_ONCE = 6
@@ -41,7 +40,8 @@ export async function saveUnits(n: number) {
     const file = (await (await fetch(`/c/${ix.files[`unit-${u.n}`]}`)).json()) as UnitFile
     await clips(both(clipsOf(file)))
   }
-  for (const id of OPEN.filter((x) => ix.files[x])) {
+  // the scenes that can be played by then
+  for (const { id } of ix.scenes.filter((s) => s.easy || s.from <= n + 1)) {
     const t = (await (await fetch(`/c/${ix.files[id]}`)).json()) as Talk
     await clips(both(clipsOfTalk(t)))
   }

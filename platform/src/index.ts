@@ -7,6 +7,8 @@ export interface Platform {
     // text is read by the device's own voice if the clip cannot play
     play(id: string, o?: { slow?: boolean; text?: string }): Promise<void>
     stop(): void
+    // the speed of every voice, and whether the little effects sound
+    tune(o: { speed: number; fx: boolean }): void
     // keeps the sound of a unit for offline use
     get(ids: string[], onPct?: (p: number) => void): Promise<void>
     has(id: string): Promise<boolean>
