@@ -15,3 +15,4 @@
 - Konbini counter: orders of three things (the course has order lines with one or two only), and recorded voices for the orders in place of the device voice (from W-43).
 - Exam data: in the `kana` field of the first notice, 土 and 日 as day names are written つち and ひ. It is not shown today; fix before anything reads it aloud (from C-09).
 - Listening exam: save its clips before the earlier units when unit 35 is next, and say so when a clip cannot play (from C-10).
+- Mock exam: a paper finished by the clock moves on with no word about it. Say that time ran out (from W-38).
