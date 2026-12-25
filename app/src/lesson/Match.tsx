@@ -5,6 +5,7 @@ import { Ja } from '../parts/Ja.tsx'
 import { Meaning } from '../parts/Meaning.tsx'
 import { Opt, type Mark } from '../parts/Opt.tsx'
 import { usePrefs } from '../prefs.ts'
+import { say } from './Hear.tsx'
 import { store } from '../store.ts'
 
 interface Props {
@@ -31,14 +32,17 @@ export function Match({ s, val, onVal }: Props) {
   const join = (i: number) => {
     if (sel === null) return
     setSel(null)
-    if (i === sel) onVal([...val, i])
+    const right = i === sel
+    say(right ? 'fx/right' : 'fx/wrong')
+    if (right) onVal([...val, i])
     else setMiss([sel, i])
   }
 
   return (
     <div className="flex flex-col gap-3">
       <Clock stop={done} />
-      <div className="grid grid-cols-2 gap-3">
+      {/* sized in rem: large text gets one column, not a word broken at every letter */}
+      <div className="grid grid-cols-[repeat(auto-fit,minmax(min(100%,8rem),1fr))] gap-3">
         <div ref={left} role="group" aria-label="Japanese" className="flex flex-col gap-3">
           {s.pairs.map((p, i) => (
             <Opt
@@ -74,7 +78,7 @@ export function Match({ s, val, onVal }: Props) {
               ? 'Now pick its meaning'
               : val.length
                 ? `Matched. ${s.pairs.length - val.length} to go`
-                : 'Pick a word on the left'}
+                : 'Pick a Japanese word'}
       </p>
     </div>
   )

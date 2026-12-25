@@ -111,10 +111,11 @@
   transition:
     transform 90ms ease-out,
     background-color 120ms;
-  &:active:not(:disabled) {
+  &:active:not(:disabled, [aria-disabled='true']) {
     transform: translateY(2px) scale(0.985);
   }
-  &:disabled {
+  &:disabled,
+  &[aria-disabled='true'] {
     opacity: 0.45;
     cursor: default;
   }
@@ -158,7 +159,8 @@
   *::after {
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
-    transition-duration: 0.01ms !important;
+    /* none at all: a short one still hands a new colour down one frame at a time */
+    transition-duration: 0s !important;
   }
 }
 :root[data-calm] *,
@@ -166,7 +168,7 @@
 :root[data-calm] *::after {
   animation-duration: 0.01ms !important;
   animation-iteration-count: 1 !important;
-  transition-duration: 0.01ms !important;
+  transition-duration: 0s !important;
 }
 
 /* a puppet that is talking */

@@ -7,6 +7,7 @@ export const CHOICES = {
   speed: [1, 0.8, 1.2],
   calm: [false, true],
   fx: [true, false],
+  keys: [true, false],
   theme: ['auto', 'light', 'dark'],
 } as const
 export type Prefs = { -readonly [K in keyof typeof CHOICES]: (typeof CHOICES)[K][number] }

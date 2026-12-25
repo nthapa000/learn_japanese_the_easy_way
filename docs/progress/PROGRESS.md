@@ -391,3 +391,14 @@ Checks: 213 unit tests and 32 browser tests pass. Review of [#8](https://github.
 - Not done: the timed paper, review cards from misses, and a read by a native speaker. Long passages wrap unevenly.
 
 <img src="img/c08-exam.png" width="220" alt="An exam question with a marked word">
+
+## 25 December: access for everyone
+
+- An automatic accessibility check now runs on every screen, light and dark, at normal and 200% text. It found no serious fault that stays.
+- Fixed: keyboard focus was lost in one scene step, right and wrong were not always shown by colour, icon and sound, and matching words broke apart at 200% text.
+- New: a switch in Settings to turn the number keys off.
+- Not done: no screen reader was run. A person has to try one lesson and one scene. Furigana may be read out twice.
+- The new tests add about 3 minutes here; on GitHub they added far more than the 1.5 to 2 minutes estimated: the run took 15.1 of its 16 minutes. The review caught it, and the 200% contrast passes were dropped.
+- Review round 1 also found: a green or red mark on a line that nobody judged, the screen reader line in English for a Hindi learner, the keyboard lost after a failed Speak, and a matching test that could not fail. All fixed, with tests.
+
+<img src="img/w30-access.png" width="220" alt="A screen from the access check">

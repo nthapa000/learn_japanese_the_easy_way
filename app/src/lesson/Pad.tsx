@@ -1,6 +1,8 @@
 // draw a character stroke by stroke, with help that can be taken away
 import { judgeStroke, type Pt } from '@n5/core'
 import { useEffect, useRef, useState, type PointerEvent } from 'react'
+import { Icon } from '../parts/Icon.tsx'
+import { say as sound } from './Hear.tsx'
 
 export type Help = 'trace' | 'fade' | 'memory'
 interface Props {
@@ -68,6 +70,7 @@ export function Pad({ ch, paths, help, onDone }: Props) {
     if (!drawn.some((p) => Math.hypot(p[0] - drawn[0]![0], p[1] - drawn[0]![1]) > 2)) return
     const fault = judgeStroke(drawn, paths, done, help === 'trace' ? 1.3 : 1)
     if (fault) {
+      sound('fx/wrong')
       setFails(fails + 1)
       return setSay(fault.say)
     }
@@ -75,6 +78,7 @@ export function Pad({ ch, paths, help, onDone }: Props) {
     setMine([...mine, drawn])
     setDone(done + 1)
     if (done + 1 < paths.length) return setSay(`Stroke ${done + 2} of ${paths.length}`)
+    sound('fx/right')
     setSay(`${ch} is done`)
     onDone()
   }
@@ -132,7 +136,13 @@ export function Pad({ ch, paths, help, onDone }: Props) {
           ))}
         {line.length > 1 && <polyline points={line.join(' ')} {...LINE} className="stroke-ink" />}
       </svg>
-      <p ref={status} tabIndex={-1} aria-live="polite" className="min-h-7 text-center outline-none">
+      <p
+        ref={status}
+        tabIndex={-1}
+        aria-live="polite"
+        className={`flex min-h-7 items-center justify-center gap-1 text-center outline-none ${fails ? 'text-miss' : all ? 'text-good' : ''}`}
+      >
+        {!!(fails || all) && <Icon n={fails ? 'cross' : 'check'} />}
         {say || `Stroke 1 of ${paths.length}`}
       </p>
       {help === 'memory' && !all && asked === null && (
