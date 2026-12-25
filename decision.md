@@ -587,6 +587,21 @@ Each entry gives what was weighed, what was picked and why, and what it costs. E
 | The browser tests passed 167 and were stopped at 11 minutes with 3 not run | Raise the limit, run them less often, or split into two jobs | Limit raised to 16 minutes (job 22). The same tests run at the same times | A push can now use more of GitHub's free minutes; the suite still needs to be made faster |
 | Where to cut a long tile | Only after "but" with a comma | That order is fixed | Other long tiles stay whole |
 
+### Unit check and test-out (W-26)
+
+| Weighed | Picked | Why | Cost |
+|---|---|---|---|
+| Keep 12 or use 10 | 10 for checks and test-outs | Task says ten | Each check samples a little less |
+| Any span, or unit and world | Unit or whole world only | Ten questions must not skip the course | Two worlds need two tests |
+| Record all answers of a test-out, or only misses | Only misses | A card for something never taught, from a unit not reached, could not be shown | Skipped items answered right never enter reviews |
+| Failed check reopens lessons, or not | Lessons stay done | Task: misses go to reviews, not a restart | A weak unit still shows as mostly done |
+| Same or new questions on a retry | New, seeded by the number of finished tries | A retry should not be memory of the last one | Retries are unlimited, so luck can add up |
+| World of kana: all item types or signs | Signs only where a span has no grammar | Words are not known yet | Kana words are not tested |
+| Conversation replies in a world test | Left out | Lines of two talks do not answer each other | World tests have no listening reply |
+| Offer test-out always, or while work is left | While something in it is not done | No dead links on a finished map | No retaking a test-out for fun |
+| Points for a pass | None | Nothing was studied | Map moves with no reward |
+| Browser test: miss all, or three | Miss three, retry stops at four questions | Suite is near its limit (spec now about 25 s with one worker) | Retry is compared on its first questions only |
+
 ### Reply, repeat aloud, say why (W-20)
 
 - "Hear it and reply" uses the unit's own conversation: the answer is the next line, the other two choices are other lines of it. It sits in the unit check, two at most. Weighed: writing new reply lines, which would be Japanese with no source. Cost: now and then a wrong line could pass as a reply.
