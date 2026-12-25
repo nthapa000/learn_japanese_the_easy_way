@@ -4,6 +4,7 @@ import { createHash } from 'node:crypto'
 import { readdirSync, readFileSync } from 'node:fs'
 import { defineConfig } from 'vite'
 import { VitePWA } from 'vite-plugin-pwa'
+import { firstLoad } from './first.ts'
 
 // sound keeps its name when a recording is bettered, so saved clips are marked with this
 function soundVersion() {
@@ -26,6 +27,7 @@ export default defineConfig({
   plugins: [
     react(),
     tailwindcss(),
+    firstLoad(),
     VitePWA({
       // the learner chooses when to update, never in the middle of a lesson
       registerType: 'prompt',
@@ -67,5 +69,6 @@ export default defineConfig({
       },
     }),
   ],
-  build: { target: 'es2022' },
+  // first.ts holds the real limit, on what is sent. This warning counts the unpacked file
+  build: { target: 'es2022', chunkSizeWarningLimit: 600 },
 })

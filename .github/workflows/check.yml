@@ -11,7 +11,7 @@ concurrency:
 jobs:
   check:
     runs-on: ubuntu-latest
-    timeout-minutes: 22
+    timeout-minutes: 26
     # an empty Postgres for the rule tests, gone with the job. No password, it holds nothing
     services:
       postgres:

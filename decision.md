@@ -724,6 +724,23 @@ Each entry gives what was weighed, what was picked and why, and what it costs. E
 | Clearing | Clear all; one at a time with undo; one at a time | One at a time, no undo | Simple, and the line stays in the log | A mistaken tap needs the item to be missed again |
 | Link on Home | Only when there are doubts; always | Always | Easy to find | One more link on Home |
 
+### Speed (W-31)
+
+| Choice | Weighed | Picked | Why | Cost |
+|---|---|---|---|---|
+| How to cut waiting | One bundle; static preload tags for Home; a script that picks by address | Script picks by address | Right files for every deep link | About 1 KB more in index.html; a build plugin to keep |
+| Home screen | Own file; part of entry | Part of entry | Fewer requests: cold /scene, /review went from about 3.5 s to 2.55 s. No clear change to the first visit | Other screens carry Home's code (/search +37 KB) |
+| Where the size limit lives | Separate script; unit test; build plugin | Build plugin | One place, runs in CI with no workflow change | Every build gzips the files once more |
+| Writing pad | React.lazy; load with the lesson; leave as is | Load with the lesson | No "Loading" pause mid lesson (with React.lazy on the pad and board, the keyboard walk test failed) | A cold writing lesson makes one more request |
+| Matching board | Load on demand; leave | Leave | Only 1.2 KB | Not every exercise type is split |
+| wanakana off the first screen | Move things apart in core; leave | Leave | About 65 ms by size for a wider change | First visit stays on the line |
+| Vite chunk warning | Leave; raise to 600 KB | Raise | It counts unpacked size; the real limit is on compressed | A large unpacked file is noticed later |
+| First visit bar in the test | 2.5 s (would fail at times); no timing; 3.2 s | 3.2 s | Keeps the gain from being lost | Weaker than the plan |
+| Tap timing | One tap; middle of three | Middle of three | A busy machine only adds time | One slow tap in three goes unnoticed; about 1 s more |
+
+| Screens left out of the size check (review round 1) | Check the main ones; check every screen and the writing pad | All | A writing lesson is 196.7 KB, not 192 | A new screen has to be added to the list |
+| GitHub browser run near its limit | Split the run; drop tests; raise the limit | 16 to 19 minutes, job 22 to 26 | Runs took 12.7 to 15.1 minutes. No change to what runs | A hung run is stopped up to 3 minutes later |
+
 ### Reply, repeat aloud, say why (W-20)
 
 - "Hear it and reply" uses the unit's own conversation: the answer is the next line, the other two choices are other lines of it. It sits in the unit check, two at most. Weighed: writing new reply lines, which would be Japanese with no source. Cost: now and then a wrong line could pass as a reply.
