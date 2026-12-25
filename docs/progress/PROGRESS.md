@@ -520,9 +520,9 @@ Measured on a slowed phone and slow 4G, on a test server (not a real phone).
 ## 25 December: the score report (W-39)
 
 - A finished mock shows both sections against their pass marks, then "A clear pass", "Close" or "Not yet".
-- Every wrong or empty answer is listed with the right answer and the reason. Words behind missed vocabulary questions come back in reviews.
+- Every wrong or empty answer is listed with the right answer and the reason. Where the course has the word a missed question turned on, it comes back in reviews.
 
 <img src="img/w39-report.png" width="260" alt="The report: total, a note that it is an estimate, and the first missed question opened">
 
 - Not done: it is an estimate, grammar and listening misses are not scheduled, and the item counts still need checking against jlpt.jp (C-11).
-
+- Review round 1 found the missed words added but never asked, as their unit was not noted. Fixed, with a next-day browser test; text blanks, the star sentence and the listening setting are now shown too.

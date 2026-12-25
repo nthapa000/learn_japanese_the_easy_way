@@ -132,6 +132,7 @@ test('a talk that cannot be heard is not used up', async ({ page }) => {
 test('the report shows both sections, the misses with reasons, and sends words to reviews', async ({ page }) => {
   await page.setViewportSize({ width: 360, height: 640 })
   await page.emulateMedia({ colorScheme: 'dark' })
+  await page.clock.install()
   await page.goto('/exam/x1')
   // the first choice on the written papers, nothing on the listening one
   for (const name of ['vocabulary', 'grammar and reading']) {
@@ -145,7 +146,7 @@ test('the report shows both sections, the misses with reasons, and sends words t
   await expect(page.getByText('Pass mark 38.')).toBeVisible()
   await expect(page.getByText('Pass mark 19.')).toBeVisible()
   await expect(page.getByText('This is an estimate')).toBeVisible()
-  await expect(page.getByText(/words? you missed will be in your reviews/)).toBeVisible()
+  await expect(page.getByText(/words? you missed come back in your reviews/)).toBeVisible()
   const miss = page.locator('[data-miss]').first()
   await miss.locator('summary').click()
   await expect(miss.getByText('Right answer:')).toBeVisible()
@@ -155,6 +156,11 @@ test('the report shows both sections, the misses with reasons, and sends words t
   expect(await page.evaluate(narrow)).toBeLessThanOrEqual(360)
   await page.reload()
   await expect(page.getByRole('heading', { name: 'Not yet' })).toBeVisible()
+  // the next day the missed words are really asked, though no lesson was taken
+  await page.clock.fastForward('30:00:00')
+  await page.goto('/review')
+  await expect(page.getByRole('button', { name: /Check|Continue/ })).toBeVisible()
+  await expect(page.getByText('Nothing to review yet')).toHaveCount(0)
 })
 
 test('a paper that is not a mock is not offered', async ({ page }) => {

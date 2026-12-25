@@ -69,8 +69,8 @@ function Exam({ id }: { id: string }) {
       if (!x || !was || over(was) || !over(next)) return
       void d.add({ kind: 'exam', item: id, data: { k: next.k, ans: next.ans } }, Date.now(), x.v)
       // the words behind the wrong answers come back tomorrow
-      for (const item of weak(report(x.qs, next, id).wrong, x.words))
-        void d.add({ kind: 'setting', item, data: { add: true, soon: true } }, Date.now(), x.v)
+      for (const { item, u } of weak(report(x.qs, next, id).wrong, x.words))
+        void d.add({ kind: 'setting', item, data: { add: true, soon: true, u } }, Date.now(), x.v)
     },
     [id],
   )

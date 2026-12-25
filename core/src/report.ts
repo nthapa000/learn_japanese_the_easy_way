@@ -35,6 +35,7 @@ export interface Wrong {
   paper: string
   n: number // its number in that paper
   line: string
+  full?: string // a star sentence once its pieces are in place
   script: string[]
   passage?: string
   notice?: { title: string; rows: string[][] }
@@ -54,6 +55,15 @@ function tested(q: Quest) {
     .exec(q.prompt?.text ?? '')
     ?.slice(1)
     .find(Boolean)
+}
+
+// what was on the page: a star sentence keeps its blanks, a text gap its number
+function asked(q: Quest) {
+  if (q.type === 'find_the_star') {
+    const blanks = [1, 2, 3, 4].map((i) => (i === q.star_position ? '★' : '(   )'))
+    return [text(q.lead), ...blanks, text(q.tail)].join(' ')
+  }
+  return text(q.prompt ?? q.picture) || (q.gap ? `Blank (${q.gap})` : '')
 }
 
 export function report(qs: readonly Quest[], sit: Sit, id: string) {
@@ -79,8 +89,9 @@ export function report(qs: readonly Quest[], sit: Sit, id: string) {
         id: s.id,
         paper: paper.name,
         n: i + 1,
-        line: q.type === 'find_the_star' ? `${text(q.lead)} ★ ${text(q.tail)}` : text(q.prompt ?? q.picture),
-        script: (q.script ?? []).map(text),
+        line: asked(q),
+        script: [...(q.setting ? [q.setting] : []), ...(q.script ?? [])].map(text),
+        ...(s.t === 'star' && { full: s.show }),
         yours: got === undefined ? undefined : say(got),
         answer: say(s.ans),
         why: q.why,
@@ -100,12 +111,12 @@ export function report(qs: readonly Quest[], sit: Sit, id: string) {
   return { sections, total: lang.score + ear.score, pass: PASS, verdict: standing(lang.score, ear.score), wrong }
 }
 
-// course words to bring back in reviews
-export function weak(wrong: readonly Wrong[], words: readonly Word[]): string[] {
-  const ids = wrong.flatMap((m) => {
+// course words to bring back in reviews, each with its unit, which is how reviews find them
+export function weak(wrong: readonly Wrong[], words: readonly Word[]) {
+  const found = wrong.flatMap((m) => {
     const t = m.word
     const w = t && (words.find((x) => x.w === t || x.h === t) ?? words.find((x) => x.k === t))
-    return w ? [w.id] : []
+    return w ? [w] : []
   })
-  return [...new Set(ids)]
+  return [...new Set(found)].map((w) => ({ item: w.id, u: w.u }))
 }

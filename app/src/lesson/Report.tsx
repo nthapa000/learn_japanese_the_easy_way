@@ -50,7 +50,7 @@ export function Report({ r, words, head, again }: Props) {
       <p className="text-center text-mute">This is an estimate. The real exam scales its scores in its own way.</p>
       {back > 0 && (
         <p className="text-center">
-          {back === 1 ? '1 word' : `${back} words`} you missed will be in your reviews tomorrow.
+          {back === 1 ? '1 word' : `${back} words`} you missed will come back in your reviews.
         </p>
       )}
       {r.wrong.length > 0 && (
@@ -89,11 +89,12 @@ function Missed({ m }: { m: Wrong }) {
         {m.script.map((line) => (
           <p key={line}>{ja(line)}</p>
         ))}
-        <p className="text-xl">{ja(m.line)}</p>
+        {m.line && <p className="text-xl">{m.line.startsWith('Blank') ? m.line : ja(m.line)}</p>}
         <p>Your answer: {m.yours ? ja(m.yours) : 'none'}</p>
         <p>
           <strong>Right answer: {ja(m.answer)}</strong>
         </p>
+        {m.full && <p>The sentence: {ja(m.full)}</p>}
         <p>{m.why}</p>
       </div>
     </details>

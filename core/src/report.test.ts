@@ -49,6 +49,33 @@ describe('the score report', () => {
     expect(r.wrong[1]!.yours).toBeUndefined()
   })
 
+  it('says which blank, shows where the star stood, and what was heard first', () => {
+    const extra = [
+      q('g', 'Grammar and Reading', { type: 'particle_slot', prompt: undefined, passage: t('A (1) B (2)'), gap: 2 }),
+      q('s', 'Grammar and Reading', {
+        type: 'find_the_star',
+        prompt: undefined,
+        options: undefined,
+        lead: t('あそこで'),
+        chunks: [t('本を'), t('よんで'), t('いる'), t('人が')],
+        tail: t('田中さんです。'),
+        order: [0, 1, 2, 3],
+        star_position: 3,
+      }),
+      q('h', 'Listening', {
+        type: 'listen_for_task',
+        setting: t('きっさてんで'),
+        script: [{ ...t('コーヒーを'), who: 'man' }],
+      }),
+    ]
+    const r = report(extra, { ...newSit(7), n: 3 }, 'x1')
+    const by = Object.fromEntries(r.wrong.map((w) => [w.id, w]))
+    expect(by.g!.line).toBe('Blank (2)')
+    expect(by.s!.line).toContain('(   ) (   ) ★ (   )')
+    expect(by.s!.full).toContain('本をよんで')
+    expect(by.h!.script[0]).toBe('きっさてんで')
+  })
+
   it('calls it clear, close or not yet, with room either side of the pass marks', () => {
     expect(standing(120, 60)).toBe('pass')
     expect(standing(73, 25)).toBe('pass')
@@ -60,10 +87,14 @@ describe('the score report', () => {
   })
 
   it('picks the course words behind the wrong word questions', () => {
-    const w = (id: string, w: string, k: string) => ({ id, w, k }) as Word
+    const w = (id: string, w: string, k: string) => ({ id, w, k, u: 9 }) as Word
     const words = [w('v1', '本', 'ほん'), w('v2', '水', 'みず'), w('v3', '木', 'き')]
     const r = report(qs, sat({ a: false, b: false }), 'x1')
-    expect(weak(r.wrong, words)).toEqual(['v1', 'v2'])
+    // the unit goes with it, or reviews would not load a word not yet reached
+    expect(weak(r.wrong, words)).toEqual([
+      { item: 'v1', u: 9 },
+      { item: 'v2', u: 9 },
+    ])
     expect(weak(report(qs, sat({ a: true, b: true }), 'x1').wrong, words)).toEqual([])
   })
 })
