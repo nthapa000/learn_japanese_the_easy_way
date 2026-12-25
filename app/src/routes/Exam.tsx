@@ -1,9 +1,25 @@
 // a mock exam: three timed papers, no marks until the end, and a rest between them
-import { answer, begin, examSteps, flag, go, hand, hear, late, newSit, over, PAPERS, type Sit } from '@n5/core'
+import {
+  answer,
+  begin,
+  flag,
+  go,
+  hand,
+  hear,
+  late,
+  newSit,
+  over,
+  PAPERS,
+  paperSteps,
+  report,
+  weak,
+  type Sit,
+} from '@n5/core'
 import { useCallback, useEffect, useMemo, useRef, useState, type FormEvent } from 'react'
 import { Link, useParams } from 'react-router'
 import { loadExam } from '../data.ts'
 import { Ask } from '../lesson/Ask.tsx'
+import { Report } from '../lesson/Report.tsx'
 import { saveExam } from '../offline.ts'
 import { P } from '../platform.ts'
 import { Chochi } from '../parts/Chochi.tsx'
@@ -36,7 +52,8 @@ function Exam({ id }: { id: string }) {
   // the newest sitting, for events that come in between two drawings
   const last = useRef<Sit | null>(null)
   const db = useRef<Store | null>(null)
-  const v = useRef('')
+  // the exam's content, for the moment it is over
+  const paper3 = useRef<Ready['x'] | null>(null)
 
   // every change is saved at once, and the last paper also goes into the log
   const keep = useCallback(
@@ -48,8 +65,12 @@ function Exam({ id }: { id: string }) {
       const d = db.current
       if (!d) return
       void d.set(`exam-${id}`, next)
-      if (was && !over(was) && over(next))
-        void d.add({ kind: 'exam', item: id, data: { k: next.k, ans: next.ans } }, Date.now(), v.current)
+      const x = paper3.current
+      if (!x || !was || over(was) || !over(next)) return
+      void d.add({ kind: 'exam', item: id, data: { k: next.k, ans: next.ans } }, Date.now(), x.v)
+      // the words behind the wrong answers come back tomorrow
+      for (const { item, u } of weak(report(x.qs, next, id).wrong, x.words))
+        void d.add({ kind: 'setting', item, data: { add: true, soon: true, u } }, Date.now(), x.v)
     },
     [id],
   )
@@ -62,7 +83,7 @@ function Exam({ id }: { id: string }) {
         if (off) return
         if (!x) return setReady('none')
         db.current = d
-        v.current = x.v
+        paper3.current = x
         const old = d ? await d.get<Sit | null>(`exam-${id}`, null) : null
         if (off) return
         last.current = old ?? newSit(Date.now())
@@ -95,10 +116,8 @@ function Exam({ id }: { id: string }) {
   const n = sit?.n ?? 0
   const k = sit?.k
   const steps = useMemo(() => {
-    const paper = PAPERS[n]
-    if (!x || k === undefined || !paper) return []
-    const qs = x.qs.filter((q) => q.paper === paper.name)
-    return examSteps(qs, `${id}:${k}`).map((s) => {
+    if (!x || k === undefined) return []
+    return paperSteps(x.qs, id, k, n).map((s) => {
       // where the choices are spoken, the paper has only their numbers
       if (s.t !== 'pick' || !s.q.heard?.some((h) => /-o\d+$/.test(h))) return s
       return { ...s, opts: s.opts.map((o, i) => ({ id: o.id, en: `Choice ${i + 1}` })) }
@@ -131,21 +150,12 @@ function Exam({ id }: { id: string }) {
 
   if (over(sit))
     return (
-      <main className="page items-center justify-center text-center">
-        <Chochi pose="cheer" size={160} />
-        <h1 ref={head} tabIndex={-1}>
-          All three papers are in
-        </h1>
-        <p>
-          {Object.keys(sit.ans).length} of {ready.x.qs.length} answered. The score report is not built yet.
-        </p>
-        <button type="button" className="btn w-full" onClick={() => keep(newSit(Date.now()))}>
-          Sit it again
-        </button>
-        <Link className="btn btn-main w-full" to="/">
-          Go home
-        </Link>
-      </main>
+      <Report
+        r={report(ready.x.qs, sit, id)}
+        words={ready.x.words}
+        head={head}
+        again={() => keep(newSit(Date.now()))}
+      />
     )
 
   const paper = PAPERS[sit.n]!

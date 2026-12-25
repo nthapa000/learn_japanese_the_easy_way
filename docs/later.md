@@ -18,4 +18,5 @@
 - Mock exam: a paper finished by the clock moves on with no word about it. Say that time ran out (from W-38).
 - Mock exam: the sitting and its line in the log are saved one after the other. Write both at once (from W-38 review).
 - Mock exam: setting the device clock back adds time (from W-38 review).
-
+- Score report: "Sit it again" throws the report away in one tap. Ask first, or keep past reports (from W-39 review).
+- Score report: meaning questions and changed verb forms are not matched to a course word (from W-39 review).

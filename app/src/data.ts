@@ -94,6 +94,10 @@ export async function loadExam(id: string) {
   const ix = await index()
   const title = ix.exams.find((e) => e.id === id && id !== 'x0')?.title
   if (!title) return null
-  const { qs } = await json<ExamFile>(`/c/${ix.files[id]}`)
-  return { title, qs, v: ix.v }
+  const [{ qs }, words] = await Promise.all([
+    json<ExamFile>(`/c/${ix.files[id]}`),
+    // for the report: which words the wrong answers turned on
+    json<Word[]>(`/c/${ix.files['words']}`),
+  ])
+  return { title, qs, words, v: ix.v }
 }
