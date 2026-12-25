@@ -16,6 +16,8 @@ import {
   type Step,
   noteFor,
   noteOf,
+  ladderLine,
+  ladderOf,
 } from '@n5/core'
 import { useEffect, useRef, useState, type FormEvent } from 'react'
 import { Link, useParams } from 'react-router'
@@ -24,6 +26,7 @@ import { Feedback } from '../lesson/Feedback.tsx'
 import { useAuto } from '../lesson/auto.ts'
 import { why } from '../lesson/why.ts'
 import { useStepFocus } from '../lesson/focus.ts'
+import { Ladder } from '../lesson/LadderLater.tsx'
 import { Ask, type Answer } from '../lesson/Ask.tsx'
 import { Cant } from '../lesson/Cant.tsx'
 import { Echo } from '../lesson/Echo.tsx'
@@ -121,7 +124,9 @@ function Lesson({ id }: { id: string }) {
   // the note offered after a miss, also when the second try was right
   const missedOne = play && (phase === 'wrong' || (phase === 'right' && missed !== null)) ? play.steps[play.at] : null
   const asked = ready && typeof ready === 'object' && missedOne ? noteOf([ready.d.u], missedOne.item) : null
-  const stray = useAuto(phase, at, !!why(play) || !!note || !!asked, () => next.current())
+  // missed by ear: the line can be taken again, step by step, once no try is left to spoil
+  const heard = ready && typeof ready === 'object' && missedOne ? ladderOf([ready.d.u], missedOne) : null
+  const stray = useAuto(phase, at, !!why(play) || !!note || !!asked || !!heard, () => next.current())
 
   if (ready === 'fail')
     return (
@@ -282,6 +287,13 @@ function Lesson({ id }: { id: string }) {
               <Feedback s={s} phase={play.phase} missed={missed} onDispute={db ? dispute : undefined} />
             )}
           </div>
+          {heard && (
+            <Ladder
+              key={`ear-${s.id}`}
+              line={heard}
+              onDone={db ? () => void db.add(ladderLine(heard.item), Date.now(), d.v) : undefined}
+            />
+          )}
           {asked && db && <Keep key={`keep-${s.id}`} item={asked.item} db={db} v={d.v} />}
         </div>
         <button

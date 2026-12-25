@@ -141,6 +141,8 @@ export function replay(evs: readonly Ev[], today: string, from: Cards = new Map(
         if (c.item === e.item) out.set(k, { ...c, due: c.due < next ? next : c.due, wait: next })
     }
     if (e.kind !== 'review' || !e.item || !e.skill || !e.grade || e.day > last) continue
+    // a ladder is help after a miss: it is work done, and leaves the card to the answer
+    if (e.data.ladder) continue
     const k = keyOf(e.item, e.skill)
     const before = isWord(e.item) ? BEFORE[e.skill] : undefined
     if (before && !out.has(k)) continue

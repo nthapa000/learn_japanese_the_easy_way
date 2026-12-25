@@ -450,6 +450,16 @@ Measured on a slowed phone and slow 4G, on a test server (not a real phone).
 
 <img src="img/w43-konbini.png" width="220" alt="The konbini counter game">
 
+## 25 December: listening ladder
+
+- After you miss a listening question, "Listen step by step" appears: slow, normal, read the words, normal again, say it aloud.
+- Finishing it is saved as a listening review. Closing part way saves nothing.
+- No new Japanese. The words come from the course files.
+- Not done: scenes do not offer it, and nobody has listened to the clips at these speeds.
+- Review round 1 found: finishing the ladder and leaving a lesson could save a missed line as remembered. Fixed: the ladder is logged but never moves a card. It now loads only after a miss.
+- Review round 2 found: a finished ladder hid the "days in a row" line on the lesson summary. Fixed, with a test.
+
+<img src="img/w21-listening.png" width="220" alt="The listening ladder">
 ## 25 December: public pages
 
 - Seven pages that open without the app: welcome, privacy, credits, sources, delete account, kana chart and a sample scene.

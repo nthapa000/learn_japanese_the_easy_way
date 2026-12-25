@@ -33,7 +33,11 @@ export function streak(evs: readonly Ev[], today: string): Streak {
 }
 // the new count if work done now would add a day to a run, else 0
 export function streakUp(evs: readonly Ev[], today: string): number {
-  const s = streak(evs, today)
+  // a ladder is written during a lesson, so it must not count that day before the lesson does
+  const s = streak(
+    evs.filter((e) => !(e.data.ladder && e.day === today)),
+    today,
+  )
   return !s.today && s.days ? s.days + 1 : 0
 }
 const later = (on: Set<string>, d: string) => [...on].some((x) => x < d)
