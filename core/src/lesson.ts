@@ -22,6 +22,8 @@ export interface Q {
   snd?: string
   big?: boolean // one character, drawn large in the handwriting font
   of?: string // the recording of the Hindi prompt
+  passage?: string // a short text that the question is about
+  gap?: true // an exam question: word spaces and no latin letters, as on the paper
 }
 interface Base {
   id: string

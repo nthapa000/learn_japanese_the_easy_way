@@ -14,16 +14,19 @@ interface Props {
   gap?: boolean
   furi?: Prefs['furi']
   className?: string
+  // an exam question writes no latin letters
+  part?: boolean
 }
 
-export function Tap({ m, gap = false, furi, className }: Props) {
+export function Tap({ m, gap = false, furi, className, part = false }: Props) {
   const c = useCourse()
   const p = usePrefs()
   const [ids, setIds] = useState<string[] | null>(null)
-  if (!c || c === 'fail') return <Ja m={m} gap={gap} {...(furi && { furi })} {...(className && { className })} />
+  if (!c || c === 'fail')
+    return <Ja m={m} gap={gap} part={part} {...(furi && { furi })} {...(className && { className })} />
   // a word is a button already, so readings shown on a tap stay hidden: the card gives them
   const mode = furi ?? p.furi
-  const roma = p.romaji ? latin(m) : ''
+  const roma = p.romaji && !part ? latin(m) : ''
   const inner = mode === 'on' ? 'on' : 'off'
   return (
     <span lang="ja" className={className}>

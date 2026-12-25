@@ -1,6 +1,6 @@
 // loads the lesson files. Their names change with their content, so index.json is asked first
 import type { ExamFile, IndexFile, LessonRow, UnitFile } from '@n5/content'
-import { formsOf, joined, STAR_ROW, testName, testSpan, type Pool } from '@n5/core'
+import { EXAM_ROWS, formsOf, joined, testName, testSpan, type Pool } from '@n5/core'
 
 export const unitOf = (lesson: string) => Number(/^u(\d+)l/.exec(lesson)?.[1] ?? 0)
 
@@ -39,7 +39,7 @@ export const index = () => json<IndexFile>('/c/index.json')
 
 type Loaded = LessonData & {
   v: string
-  star?: ExamFile['qs']
+  exam?: ExamFile['qs']
   span?: UnitFile[] // the units a test-out asks about
 }
 
@@ -53,9 +53,10 @@ export async function loadLesson(id: string): Promise<Loaded | null> {
     ix.units.filter((x) => x.n <= n).map((x) => json<UnitFile>(`/c/${ix.files[`unit-${x.n}`]}`)),
   )
   const d = lessonData(units, id)
-  // the practice paper has the star questions, written for this course
-  const star = id === STAR_ROW ? (await json<ExamFile>(`/c/${ix.files['x0']}`)).qs : undefined
-  return d && { ...d, v: ix.v, ...(star && { star }) }
+  // the exam lessons practise from the practice paper, written for this course
+  const part = EXAM_ROWS[id]
+  const exam = part ? (await json<ExamFile>(`/c/${ix.files['x0']}`)).qs.filter((q) => q.part === part) : undefined
+  return d && { ...d, v: ix.v, ...(exam && { exam }) }
 }
 
 // a test-out asks over the units of the span, with all that came before them as the pool

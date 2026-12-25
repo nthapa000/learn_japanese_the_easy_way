@@ -687,6 +687,16 @@ Each entry gives what was weighed, what was picked and why, and what it costs. E
 | Word orders | leave; add to lists | 友達と, もう, 誰も move; や leans; plain verbs at dictionary_form and ta_form | those sentences were read | a new 友達と meaning "and" would need a look |
 | Replies | as W-24 | pairs in content/fair.json | judged by reading | those reply questions may offer two choices only |
 
+### Exam questions: words and grammar (C-08)
+
+| Choice | Weighed | Picked | Why | Cost |
+|---|---|---|---|---|
+| Romaji on exam questions | follow the setting; hide on spelling only; hide on all | hide on all | the real paper has none, and one rule cannot miss a case | a learner who relies on romaji gets no help here, including the star lesson that had it |
+| Where the lessons get questions | all three sets; x0 only | x0 (earlier builder) | the pack assigns x0 to units 33 to 35 | x1 and x2 wait for exam mode |
+| Review cards | make cards; score only | score only (earlier builder) | a question is not an item to remember | misses do not come back |
+| Wrong reason x0_37 | restore the shared reason; write one | write one in English | the shared one gave other gaps away | one new English line |
+| Guard for it | test in core; rule in check.py | check.py | content rules live there | only catches reasons that quote Japanese |
+
 ### Reply, repeat aloud, say why (W-20)
 
 - "Hear it and reply" uses the unit's own conversation: the answer is the next line, the other two choices are other lines of it. It sits in the unit check, two at most. Weighed: writing new reply lines, which would be Japanese with no source. Cost: now and then a wrong line could pass as a reply.
