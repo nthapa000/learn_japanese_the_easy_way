@@ -702,6 +702,7 @@ Each entry gives what was weighed, what was picked and why, and what it costs. E
 | Choice | Weighed | Picked | Why | Cost |
 |---|---|---|---|---|
 | Which axe rules in each look | All four times; all once and size/colour rules after | The second | Much faster | A structural fault that shows only in dark or at 200% is missed |
+| Making the scans fit the GitHub time limit (review round 1) | A separate job; split the run; cut scan work | Cut: no contrast pass at 200% | Large text only loosens the contrast rule, so it repeated the normal-size pass. No extra GitHub minutes | A colour fault that exists only in the 200% layout would be missed |
 | Sound for a right scene answer | Chime then the line; the line alone | The line | A second play outside the tap may be refused on iPhone, and a chime would cut the line | Right is told by voice, wrong by chime |
 | Number keys (2.1.4) | Only while a choice has focus; a setting | Setting, on by default | Keeps the shortcut as it is | One more setting; number badges hide when off |
 | Matching at large text | Two narrow columns; one column when narrow | One column (rem sized) | Words stay whole | Must scroll between a word and its meaning |

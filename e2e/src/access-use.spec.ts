@@ -156,7 +156,9 @@ test('a joined pair and a wrong one differ by colour, icon, words and sound', as
     if (joined) break
   }
   expect((await played(page, 'right')) - right).toBe(1)
-  expect(await played(page, 'wrong')).toBeGreaterThanOrEqual(wrong)
+  // a wrong pair was tried, looked different from the right one, and was heard
+  expect(seen.size).toBe(2)
+  expect(await played(page, 'wrong')).toBeGreaterThan(wrong)
 })
 
 test('a stroke drawn wrong and a sign drawn right are marked and heard', async ({ page }) => {
@@ -259,4 +261,54 @@ test('less motion stops the lantern and the puppets', async ({ page }) => {
   await page.goto('/scene/c_s01')
   await expect(page.locator('footer .btn-main')).toBeVisible()
   await expect.poll(() => moving(page)).toEqual([])
+})
+
+test('a scene marks only what was judged, speaks Hindi, and keeps the keyboard', async ({ page }) => {
+  test.slow()
+  await page.addInitScript(() => {
+    localStorage.setItem('meaning', 'hi')
+    // hears nothing, every time
+    class Rec {
+      onerror?: (e: { error: string }) => void
+      onend?: () => void
+      start() {
+        setTimeout(() => {
+          this.onerror?.({ error: 'no-speech' })
+          this.onend?.()
+        }, 50)
+      }
+      stop() {}
+      abort() {}
+    }
+    Object.assign(window, { SpeechRecognition: Rec, webkitSpeechRecognition: Rec })
+  })
+  await atUnit(page, 31)
+  await page.goto('/scene/c_s02')
+  const main = page.locator('footer .btn-main')
+  const hint = page.getByRole('button', { name: 'Hint' })
+  const speak = page.getByRole('button', { name: 'Speak', exact: true })
+  const said = page.locator('main > p[role="status"]')
+  let hinted = false
+  for (let n = 0; n < 200 && !(await speak.isVisible()); n++) {
+    const opt = page.locator('main [data-opt]:enabled:not([aria-pressed="true"])').first()
+    const tile = page.locator('[data-row="bank"] button:enabled')
+    if (!hinted && (await hint.isVisible())) {
+      hinted = true
+      await tile.last().click()
+      await main.click()
+      await hint.click()
+      await expect(said).toContainText('first tile')
+      await expect(said.locator('svg')).toHaveCount(0)
+    } else if (await opt.isVisible()) await opt.click()
+    else if (await tile.first().isVisible()) await tile.first().click()
+    else await main.click()
+  }
+  expect(hinted).toBe(true)
+  await expect(page.locator('[data-told] [lang="hi"]')).toHaveText(/[ऀ-ॿ]/)
+  await speak.press('Enter')
+  await expect(said).toContainText('did not catch')
+  await held(page)
+  await page.getByRole('button', { name: 'Show my line' }).click()
+  await expect(said).toContainText('Compare it')
+  await expect(said.locator('svg')).toHaveCount(0)
 })

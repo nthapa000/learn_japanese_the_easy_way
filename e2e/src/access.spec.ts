@@ -1,5 +1,5 @@
 // every screen: nothing serious for axe, and nothing wider than the phone.
-// Each is looked at light and dark, at normal and 200% text, as large text loosens the contrast rule
+// Each is looked at light and dark at normal text, and again at 200%
 import { readFileSync } from 'node:fs'
 import AxeBuilder from '@axe-core/playwright'
 import { expect, test, type Page } from '@playwright/test'
@@ -15,23 +15,27 @@ test.beforeEach(({ page }) =>
   }),
 )
 
+// what is looked at. Large text only loosens the contrast rule, so it is not checked twice:
+// at 200% only the width and the boxes that now scroll can go wrong
+const LOOKS = [
+  { size: '', scheme: 'light' }, // every rule
+  { size: '', scheme: 'dark', rules: ['color-contrast', 'link-in-text-block'] },
+  { size: '200%', scheme: 'light', rules: ['scrollable-region-focusable'] },
+] as const
+
 async function scan(page: Page, what: string) {
-  for (const size of ['', '200%']) {
-    await page.evaluate((s) => (document.documentElement.style.fontSize = s), size)
-    for (const scheme of ['light', 'dark'] as const) {
-      await page.emulateMedia({ colorScheme: scheme })
-      // every rule once. Colour and size change only these after that, and a full run is slow
-      const axe = new AxeBuilder({ page })
-      if (size || scheme === 'dark')
-        axe.withRules(['color-contrast', 'link-in-text-block', 'scrollable-region-focusable'])
-      const { violations } = await axe.analyze()
-      const bad = violations
-        .filter((v) => v.impact === 'serious' || v.impact === 'critical')
-        .map((v) => `${v.id}: ${v.nodes.map((n) => n.target.join(' ') + ' ' + (n.any[0]?.message ?? '')).join(', ')}`)
-      expect.soft(bad, `${what}, ${scheme} ${size}`).toEqual([])
-    }
+  for (const l of LOOKS) {
+    await page.evaluate((s) => (document.documentElement.style.fontSize = s), l.size)
+    await page.emulateMedia({ colorScheme: l.scheme })
+    const axe = new AxeBuilder({ page })
+    if ('rules' in l) axe.withRules([...l.rules])
+    const { violations } = await axe.analyze()
+    const bad = violations
+      .filter((v) => v.impact === 'serious' || v.impact === 'critical')
+      .map((v) => `${v.id}: ${v.nodes.map((n) => n.target.join(' ') + ' ' + (n.any[0]?.message ?? '')).join(', ')}`)
+    expect.soft(bad, `${what}, ${l.scheme} ${l.size}`).toEqual([])
     const over = await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)
-    expect.soft(over, `${what}, wider than the screen ${size}`).toBeLessThanOrEqual(0)
+    expect.soft(over, `${what}, wider than the screen ${l.size}`).toBeLessThanOrEqual(0)
   }
   await page.evaluate(() => (document.documentElement.style.fontSize = ''))
 }

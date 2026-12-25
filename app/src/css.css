@@ -111,10 +111,11 @@
   transition:
     transform 90ms ease-out,
     background-color 120ms;
-  &:active:not(:disabled) {
+  &:active:not(:disabled, [aria-disabled='true']) {
     transform: translateY(2px) scale(0.985);
   }
-  &:disabled {
+  &:disabled,
+  &[aria-disabled='true'] {
     opacity: 0.45;
     cursor: default;
   }

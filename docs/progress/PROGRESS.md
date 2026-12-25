@@ -398,6 +398,7 @@ Checks: 213 unit tests and 32 browser tests pass. Review of [#8](https://github.
 - Fixed: keyboard focus was lost in one scene step, right and wrong were not always shown by colour, icon and sound, and matching words broke apart at 200% text.
 - New: a switch in Settings to turn the number keys off.
 - Not done: no screen reader was run. A person has to try one lesson and one scene. Furigana may be read out twice.
-- The new tests add about 3 minutes here; on GitHub the estimate is 1.5 to 2 minutes, within the limit.
+- The new tests add about 3 minutes here; on GitHub they added far more than the 1.5 to 2 minutes estimated: the run took 15.1 of its 16 minutes. The review caught it, and the 200% contrast passes were dropped.
 
 <img src="img/w30-access.png" width="220" alt="A screen from the access check">
+- Review round 1 also found: a green or red mark on a line that nobody judged, the screen reader line in English for a Hindi learner, the keyboard lost after a failed Speak, and a matching test that could not fail. All fixed, with tests.

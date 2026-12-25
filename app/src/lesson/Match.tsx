@@ -78,7 +78,7 @@ export function Match({ s, val, onVal }: Props) {
               ? 'Now pick its meaning'
               : val.length
                 ? `Matched. ${s.pairs.length - val.length} to go`
-                : 'Pick a word on the left'}
+                : 'Pick a Japanese word'}
       </p>
     </div>
   )

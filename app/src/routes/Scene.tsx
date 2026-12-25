@@ -249,7 +249,9 @@ function Theatre({ t, v, short, next: after, db, english: was }: Ready) {
     P.haptic('good')
     const x = soundOf(b, t)
     if (x) say(x.id, x.text)
-    set({ shown: true, msg, ok: true, mood: b.k === 'ask' || b.k === 'choose' || b.k === 'build' ? 'good' : null })
+    // a line said or shown is not judged, so it gets no mark
+    const judged = b.k === 'ask' || b.k === 'choose' || b.k === 'build'
+    set({ shown: true, msg, ok: judged ? true : null, mood: judged ? 'good' : null })
   }
   // one wrong try gets a hint, the second gets the answer
   const wrong = (hint: string, more: Partial<Turn> = {}) => {
@@ -287,11 +289,15 @@ function Theatre({ t, v, short, next: after, db, english: was }: Ready) {
 
   // the line the learner has to produce stays hidden until it is earned
   const secret = (b.k === 'choose' || b.k === 'build' || b.k === 'say') && !turn.shown
+  const phrase = b.k === 'phrase' && !turn.shown ? b.p : null
+  const asked = secret ? b.line : phrase
+  const told = asked && inChosen(asked.en, asked.hi)
   const speaker = b.k === 'ask' ? null : b.k === 'phrase' ? t.me : b.line.who
   const sound = soundOf(b, t)
 
-  const primary = (label: string, on: () => void, off = false) => (
-    <button ref={main} type="button" className="btn btn-main w-full" disabled={off} onClick={on}>
+  // busy, not disabled: a disabled button drops the keyboard to the top of the page
+  const primary = (label: string, on: () => void, busy = false) => (
+    <button ref={main} type="button" className="btn btn-main w-full" aria-disabled={busy} onClick={() => !busy && on()}>
       {label}
     </button>
   )
@@ -500,7 +506,9 @@ function Theatre({ t, v, short, next: after, db, english: was }: Ready) {
         <p data-told aria-live="polite" className="sr-only">
           {TAKE[take.name]}
           {b.k === 'ask' && '. Did you catch it?'}
-          {secret && `. Your line: ${inChosen(b.line.en).en ?? b.line.hi}`}
+          {told && (phrase ? '. Recall the phrase: ' : '. Your line: ')}
+          {told?.hi && <span lang="hi">{told.hi} </span>}
+          {told?.en}
         </p>
       </main>
 
@@ -528,7 +536,7 @@ function Theatre({ t, v, short, next: after, db, english: was }: Ready) {
               )}
               {other('Hint', () => {
                 const first = b.tiles.findIndex((x) => b.ok.startsWith(plain(x)))
-                set({ tiles: [first], msg: 'The first tile is in place.' })
+                set({ tiles: [first], msg: 'The first tile is in place.', ok: null })
               })}
             </>
           ))}
