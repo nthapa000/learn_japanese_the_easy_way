@@ -1,7 +1,7 @@
 // what the host must send with every file (W-35). Written at build time, as the inline scripts change with the files
 import { execSync } from 'node:child_process'
 import { createHash } from 'node:crypto'
-import { readdirSync, readFileSync, writeFileSync } from 'node:fs'
+import { existsSync, readdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { resolve } from 'node:path'
 import type { Plugin } from 'vite'
 
@@ -105,7 +105,8 @@ export function safety(): Plugin {
     // after the public pages are written
     closeBundle(err?: Error) {
       // after a failed build there is nothing to read, and the real error must show
-      if (err) return
+      // or our own write above stopped the build
+      if (err || !existsSync(`${out}/_headers`)) return
       const got = azure(readFileSync(`${out}/_headers`, 'utf8'), readdirSync(out))
       writeFileSync(`${out}/staticwebapp.config.json`, JSON.stringify(got, null, 2) + '\n')
     },
