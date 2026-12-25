@@ -287,6 +287,7 @@ export function Tiles({
         const after = moved.current && e.detail
         moved.current = false
         if (after) return
+        say('fx/tap')
         on()
       }}
     >

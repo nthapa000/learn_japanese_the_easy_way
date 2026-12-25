@@ -16,6 +16,7 @@ import {
   noteFor,
   formsOf,
   reach,
+  streakUp,
 } from '@n5/core'
 import { useEffect, useRef, useState, type FormEvent } from 'react'
 import { Link } from 'react-router'
@@ -28,6 +29,8 @@ import { NoteButton } from '../lesson/Note.tsx'
 import { why } from '../lesson/why.ts'
 import { useStepFocus } from '../lesson/focus.ts'
 import { say } from '../lesson/Hear.tsx'
+import { poseFor } from '../moment.ts'
+import { Buddy, Lit } from '../parts/Buddy.tsx'
 import { Chochi } from '../parts/Chochi.tsx'
 import { Icon } from '../parts/Icon.tsx'
 import { Lanterns } from '../parts/Lanterns.tsx'
@@ -39,6 +42,7 @@ interface Ready {
   units: UnitFile[]
   steps: Asked[]
   done: number // answered earlier today
+  up: number // the streak's new length if reviewing now adds to it
   db: Store
   v: string
 }
@@ -70,7 +74,7 @@ async function load(): Promise<Ready | 'none'> {
     const q = u && reviewAsk(c.item, c.skill, u, pool, `${c.key}:${day}`)
     return q && q.t !== 'trace' && q.t !== 'match' ? [q as Asked] : []
   })
-  return { steps, done, db, v, units }
+  return { steps, done, up: streakUp(evs, day), db, v, units }
 }
 
 export function Component() {
@@ -203,7 +207,7 @@ export function Component() {
     const deaf = acts.includes('noEar')
     return (
       <main className="page items-center justify-center text-center">
-        <Chochi pose={n ? 'cheer' : 'sleep'} size={160} sway />
+        <Chochi pose={written.length && ready.up ? 'streak' : n ? 'cheer' : 'sleep'} size={160} sway />
         <h1 ref={(h) => h?.focus()} tabIndex={-1} className="outline-none">
           {deaf
             ? 'Done for now'
@@ -220,6 +224,7 @@ export function Component() {
               ? !deaf && 'What you skipped comes back tomorrow.'
               : 'Cards come back the day after a lesson.'}
         </p>
+        {!!written.length && !!ready.up && <Lit days={ready.up} />}
         {deaf && <p>Listening cards wait until you can hear them.</p>}
         <Link className="btn btn-main w-full" to="/">
           Go home
@@ -253,9 +258,11 @@ export function Component() {
         <Lanterns done={play.at} all={play.steps.length} label="Review progress" />
       </header>
       <main className="flex flex-1 flex-col gap-4">
-        <h1 ref={head} tabIndex={-1} className="text-2xl outline-none">
-          {s.ask}
-        </h1>
+        <Buddy pose={poseFor(s, play.phase)}>
+          <h1 ref={head} tabIndex={-1} className="text-2xl outline-none">
+            {s.ask}
+          </h1>
+        </Buddy>
         <div key={s.id} className="rise">
           <Ask s={s} phase={play.phase} val={val} missed={missed} onVal={setVal} />
         </div>

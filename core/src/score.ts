@@ -31,6 +31,11 @@ export function streak(evs: readonly Ev[], today: string): Streak {
   }
   return { days, today: on.has(today), frozen: frozen.sort() }
 }
+// the new count if work done now would add a day to a run, else 0
+export function streakUp(evs: readonly Ev[], today: string): number {
+  const s = streak(evs, today)
+  return !s.today && s.days ? s.days + 1 : 0
+}
 const later = (on: Set<string>, d: string) => [...on].some((x) => x < d)
 
 // setting lines "pause" and "resume" mark a break, for exams or travel

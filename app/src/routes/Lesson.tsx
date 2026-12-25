@@ -1,4 +1,5 @@
 import {
+  dayOf,
   given,
   act,
   checkLesson,
@@ -9,12 +10,11 @@ import {
   starSteps,
   restore,
   results,
-  score,
+  streakUp,
   type Act,
   type Play,
   type Step,
   noteFor,
-  comesBack,
 } from '@n5/core'
 import { useEffect, useRef, useState, type FormEvent } from 'react'
 import { Link, useParams } from 'react-router'
@@ -31,9 +31,12 @@ import { Match } from '../lesson/Match.tsx'
 import { Meet } from '../lesson/Meet.tsx'
 import { NoteButton } from '../lesson/Note.tsx'
 import { Write } from '../lesson/Write.tsx'
+import { poseFor } from '../moment.ts'
+import { Buddy } from '../parts/Buddy.tsx'
 import { Chochi } from '../parts/Chochi.tsx'
 import { Icon } from '../parts/Icon.tsx'
 import { Lanterns } from '../parts/Lanterns.tsx'
+import { Summary } from '../parts/Summary.tsx'
 import { saveUnits } from '../offline.ts'
 import { P } from '../platform.ts'
 import { store, type Store } from '../store.ts'
@@ -63,6 +66,8 @@ function Lesson({ id }: { id: string }) {
   // the writing step the learner went on to do from memory
   const [unaided, setUnaided] = useState('')
   const [missed, setMissed] = useState<Answer>(null)
+  // the streak's new length if this lesson adds to it, 0 if not, null until known
+  const [up, setUp] = useState<number | null>(null)
   const head = useRef<HTMLHeadingElement>(null)
   const form = useRef<HTMLFormElement>(null)
 
@@ -150,6 +155,11 @@ function Lesson({ id }: { id: string }) {
     }
     if (!db) return
     if (p.phase !== 'done') return void db.set(`play:${id}`, { v: d.v, n: ready.n, acts: next })
+    // read before the write, so this lesson is not yet counted
+    void db
+      .all()
+      .then((evs) => setUp(streakUp(evs, dayOf(Date.now(), new Date().getTimezoneOffset()))))
+      .catch(() => setUp(0))
     const lines = d.row.kind === 'check' ? checkLines(p, id, d.span ?? [d.u], !!d.span) : results(p, id)
     void db.finish(lines, `play:${id}`, Date.now(), d.v)
   }
@@ -187,7 +197,7 @@ function Lesson({ id }: { id: string }) {
     )
   if (!s) {
     const kind = d.span ? 'test' : d.row.kind === 'check' ? 'check' : 'lesson'
-    return <Summary play={play} title={d.row.title} kind={kind} saved={!!db} />
+    return <Summary play={play} title={d.row.title} kind={kind} saved={!!db} up={db ? up : 0} />
   }
 
   const open = play.phase === 'ask' || play.phase === 'hint'
@@ -219,9 +229,11 @@ function Lesson({ id }: { id: string }) {
         <Lanterns done={play.at} all={play.steps.length} label="Lesson progress" />
       </header>
       <main className="flex flex-1 flex-col gap-4">
-        <h1 ref={head} tabIndex={-1} className="text-2xl outline-none">
-          {s.t === 'meet' ? 'Something new' : unaided === s.id ? 'Write it' : s.ask}
-        </h1>
+        <Buddy pose={poseFor(s, play.phase)}>
+          <h1 ref={head} tabIndex={-1} className="text-2xl outline-none">
+            {s.t === 'meet' ? 'Something new' : unaided === s.id ? 'Write it' : s.ask}
+          </h1>
+        </Buddy>
         <div key={s.id} className="rise">
           {s.t === 'meet' ? (
             <Meet s={s} u={d.u} />
@@ -260,46 +272,5 @@ function Lesson({ id }: { id: string }) {
         </button>
       </footer>
     </form>
-  )
-}
-
-function Summary({
-  play,
-  title,
-  kind,
-  saved,
-}: {
-  play: Play
-  title: string
-  kind: 'lesson' | 'check' | 'test'
-  saved: boolean
-}) {
-  const { right, all } = score(play)
-  const back = comesBack(play.log)
-  const pass = !!results(play, '').at(-1)!.data.pass
-  const test = kind === 'test'
-  return (
-    <main className="page items-center justify-center text-center">
-      <Chochi pose={pass ? 'cheer' : 'think'} size={160} sway />
-      <h1 ref={(h) => h?.focus()} tabIndex={-1} className="outline-none">
-        {test ? (pass ? 'You passed' : 'Not yet') : pass ? 'Lesson done' : 'Nearly there'}
-      </h1>
-      <p className="text-xl">{title}</p>
-      {all > 0 && (
-        <p className="text-xl">
-          {right} of {all} right on the first try
-        </p>
-      )}
-      {test && pass && (
-        <p>{saved ? 'Its lessons are marked done.' : 'This browser would not save it, so the map will not change.'}</p>
-      )}
-      {test && !pass && <p>8 of 10 passes. Nothing on your map has changed.</p>}
-      {kind !== 'lesson' && saved && back && <p>What you missed comes back in your reviews tomorrow.</p>}
-      {!pass && kind === 'lesson' && <p>Do it once more to light this lantern.</p>}
-      {!pass && kind === 'check' && <p>Your lessons stay done. Try the check again when you like.</p>}
-      <Link className="btn btn-main w-full" to="/">
-        {test ? 'Go to the map' : 'Continue'}
-      </Link>
-    </main>
   )
 }

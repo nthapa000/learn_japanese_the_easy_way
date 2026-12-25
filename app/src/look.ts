@@ -15,7 +15,8 @@ function apply() {
     const own = m.media.includes('dark') ? 'dark' : 'light'
     m.content = BAR[p.theme === 'auto' ? own : p.theme]
   }
-  P.audio.tune({ speed: p.speed, fx: p.fx })
+  // sounds and motion go off together, so calm mode quiets the effects too. Voices are the lesson
+  P.audio.tune({ speed: p.speed, fx: p.fx && !p.calm })
 }
 
 apply()

@@ -327,3 +327,12 @@ Checks: 213 unit tests and 32 browser tests pass. Review of [#8](https://github.
 - Not done: no screen reader or real phone check.
 
 <img src="img/w28-progress.png" width="220" alt="The progress page">
+
+## 25 December: Chochi and small sounds
+
+- The mascot appears beside some questions and at the end of a lesson, with a streak pose when your streak grows.
+- Sounds for a tap, a finished lesson and a streak. The Sound setting mutes them.
+- My reading, please confirm: calm mode now also silences the right and wrong chimes. Voices still play.
+- Not done: nobody has listened to the sounds, and nothing was tried on a real phone.
+
+<img src="img/w32-mascot.png" width="220" alt="The mascot in a lesson">

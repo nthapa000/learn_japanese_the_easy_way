@@ -36,6 +36,8 @@ const path = (id: string) => `/a/${id.includes('/') ? '' : 'ja/'}${id}.mp3`
 
 export function web(env: Env): Platform {
   let stop = () => {}
+  // what is sounding now
+  let live: Promise<void> | null = null
   let rec: Rec | null = null
   const kept = new Map<string, string>()
   let tuned = { speed: 1, fx: true }
@@ -58,11 +60,11 @@ export function web(env: Env): Platform {
     audio: {
       play(id, o) {
         const fx = id.startsWith('fx/')
-        // nothing is stopped, so a voice that is talking goes on
-        if (fx && !tuned.fx) return Promise.resolve()
+        // nothing is stopped, so a voice that is talking goes on. The tap is only a touch of sound
+        if ((fx && !tuned.fx) || (id === 'fx/tap' && live)) return Promise.resolve()
         stop()
         const rate = fx ? 1 : tuned.speed * (o?.slow ? SLOW : 1)
-        return new Promise<void>((done) => {
+        const now = new Promise<void>((done) => {
           const c = env.clip(kept.get(id) ?? path(id))
           c.preservesPitch = true
           c.playbackRate = rate
@@ -86,6 +88,10 @@ export function web(env: Env): Platform {
           c.onerror = spare
           // a browser may refuse sound before the first tap: stay silent, do not fail
           c.play().catch((e: { name?: string }) => (e?.name === 'NotAllowedError' ? end() : spare()))
+        })
+        live = now
+        return now.finally(() => {
+          if (live === now) live = null
         })
       },
       stop: () => stop(),
