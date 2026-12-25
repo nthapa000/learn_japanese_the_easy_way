@@ -2,11 +2,13 @@ import type { UnitFile } from '@n5/content'
 import {
   given,
   act,
+  dailyCap,
   dayOf,
   judge,
   restore,
   reviewAsk,
   session,
+  undone,
   type Act,
   type Ask as Q,
   type Ev,
@@ -14,11 +16,13 @@ import {
   noteFor,
   formsOf,
   reach,
+  streakUp,
 } from '@n5/core'
 import { useEffect, useRef, useState, type FormEvent } from 'react'
 import { Link } from 'react-router'
 import { loadUnits } from '../data.ts'
 import { Ask, type Answer } from '../lesson/Ask.tsx'
+import { Cant } from '../lesson/Cant.tsx'
 import { Feedback } from '../lesson/Feedback.tsx'
 import { Hard } from '../lesson/Hard.tsx'
 import { useAuto } from '../lesson/auto.ts'
@@ -26,6 +30,8 @@ import { NoteButton } from '../lesson/Note.tsx'
 import { why } from '../lesson/why.ts'
 import { useStepFocus } from '../lesson/focus.ts'
 import { say } from '../lesson/Hear.tsx'
+import { poseFor } from '../moment.ts'
+import { Buddy, Lit } from '../parts/Buddy.tsx'
 import { Chochi } from '../parts/Chochi.tsx'
 import { Icon } from '../parts/Icon.tsx'
 import { Lanterns } from '../parts/Lanterns.tsx'
@@ -38,6 +44,7 @@ interface Ready {
   steps: Asked[]
   done: number // answered earlier today
   hard: Set<string> // items marked as hard
+  up: number // the streak's new length if reviewing now adds to it
   db: Store
   v: string
 }
@@ -49,8 +56,8 @@ async function load(): Promise<Ready | 'none'> {
   if (!db) return 'none'
   const evs: Ev[] = await db.all()
   const day = today()
-  const { cards, done } = session(evs, day)
-  // a lesson that was not passed still counts as taught
+  const { cards, done } = session(evs, day, dailyCap(await db.get('pace', 0)))
+  // a lesson that was not passed still made cards, so every lesson taken counts
   const taken = new Set(evs.flatMap((e) => (e.kind === 'lesson' && e.item ? [e.item] : [])))
   const { units, v } = await loadUnits(reach(evs))
   const pool = {
@@ -70,7 +77,7 @@ async function load(): Promise<Ready | 'none'> {
     return q && q.t !== 'trace' && q.t !== 'match' ? [q as Asked] : []
   })
   const hard = new Set(cards.flatMap((c) => (c.hard && c.hard >= day ? [c.item] : [])))
-  return { steps, done, hard, db, v, units }
+  return { steps, done, hard, up: streakUp(evs, day), db, v, units }
 }
 
 export function Component() {
@@ -144,7 +151,10 @@ export function Component() {
   const step = (a: Act) => {
     const p: Play = act(play, a)
     setActs([...acts, a])
-    if (p.at !== play.at) fresh()
+    const swap = a === 'noEar' || a === 'noVoice'
+    // the button that was pressed is gone, so the new question takes the keyboard
+    if (swap) queueMicrotask(() => head.current?.focus())
+    if (p.at !== play.at || swap) fresh()
     // the first try is the honest one, and it is saved at once
     const first = p.log.length > play.log.length ? p.log.at(-1) : undefined
     if (!first) return
@@ -175,7 +185,7 @@ export function Component() {
     const last = written.at(-1)
     if (!last) return
     setWritten(written.slice(0, -1))
-    setActs(acts.slice(0, last.from))
+    setActs(undone(acts, last.from))
     fresh()
     void last.ev.then((e) => db.add({ kind: 'setting', data: { undo: e.id } }, Date.now(), v))
   }
@@ -196,19 +206,29 @@ export function Component() {
 
   if (!s) {
     const n = ready.done + written.length
+    // swapped cards are still due, so the day is not called done
+    const deaf = acts.includes('noEar')
     return (
       <main className="page items-center justify-center text-center">
-        <Chochi pose={n ? 'cheer' : 'sleep'} size={160} sway />
+        <Chochi pose={written.length && ready.up ? 'streak' : n ? 'cheer' : 'sleep'} size={160} sway />
         <h1 ref={(h) => h?.focus()} tabIndex={-1} className="outline-none">
-          {n ? 'You are done for today' : play.steps.length ? 'Nothing left for today' : 'Nothing to review yet'}
+          {deaf
+            ? 'Done for now'
+            : n
+              ? 'You are done for today'
+              : play.steps.length
+                ? 'Nothing left for today'
+                : 'Nothing to review yet'}
         </h1>
         <p className="text-xl">
           {n
             ? `${n === 1 ? '1 card' : `${n} cards`} reviewed today.`
             : play.steps.length
-              ? 'What you skipped comes back tomorrow.'
+              ? !deaf && 'What you skipped comes back tomorrow.'
               : 'Cards come back the day after a lesson.'}
         </p>
+        {!!written.length && !!ready.up && <Lit days={ready.up} />}
+        {deaf && <p>Listening cards wait until you can hear them.</p>}
         <Link className="btn btn-main w-full" to="/">
           Go home
         </Link>
@@ -241,13 +261,16 @@ export function Component() {
         <Lanterns done={play.at} all={play.steps.length} label="Review progress" />
       </header>
       <main className="flex flex-1 flex-col gap-4">
-        <h1 ref={head} tabIndex={-1} className="text-2xl outline-none">
-          {s.ask}
-        </h1>
+        <Buddy pose={poseFor(s, play.phase)}>
+          <h1 ref={head} tabIndex={-1} className="text-2xl outline-none">
+            {s.ask}
+          </h1>
+        </Buddy>
         <div key={s.id} className="rise">
           <Ask s={s} phase={play.phase} val={val} missed={missed} onVal={setVal} />
         </div>
         <div className="flex flex-wrap justify-center gap-x-4">
+          {play.phase === 'ask' && <Cant s={s} on={step} off={armed !== play.at} />}
           {play.phase === 'ask' && !s.id.endsWith('~') && (
             <>
               <button

@@ -147,6 +147,8 @@ export const Question = z.object({
 export const Exams = z.object({
   sets: z.array(z.object({ id, title: z.string(), questions: z.array(Question).length(67) })).length(3),
 })
+// scenes a newcomer needs before their unit
+export const Survival = z.object({ scenes: z.array(id).length(6) })
 export const Twins = z.object({ pairs: z.array(z.tuple([z.string(), z.string()])) })
 export const Bridge = z.object({
   items: z.array(

@@ -99,6 +99,9 @@ export function replay(evs: readonly Ev[], today: string, from: Cards = new Map(
       const skill = /^(v\d|k_)/.test(item) ? 'read' : 'recall'
       if (![...out.values()].some((c) => c.item === item))
         out.set(keyOf(item, skill), { ...opened(item, skill, e.day), added: true })
+      // missed in a unit check: back tomorrow, however long it had been given
+      const next = addDays(e.day, 1)
+      if (e.data.soon) for (const [k, c] of out) if (c.item === item && c.due > next) out.set(k, { ...c, due: next })
     }
     // hard: back sooner for a month, never on the day it was marked. false takes the mark off
     if (e.kind === 'setting' && e.item && typeof e.data.hard === 'boolean' && e.day <= last)

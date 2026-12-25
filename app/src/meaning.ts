@@ -11,16 +11,18 @@ export const LANGS: [Lang, string][] = [
 
 let now: Lang | null = null
 
-export function getMeaning(): Lang {
+// the choice the learner made, if any
+export function savedMeaning(): Lang | null {
   if (now) return now
   try {
     const v = localStorage.getItem('meaning')
-    if (v === 'en' || v === 'hi') return v
+    return LANGS.find(([k]) => k === v)?.[0] ?? null
   } catch {
-    /* storage is off */
+    return null
   }
-  return 'both'
 }
+
+export const getMeaning = (): Lang => savedMeaning() ?? 'both'
 
 export function setMeaning(v: Lang) {
   now = v

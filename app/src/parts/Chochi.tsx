@@ -9,7 +9,7 @@ export function Chochi({ pose, size = 120, sway = false }: { pose: Pose; size?: 
       alt=""
       width={size}
       height={size}
-      className={sway ? 'chochi sway' : 'chochi'}
+      className={`chochi ${sway ? 'sway' : pose === 'oops' ? 'shake' : ''}`}
       draggable={false}
     />
   )

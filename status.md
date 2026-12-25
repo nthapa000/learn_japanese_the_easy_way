@@ -14,6 +14,10 @@ Updated with every pull request. The task details are in `plan.md`, the reasons 
 
 ## Waiting for the owner
 
+- W-27: confirm the six scenes open from the first day: c_d02, c_d03, c_d04, c_d05, c_d06, c_d15 (`content/survival.json`).
+
+- B-01: create the Supabase project and apply `supabase/migrations` (both files).
+
 - [x] Put the Sarvam key in `.env`
 - [ ] Run `python tools/sarvam/make_hindi.py` once more, to make the sound of the 382 corrected lines (C-13)
 - [ ] Cloudflare account and token, for a public preview (F-09)
@@ -56,14 +60,21 @@ Updated with every pull request. The task details are in `plan.md`, the reasons 
 | W-09 | Trace exercise | Done |
 | W-10 | Feedback sheet | Done. The one second is not yet tried by a person |
 | W-17 | Grammar notes | Done. 21 points have one example |
+| B-01 | Server and action table | Done in the repo. No Supabase project yet |
 | W-18 | Change the form, find the star | Done. Only four star questions until the exam papers are built |
 | W-19 | Write from memory | Done. Not yet tried with a finger or pen |
 | W-20 | Reply, repeat aloud, say why | Done. Repeat aloud is by ear, no recording |
 | W-46 | Hindi beside each grammar point | Done. The Hindi still needs a second reader |
+| W-23 | Units 1 to 16 checked in the app | Done. Needs a person with a phone and a Japanese speaker |
+| W-27 | All 43 scenes and the job track | Done. The six survival scenes need your yes |
+| W-26 | Unit check and test-out | Done. Not timed with a person |
+| W-32 | Mascot and small sounds | Done. Sounds not heard by a person |
+| W-28 | Progress page | Done. "Learned by heart" and the order of the weakest ten need your yes |
+| W-29 | Settings | Done. Speed and effects not heard by a person |
 | W-22 | Tap to look up, and search | Done. Speed not tried on a phone |
 | W-45 | Meaning in Hindi, English or both | Some conversation word lists have no Hindi |
 | W-16 | Whole-flow tests | Six flows at phone and laptop size |
-| W-15 | Install and offline | Units and reviews work offline. Five scenes' sound is saved. Download of other units (11.6) not built |
+| W-15 | Install and offline | Units and reviews work offline. The sound of scenes near your unit is saved. Download of other units (11.6) not built |
 | W-11 | Scene theatre | Done for five scenes. Not yet tried with a real microphone |
 | W-12 | Review screen | Done. "I know this" cannot be undone yet |
 | W-13 | Home and map | Done, not yet tried with three new people |

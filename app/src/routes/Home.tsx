@@ -1,10 +1,11 @@
-import { dayOf, home, type LessonState } from '@n5/core'
+import { dailyCap, dayOf, home, testId, type LessonState } from '@n5/core'
 import { useEffect, useState } from 'react'
 import { Link, useNavigate } from 'react-router'
 import { index, unitOf } from '../data.ts'
 import { saveUnits } from '../offline.ts'
 import { Chochi } from '../parts/Chochi.tsx'
 import { Icon } from '../parts/Icon.tsx'
+import { Meter } from '../parts/Meter.tsx'
 import { Update } from '../parts/Update.tsx'
 import { started } from '../start.ts'
 import { store } from '../store.ts'
@@ -22,7 +23,8 @@ export function Component() {
         const db = await store()
         const evs = db ? await db.all() : []
         const now = Date.now()
-        const made = home(ix, evs, dayOf(now, new Date(now).getTimezoneOffset()))
+        const cap = dailyCap(await db?.get('pace', 0))
+        const made = home(ix, evs, dayOf(now, new Date(now).getTimezoneOffset()), cap)
         const half = made.next && (await db?.get<unknown>(`play:${made.next.id}`, null))
         // a newcomer hears あ first, before the map
         if (!off && !evs.length && !half && !started()) return void go('/start', { replace: true })
@@ -100,22 +102,24 @@ export function Component() {
           <span className="font-head font-semibold">
             N5 remembered: {h.known} of {h.total}
           </span>
-          <progress
-            className="h-3 w-full appearance-none overflow-hidden rounded-full bg-soft [&::-moz-progress-bar]:bg-main [&::-webkit-progress-bar]:bg-soft [&::-webkit-progress-value]:bg-main"
-            value={h.known}
-            max={h.total}
-          />
+          <Meter value={h.known} max={h.total} />
         </label>
         <p className="text-sm text-mute">An item counts once you can do the same task with it after a week away.</p>
       </section>
 
-      <Link className="btn-bare min-h-12 justify-center underline" to="/settings">
-        Settings
-      </Link>
+      <nav className="flex flex-wrap justify-center gap-x-6">
+        <Link className="btn-bare min-h-12 underline" to="/me">
+          Progress
+        </Link>
+        <Link className="btn-bare min-h-12 underline" to="/settings">
+          Settings
+        </Link>
+      </nav>
 
       {h.worlds.map((w) => (
         <section key={w.name} className="flex flex-col gap-3">
           <h2>{w.name}</h2>
+          <TestOut units={w.units} label={`Test out of ${w.name}`} />
           {w.units.map((u) => (
             <details
               key={u.n}
@@ -145,12 +149,28 @@ export function Component() {
                     </li>
                   ))}
                 </ol>
+                <TestOut units={[u]} label="Test out of this unit" />
               </div>
             </details>
           ))}
         </section>
       ))}
     </main>
+  )
+}
+
+// ten questions to skip what is already known. Offered while something there is left to do
+function TestOut({ units, label }: { units: Home['worlds'][number]['units']; label: string }) {
+  const has = units.filter((u) => u.lessons.some((l) => l.kind === 'check'))
+  const left = has.some((u) => u.lessons.some((l) => l.state !== 'done' && l.state !== 'soon'))
+  if (!left) return null
+  return (
+    <Link
+      className="btn-bare min-h-12 justify-center text-center underline"
+      to={`/lesson/${testId(has[0]!.n, has.at(-1)!.n)}`}
+    >
+      {label}
+    </Link>
   )
 }
 

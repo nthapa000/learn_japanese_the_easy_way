@@ -1,5 +1,6 @@
 // the six ways through the app that must never break, on a phone and on a laptop
 import { expect, test, type Page } from '@playwright/test'
+import { atUnit } from './seed.ts'
 import { walk } from './walk.ts'
 
 const SIZES = { phone: { width: 360, height: 760 }, laptop: { width: 1280, height: 800 } }
@@ -78,8 +79,10 @@ for (const [size, viewport] of Object.entries(SIZES))
       await page.addInitScript(() =>
         Object.assign(window, { SpeechRecognition: undefined, webkitSpeechRecognition: undefined }),
       )
+      await atUnit(page, 10)
       await page.goto('/')
       await page.getByRole('link', { name: 'Conversations' }).click()
+      await page.getByRole('button', { name: 'Software team' }).click()
       await page.getByRole('link', { name: /First day on the team/ }).click()
       await expect(page.locator('footer .btn-main')).toBeVisible()
       expect(await wide(page)).toBeLessThanOrEqual(0)
