@@ -1,7 +1,7 @@
 import type { Gram, KanaC, KanjiC, LessonRow, Sent, UnitFile, Word } from '@n5/content'
 import { clean } from './check.ts'
 import type { Skill } from './events.ts'
-import { formAsks, type Forms } from './forms.ts'
+import { formAsks, rewrites, senses, spellings, type Forms } from './forms.ts'
 import { groups, plain, spaced } from './ja.ts'
 import { otherOrders } from './order.ts'
 import { mix, seeded, type Rnd } from './rnd.ts'
@@ -88,38 +88,69 @@ const hi = (x: { hi?: string }) => (x.hi ? { hi: x.hi } : {})
 // a prompt also names its recording
 const asked = (x: { id: string; hi?: string }) => (x.hi ? { hi: x.hi, of: x.id } : {})
 
+// words for one thing whose English differs: 洋服 is "western clothes", and just as much 服
+const ALIKE = new Set(['ふく ようふく', 'ようふく ふく'])
+
 // two meanings clash when any part of them is the same: "I, me" and "I, me (very formal)"
-const parts = (en: string) =>
-  en
-    .toLowerCase()
-    .replace(/\([^)]*\)/g, '')
-    .split(/[,;/]/)
-    .map((s) => s.trim())
-    .filter(Boolean)
 const clash = (a: Word, b: Word) =>
   a.id === b.id ||
+  ALIKE.has(`${a.k} ${b.k}`) ||
   a.same.includes(b.id) ||
   clean(a.k) === clean(b.k) ||
   a.w === b.w ||
   // a learner may read the Hindi alone
   (!!a.hi && a.hi === b.hi) ||
-  parts(a.en).some((p) => parts(b.en).includes(p))
+  senses(a.en).some((p) => senses(b.en).includes(p))
 
 // notes on how a word is said. Any other note, such as (to me), makes it another word
 const REGISTER = /^\((polite|casual|softer|very formal|formal reading|old word|friendly|noun)\)$/
 
 // [asked, typed]: the English is shared and the meaning is not
-const APART = new Set(['いつ とき', 'でかける きえる', 'はんぶん はん'])
+const APART = new Set([
+  'いつ とき',
+  'でかける きえる',
+  'はんぶん はん',
+  'しつもん もんだい',
+  'クラス じゅぎょう',
+  'にぎやか げんき',
+])
 
 // another word that holds all of this meaning, such as "side, beside" for "beside".
 // A note on this one, such as (very formal), allows no other
 const also = (w: Word, x: Word) => {
   if (APART.has(`${w.k} ${x.k}`)) return false
   if (w.same.includes(x.id) && x.en === w.en) return true
+  if (rewrites(w.w, x.w)) return true
   // the content marks which notes are about the same thing. An unmarked word with a note is another thing
   const notes = x.en.match(/\([^)]*\)/g) ?? []
   const fair = notes.every((n) => w.same.includes(x.id) && REGISTER.test(n))
-  return x !== w && !w.en.includes('(') && fair && parts(w.en).every((p) => parts(x.en).includes(p))
+  return x !== w && !w.en.includes('(') && fair && senses(w.en).every((p) => senses(x.en).includes(p))
+}
+
+// "together (used as 一緒に)": the longer form is right too, and a question for Japanese must not show it
+const USED = / *\(used as ([^)]+)\)/
+const asks = (en: string) => en.replace(USED, '')
+const longer = (w: Word) => {
+  const as = USED.exec(w.en)?.[1]
+  return as?.startsWith(w.w) ? [as, w.k + as.slice(w.w.length)] : []
+}
+
+// other ways to say a whole sentence that are as right. They are accepted and never shown
+function sayable(m: string, gram: string): string[] {
+  const all = [m, ...otherOrders(m, gram)].flatMap((x) => [plain(x), spaced(x)])
+  const to: [RegExp, string][] = [
+    // へ marks only where to, and に does that too. The other way is safe at 家 alone: a time takes no へ
+    [/へ(?= |行|来|帰)/, 'に'],
+    [/(家|いえ) ?に(?= ?(帰|かえ))/, '$1へ'],
+    [/^どうして/, 'なぜ'],
+  ]
+  for (const s of all)
+    for (const [a, b] of to) {
+      const t = s.replace(a, b)
+      if (!all.includes(t)) all.push(t)
+    }
+  // the endings are compared without the full stop
+  return [...new Set(all.flatMap((s) => spellings(s.replace(/。$/, ''))))]
 }
 
 // wrong options: same word class, nearest in the course first, never a second right answer
@@ -180,8 +211,15 @@ export function gapOf(s: Sent, r: Rnd): { before: string; after: string; opts: s
   })
   // a spot without enough fair wrong answers is passed over for another
   for (const at of mix(spots, r)) {
+    // 写真に撮る is said too, so に is not wrong there
+    const photo = at.p === 'を' && g[at.i + 1]!.startsWith('{撮')
     const fair = PARTICLES.filter(
-      (p) => p !== at.p && !ALSO[at.p]?.includes(p) && !RIVAL[at.p]?.includes(p) && !RIVAL[p]?.includes(at.p),
+      (p) =>
+        p !== at.p &&
+        !(photo && p === 'に') &&
+        !ALSO[at.p]?.includes(p) &&
+        !RIVAL[at.p]?.includes(p) &&
+        !RIVAL[p]?.includes(at.p),
     )
     // the ones met most come first, as those are the likeliest mix ups
     const often = mix(
@@ -205,9 +243,9 @@ export function gapOf(s: Sent, r: Rnd): { before: string; after: string; opts: s
 
 // at most eight tiles of the sentence, and one spare, or the screen turns into a puzzle about fingers
 export function tilesOf(m: string, max = 8): string[] {
-  // two halves joined by "but" are two tiles, though the content writes them as one
+  // two sentences, or two parts joined by "but", て or から, are two tiles: their order is fixed
   const g = groups(m)
-    .flatMap((x) => x.split(/(?<=(?:が|けど|けれども)、)/))
+    .flatMap((x) => x.split(/(?<=(?:が|けど|けれども|て|で|から)、|[。？?])(?=.)/))
     .map((x) => x.replace(/[。、]/g, ''))
   while (g.length > max) {
     let k = 0
@@ -308,7 +346,7 @@ export function maker(u: UnitFile, pool: Pool, r: Rnd) {
         skill: 'recall',
         recall: true,
         ask: 'How do you say it?',
-        q: { en: w.en, ...asked(w) },
+        q: { en: asks(w.en), ...asked(w) },
         opts: opts.map((o) => ({ id: o.id, m: wm(o), snd: o.id })),
         ans,
       }
@@ -321,9 +359,12 @@ export function maker(u: UnitFile, pool: Pool, r: Rnd) {
       recall: true,
       ask: 'Type it in Japanese',
       // Hindi shared with another word cannot say which one to type, so English does
-      q: { en: w.en, ...(!pool.words.some((x) => x.id !== w.id && x.hi === w.hi) && asked(w)) },
+      q: { en: asks(w.en), ...(!pool.words.some((x) => x.id !== w.id && x.hi === w.hi) && asked(w)) },
       // the question shows only the meaning, so every word for it is right
-      ok: [w, ...pool.words.filter((x) => also(w, x))].flatMap((x) => [x.w, x.k]).map((x) => x.replaceAll('〜', '')),
+      ok: [w, ...pool.words.filter((x) => also(w, x))]
+        .flatMap((x) => [x.w, x.k])
+        .concat(longer(w))
+        .map((x) => x.replaceAll('〜', '')),
       show: wm(w),
       snd: w.id,
     }),
@@ -346,7 +387,7 @@ export function maker(u: UnitFile, pool: Pool, r: Rnd) {
         id: `${q.id}x`,
         skill: 'recall',
         ask: 'Type it in Japanese',
-        q: { en: w.en, ...(!pool.words.some((x) => x.id !== w.id && x.hi === w.hi) && asked(w)) },
+        q: { en: asks(w.en), ...(!pool.words.some((x) => x.id !== w.id && x.hi === w.hi) && asked(w)) },
       }
       return { ...q, noEar }
     },
@@ -399,7 +440,7 @@ export function maker(u: UnitFile, pool: Pool, r: Rnd) {
       id: `${q.id}x`,
       skill: 'read',
       ask: 'Which one means this?',
-      q: { en: w.en, ...hi(w) },
+      q: { en: asks(w.en), ...hi(w) },
       opts: opts.map((o) => ({ id: o.id, m: wm(o) })),
     }
     return { ...q, noEar }
@@ -488,7 +529,13 @@ export function maker(u: UnitFile, pool: Pool, r: Rnd) {
       if (t.length < 2) return null
       // one extra tile: a word of this sentence with a particle that cannot go there
       const g = gapOf(s, r)
-      const extra = g && `${g.before.split(' ').at(-1)}${g.opts[(g.ans + 1) % g.opts.length]}`
+      const extra =
+        g &&
+        `${g.before
+          .split(' ')
+          .at(-1)!
+          .split(/[。、]/)
+          .at(-1)!}${g.opts[(g.ans + 1) % g.opts.length]}`
       const all = extra && !t.join(' ').split(' ').includes(extra) ? [...t, extra] : t
       let m = mix(all, r)
       if (m.join() === all.join()) m = [...all.slice(1), all[0]!]
@@ -516,7 +563,7 @@ export function maker(u: UnitFile, pool: Pool, r: Rnd) {
       ask: 'Say it in Japanese',
       q: { en: s.en, ...asked(s) },
       ok: [plain(s.m), spaced(s.m)],
-      also: otherOrders(s.m, s.g).flatMap((x) => [plain(x), spaced(x)]),
+      also: sayable(s.m, s.g),
       sent: true,
       show: s.m,
       snd: s.id,
@@ -616,8 +663,22 @@ export function replies(u: UnitFile, r: Rnd): Ask[] {
 // the Japanese pieces a pattern is made of
 const pieces = (pat: string): string[] => pat.match(/[ぁ-ヿ一-龥]+/g) ?? []
 
+// rules that a sentence can follow without showing the letters of their pattern
+const HOLDS: Record<string, (said: string, words: readonly Word[]) => boolean> = {
+  counters: (s) => /[一二三四五六七八九十百千万何][つ人本枚匹冊台個円時分歳階杯度回年月]/.test(s),
+  arimasu_imasu: (s) => /が[^てで。、]*(あり|い)ま(す|した|せん)/.test(s),
+  // the polite present, when the sentence has its past
+  masu: (s) => /ました|ませんでした/.test(s),
+  adj_noun: (s, words) =>
+    words.some(
+      (w) =>
+        (w.pos === 'i_adjective' && new RegExp(`${w.w}[のァ-ヶ一-龥]`).test(s)) ||
+        (w.pos === 'na_adjective' && s.includes(`${w.w}な`)),
+    ),
+}
+
 // after a missed grammar question: name the rule it was built on
-function ruled(q: Ask, g: Gram, all: readonly Gram[], r: Rnd): Ask {
+function ruled(q: Ask, g: Gram, all: readonly Gram[], words: readonly Word[], r: Rnd): Ask {
   if (q.t === 'match' || !('show' in q)) return q
   // a particle that the rule does not mention was broken by another rule
   if (q.t === 'part' && !pieces(g.pat).includes(q.opts[q.ans]!)) return q
@@ -627,7 +688,11 @@ function ruled(q: Ask, g: Gram, all: readonly Gram[], r: Rnd): Ask {
     [...new Map(all.map((x) => [x.id, x])).values()].filter(
       // the present form of a past rule is in the sentence too
       (x) =>
-        x.id !== g.id && !g.id.startsWith(`${x.id}_`) && x.en !== g.en && !pieces(x.pat).some((p) => said.includes(p)),
+        x.id !== g.id &&
+        !g.id.startsWith(`${x.id}_`) &&
+        x.en !== g.en &&
+        !pieces(x.pat).some((p) => said.includes(p)) &&
+        !HOLDS[x.id]?.(said, words),
     ),
     r,
   ).slice(0, 2)
@@ -707,7 +772,7 @@ export function newLesson(row: LessonRow, u: UnitFile, pool: Pool, seed = row.id
     const s = u.sents.filter((x) => x.g === g)
     const rule = u.gram.find((x) => x.id === g)!
     const all = [...u.gram, ...(pool.gram ?? [])]
-    const miss = (q: Ask) => ruled(q, rule, all, r)
+    const miss = (q: Ask) => ruled(q, rule, all, pool.words, r)
     const qs = s.flatMap((x) => [m.gq.tiles(x), m.gq.part(x)].filter((q) => q !== null))
     const a = miss(qs[0] ?? m.gq.type(s[0]!))
     // one sentence of the lesson is said aloud

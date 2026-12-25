@@ -4,7 +4,8 @@ import { resolve } from 'node:path'
 import { describe, expect, it } from 'vitest'
 import { load, make } from '../../content/src/make.ts'
 import { plain } from './ja.ts'
-import { maker, newLesson, replies, tilesOf, type Ask, type Pool } from './lesson.ts'
+import { formAsks, formsOf } from './forms.ts'
+import { gapOf, maker, newLesson, replies, tilesOf, wrong, type Ask, type Pool } from './lesson.ts'
 import { otherOrders } from './order.ts'
 import { judge, whyWrong } from './player.ts'
 import { seeded } from './rnd.ts'
@@ -74,7 +75,7 @@ describe('another word order', () => {
     expect(also('{母|はは}が {作|つく}った {料理|りょうり}を {食|た}べます。')).toEqual([])
     expect(also('{本|ほん}を {読|よ}んで {家|いえ}で {寝|ね}ます。')).toEqual([])
     expect(also('どれが {先生|せんせい}の {本|ほん}ですか。')).toEqual([])
-    expect(also('ここで たばこを {吸|す}っては いけません。')).toEqual([])
+    expect(also('ここで {食|た}べては いけません。')).toEqual([])
     expect(also('{服|ふく}を {買|か}いに {行|い}きます。', 'ni_iku_purpose')).toEqual([])
     expect(also('{映画|えいが}を {見|み}ました。それから、ご{飯|はん}を {食|た}べました。')).toEqual([])
     expect(also('{家|いえ}に {帰|かえ}って、ご{飯|はん}を {食|た}べて、{寝|ね}ました。')).toEqual([])
@@ -116,7 +117,7 @@ describe('wrong choices', () => {
       .split(/[。？?！!]/)
       .filter(Boolean)
   it('never offer a reply that repeats a sentence of what was said or of the answer', () => {
-    for (const u of units.slice(0, 16))
+    for (const u of units.slice(0, 24))
       for (const q of replies(u, seeded(`r${u.n}`)) as Extract<Ask, { t: 'pick' }>[]) {
         const near = new Set([...said(q.q.m!), ...said(q.opts[q.ans]!.m!)])
         q.opts.forEach(
@@ -139,14 +140,20 @@ describe('wrong choices', () => {
       'c_m08-1': ['c_m08-4'],
       'd14-1': ['d14-4'],
       'd14-3': ['d14-2'],
+      'd18-1': ['d18-4'],
+      'd19-2': ['d19-4'],
+      'd21-1': ['d21-4'],
+      'd21-2': ['d21-1'],
+      'd21-3': ['d21-1'],
+      'd22-3': ['d22-2'],
     }
-    for (const u of units.slice(0, 16))
+    for (const u of units.slice(0, 24))
       for (let i = 0; i < 20; i++)
         for (const q of replies(u, seeded(`f${i}`)) as Extract<Ask, { t: 'pick' }>[])
           for (const o of q.opts) expect(not[q.item] ?? []).not.toContain(o.id)
   })
   it('leave every talk something to reply to, with two choices where no third is fair', () => {
-    for (const u of units.slice(0, 16)) expect(replies(u, seeded('n')).length, `${u.n}`).toBeGreaterThan(0)
+    for (const u of units.slice(0, 24)) expect(replies(u, seeded('n')).length, `${u.n}`).toBeGreaterThan(0)
   })
   it('never name the plain form of a past rule as the other answer', () => {
     const u = units[15]!
@@ -156,5 +163,156 @@ describe('wrong choices', () => {
       for (const s of newLesson(row, u, { ...pool, gram }, `s${i}`))
         if ('then' in s && s.then?.item === 'i_adj_past')
           expect((s.then as Extract<Ask, { t: 'pick' }>).opts.map((o) => o.id)).not.toContain('i_adj')
+  })
+})
+
+// from here on: found by playing units 17 to 24
+const sent = (n: number, t: string) => units[n - 1]!.sents.find((x) => plain(x.m) === t)!
+const make17 = (n: number) => maker(units[n - 1]!, pool, seeded('a'))
+const said17 = (n: number, t: string) => make17(n).gq.type(sent(n, t))
+
+describe('a typed word, further on', () => {
+  const right = (k: string, en: string, got: string) => judge(typed(k, en), got)
+  it('is not one that only shares the English', () => {
+    expect(right('しつもん', 'question', 'もんだい')).toBe(false)
+    expect(right('クラス', 'class', 'じゅぎょう')).toBe(false)
+    expect(right('にぎやか', 'lively', 'げんき')).toBe(false)
+  })
+  it('may be written with the other kanji of the same word', () => {
+    expect(right('みる', 'to watch (a film or show)', '見る')).toBe(true)
+  })
+  it('may carry the small word its meaning names, and the question does not show it', () => {
+    const q = typed('いっしょ', 'together (used as 一緒に)') as Extract<Ask, { t: 'type' }>
+    expect(judge(q, 'いっしょに')).toBe(true)
+    expect(judge(q, '一緒に')).toBe(true)
+    expect(judge(q, '一緒')).toBe(true)
+    expect(q.q.en).toBe('together')
+  })
+})
+
+describe('two words read the same', () => {
+  const right = (k: string, en: string, got: string) => judge(typed(k, en), got)
+  it('are not two ways to write one word', () => {
+    expect(right('あつい', 'hot (weather)', '熱い')).toBe(false)
+    expect(right('あつい', 'hot (to touch)', '暑い')).toBe(false)
+    expect(right('とる', 'to take (a photo)', '取る')).toBe(false)
+  })
+  it('keep their own forms', () => {
+    const forms = formsOf(
+      units,
+      units.flatMap((u) => u.lessons),
+    ).filter((f) => f.h === '撮る')
+    const [q] = formAsks('te_kudasai', { forms, words: all }, seeded('a'), 1)
+    expect(judge(q!, '撮って')).toBe(true)
+    expect(judge(q!, '取って')).toBe(false)
+  })
+})
+
+describe('a form of 観る', () => {
+  it('may be written with 見', () => {
+    const forms = formsOf(
+      units,
+      units.slice(0, 21).flatMap((u) => u.lessons),
+    ).filter((f) => f.h === '観る')
+    const [q] = formAsks('te_kudasai', { forms, words: all }, seeded('a'), 1)
+    expect(judge(q!, '見て')).toBe(true)
+    expect(q!.show).toBe('{観て|みて}')
+  })
+})
+
+describe('a typed sentence', () => {
+  it('may use に where the course has へ, and the other way at 家', () => {
+    expect(judge(said17(19, '日本へ行きたいです。'), '日本に行きたいです')).toBe(true)
+    expect(judge(said17(13, '八時に家に帰ります。'), '八時に家へ帰ります')).toBe(true)
+    // a time takes no へ
+    expect(judge(said17(13, '八時に家に帰ります。'), '八時へ家に帰ります')).toBe(false)
+  })
+  it('changes only the small word, never the へ inside a word', () => {
+    expect(judge(said17(17, '私は料理が下手です。'), 'わたしはりょうりがにたです')).toBe(false)
+  })
+  it('may use the other polite ending of the same thing', () => {
+    expect(judge(said17(19, '今日は何も食べたくないです。'), '今日は何も食べたくありません')).toBe(true)
+    expect(judge(said17(24, '薬を飲まなければなりません。'), '薬を飲まなくてはいけません')).toBe(true)
+    expect(judge(said17(24, '明日早く起きなくてはいけません。'), '明日早く起きなければなりません')).toBe(true)
+  })
+  it('may ask why with なぜ', () => {
+    const q = said17(17, 'どうして食べませんか。嫌いだからです。')
+    expect(judge(q, 'なぜ食べませんか。嫌いだからです')).toBe(true)
+  })
+})
+
+describe('another word order, further on', () => {
+  const also = (n: number, t: string) => otherOrders(sent(n, t).m, sent(n, t).g).map((x) => plain(x))
+  it('is found in a question, a suggestion and a verb of two words', () => {
+    expect(also(18, '一緒に映画を見ませんか。')).toEqual(['映画を一緒に見ませんか。'])
+    expect(also(23, 'ここでたばこを吸ってはいけません。')).toEqual(['たばこをここで吸ってはいけません。'])
+    expect(also(22, '今ご飯を食べています。')).toEqual(['ご飯を今食べています。'])
+    expect(also(17, '漢字が少し分かります。')).toEqual(['少し漢字が分かります。'])
+  })
+})
+
+describe('tiles, further on', () => {
+  const cut = (n: number, t: string) => tilesOf(sent(n, t).m).map((x) => plain(x))
+  it('cut after a linking part and between two sentences', () => {
+    expect(cut(21, '手を洗ってから、食べます。')).toEqual(['手を', '洗ってから', '食べます'])
+    expect(cut(21, '朝起きて、シャワーを浴びます。')).toEqual(['朝', '起きて', 'シャワーを', '浴びます'])
+    expect(cut(17, 'どうして食べませんか。嫌いだからです。')).toEqual(['どうして', '食べませんか', '嫌いだからです'])
+  })
+  it('never give the spare away by its comma', () => {
+    for (let i = 0; i < 40; i++)
+      for (const t of ['家に帰って、ご飯を食べて、寝ました。', '朝起きて、シャワーを浴びます。']) {
+        const q = maker(units[20]!, pool, seeded(`c${i}`)).gq.tiles(sent(21, t)) as Extract<Ask, { t: 'tiles' }>
+        expect(q.tiles.join()).not.toContain('、')
+      }
+  })
+  it('never offer に, which also works, for the を of a photograph', () => {
+    for (let i = 0; i < 40; i++)
+      for (const t of ['写真を撮ってもいいですか。', '写真を撮ってくださいませんか。']) {
+        const s = units.flatMap((u) => u.sents).find((x) => plain(x.m) === t)!
+        const g = gapOf(s, seeded(`p${i}`))!
+        expect(g.opts).not.toContain('に')
+      }
+  })
+})
+
+describe('which rule was it', () => {
+  it('never names a second rule that the sentence also follows', () => {
+    const gram = units.slice(0, 24).flatMap((x) => x.gram)
+    const never: [number, string, string][] = [
+      [20, 'dake', 'counters'],
+      [20, 'gurai', 'counters'],
+      [20, 'counters', 'arimasu_imasu'],
+      [20, 'counters', 'masu'],
+      [19, 'no_pronoun', 'adj_noun'],
+      [19, 'ga_hoshii', 'adj_noun'],
+    ]
+    for (const [n, own, other] of never) {
+      const u = units[n - 1]!
+      const row = u.lessons.find((l) => l.gram.includes(own))!
+      for (let i = 0; i < 60; i++)
+        for (const s of newLesson(row, u, { ...pool, gram }, `w${i}`))
+          if ('then' in s && s.then?.item === own) {
+            // only the sentences the other rule holds for
+            const q = plain((s.then as Extract<Ask, { t: 'pick' }>).q.m!)
+            const holds: Record<string, RegExp> = {
+              counters: /一つ|十分|時間/,
+              arimasu_imasu: /猫が/,
+              masu: /ました/,
+              adj_noun: /赤いの|新しい靴/,
+            }
+            if (holds[other]!.test(q))
+              expect(
+                (s.then as Extract<Ask, { t: 'pick' }>).opts.map((o) => o.id),
+                q,
+              ).not.toContain(other)
+          }
+    }
+  })
+})
+
+describe('a wrong word', () => {
+  it('is never 洋服 for 服, which means clothes too', () => {
+    const three = [word('ふく', 'clothes'), word('ようふく', 'western clothes'), word('くつ', 'shoes')]
+    expect(wrong(three[0]!, three, 2, seeded('y')).map((x) => x.k)).toEqual(['くつ'])
   })
 })
