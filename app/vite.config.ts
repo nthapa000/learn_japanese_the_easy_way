@@ -5,6 +5,7 @@ import { readdirSync, readFileSync } from 'node:fs'
 import { defineConfig } from 'vite'
 import { VitePWA } from 'vite-plugin-pwa'
 import { firstLoad } from './first.ts'
+import { safety } from './headers.ts'
 
 // sound keeps its name when a recording is bettered, so saved clips are marked with this
 function soundVersion() {
@@ -28,6 +29,7 @@ export default defineConfig({
     react(),
     tailwindcss(),
     firstLoad(),
+    safety(),
     VitePWA({
       // the learner chooses when to update, never in the middle of a lesson
       registerType: 'prompt',

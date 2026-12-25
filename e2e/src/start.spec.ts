@@ -101,7 +101,7 @@ test.describe('large text', () => {
     await page.emulateMedia({ reducedMotion: 'reduce' })
     await page.goto('/start')
     const check = async () => {
-      await page.addStyleTag({ content: 'html{font-size:200%}' })
+      await page.evaluate(() => (document.documentElement.style.fontSize = '200%'))
       expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(0)
       expect((await new AxeBuilder({ page }).analyze()).violations).toEqual([])
     }

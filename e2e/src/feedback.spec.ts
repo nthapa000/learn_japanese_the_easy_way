@@ -118,7 +118,7 @@ test.describe('large text, dark', () => {
     const box = await typed(page)
     await box.fill('zzz')
     await page.getByRole('button', { name: 'Check' }).click()
-    await page.addStyleTag({ content: 'html{font-size:200%}' })
+    await page.evaluate(() => (document.documentElement.style.fontSize = '200%'))
     // after the second miss the sheet is at its tallest, and the question must still be seen
     await box.fill('qqq')
     await page.getByRole('button', { name: 'Check' }).click()

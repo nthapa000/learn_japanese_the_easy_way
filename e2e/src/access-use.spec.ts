@@ -141,7 +141,12 @@ test('a joined pair and a wrong one differ by colour, icon, words and sound', as
   const [wrong, right] = [await played(page, 'wrong'), await played(page, 'right')]
   // try meanings until one is wrong and one is right
   const seen = new Set<string>()
-  await page.addStyleTag({ content: '*{transition:none!important}' })
+  // a style tag is refused by the content rules, a sheet made here is not
+  await page.evaluate(() => {
+    const s = new CSSStyleSheet()
+    s.replaceSync('*{transition:none!important}')
+    document.adoptedStyleSheets = [s]
+  })
   for (let i = 0; i < 5 && seen.size < 2; i++) {
     await left.nth(0).click()
     if (await left.nth(0).isDisabled()) break

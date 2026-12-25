@@ -115,7 +115,7 @@ test('the lantern fits at 200% text in the dark, with no accessibility faults', 
   await page.goto('/lesson/u01l01')
   await expect(lantern(page, 'read')).toBeVisible()
   expect((await new AxeBuilder({ page }).analyze()).violations).toEqual([])
-  await page.addStyleTag({ content: 'html { font-size: 200% }' })
+  await page.evaluate(() => (document.documentElement.style.fontSize = '200%'))
   const wide = () => page.evaluate(() => document.documentElement.scrollWidth - innerWidth)
   expect(await wide()).toBeLessThanOrEqual(0)
   // the lantern makes room rather than breaking a word of the question
