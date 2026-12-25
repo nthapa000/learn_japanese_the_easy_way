@@ -220,6 +220,12 @@ Answered: nothing is broken. The starter voice is robotic; a better one needs a 
 
 Answered: not finished. Most of the rest needs the owner; small left-overs are being fixed meanwhile.
 
+**P38, 26 December 2026**
+
+> can you just do test locally i think github actions are done
+
+GitHub would not start its checks (billing or spending limit). Decided by the owner: tests run locally, and a pull request is merged when all of them pass here.
+
 ## 2. Decisions
 
 | No. | Decision | Why | From |

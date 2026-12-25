@@ -580,4 +580,4 @@ Measured on a slowed phone and slow 4G, on a test server (not a real phone).
 - The error page and the "page not here" page have full size buttons.
 
 ![Asking before sitting again](img/sit-again.png)
-
+- Checks: GitHub would not start them (billing). Run here instead: 601 unit tests and all 292 browser tests passed. Review round 2 was clean.
