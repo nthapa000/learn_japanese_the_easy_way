@@ -67,6 +67,8 @@ const PAGES = [
   '/scene/c_s07',
   '/story/nothing',
   '/story/u12l08',
+  '/use/u01l06',
+  '/use/nothing',
 ]
 // these have states to get to, and a test each below
 const WALKED = ['/', '/start', '/lesson/u01l01', '/scene/c_s01', '/look/kanji/']

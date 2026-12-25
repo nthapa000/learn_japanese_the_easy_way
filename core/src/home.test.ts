@@ -65,6 +65,15 @@ describe('home', () => {
   })
 })
 
+describe('the task at the end of a unit', () => {
+  const tasked = { units: [unit(1, 'A', ['new', 'check', 'use']), unit(2, 'A', ['new'])] } as unknown as IndexFile
+  it('is waited for before the next unit opens', () => {
+    const h = home(tasked, [done('u01l01'), done('u01l02')], '2026-12-24')
+    expect(h.next?.id).toBe('u01l03')
+    expect(states(h)).toEqual([['done', 'done', 'next'], ['locked']])
+  })
+})
+
 describe('units with nothing built yet', () => {
   const late = { units: [...ix.units, unit(4, 'C', ['exam', 'exam'])] } as unknown as IndexFile
   it('are coming, not locked', () => {

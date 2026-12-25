@@ -7,7 +7,7 @@ import { finished, nextLesson, streak } from './score.ts'
 
 export type LessonState = 'done' | 'next' | 'open' | 'locked' | 'soon'
 type Row = IndexFile['units'][number]['lessons'][number]
-const BUILT = new Set<Row['kind']>(['new', 'story', 'check'])
+const BUILT = new Set<Row['kind']>(['new', 'story', 'check', 'use'])
 const built = (l: Row) => BUILT.has(l.kind) || l.id in EXAM_ROWS || l.id in EXAM_SITS
 
 // the unit of the next lesson, or the last one when none is left

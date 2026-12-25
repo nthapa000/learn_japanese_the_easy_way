@@ -93,12 +93,18 @@ export interface LessonRow {
   id: string
   u: number
   n: number
-  kind: 'new' | 'story' | 'check' | 'exam'
+  kind: 'new' | 'story' | 'check' | 'exam' | 'use'
   title: string
   kana: string[]
   words: string[]
   kanji: string[]
   gram: string[]
+}
+// the task that ends a unit: read a few lines and pick the one a situation calls for
+export interface UseTask {
+  title: string
+  lines: { id: string; m: string; en: string; hi?: string }[]
+  asks: [string, number][] // the situation, and which line answers it
 }
 export interface UnitFile {
   n: number
@@ -112,6 +118,7 @@ export interface UnitFile {
   sents: Sent[]
   lessons: LessonRow[]
   talk: Talk | null
+  use: UseTask | null
   strokes: Record<string, string[]>
   // alt: other ways to write the negative, all of them right
   forms: {
