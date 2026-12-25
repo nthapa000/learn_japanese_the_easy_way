@@ -126,6 +126,18 @@ Answers to the follow-up questions:
 
 > you can work upto 5 agents parallely its fine
 
+**P21, 25 December 2026**
+
+> hey i am switching to claud duet now
+
+Done: unfinished work saved to wip branches, a handover note written, agents stopped.
+
+**P22, 25 December 2026**
+
+> you start again friend you can run as many agent you want to run in parallely start immediately
+
+Done: eight builders started. Not more, because the machine has two processors.
+
 ## 2. Decisions
 
 | No. | Decision | Why | From |
@@ -479,6 +491,39 @@ Each entry gives what was weighed, what was picked and why, and what it costs. E
 
 - At most five agents at once (three at first, raised the same day), builders and reviewers together. Builders work on tasks that touch different screens, each in its own copy of the code and on its own test port. Pull requests, review posts and merges stay one at a time.
 - Cost: the machine has two processors, so browser tests run slower side by side, and a later merge may need conflicts sorted out.
+
+### Server and action table (B-01)
+
+| Weighed | Picked | Why | Cost |
+|---|---|---|---|
+| A new migration, or editing 0001 | A new one, 0002 | Numbered history stays as written | Two files to apply |
+| Content version as text, or the app sending a number | Text | The app sends a hash, which the old number column would have refused | Versions cannot be put in order |
+| The server's default grants, or removing all first | Remove all, then allow read and add | Old and new projects end up the same | Four lines of SQL |
+| A local Postgres with a stand-in sign-in, PGlite, or Supabase's own tools | Local Postgres | No new package and no Docker | Real sign-in is not tested |
+| Rules inside `pnpm check`, or apart | Apart, `pnpm rules` | `pnpm check` must work with no Postgres | Easy to forget locally; CI runs it |
+| A step in the check job, or a new job | A step | That job already gates merging | Every run also starts Postgres |
+
+- After review: the version, item and skill are capped at 64 bytes, as one row could hold 20 million characters. The longest id in the content is far below that. The tests now send a forged line without "skip if present", which had hidden a broken insert rule.
+
+### Settings and swaps (W-29)
+
+| Choice | Weighed | Picked and why | Cost |
+|---|---|---|---|
+| Where new choices live | Dexie, or localStorage | localStorage `prefs` for look and sound, as they are needed before first draw. `pace` and `english` stay in Dexie where they already were | Two places. Export has to join them |
+| "English" | A fourth language control, or the scene meaning line | The scene meaning line. The language choice already exists | It does not hide English in lessons, where it is often the question |
+| "Sound" | Mute everything, or effects only | Effects only. Muting voices breaks listening questions; "I can't listen now" covers that | No master mute |
+| Furigana "tap" inside choices and tiles | Button inside a button, readings shown, readings hidden | Hidden (`still` on `Ja`). Nested buttons fail access checks, and showing them ignores the choice | On tap, readings cannot be opened on a choice or tile |
+| Romaji on single signs | Everywhere, or not on one sign | Not on one sign or an unread kanji, or "which do you hear" answers itself | No romaji help on single-kana screens |
+| Daily amount | Card counts, or the minutes already asked | Minutes, six reviews each, so the start screen answer counts. No choice stays at 60 and shows as 10 minutes | Ratio is a guess. A learner who picked 5 at the start now gets 30, not 60 |
+| How a swap is stored | Screen state, or an act | An act (`noEar`, `noVoice`), so a lesson reopened keeps it. Swaps are copies, so lesson order is unchanged | Lasts one lesson or review, not "15 minutes" |
+| Swap score in a lesson | Unscored, or scored as the new skill | Scored as what it now tests (read or recall), never as hearing. Built sentence in place of speaking is unscored | A kana met with sound off gets no listening card from that lesson |
+| Swap score in a review | Count it, postpone, or practice only | Practice only. The listening card stays due | It shows again next visit. The done screen says "Done for now" and why |
+| Scene "I can't speak now" | Turn the turn into build, or drop the mic | Drop the mic, smallest Scene edit | The exercise changes less than in lessons |
+| Writing back in reviews | Add the choice now, or leave it | Left out. Not small: the pad gives no judgement, traces make no card, and Review filters writing out | Still open (in docs/later.md) |
+| Borrowed sounds in romaji | Own romaniser, or a table over wanakana | Table: small, no new package | A new combination needs a line |
+| Theme before first paint | Inline script, script file, or leave it | Inline: no extra request. No CSP was found in the repo | Reads `prefs` in a second place |
+| First screen with no sound | Skip the step, or swap it | Swap: the learner still gets a first right answer | One more link on the first screen |
+| Latin letters under a sentence whose words can be tapped | Under each word, or once | Once for the sentence: under each word it broke the line apart | None seen |
 
 ### Reply, repeat aloud, say why (W-20)
 

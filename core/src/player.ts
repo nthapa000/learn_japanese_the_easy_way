@@ -3,7 +3,7 @@ import type { Ev, Skill } from './events.ts'
 import { plain } from './ja.ts'
 import { PASS, type Ask, type Step } from './lesson.ts'
 
-export type Act = 'ok' | 'bad' | 'next' | 'skip'
+export type Act = 'ok' | 'bad' | 'next' | 'skip' | 'noEar' | 'noVoice'
 export type Phase = 'ask' | 'hint' | 'right' | 'wrong' | 'done'
 export interface Play {
   steps: Step[]
@@ -17,10 +17,29 @@ export interface Play {
 export const start = (steps: Step[]): Play => ({ steps, at: 0, phase: steps.length ? 'ask' : 'done', log: [] })
 const again = (s: Step) => s.id.endsWith('~')
 
+// taking answers back keeps the swaps: the learner still cannot listen
+export const undone = (acts: readonly Act[], from: number) => [
+  ...acts.slice(0, from),
+  ...acts.slice(from).filter((a) => a === 'noEar' || a === 'noVoice'),
+]
+
 // an act that does not fit the moment changes nothing, so a double tap is harmless
 export function act(p: Play, a: Act): Play {
   const s = p.steps[p.at]
   if (!s || p.phase === 'done') return p
+  // the swap is an act like any other, so a lesson opened again keeps it
+  if (a === 'noEar' || a === 'noVoice') {
+    const other = (x: Step) =>
+      a === 'noEar' ? ('noEar' in x ? x.noEar : undefined) : 'noVoice' in x ? x.noVoice : undefined
+    // the one on screen may need no ears, as after an undo, while later ones do
+    if (p.phase !== 'ask' || !p.steps.slice(p.at).some(other)) return p
+    const swap = (x: Step): Step => {
+      const o = other(x)
+      // a repeat stays a repeat, so it is not scored twice
+      return !o ? x : again(x) ? { ...o, id: `${o.id}~` } : o
+    }
+    return { ...p, steps: [...p.steps.slice(0, p.at), ...p.steps.slice(p.at).map(swap)] }
+  }
   const open = p.phase === 'ask' || p.phase === 'hint'
   // skip leaves a step that cannot be judged yet, without a score
   if (a === 'next' || a === 'skip') {

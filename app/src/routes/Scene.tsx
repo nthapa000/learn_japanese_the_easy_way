@@ -110,6 +110,8 @@ function Theatre({ t, v, db, english: was }: Ready) {
   const [turn, setTurn] = useState<Turn>(FRESH)
   const [english, setEnglish] = useState(was)
   const [mic, setMic] = useState(false)
+  // for the rest of this scene, lines are thought instead of spoken
+  const [hush, setHush] = useState(false)
   const [end, setEnd] = useState<{ due: string | null; lost?: true } | null>(null)
   const [missed, setMissed] = useState<ReadonlySet<string>>(new Set())
   const head = useRef<HTMLHeadingElement>(null)
@@ -165,7 +167,7 @@ function Theatre({ t, v, db, english: was }: Ready) {
     const free = document.activeElement === document.body || !document.activeElement
     if (main.current && !main.current.disabled) main.current.focus({ preventScroll: true })
     else if (free) head.current?.focus({ preventScroll: true })
-  }, [key, turn.shown])
+  }, [key, turn.shown, hush])
   useEffect(() => {
     const on = document.activeElement
     if (turn.bad.length && (on === document.body || on?.matches(':disabled')))
@@ -383,7 +385,7 @@ function Theatre({ t, v, db, english: was }: Ready) {
                     set({ bad: [...turn.bad, i], tries: turn.tries + 1, msg: 'Not that one. Think back to the scene.' })
                   }}
                 >
-                  <Ja m={o} />
+                  <Ja m={o} still />
                 </button>
               ))}
             </div>
@@ -406,7 +408,7 @@ function Theatre({ t, v, db, english: was }: Ready) {
                     wrong(`They look puzzled. Your line starts with ${plain(first)}`, { bad: [...turn.bad, i] })
                   }}
                 >
-                  <Ja m={o.m} />
+                  <Ja m={o.m} still />
                 </button>
               ))}
             </div>
@@ -423,8 +425,8 @@ function Theatre({ t, v, db, english: was }: Ready) {
 
           {b.k === 'say' && !turn.shown && (
             <p className="text-mute">
-              Say it out loud, with the picture in your head.
-              {mic && ' If you press Speak, your browser may send the sound to its speech service to read it.'}
+              {hush ? 'Say it in your head, then show your line.' : 'Say it out loud, with the picture in your head.'}
+              {mic && !hush && ' If you press Speak, your browser may send the sound to its speech service to read it.'}
             </p>
           )}
         </div>
@@ -469,13 +471,29 @@ function Theatre({ t, v, db, english: was }: Ready) {
             </>
           ) : (
             <>
-              {mic && primary(turn.listening ? 'Listening' : 'Speak', () => void listen(b.line.m), turn.listening)}
-              {(mic ? other : primary)('Show my line', () => {
+              {mic &&
+                !hush &&
+                primary(turn.listening ? 'Listening' : 'Speak', () => void listen(b.line.m), turn.listening)}
+              {(mic && !hush ? other : primary)('Show my line', () => {
                 at.current++
                 P.speech.stop()
-                right('Compare it with what you said.')
+                right(hush ? 'Compare it with what you had in mind.' : 'Compare it with what you said.')
                 set({ listening: false })
               })}
+              {!hush && (
+                <button
+                  type="button"
+                  className="btn-bare min-h-12 justify-center underline"
+                  onClick={() => {
+                    at.current++
+                    P.speech.stop()
+                    setHush(true)
+                    set({ listening: false, msg: '' })
+                  }}
+                >
+                  I can't speak now
+                </button>
+              )}
             </>
           ))}
         {b.k === 'phrase' &&

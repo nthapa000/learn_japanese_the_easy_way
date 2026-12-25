@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import type { Ev } from './events.ts'
-import { session } from './review.ts'
+import { dailyCap, session } from './review.ts'
 import { points } from './score.ts'
 
 let n = 0
@@ -53,5 +53,18 @@ describe('a review session', () => {
       .map((k) => ev({ item: k.split(':')[0], day: '2026-02-01', data: { due: true } }))
     expect(keys([...evs, ...done])).toHaveLength(55)
     expect(session([...evs, ...done], '2026-02-01').done).toBe(5)
+  })
+})
+
+describe('the daily amount', () => {
+  const many = Array.from({ length: 150 }, (_, i) => ev({ item: `v${1000 + i}` }))
+  it('follows the minutes chosen, and is sixty when none were', () => {
+    expect([5, 10, 20].map(dailyCap)).toEqual([30, 60, 120])
+    expect([undefined, 7, 'x'].map(dailyCap)).toEqual([60, 60, 60])
+  })
+  it('limits the session', () => {
+    expect(session(many, '2026-02-01').cards).toHaveLength(60)
+    expect(session(many, '2026-02-01', 30).cards).toHaveLength(30)
+    expect(session(many, '2026-02-01', 120).cards).toHaveLength(120)
   })
 })

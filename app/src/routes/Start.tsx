@@ -8,6 +8,7 @@ import { say } from '../lesson/Hear.tsx'
 import { LANGS, setMeaning } from '../meaning.ts'
 import { Chochi } from '../parts/Chochi.tsx'
 import { Icon } from '../parts/Icon.tsx'
+import { P } from '../platform.ts'
 import { setStarted } from '../start.ts'
 import { store } from '../store.ts'
 
@@ -53,6 +54,8 @@ export function Component() {
   const head = useRef<HTMLHeadingElement>(null)
   const next = useRef<HTMLButtonElement>(null)
   const got = tapped === 'あ'
+  // the sound cannot be heard here, so it is written down instead
+  const [deaf, setDeaf] = useState(false)
   // answers wake a moment after a sign appears, so a double tap cannot reach the next one
   const [armed, setArmed] = useState(-1)
   const taken = useRef(-1)
@@ -145,11 +148,17 @@ export function Component() {
             <div className="flex justify-center">
               <Chochi pose={got ? 'cheer' : 'hello'} size={130} sway />
             </div>
-            {title('Hear it, then tap it')}
-            <button type="button" className="btn btn-sun w-full text-xl" onClick={() => say(A, 'あ')}>
-              <Icon n="play" fill /> Play the sound
-            </button>
-            <div className="grid grid-cols-3 gap-3" role="group" aria-label="Which sign did you hear?">
+            {title(deaf ? 'Which one says "a"?' : 'Hear it, then tap it')}
+            {!deaf && (
+              <button type="button" className="btn btn-sun w-full text-xl" onClick={() => say(A, 'あ')}>
+                <Icon n="play" fill /> Play the sound
+              </button>
+            )}
+            <div
+              className="grid grid-cols-3 gap-3"
+              role="group"
+              aria-label={deaf ? 'Which sign says a?' : 'Which sign did you hear?'}
+            >
               {SIGNS.map(([c]) => (
                 <button
                   key={c}
@@ -175,8 +184,8 @@ export function Component() {
               ) : (
                 tapped && (
                   <>
-                    That one is <span lang="ja">{tapped}</span>, said "{SIGNS.find(([c]) => c === tapped)![1]}". Listen
-                    again.
+                    That one is <span lang="ja">{tapped}</span>, said "{SIGNS.find(([c]) => c === tapped)![1]}".{' '}
+                    {deaf ? 'Try again.' : 'Listen again.'}
                   </>
                 )
               )}
@@ -184,6 +193,21 @@ export function Component() {
             {got && (
               <button ref={next} type="button" className="btn btn-main w-full" onClick={() => setAt('meaning')}>
                 Continue
+              </button>
+            )}
+            {!deaf && !got && (
+              <button
+                type="button"
+                className="btn-bare min-h-12 justify-center underline"
+                onClick={() => {
+                  P.audio.stop()
+                  setDeaf(true)
+                  setTapped(null)
+                  // the button is gone, so the new question takes the keyboard
+                  queueMicrotask(() => head.current?.focus())
+                }}
+              >
+                I can't listen now
               </button>
             )}
           </>
