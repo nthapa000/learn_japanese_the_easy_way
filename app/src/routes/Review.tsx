@@ -24,6 +24,7 @@ import { loadUnits } from '../data.ts'
 import { Ask, type Answer } from '../lesson/Ask.tsx'
 import { Cant } from '../lesson/Cant.tsx'
 import { Feedback } from '../lesson/Feedback.tsx'
+import { Hard } from '../lesson/Hard.tsx'
 import { useAuto } from '../lesson/auto.ts'
 import { NoteButton } from '../lesson/Note.tsx'
 import { why } from '../lesson/why.ts'
@@ -42,6 +43,7 @@ interface Ready {
   units: UnitFile[]
   steps: Asked[]
   done: number // answered earlier today
+  hard: Set<string> // items marked as hard
   up: number // the streak's new length if reviewing now adds to it
   db: Store
   v: string
@@ -74,7 +76,8 @@ async function load(): Promise<Ready | 'none'> {
     const q = u && reviewAsk(c.item, c.skill, u, pool, `${c.key}:${day}`)
     return q && q.t !== 'trace' && q.t !== 'match' ? [q as Asked] : []
   })
-  return { steps, done, up: streakUp(evs, day), db, v, units }
+  const hard = new Set(cards.flatMap((c) => (c.hard && c.hard >= day ? [c.item] : [])))
+  return { steps, done, hard, up: streakUp(evs, day), db, v, units }
 }
 
 export function Component() {
@@ -86,6 +89,7 @@ export function Component() {
   const [written, setWritten] = useState<{ from: number; ev: Promise<Ev> }[]>([])
   // undo stops at the last card left out, as that line cannot be taken back here
   const [floor, setFloor] = useState(0)
+  const [marks, setMarks] = useState(new Map<string, boolean>())
   // skip and know wake a moment after a card appears, so a double tap cannot reach the next one
   const [armed, setArmed] = useState(-1)
   const head = useRef<HTMLHeadingElement>(null)
@@ -289,6 +293,14 @@ export function Component() {
             </>
           )}
           {back}
+          <Hard
+            item={s.item}
+            was={ready.hard.has(s.item)}
+            set={marks}
+            onSet={setMarks}
+            off={armed !== play.at}
+            save={(hard) => void db.add({ kind: 'setting', item: s.item, data: { hard } }, Date.now(), v)}
+          />
         </div>
       </main>
       <footer className="sticky bottom-0 -mx-4 flex flex-col gap-2 bg-bg px-4 pt-2 pb-4">
