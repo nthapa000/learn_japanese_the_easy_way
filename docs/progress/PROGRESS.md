@@ -459,3 +459,11 @@ Measured on a slowed phone and slow 4G, on a test server (not a real phone).
 - Review round 1 found: the heading font had no credit or licence, the stroke data named the wrong licence version, and two word-list sources were not credited. All fixed, with a test.
 
 <img src="img/w34-welcome.png" width="220" alt="The welcome page">
+
+## 25 December: safety headers and release check
+
+- The build now tells the host to let the app load only its own files and to ask for no permission but the microphone.
+- A release list is in docs/release.md, with the way back if a release is bad.
+- Ten browser test files changed and one was added, as the new rules refuse the style tags they added.
+- Not done: nothing is on a real host yet, so going back in under five minutes is not proven. No screen changed.
+- Review round 1 found: a release that changed only the headers would not reach people who already have the app. Fixed, with a test.

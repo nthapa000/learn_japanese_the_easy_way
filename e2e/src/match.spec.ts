@@ -80,7 +80,7 @@ test('the pairs screen has no accessibility faults and fits large text', async (
   await page.emulateMedia({ reducedMotion: 'reduce', colorScheme: 'dark' })
   await reach(page)
   expect((await new AxeBuilder({ page }).analyze()).violations).toEqual([])
-  await page.addStyleTag({ content: 'html { font-size: 200% }' })
+  await page.evaluate(() => (document.documentElement.style.fontSize = '200%'))
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(360)
 })
 

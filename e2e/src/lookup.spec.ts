@@ -179,9 +179,9 @@ for (const theme of ['light', 'dark'] as const)
     const check = async (where: string) => {
       const r = await new AxeBuilder({ page }).analyze()
       expect(r.violations.map((v) => `${where} ${v.id}: ${v.nodes.map((n) => n.target).join(' ')}`)).toEqual([])
-      const size = await page.addStyleTag({ content: 'html{font-size:200%}' })
+      await page.evaluate(() => (document.documentElement.style.fontSize = '200%'))
       expect(await fits(page), where).toBeLessThanOrEqual(0)
-      await size.evaluate((n) => (n as HTMLElement).remove())
+      await page.evaluate(() => (document.documentElement.style.fontSize = ''))
     }
     await open(page)
     await box(page).fill('to')
