@@ -1,11 +1,11 @@
 // what the host must send with every file (W-35). Written at build time, as the inline scripts change with the files
 import { execSync } from 'node:child_process'
 import { createHash } from 'node:crypto'
-import { readFileSync, writeFileSync } from 'node:fs'
+import { readdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { resolve } from 'node:path'
 import type { Plugin } from 'vite'
 
-// the longest line Cloudflare reads in _headers
+// the longest header line some hosts read
 const MAX = 2000
 // asked for by nothing here, so no page or frame gets them. The microphone is for speaking practice
 const OFF = ['camera', 'geolocation', 'payment', 'usb', 'serial', 'midi', 'display-capture']
@@ -55,6 +55,20 @@ export const parse = (text: string): Record<string, string> =>
       .map((l) => [l.slice(2, l.indexOf(':')), l.slice(l.indexOf(':') + 2)]),
   )
 
+// folders of files: a missing one must stay missing, not come back as the app
+const FILES = ['a', 'assets', 'c', 'fonts', 'icons', 'mascot']
+
+// Azure reads neither _headers nor /page for page.html, so both are spelled out for it
+export const azure = (headers: string, files: string[]) => ({
+  routes: files
+    .filter((f) => f.endsWith('.html') && f !== 'index.html')
+    .sort()
+    .map((f) => ({ route: `/${f.slice(0, -5)}`, rewrite: `/${f}` })),
+  navigationFallback: { rewrite: '/index.html', exclude: FILES.map((d) => `/${d}/*`) },
+  globalHeaders: parse(headers),
+  mimeTypes: { '.webmanifest': 'application/manifest+json' },
+})
+
 // says which commit a host is serving, to check that going back worked
 function commit() {
   try {
@@ -87,6 +101,11 @@ export function safety(): Plugin {
     writeBundle() {
       writeFileSync(`${out}/_headers`, rules(readFileSync(`${out}/index.html`, 'utf8')))
       writeFileSync(`${out}/version.txt`, `${commit()}\n`)
+    },
+    // after the public pages are written
+    closeBundle() {
+      const got = azure(readFileSync(`${out}/_headers`, 'utf8'), readdirSync(out))
+      writeFileSync(`${out}/staticwebapp.config.json`, JSON.stringify(got, null, 2) + '\n')
     },
     // the local server sends the same headers, so the browser tests run under them
     configurePreviewServer(server) {
