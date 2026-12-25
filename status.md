@@ -9,7 +9,7 @@ Updated with every pull request. The task details are in `plan.md`, the reasons 
 | Phase | 2, first usable web app |
 | Check on GitHub | About 8 minutes. Browser tests run two at a time |
 | Live site | None yet. F-09 needs a Cloudflare account |
-| Hindi | Text for all 1,434 lines. 382 clips still to make |
+| Hindi | Text and sound for all 1,434 lines. Not heard by a person |
 | Japanese sound | Starter voice, 2,098 clips |
 
 ## Waiting for the owner
@@ -19,7 +19,7 @@ Updated with every pull request. The task details are in `plan.md`, the reasons 
 - B-01: create the Supabase project and apply `supabase/migrations` (both files).
 
 - [x] Put the Sarvam key in `.env`
-- [ ] Run `python tools/sarvam/make_hindi.py` once more, to make the sound of the 382 corrected lines (C-13)
+- [x] Run `python tools/sarvam/make_hindi.py` once more, to make the sound of the 382 corrected lines (C-13)
 - [ ] Cloudflare account and token, for a public preview (F-09)
 - [ ] Listen to a few clips and choose a better Japanese voice (C-04)
 
@@ -49,7 +49,7 @@ Updated with every pull request. The task details are in `plan.md`, the reasons 
 | K-08 | Doors to the device | Done |
 | W-01 | Save on the device | Done |
 | C-12 | First Hindi call | Done |
-| C-13 | Hindi for the whole course | Text done, 382 clips to make |
+| C-13 | Hindi for the whole course | Done. Not heard by a person |
 | W-02 | Web sound and speech | Done, not yet heard in a real browser |
 | W-03 | Lesson player | Done. Not yet tried with a real screen reader |
 | W-04 | Choose and hear | Done |

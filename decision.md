@@ -839,6 +839,12 @@ Each entry gives what was weighed, what was picked and why, and what it costs. E
 | Player code | With the lesson, or loaded when needed | Loaded when needed | The lesson's first load is 199 of 200 KB | One small extra request |
 | Sound check (C-06) | Wait for it, or ship starter clips | Ship, and say they are unchecked | No speech-to-text check is set up | A wrong reading could be heard |
 
+### The list of Hindi clips (C-13)
+
+| Choice | What was weighed | Picked | Why | Cost |
+|---|---|---|---|---|
+| Lesson screen over 200 KB | Raise the limit, shorten the list, or load it later | Load it later | It is only needed while saving sound for offline use | One more small file |
+
 ### Reply, repeat aloud, say why (W-20)
 
 - "Hear it and reply" uses the unit's own conversation: the answer is the next line, the other two choices are other lines of it. It sits in the unit check, two at most. Weighed: writing new reply lines, which would be Japanese with no source. Cost: now and then a wrong line could pass as a reply.
