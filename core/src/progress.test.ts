@@ -69,6 +69,13 @@ describe('the weakest ten', () => {
     const got = weakest(cards([ans('v0001', D0), ans('v0002', D0, 1)]), D0, all)
     expect(got.map((c) => c.item)).toEqual(['v0002', 'v0001'])
   })
+  it('keeps a word just missed on the list, however long it was known', () => {
+    const days = [0, 8, 30, 90]
+    const old = [...days.map((d) => ans('v0001', addDays(D0, d))), ans('v0001', addDays(D0, 200), 1)]
+    const fresh = Array.from({ length: 10 }, (_, i) => ans(`v01${10 + i}`, addDays(D0, 200)))
+    const today = addDays(D0, 200)
+    expect(weakest(cards([...old, ...fresh], today), today, () => true)[0]!.item).toBe('v0001')
+  })
   it('names an item once, by its weakest skill', () => {
     const d = addDays(D0, 2)
     const evs = [ans('v0001', D0), ans('v0001', addDays(D0, 1)), ans('v0001', d, 1, 'hear')]

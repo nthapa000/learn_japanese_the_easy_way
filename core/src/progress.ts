@@ -19,6 +19,8 @@ export function dueWeek(cards: Iterable<CardS>, today: string): { day: string; i
   return days.map((day) => ({ day, items: [...first].flatMap(([i, d]) => (d === day ? [i] : [])).sort() }))
 }
 
+const missed = (c: CardS) => c.held === 0 && c.ok < c.reps
+
 // the memory that would fade soonest. Not the chance today: that is full again right after a miss
 export function weakest(cards: Iterable<CardS>, today: string, has: (item: string) => boolean): CardS[] {
   const sorted = [...cards]
@@ -26,6 +28,8 @@ export function weakest(cards: Iterable<CardS>, today: string, has: (item: strin
     .map((c) => ({ c, p: chance(c, today) }))
     .sort(
       (a, b) =>
+        // a word missed last time leads: a long known one stays stable even after a miss
+        Number(missed(b.c)) - Number(missed(a.c)) ||
         a.c.c.stability - b.c.c.stability || b.c.lapses - a.c.lapses || a.p - b.p || (a.c.key < b.c.key ? -1 : 1),
     )
   const seen = new Set<string>()

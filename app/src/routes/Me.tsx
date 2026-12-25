@@ -156,7 +156,7 @@ function Page({ c, ix, evs, saved }: Mine & { c: Course }) {
             <p>Nothing has been answered yet.</p>
           ) : (
             <>
-              <p className="text-sm text-mute">These would be forgotten soonest.</p>
+              <p className="text-sm text-mute">Just missed first, then the ones you know least.</p>
               <List rows={weak.map((x) => ({ id: x.item, note: SKILL[x.skill], ...items.get(x.item)! }))} />
             </>
           )}

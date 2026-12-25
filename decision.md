@@ -608,7 +608,7 @@ Each entry gives what was weighed, what was picked and why, and what it costs. E
 | Weighed | Picked | Why | Cost |
 |---|---|---|---|
 | By heart: one full play, or the whole replay plan | Plan done: first play, then the 1, 3 and 7 day replays | Same idea as the bars: it has to survive a week. My definition, the plan has none: **owner should confirm** | At least 11 days before the first scene counts. Self-marked memory take is not looked at. Short plays do not count |
-| Weakest: chance of recall today, or FSRS stability | Stability (how long the memory lasts), then lapses, then chance | Chance is 100% again right after a miss, so a word just missed would rank as strongest | Differs from the review queue order. An old weak item and a new one look the same |
+| Weakest: chance of recall today, or FSRS stability | A miss last time first, then stability (how long the memory lasts), lapses and chance | Chance is 100% again right after a miss, so a word just missed would rank as strongest | Differs from the review queue order. An old weak item and a new one look the same |
 | Weakest: per card or per item | Per item, its weakest skill named on the row | Ten different things | Other weak skills of that item are hidden |
 | Weakest: all, or only missed | Anything answered | A list of ten even with few misses | A new learner sees right answers called weakest |
 | This week: calendar week, or seven days | Today and six more days, late words under Today, each word once on its first day | No week-start to choose; matches when reviews open | "This week" is a rolling window. The daily limit is not applied, so today can show more than reviews will ask |
