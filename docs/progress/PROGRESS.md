@@ -475,5 +475,6 @@ Measured on a slowed phone and slow 4G, on a test server (not a real phone).
 
 <img src="img/c09-reading.png" width="660" alt="Three exam notices as tables on a narrow phone, each with its question and four choices">
 
+- Review round 1 found the question jumping after an answer, and a cut title and stacked letters at large text. Fixed with a failing test first; round 2 found nothing else.
 - Checks: 560 unit tests, exam and access browser tests.
 - Not done: exam mode with a clock (W-38), a native speaker's read.
