@@ -906,3 +906,13 @@ Each entry gives what was weighed, what was picked and why, and what it costs. E
 | Weak points to reviews | All wrong answers, or words only | The words behind wrong vocabulary questions, where the course has that word | Only those can be matched to a course card | Grammar and listening misses are not scheduled |
 | W-39 before C-11 | Wait for the real item counts, or build on the estimate | Build now | C-11 needs jlpt.jp and two people who passed N5 | Counts may need a change |
 
+### Exams on the course path (W-40)
+
+| Choice | What was weighed | Picked | Why | Cost |
+|---|---|---|---|---|
+| Where an exam row goes | A lesson with the same questions, or the exam player | The player | One place for timing, marking and the report | Two kinds of row open two kinds of page |
+| Lesson 35.1 | Leave it empty, or practise short talks again | Utterance expressions and quick response, with Slow | The unit is a listening review and these are the short parts | Questions seen before |
+| Mistake review and final report | New screens, or the report of the mock before | The report of mock 1 and of mock 2 | It already lists every miss with its reason | No mixed review across both mocks |
+| Timed single paper | Pass marks, or a count | A count of right answers | One paper cannot be set against section pass marks | Less feedback than a mock |
+| When the lesson counts as done | Only on a pass, or on finishing | On finishing | An exam row should not block the path | A weak result still shows as Done |
+
