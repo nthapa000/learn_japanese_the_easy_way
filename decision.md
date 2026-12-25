@@ -892,4 +892,7 @@ Each entry gives what was weighed, what was picked and why, and what it costs. E
 | Finishing with gaps | A pop-up, or a second press | A second press, with the number left | Works the same on every phone | One more tap |
 | Sound for offline | With the units, or when the exam is opened | When the exam is opened | Most learners never reach it early | The first visit must be online |
 | Which exams | All three sets, or the two mocks | x1 and x2 | x0 is used up in the lessons | None |
+| Knowing a talk was heard | Trust that play ended, or have it say | It says true or false | It never rejected, so a lost clip counted as heard | A change to the sound interface |
+| Voice speed in the exam | Force normal speed, or keep the learner's setting | Keep the setting | It is their own choice, in Settings | A slowed exam is easier than the real one |
+| A double tap on Next | Ask again, or ignore the second tap | Ignore it | No new step for the learner | None |
 

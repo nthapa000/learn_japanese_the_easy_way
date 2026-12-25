@@ -81,10 +81,7 @@ function Once({ ids, ear }: { ids: readonly string[]; ear: Ear }) {
     let n = 0
     for (const id of ids) {
       if (/-o\d+$/.test(id)) setSay(++n)
-      const ok = await P.audio.play(id).then(
-        () => true,
-        () => false,
-      )
+      const ok = await P.audio.play(id)
       if (me !== run.current) return
       // a talk that could not be heard is not used up
       if (!ok) return setAt('fail')

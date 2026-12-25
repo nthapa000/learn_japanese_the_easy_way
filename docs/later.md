@@ -16,3 +16,6 @@
 - Exam data: in the `kana` field of the first notice, 土 and 日 as day names are written つち and ひ. It is not shown today; fix before anything reads it aloud (from C-09).
 - Listening exam: save its clips before the earlier units when unit 35 is next, and say so when a clip cannot play (from C-10).
 - Mock exam: a paper finished by the clock moves on with no word about it. Say that time ran out (from W-38).
+- Mock exam: the sitting and its line in the log are saved one after the other. Write both at once (from W-38 review).
+- Mock exam: setting the device clock back adds time (from W-38 review).
+

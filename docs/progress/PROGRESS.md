@@ -515,4 +515,4 @@ Measured on a slowed phone and slow 4G, on a test server (not a real phone).
 
 - Checks: a full 67-question mock was finished with the network off. The clock, the time running out, flags, gaps, one play only, 360 px, dark theme and 200% text have tests.
 - Not done: the score report (W-39), a link from Home (W-40), and a try on a real phone. Safari may refuse to start a talk by itself; then there is a Try again button.
-
+- Review round 1 found that a talk which failed to load counted as played. Fixed, with tests; also the double tap, the mark on the current question and a wrong "0 without an answer".

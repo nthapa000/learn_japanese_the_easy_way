@@ -81,7 +81,6 @@ test('flags, the question list, no marks, and a warning for gaps', async ({ page
   expect(await faults(page)).toEqual([])
   await page.evaluate(() => (document.documentElement.style.fontSize = '200%'))
   expect(await page.evaluate(narrow)).toBeLessThanOrEqual(360)
-  await page.screenshot({ path: '../docs/progress/img/w38-exam.png' })
   await page.evaluate(() => (document.documentElement.style.fontSize = ''))
   await page.screenshot({ path: '../docs/progress/img/w38-exam.png' })
   await page.getByText('All questions').click()
@@ -108,6 +107,24 @@ test('a talk plays once, even after a reload', async ({ page }) => {
   await page.reload()
   await expect(page.locator('[data-ear="over"]')).toBeVisible()
   await expect(page.getByRole('button', { name: /Play|Slow/ })).toHaveCount(0)
+})
+
+test('a talk that cannot be heard is not used up', async ({ page }) => {
+  await page.route('**/a/ja/**', (r) => r.abort())
+  await page.goto('/exam/x1')
+  for (const name of ['vocabulary', 'grammar and reading']) {
+    await page.getByRole('button', { name: `Start the ${name} paper` }).click()
+    await page.getByText('All questions').click()
+    await page.getByRole('button', { name: 'Finish this paper' }).first().click()
+    await page.getByRole('button', { name: 'Finish this paper' }).first().click()
+  }
+  await page.getByRole('button', { name: 'Start the listening paper' }).click()
+  await expect(page.getByRole('button', { name: 'Try again' })).toBeVisible()
+  await page.reload()
+  await expect(page.getByRole('button', { name: 'Try again' })).toBeVisible()
+  await page.unroute('**/a/ja/**')
+  await page.getByRole('button', { name: 'Try again' }).click()
+  await expect(page.locator('[data-ear="on"]')).toBeVisible()
 })
 
 test('a paper that is not a mock is not offered', async ({ page }) => {

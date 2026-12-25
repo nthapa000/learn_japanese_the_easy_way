@@ -258,7 +258,7 @@ function Exam({ id }: { id: string }) {
                     <li key={q.id}>
                       <button
                         type="button"
-                        className={`touch w-full px-1 font-head font-bold ${has ? 'bg-main text-on' : 'bg-card'}`}
+                        className={`touch w-full px-1 font-head font-bold ${has ? 'bg-main text-on' : 'bg-card'} aria-[current=step]:outline-4 aria-[current=step]:outline-offset-2 aria-[current=step]:outline-sun`}
                         aria-current={i === sit.at ? 'step' : undefined}
                         aria-label={`Question ${i + 1}, ${has ? 'answered' : 'no answer'}${mark ? ', flagged' : ''}`}
                         onClick={() => change((t) => go(t, i))}
@@ -278,8 +278,8 @@ function Exam({ id }: { id: string }) {
         )}
       </main>
       <footer className="sticky bottom-0 -mx-4 flex flex-col gap-2 bg-bg px-4 pt-2 pb-4">
-        <p role="status" className={sure ? 'text-center' : 'sr-only'}>
-          {sure ? `${open} without an answer. Press finish once more to give the paper in.` : ''}
+        <p role="status" className={sure && open ? 'text-center' : 'sr-only'}>
+          {sure && open ? `${open} without an answer. Press finish once more to give the paper in.` : ''}
         </p>
         <div className="flex gap-3">
           {!ear && (
@@ -293,7 +293,8 @@ function Exam({ id }: { id: string }) {
               <Icon n="back" />
             </button>
           )}
-          <button type="submit" className="btn btn-main flex-1">
+          {/* a double tap must not skip a talk, which cannot be gone back to */}
+          <button type="submit" className="btn btn-main flex-1" onClick={(e) => e.detail > 1 && e.preventDefault()}>
             {final ? 'Finish this paper' : 'Next'}
           </button>
         </div>
