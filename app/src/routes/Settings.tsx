@@ -120,7 +120,12 @@ export function Component() {
       <h2>Sound</h2>
       <Radios title="Voice speed" name="speed" opts={SPEED} value={p.speed} onPick={(speed) => setPrefs({ speed })} />
       <div className="card">
-        <Check label="Sound effects" note="The chimes for right and wrong." on={p.fx} set={(fx) => setPrefs({ fx })} />
+        <Check
+          label="Sound effects"
+          note="Short chimes and taps. Calm mode turns them off too."
+          on={p.fx}
+          set={(fx) => setPrefs({ fx })}
+        />
       </div>
 
       <h2>Study and screen</h2>
@@ -136,7 +141,7 @@ export function Component() {
       <div className="card">
         <Check
           label="Calm mode"
-          note="No movement, no clock, and nothing moves on by itself."
+          note="No movement, no sound effects, no clock, and nothing moves on by itself."
           on={p.calm}
           set={(calm) => setPrefs({ calm })}
         />

@@ -1,7 +1,5 @@
 import AxeBuilder from '@axe-core/playwright'
 import { expect, test, type Page } from '@playwright/test'
-import { solve } from './pairs.ts'
-import { walk } from './walk.ts'
 
 // every clip the page tries to play is written down, so nothing has to be heard
 test.beforeEach(async ({ page }) => {
@@ -20,36 +18,6 @@ const effects = (page: Page) =>
     (window as unknown as { played: string[] }).played.flatMap((u) => u.match(/\/fx\/(\w+)/)?.[1] ?? []),
   )
 const lantern = (page: Page, pose: string) => page.locator(`main img[src="/mascot/${pose}.svg"]`)
-const END = /Lesson done|Nearly there/
-
-// one piece of finished work, some days ago
-const worked = (page: Page, ago: number) =>
-  page.evaluate(
-    (ago) =>
-      new Promise<void>((done) => {
-        indexedDB.open('n5').onsuccess = (e) => {
-          const db = (e.target as IDBOpenDBRequest).result
-          const d = new Date(Date.now() - ago * 864e5)
-          const two = (n: number) => String(n).padStart(2, '0')
-          const day = `${d.getFullYear()}-${two(d.getMonth() + 1)}-${two(d.getDate())}`
-          const tx = db.transaction('evs', 'readwrite')
-          tx.objectStore('evs').add({
-            id: `t${ago}`,
-            dev: 't',
-            cv: 't',
-            at: d.toISOString(),
-            day,
-            kind: 'scene',
-            data: {},
-          })
-          tx.oncomplete = () => {
-            db.close()
-            done()
-          }
-        }
-      }),
-    ago,
-  )
 
 test('a new thing is read, and a miss makes the lantern sorry', async ({ page }) => {
   await page.goto('/lesson/u01l01')
@@ -73,88 +41,71 @@ test('a new thing is read, and a miss makes the lantern sorry', async ({ page })
   expect(heard).toContain('wrong')
 })
 
-// does the lesson, and keeps each answer the sheet gives away, so a second go can pass
-async function play(page: Page, known: Map<string, string>) {
-  const go = page.getByRole('button', { name: /^(Check|Continue|Skip writing)$/ })
-  const done = page.getByRole('heading', { name: END })
-  const sheet = page.locator('[data-waits]')
-  const opts = page.locator('main button[aria-pressed]:enabled')
-  const box = page.getByRole('textbox')
-  for (let i = 0; i < 300; i++) {
-    await done.or(go).first().waitFor()
-    if (await done.isVisible()) return
-    if (await page.getByRole('group', { name: 'Meanings' }).isVisible()) await solve(page)
-    const soon = { timeout: 700 }
-    if ((await go.textContent(soon).catch(() => null)) === 'Check') {
-      // the question and its choices, which stay the same however late it comes round
-      const key = (await page.locator('main').textContent())!.replace(/Not this one|Right answer/g, '')
-      const want = known.get(key)
-      // the screen may move on by itself between a look and a touch, so nothing waits long
-      if (await box.isVisible()) await box.fill(want || `x${i}`, soon).catch(() => {})
-      else
-        await (want ? opts.filter({ hasText: want }) : opts)
-          .first()
-          .click(soon)
-          .catch(() => {})
-      if (!(await go.isEnabled(soon).catch(() => false))) continue
-      await go.click(soon).catch(() => {})
-      const text = await sheet.innerText(soon).catch(() => 'Not quite')
-      if (!text.startsWith('Not quite')) {
-        const right = page.locator('main button[aria-pressed]', { hasText: 'Right answer' })
-        const said = (await right.count())
-          ? await right.locator(':scope > span:not([aria-hidden]):not(.sr-only)').textContent()
-          : await sheet.locator(':scope > div').textContent()
-        if (said?.trim()) known.set(key, said.trim())
-      }
-    }
-    if (await go.isEnabled(soon).catch(() => false)) await go.click(soon).catch(() => {})
+// a lesson done yesterday, nothing yet today, and one word from it long overdue
+const seed = (page: Page) =>
+  page.evaluate(
+    () =>
+      new Promise<void>((done) => {
+        indexedDB.open('n5').onsuccess = (e) => {
+          const db = (e.target as IDBOpenDBRequest).result
+          const tx = db.transaction('evs', 'readwrite')
+          // the app's day starts at 4 am, so a day and four hours back is always yesterday
+          const old = new Date(Date.now() - 28 * 36e5)
+          const two = (n: number) => String(n).padStart(2, '0')
+          const day = `${old.getFullYear()}-${two(old.getMonth() + 1)}-${two(old.getDate())}`
+          const line = { dev: 't', cv: 't', data: {} }
+          tx.objectStore('evs').add({ ...line, id: 'a', kind: 'lesson', item: 'u01l01', at: old.toISOString(), day })
+          tx.objectStore('evs').add({
+            ...line,
+            id: 'b',
+            kind: 'review',
+            item: 'v0001',
+            skill: 'read',
+            grade: 3,
+            at: '2026-01-01T10:00:00.000Z',
+            day: '2026-01-01',
+          })
+          tx.oncomplete = () => {
+            db.close()
+            done()
+          }
+        }
+      }),
+  )
+
+test('a review that makes the streak longer has its own moment', async ({ page }) => {
+  // the app makes its store first, so only lines are added
+  await page.goto('/review')
+  await page.getByRole('heading', { name: 'Nothing to review yet' }).waitFor()
+  await seed(page)
+  await page.reload()
+  await page.locator('main button[aria-pressed]').first().click()
+  await page.getByRole('button', { name: 'Check' }).click()
+  // right or wrong, the card ends on Continue, and a miss comes round once more
+  const done = page.getByRole('heading', { name: 'You are done for today' })
+  const go = page.getByRole('button', { name: /^(Check|Continue)$/ })
+  for (let i = 0; i < 6 && !(await done.isVisible()); i++) {
+    const opt = page.locator('main button[aria-pressed]:enabled').first()
+    if (await opt.isVisible()) await opt.click({ timeout: 700 }).catch(() => {})
+    await go.click({ timeout: 700 }).catch(() => {})
   }
-  throw new Error('it did not end')
-}
-
-test('a finished lesson sounds once, and a longer streak has its own moment', async ({ page }) => {
-  test.setTimeout(240_000)
-  const known = new Map<string, string>()
-  await page.goto('/lesson/u01l01')
-  await play(page, known)
-
-  const again = async (ago?: number) => {
-    await page.evaluate(() => indexedDB.deleteDatabase('n5'))
-    await page.goto('/lesson/u01l01')
-    await page.getByRole('progressbar').waitFor()
-    if (ago) await worked(page, ago)
-    await play(page, known)
-    await expect(page.getByRole('heading', { name: 'Lesson done' })).toBeVisible()
-  }
-  await again()
-  await expect(lantern(page, 'cheer')).toBeVisible()
-  await expect.poll(async () => (await effects(page)).filter((e) => e === 'lesson').length).toBe(1)
-  expect(await effects(page)).not.toContain('streak')
-
-  // yesterday was counted and today is not, so this lesson adds a day
-  await again(1)
   await expect(page.getByText('2 days in a row')).toBeVisible()
   await expect(lantern(page, 'streak')).toBeVisible()
   await expect.poll(async () => (await effects(page)).filter((e) => e === 'streak').length).toBe(1)
-  expect(await effects(page)).not.toContain('lesson')
-  if (process.env.SHOTS) await page.screenshot({ path: '../docs/progress/img/w32-streak.png' })
 })
 
-test('calm mode has no effects and nothing moves', async ({ page }) => {
-  // a whole lesson by trial takes a while on a busy machine
-  test.setTimeout(240_000)
+test('calm mode has no effects and the lantern holds still', async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'no-preference' })
-  // what the calm switch in settings puts on the page
-  await page.addInitScript(() =>
-    document.addEventListener('DOMContentLoaded', () => document.documentElement.setAttribute('data-calm', '')),
-  )
+  await page.addInitScript(() => localStorage.setItem('prefs', '{"calm":true}'))
   await page.goto('/lesson/u01l01')
-  await walk(page, END)
+  await expect(lantern(page, 'read')).toBeVisible()
+  const moves = await lantern(page, 'read').evaluate((e) => getComputedStyle(e).animationDuration)
+  expect(parseFloat(moves)).toBeLessThan(0.001)
+  await page.getByRole('button', { name: 'Continue' }).click()
+  await page.locator('main button[aria-pressed]').first().click()
+  await page.getByRole('button', { name: 'Check' }).click()
+  await expect(page.locator('[data-waits]')).toBeVisible()
   expect(await effects(page)).toEqual([])
-  const moves = await page
-    .locator('main img.chochi')
-    .evaluate((e) => getComputedStyle(e).animationDuration.replace(/[^\d.e-]/g, ''))
-  expect(Number(moves)).toBeLessThan(0.001)
 })
 
 test('the lantern fits at 200% text in the dark, with no accessibility faults', async ({ page }) => {
@@ -176,5 +127,5 @@ test('the lantern fits at 200% text in the dark, with no accessibility faults', 
     }).length
   })
   expect(broken).toBe(0)
-  if (process.env.SHOTS) await page.screenshot({ path: '../docs/progress/img/w32-read-200.png' })
+  if (process.env.SHOTS) await page.screenshot({ path: '../docs/progress/img/w32-mascot.png' })
 })

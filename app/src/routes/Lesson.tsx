@@ -8,7 +8,6 @@ import {
   starSteps,
   restore,
   results,
-  score,
   streakUp,
   type Act,
   type Play,
@@ -31,10 +30,11 @@ import { Meet } from '../lesson/Meet.tsx'
 import { NoteButton } from '../lesson/Note.tsx'
 import { Write } from '../lesson/Write.tsx'
 import { poseFor } from '../moment.ts'
-import { Buddy, Lit } from '../parts/Buddy.tsx'
+import { Buddy } from '../parts/Buddy.tsx'
 import { Chochi } from '../parts/Chochi.tsx'
 import { Icon } from '../parts/Icon.tsx'
 import { Lanterns } from '../parts/Lanterns.tsx'
+import { Summary } from '../parts/Summary.tsx'
 import { saveUnits } from '../offline.ts'
 import { P } from '../platform.ts'
 import { store, type Store } from '../store.ts'
@@ -257,33 +257,5 @@ function Lesson({ id }: { id: string }) {
         </button>
       </footer>
     </form>
-  )
-}
-
-function Summary({ play, title, up }: { play: Play; title: string; up: number | null }) {
-  const { right, all } = score(play)
-  const pass = results(play, '').at(-1)!.data.pass
-  // one sound at the end: the streak's own, or else the lesson's
-  useEffect(() => {
-    if (pass && up === 0) say('fx/lesson')
-  }, [pass, up])
-  return (
-    <main className="page items-center justify-center text-center">
-      <Chochi pose={!pass ? 'think' : up ? 'streak' : 'cheer'} size={160} sway />
-      <h1 ref={(h) => h?.focus()} tabIndex={-1} className="outline-none">
-        {pass ? 'Lesson done' : 'Nearly there'}
-      </h1>
-      <p className="text-xl">{title}</p>
-      {!!pass && !!up && <Lit days={up} />}
-      {all > 0 && (
-        <p className="text-xl">
-          {right} of {all} right on the first try
-        </p>
-      )}
-      {!pass && <p>Do it once more to light this lantern.</p>}
-      <Link className="btn btn-main w-full" to="/">
-        Continue
-      </Link>
-    </main>
   )
 }
