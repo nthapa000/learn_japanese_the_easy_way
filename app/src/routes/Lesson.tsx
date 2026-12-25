@@ -2,6 +2,8 @@ import {
   given,
   act,
   checkLesson,
+  checkLines,
+  testCheck,
   judge,
   newLesson,
   starSteps,
@@ -15,7 +17,7 @@ import {
 } from '@n5/core'
 import { useEffect, useRef, useState, type FormEvent } from 'react'
 import { Link, useParams } from 'react-router'
-import { loadLesson, unitOf } from '../data.ts'
+import { loadLesson } from '../data.ts'
 import { Feedback } from '../lesson/Feedback.tsx'
 import { useAuto } from '../lesson/auto.ts'
 import { why } from '../lesson/why.ts'
@@ -38,9 +40,12 @@ interface Ready {
   d: NonNullable<Awaited<ReturnType<typeof loadLesson>>>
   steps: Step[]
   db: Store | null
+  // checks finished here before, so that another try asks other questions
+  n: number
 }
 interface Saved {
   v: string
+  n?: number
   acts: Act[]
 }
 
@@ -65,17 +70,23 @@ function Lesson({ id }: { id: string }) {
       const d = await loadLesson(id).catch(() => 'fail' as const)
       if (!d || d === 'fail') return void (!off && setReady(d ?? 'none'))
       // not awaited: the lesson starts while this unit and the next are saved
-      void saveUnits(unitOf(id)).catch(() => {})
+      void saveUnits(d.u.n).catch(() => {})
       const db = await store()
       const old = await db?.get<Saved | null>(`play:${id}`, null)
+      const evs = d.row.kind === 'check' && db ? await db.all() : []
+      // a test-out's own lines have the score, the lines it marks done do not
+      const n = evs.filter((e) => e.kind === 'lesson' && e.item === id && e.data.all !== undefined).length
       if (off) return
-      setActs(old && old.v === d.v ? old.acts : [])
+      setActs(old && old.v === d.v && (old.n ?? 0) === n ? old.acts : [])
+      const seed = n ? `${id}:${n}` : id
       const steps = d.star
         ? starSteps(d.star, d.row.id)
-        : d.row.kind === 'check'
-          ? checkLesson(d.u, d.pool, d.row.id)
-          : newLesson(d.row, d.u, d.pool)
-      setReady({ d, steps, db })
+        : d.span
+          ? testCheck(d.span, d.pool, seed)
+          : d.row.kind === 'check'
+            ? checkLesson(d.u, d.pool, seed)
+            : newLesson(d.row, d.u, d.pool)
+      setReady({ d, steps, db, n })
     })()
     return () => {
       off = true
@@ -133,8 +144,9 @@ function Lesson({ id }: { id: string }) {
       P.audio.stop()
     }
     if (!db) return
-    if (p.phase !== 'done') return void db.set(`play:${id}`, { v: d.v, acts: next })
-    void db.finish(results(p, id), `play:${id}`, Date.now(), d.v)
+    if (p.phase !== 'done') return void db.set(`play:${id}`, { v: d.v, n: ready.n, acts: next })
+    const lines = d.row.kind === 'check' ? checkLines(p, id, d.span ?? [d.u], !!d.span) : results(p, id)
+    void db.finish(lines, `play:${id}`, Date.now(), d.v)
   }
 
   next.current = () => step('next')
@@ -168,7 +180,10 @@ function Lesson({ id }: { id: string }) {
         </Link>
       </main>
     )
-  if (!s) return <Summary play={play} title={d.row.title} />
+  if (!s) {
+    const kind = d.span ? 'test' : d.row.kind === 'check' ? 'check' : 'lesson'
+    return <Summary play={play} title={d.row.title} kind={kind} saved={!!db} />
+  }
 
   const open = play.phase === 'ask' || play.phase === 'hint'
   // these two are practice and are never marked
@@ -238,14 +253,25 @@ function Lesson({ id }: { id: string }) {
   )
 }
 
-function Summary({ play, title }: { play: Play; title: string }) {
+function Summary({
+  play,
+  title,
+  kind,
+  saved,
+}: {
+  play: Play
+  title: string
+  kind: 'lesson' | 'check' | 'test'
+  saved: boolean
+}) {
   const { right, all } = score(play)
-  const pass = results(play, '').at(-1)!.data.pass
+  const pass = !!results(play, '').at(-1)!.data.pass
+  const test = kind === 'test'
   return (
     <main className="page items-center justify-center text-center">
       <Chochi pose={pass ? 'cheer' : 'think'} size={160} sway />
       <h1 ref={(h) => h?.focus()} tabIndex={-1} className="outline-none">
-        {pass ? 'Lesson done' : 'Nearly there'}
+        {test ? (pass ? 'You passed' : 'Not yet') : pass ? 'Lesson done' : 'Nearly there'}
       </h1>
       <p className="text-xl">{title}</p>
       {all > 0 && (
@@ -253,9 +279,15 @@ function Summary({ play, title }: { play: Play; title: string }) {
           {right} of {all} right on the first try
         </p>
       )}
-      {!pass && <p>Do it once more to light this lantern.</p>}
+      {test && pass && (
+        <p>{saved ? 'Its lessons are marked done.' : 'This browser would not save it, so the map will not change.'}</p>
+      )}
+      {test && !pass && <p>8 of 10 passes. Nothing on your map has changed.</p>}
+      {kind !== 'lesson' && saved && right < all && <p>What you missed comes back in your reviews tomorrow.</p>}
+      {!pass && kind === 'lesson' && <p>Do it once more to light this lantern.</p>}
+      {!pass && kind === 'check' && <p>Your lessons stay done. Try the check again when you like.</p>}
       <Link className="btn btn-main w-full" to="/">
-        Continue
+        {test ? 'Go to the map' : 'Continue'}
       </Link>
     </main>
   )

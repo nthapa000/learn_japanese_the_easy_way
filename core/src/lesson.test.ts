@@ -151,7 +151,7 @@ describe('pieces', () => {
   it('never makes more than eight tiles', () => expect(tilesOf('{a|a} b c d e f g h i j。')).toHaveLength(8))
   it('covers each kind of item in the unit check', () => {
     const k = checkLesson(units[8]!, poolOf(9), 'a')
-    expect(k).toHaveLength(12)
+    expect(k).toHaveLength(10)
     expect(new Set(k.map((q) => q.t)).size).toBeGreaterThanOrEqual(3)
   })
 })
