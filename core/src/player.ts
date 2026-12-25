@@ -2,6 +2,7 @@ import { check } from './check.ts'
 import type { Ev, Skill } from './events.ts'
 import { plain } from './ja.ts'
 import { PASS, type Ask, type Step } from './lesson.ts'
+import { mixed } from './typed.ts'
 
 export type Act = 'ok' | 'bad' | 'next' | 'skip' | 'noEar' | 'noVoice'
 export type Phase = 'ask' | 'hint' | 'right' | 'wrong' | 'done'
@@ -80,7 +81,11 @@ export const score = (p: Play) => ({ right: p.log.filter((l) => l.right).length,
 // the choice for pick and particle, the typed text, or the tile numbers in order
 export function judge(s: Ask, a: number | string | number[]): boolean {
   if (s.t === 'pick' || s.t === 'part' || s.t === 'star') return a === s.ans
-  if (s.t === 'type') return check(String(a), [...s.ok, ...(s.also ?? [])]).ok
+  if (s.t === 'type') {
+    const got = String(a)
+    if (check(got, [...s.ok, ...(s.also ?? [])]).ok) return true
+    return !!s.marks && check(got, mixed(s.marks, got)).ok
+  }
   if (s.t !== 'tiles' || !Array.isArray(a)) return false
   const got = plain(a.map((i) => s.tiles[i]).join(' ')).replace(/[。、]/g, '')
   return got === s.ok || !!s.also?.includes(got)

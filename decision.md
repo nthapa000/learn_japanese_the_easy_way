@@ -674,6 +674,19 @@ Each entry gives what was weighed, what was picked and why, and what it costs. E
 | "My answer should count" button | as in lessons; leave out | leave out | the game makes no review cards, so nothing is scheduled from a miss | a rightly typed answer judged wrong can cost the pass |
 | End sound and streak lantern | as the lesson end screen; leave out | leave out | a short game, not a lesson | the end screen is quieter |
 
+### Units 25 to 32 checked in the app (W-25)
+
+| Choice | Weighed | Picked | Why | Cost |
+|---|---|---|---|---|
+| Part kanji, part kana | rewrite typed kanji to their reading; build the spellings from the marked sentence | build them, each kanji only in its own place | rewriting took 二 for に and 歯 for は (found in review) | a few more strings compared on a miss |
+| Kanji for kana words | any dictionary spelling; a short list | a list: 鞄, 下さい, 煙草, 欲しい, お腹, 過ぎ | a list cannot let another word in | a new word needs adding by hand |
+| Typed words | leave; accept the pack's dictionary spelling | accept it (also 為る, 然し) | source is the pack, never shown | rare spellings pass |
+| Same-meaning words | rule on Hindi or English; list | list (でも/しかし, また to もう一度, すぐ) | prefer explicit lists | new pairs need reading. すぐ is from conversations.json |
+| Plain style | accept polite too; add "(casual)" to the English; change the task line | change the task line | visible with Hindi alone, no content change | tile questions say nothing, which is fine |
+| Second true rules | judge each sentence; list of points that hold a plain verb | list (PLAINLY, PLAIN_RULES) | explicit | hides a few fair wrong choices |
+| Word orders | leave; add to lists | 友達と, もう, 誰も move; や leans; plain verbs at dictionary_form and ta_form | those sentences were read | a new 友達と meaning "and" would need a look |
+| Replies | as W-24 | pairs in content/fair.json | judged by reading | those reply questions may offer two choices only |
+
 ### Reply, repeat aloud, say why (W-20)
 
 - "Hear it and reply" uses the unit's own conversation: the answer is the next line, the other two choices are other lines of it. It sits in the unit check, two at most. Weighed: writing new reply lines, which would be Japanese with no source. Cost: now and then a wrong line could pass as a reply.
