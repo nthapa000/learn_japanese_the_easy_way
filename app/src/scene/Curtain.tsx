@@ -8,6 +8,7 @@ import { nice } from './data.ts'
 
 interface Props {
   t: Talk
+  story: boolean // a unit's own scene, so the course goes on from here
   short: boolean // only takes 1 and 2 were played
   next: string | undefined
   missed: number
@@ -16,7 +17,7 @@ interface Props {
   again: () => void
 }
 
-export function Curtain({ t, short, next, missed, due, lost, again }: Props) {
+export function Curtain({ t, story, short, next, missed, due, lost, again }: Props) {
   const [open, setOpen] = useState(false)
   return (
     <main className="page">
@@ -35,7 +36,7 @@ export function Curtain({ t, short, next, missed, due, lost, again }: Props) {
         </p>
         {lost && <p role="alert">This play could not be saved on this device.</p>}
         {due && <p className="font-semibold">Play it again on {nice(due)}.</p>}
-        {short && <p className="font-semibold">Takes 3 and 4 open at unit {t.from}.</p>}
+        {short && !story && <p className="font-semibold">Takes 3 and 4 open at unit {t.from}.</p>}
       </div>
       {t.change && (
         <section className="card">
@@ -43,54 +44,58 @@ export function Curtain({ t, short, next, missed, due, lost, again }: Props) {
           <p>{t.change}</p>
         </section>
       )}
-      <p>
-        <b>Worth knowing.</b> {t.tip}
-      </p>
-      <details className="card" onToggle={(e) => setOpen(e.currentTarget.open)}>
-        <summary className="flex min-h-11 cursor-pointer items-center font-head font-semibold">
-          What this scene rests on
-        </summary>
-        {open && (
-          <div className="flex flex-col gap-3 [overflow-wrap:anywhere]">
-            <p className="text-sm text-mute">Claude wrote the lines, then checked them against these sources.</p>
-            {!!t.goals?.length && (
+      {t.tip && (
+        <p>
+          <b>Worth knowing.</b> {t.tip}
+        </p>
+      )}
+      {!!(t.goals?.length || t.gram?.length) && (
+        <details className="card" onToggle={(e) => setOpen(e.currentTarget.open)}>
+          <summary className="flex min-h-11 cursor-pointer items-center font-head font-semibold">
+            What this scene rests on
+          </summary>
+          {open && (
+            <div className="flex flex-col gap-3 [overflow-wrap:anywhere]">
+              <p className="text-sm text-mute">Claude wrote the lines, then checked them against these sources.</p>
+              {!!t.goals?.length && (
+                <ul className="list-disc pl-5">
+                  {t.goals.map((g) => (
+                    <li key={g.url + g.where}>
+                      {g.can}.{' '}
+                      <a className="underline" href={g.url} target="_blank" rel="noopener">
+                        {g.source}
+                      </a>
+                      , {g.where}
+                    </li>
+                  ))}
+                </ul>
+              )}
               <ul className="list-disc pl-5">
-                {t.goals.map((g) => (
-                  <li key={g.url + g.where}>
-                    {g.can}.{' '}
-                    <a className="underline" href={g.url} target="_blank" rel="noopener">
-                      {g.source}
-                    </a>
-                    , {g.where}
+                {t.gram?.map((g) => (
+                  <li key={g.pat}>
+                    <Ja m={g.pat} /> {g.en}.{' '}
+                    {g.refs.map((r) => (
+                      <a key={r.url + r.where} className="mr-2 underline" href={r.url} target="_blank" rel="noopener">
+                        {r.source}, {r.where}
+                      </a>
+                    ))}
                   </li>
                 ))}
               </ul>
-            )}
-            <ul className="list-disc pl-5">
-              {t.gram?.map((g) => (
-                <li key={g.pat}>
-                  <Ja m={g.pat} /> {g.en}.{' '}
-                  {g.refs.map((r) => (
-                    <a key={r.url + r.where} className="mr-2 underline" href={r.url} target="_blank" rel="noopener">
-                      {r.source}, {r.where}
-                    </a>
-                  ))}
-                </li>
-              ))}
-            </ul>
-          </div>
-        )}
-      </details>
+            </div>
+          )}
+        </details>
+      )}
       {next && (
-        <Link className="btn btn-main w-full" to={`/scene/${next}`}>
-          Next scene
+        <Link className="btn btn-main w-full" to={story ? `/lesson/${next}` : `/scene/${next}`}>
+          {story ? 'Continue' : 'Next scene'}
         </Link>
       )}
       <button type="button" className="btn w-full" onClick={again}>
         Play this one again
       </button>
-      <Link className="btn w-full" to="/scenes">
-        All scenes
+      <Link className="btn w-full" to={story ? '/' : '/scenes'}>
+        {story ? 'Back to the course' : 'All scenes'}
       </Link>
     </main>
   )

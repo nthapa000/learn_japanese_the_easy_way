@@ -14,7 +14,7 @@ import {
   type TakeName,
 } from '@n5/core'
 import { useEffect, useRef, useState, type ReactNode } from 'react'
-import { Link, useParams } from 'react-router'
+import { Link, useLocation, useParams } from 'react-router'
 import { Tiles } from '../lesson/Ask.tsx'
 import { say } from '../lesson/Hear.tsx'
 import { Icon } from '../parts/Icon.tsx'
@@ -27,7 +27,7 @@ import { Lanterns } from '../parts/Lanterns.tsx'
 import { inChosen } from '../meaning.ts'
 import { P } from '../platform.ts'
 import { Curtain } from '../scene/Curtain.tsx'
-import { loadScene } from '../scene/data.ts'
+import { loadScene, loadStory } from '../scene/data.ts'
 import { Bubble, who } from '../scene/Line.tsx'
 import { Stage } from '../scene/Stage.tsx'
 import { store, type Store } from '../store.ts'
@@ -49,14 +49,16 @@ interface Ready {
   next: string | undefined
   db: Store | null
   english: boolean
+  story?: string // the lesson this play finishes
 }
 
 export function Component() {
   const { id = '' } = useParams()
-  return <Loader key={id} id={id} />
+  const story = useLocation().pathname.startsWith('/story/')
+  return <Loader key={`${story}-${id}`} id={id} story={story} />
 }
 
-function Loader({ id }: { id: string }) {
+function Loader({ id, story }: { id: string; story: boolean }) {
   type Shut = { shut: { title: string; from: number } }
   const [ready, setReady] = useState<Ready | Shut | 'none' | 'fail' | null>(null)
 
@@ -65,17 +67,20 @@ function Loader({ id }: { id: string }) {
     void (async () => {
       const db = await store()
       // a log that cannot be read is a failure: taken as empty, it would shut scenes wrongly
-      const d = await (async () => loadScene(id, (await db?.all()) ?? []))().catch(() => 'fail' as const)
-      if (!d || d === 'fail' || d.shut) return void (!off && setReady(d ?? 'none'))
+      const d = await (async () => (story ? loadStory(id) : loadScene(id, (await db?.all()) ?? [])))().catch(
+        () => 'fail' as const,
+      )
+      if (!d || d === 'fail' || ('shut' in d && d.shut))
+        return void (!off && setReady(d ? (d as Shut | 'fail') : 'none'))
       const english = (await db?.get('english', true)) ?? true
-      if (!off) setReady({ ...d, db, english })
+      if (!off) setReady({ ...d, db, english, ...(story && { story: id }) })
     })()
     return () => {
       off = true
       P.audio.stop()
       P.speech.stop()
     }
-  }, [id])
+  }, [id, story])
 
   if (ready && typeof ready === 'object' && 't' in ready) return <Theatre {...ready} />
   const shut = ready && typeof ready === 'object' ? ready.shut : null
@@ -91,8 +96,8 @@ function Loader({ id }: { id: string }) {
               Do the lessons up to unit {shut.from}, then play {shut.title}.
             </p>
           )}
-          <Link className="btn btn-main w-full" to="/scenes">
-            All scenes
+          <Link className="btn btn-main w-full" to={story ? '/' : '/scenes'}>
+            {story ? 'Go home' : 'All scenes'}
           </Link>
           {shut && (
             <Link className="btn w-full" to="/">
@@ -125,7 +130,7 @@ const soundOf = (b: Beat, t: Talk) =>
       ? { id: `${t.id}-q`, text: t.q.m }
       : { id: b.line.id, text: b.line.m }
 
-function Theatre({ t, v, short, next: after, db, english: was }: Ready) {
+function Theatre({ t, v, short, next: after, db, english: was, story }: Ready) {
   const start = () => startScene(t, t.id, short ? 2 : undefined)
   const [s, setS] = useState<SceneS>(start)
   const [own, setLatin] = useState(short)
@@ -207,6 +212,10 @@ function Theatre({ t, v, short, next: after, db, english: was }: Ready) {
     if (!db) return setEnd({ due: null, lost: true })
     let saved = false
     try {
+      if (story) {
+        await db.add({ kind: 'lesson', item: story, data: { pass: true } }, Date.now(), v)
+        return setEnd({ due: null })
+      }
       const data = { pass: true, right: n.right, tried: n.tried, ...(short && { short }) }
       await db.add({ kind: 'scene', item: t.id, data }, Date.now(), v)
       saved = true
@@ -238,7 +247,16 @@ function Theatre({ t, v, short, next: after, db, english: was }: Ready) {
 
   if (!b)
     return end ? (
-      <Curtain t={t} short={short} next={after} missed={missed.size} due={end.due} lost={!!end.lost} again={again} />
+      <Curtain
+        t={t}
+        story={!!story}
+        short={short}
+        next={after}
+        missed={missed.size}
+        due={end.due}
+        lost={!!end.lost}
+        again={again}
+      />
     ) : (
       <main className="page items-center justify-center">
         <p role="status">Saving</p>
@@ -311,7 +329,7 @@ function Theatre({ t, v, short, next: after, db, english: was }: Ready) {
   return (
     <div className="page">
       <header className="flex items-center gap-3">
-        <Link to="/scenes" className="btn-bare" aria-label="Leave the scene">
+        <Link to={story ? '/' : '/scenes'} className="btn-bare" aria-label="Leave the scene">
           <Icon n="close" />
         </Link>
         <Lanterns done={s.t} all={s.takes.length} label="Takes" />

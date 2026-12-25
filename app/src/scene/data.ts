@@ -1,6 +1,6 @@
 import type { IndexFile, Talk } from '@n5/content'
 import { gateOf, groupOf, reached, type Ev } from '@n5/core'
-import { index } from '../data.ts'
+import { index, loadLesson } from '../data.ts'
 
 type Row = IndexFile['scenes'][number]
 
@@ -21,6 +21,15 @@ export async function loadScene(id: string, evs: Ev[]) {
   const r = await fetch(`/c/${ix.files[id]}`)
   if (!r.ok) throw new Error(`could not load ${id}`)
   return { t: (await r.json()) as Talk, v: ix.v, short: gate === 'two', next: after(ix.scenes, s, unit, evs) }
+}
+
+// the short talk of a unit, played as that unit's scene lesson
+export async function loadStory(id: string) {
+  const d = await loadLesson(id)
+  if (d?.row.kind !== 'story' || !d.u.talk) return null
+  const at = d.u.lessons.findIndex((l) => l.id === id)
+  // the kana units cannot build or recall a line yet
+  return { t: d.u.talk, v: d.v, short: d.u.n <= 8, next: d.u.lessons[at + 1]?.id }
 }
 
 export async function listScenes(evs: Ev[]) {
