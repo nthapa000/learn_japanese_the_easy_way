@@ -10,6 +10,7 @@ const EAR = 2
 export interface Sit {
   k: number // when it was made, so that another sitting shuffles afresh
   n: number // the paper in hand, 3 once all are in
+  one?: number // set when a single paper is sat
   end: number // when its time is up, 0 while resting
   at: number
   ans: Record<string, number>
@@ -17,8 +18,17 @@ export interface Sit {
   heard: string[]
 }
 
-export const newSit = (k: number): Sit => ({ k, n: 0, end: 0, at: 0, ans: {}, flags: [], heard: [] })
-export const over = (s: Sit) => s.n >= PAPERS.length
+export const newSit = (k: number, one?: number): Sit => ({
+  k,
+  n: one ?? 0,
+  ...(one !== undefined && { one }),
+  end: 0,
+  at: 0,
+  ans: {},
+  flags: [],
+  heard: [],
+})
+export const over = (s: Sit) => s.n >= (s.one === undefined ? PAPERS.length : s.one + 1)
 
 export const begin = (s: Sit, now: number): Sit =>
   over(s) || s.end ? s : { ...s, end: now + PAPERS[s.n]!.min * 60_000, at: 0 }

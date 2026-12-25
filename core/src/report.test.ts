@@ -49,6 +49,13 @@ describe('the score report', () => {
     expect(r.wrong[1]!.yours).toBeUndefined()
   })
 
+  it('counts only the paper that was sat, when it was one', () => {
+    const s = { ...newSit(7, 2), n: 3 }
+    const r = report(qs, s, 'x0')
+    expect(r.one).toEqual({ name: 'Listening', right: 0, of: 1 })
+    expect(r.wrong.map((w) => w.id)).toEqual(['c'])
+  })
+
   it('says which blank, shows where the star stood, and what was heard first', () => {
     const extra = [
       q('g', 'Grammar and Reading', { type: 'particle_slot', prompt: undefined, passage: t('A (1) B (2)'), gap: 2 }),

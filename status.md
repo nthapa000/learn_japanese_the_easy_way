@@ -75,8 +75,9 @@ Updated with every pull request. The task details are in `plan.md`, the reasons 
 | W-41 | Particle switchyard game | Done. The voice has not been heard on a real device |
 | W-42 | て-form forge game | Done. Drag tried with a mouse only, not by touch |
 | W-43 | Konbini counter game | Done except three-item orders. A Japanese speaker should read the order lines |
+| W-40 | Units 33 to 36 | Done. Exams, mistake review and final report are on Home. Not tried on a phone |
 | W-39 | Score report | Done. An estimate; only missed words go into reviews. Counts not rechecked (C-11) |
-| W-38 | Exam player | Done at /exam/x1 and /exam/x2. No way in from Home until W-40. Not tried on a phone |
+| W-38 | Exam player | Done at /exam/x1 and /exam/x2, reached from unit 36. Not tried on a phone |
 | W-44 | Last four question types | Done: in lessons with C-09 and C-10, silent in the exam with W-38 |
 | W-21 | Listening ladder | Done. Not tried on a phone or by ear |
 | W-34 | Public pages | Built, not deployed. Privacy page still needs the owner's name and contact |

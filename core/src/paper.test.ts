@@ -60,3 +60,12 @@ describe('sitting a mock exam', () => {
     expect(s.heard).toEqual(['a'])
   })
 })
+
+describe('one paper on its own', () => {
+  it('is over when that paper is in', () => {
+    const s = newSit(5, 1)
+    expect(s.n).toBe(1)
+    expect(begin(s, 0).end).toBe(40 * MIN)
+    expect(over(hand(begin(s, 0)))).toBe(true)
+  })
+})

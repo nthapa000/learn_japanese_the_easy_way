@@ -142,16 +142,17 @@ describe('the exam lessons', () => {
       .worlds.flatMap((w) => w.units)
       .flatMap((u) => u.lessons)
     const x0 = sets[0]!
-    let n = 0
+    // the first listening lesson goes over two parts again
+    const seen = new Set<string>()
     for (const [id, parts] of Object.entries(EXAM_ROWS)) {
       expect(rows.find((l) => l.id === id)!.state, id).not.toBe('soon')
       expect(rows.find((l) => l.id === id)!.title, id).toBeTruthy()
-      n += examSteps(
+      for (const s of examSteps(
         x0.qs.filter((q) => parts.includes(q.part)),
         id,
-      ).length
+      ))
+        if ('id' in s) seen.add(s.id)
     }
-    expect(n).toBe(67)
-    expect(rows.find((l) => l.id === 'u33l05')!.state).toBe('soon')
+    expect(seen.size).toBe(67)
   })
 })

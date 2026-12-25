@@ -67,3 +67,16 @@ describe('units with nothing built yet', () => {
     expect([u.soon, u.why]).toEqual([true, undefined])
   })
 })
+
+describe('the exam units', () => {
+  const ex = (ids: string[]) =>
+    ({
+      units: [{ ...unit(1, 'E', []), lessons: ids.map((id, i) => ({ id, n: i + 1, kind: 'exam', title: id })) }],
+    }) as unknown as IndexFile
+
+  it('open their papers, mocks and reports one after the other', () => {
+    const rows = ['u33l05', 'u34l06', 'u35l01', 'u35l06', 'u36l01', 'u36l02', 'u36l03', 'u36l04']
+    const h = home(ex(rows), [done('u33l05')], '2026-12-24')
+    expect(states(h)[0]).toEqual(['done', 'next', 'locked', 'locked', 'locked', 'locked', 'locked', 'locked'])
+  })
+})
