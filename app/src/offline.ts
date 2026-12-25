@@ -1,6 +1,6 @@
 // saves the sound of what the learner has reached. The course itself is saved at install
-import type { Talk, UnitFile } from '@n5/content'
-import { clipsOf, clipsOfTalk } from '@n5/core'
+import type { ExamFile, Talk, UnitFile } from '@n5/content'
+import { clipsOf, clipsOfExam, clipsOfTalk } from '@n5/core'
 import { index } from './data.ts'
 import { getMeaning } from './meaning.ts'
 
@@ -38,6 +38,11 @@ export async function saveUnits(n: number) {
   for (const u of ix.units.filter((x) => x.n <= n + 1).sort((a, b) => far(a.n) - far(b.n))) {
     const file = (await (await fetch(`/c/${ix.files[`unit-${u.n}`]}`)).json()) as UnitFile
     await clips(both(clipsOf(file)))
+  }
+  // the listening paper of unit 35, once it is next or past
+  if (n + 1 >= 35) {
+    const x = (await (await fetch(`/c/${ix.files['x0']}`)).json()) as ExamFile
+    await clips(clipsOfExam(x.qs).map((id) => `/a/ja/${id}.mp3`))
   }
   // the scenes that can be played by then
   for (const { id } of ix.scenes.filter((s) => s.easy || s.from <= n + 1)) {

@@ -1,5 +1,6 @@
 import type { ExamFile, Quest } from '@n5/content'
 import { load, make } from '../../content/src/make.ts'
+import { existsSync } from 'node:fs'
 import { resolve } from 'node:path'
 import { describe, expect, it } from 'vitest'
 import { EXAM_ROWS, examSteps } from './exam.ts'
@@ -14,18 +15,21 @@ const text = (t: { text: string; markup?: string | undefined }) => t.markup ?? t
 
 // the right answer as the pack has it, so a shuffle that loses it is caught
 const right = (q: Quest) => (q.chunks ? text(q.chunks[q.order![q.star_position! - 1]!]!) : text(q.options![0]!))
+// the recording of each choice, in the order they stand on the screen
+const spoken = (q: Quest, opts: readonly { m?: string }[]) =>
+  opts.map((o) => `${q.id}-o${q.options!.map(text).indexOf(o.m!) + 1}`)
 const shown = (s: Ask) => {
   if (s.t === 'pick') return s.opts.map((o) => o.m!)
   if (s.t === 'part' || s.t === 'star') return s.opts
   throw new Error(`${s.id} is a ${s.t}`)
 }
 
-describe('written questions', () => {
+describe('exam questions', () => {
   const all = sets.map((x) => ({ x, steps: examSteps(x.qs, x.id) }))
 
-  it('loads 129, in the exam order', () => {
-    expect(all.flatMap((a) => a.steps)).toHaveLength(129)
-    for (const { x, steps } of all) expect(steps.map((s) => s.id)).toEqual(x.qs.slice(0, 43).map((q) => q.id))
+  it('loads all 201, in the exam order', () => {
+    expect(all.flatMap((a) => a.steps)).toHaveLength(201)
+    for (const { x, steps } of all) expect(steps.map((s) => s.id)).toEqual(x.qs.map((q) => q.id))
   })
 
   it('lets the robot player get every one right', () => {
@@ -39,7 +43,7 @@ describe('written questions', () => {
         p = act(act(p, 'ok'), 'next')
       }
       // scored, with no review card: a question is not a thing to remember
-      expect(results(p, 'x')).toEqual([{ kind: 'lesson', item: 'x', data: { pass: true, right: 43, all: 43 } }])
+      expect(results(p, 'x')).toEqual([{ kind: 'lesson', item: 'x', data: { pass: true, right: 67, all: 67 } }])
     }
   })
 
@@ -81,7 +85,7 @@ describe('written questions', () => {
 
   it('asks each reading question under its text or notice', () => {
     for (const { x, steps } of all) {
-      const read = steps.slice(38)
+      const read = steps.slice(38, 43)
       expect(read).toHaveLength(5)
       for (const s of read) {
         const q = x.qs.find((y) => y.id === s.id)!
@@ -94,6 +98,36 @@ describe('written questions', () => {
         }
       }
     }
+  })
+
+  it('plays a talk as the paper does, and keeps its words until the end', () => {
+    for (const { x, steps } of all) {
+      for (const s of steps.slice(43)) {
+        const q = x.qs.find((y) => y.id === s.id)!
+        if (s.t !== 'pick') throw new Error(s.t)
+        const lines = (q.script ?? []).map((_, i) => `${q.id}-${i + 1}`)
+        if (q.type === 'listen_for_task') {
+          expect(s.q.heard).toEqual([`${q.id}-s`, `${q.id}-q`, ...lines, `${q.id}-q`])
+          expect(s.q.m).toBe(text(q.prompt!))
+          expect(s.q.script).toEqual(q.script!.map(text))
+        } else if (q.type === 'picture_utterance') {
+          expect(s.q.heard).toEqual([`${q.id}-q`, ...spoken(q, s.opts)])
+          expect(s.q.m).toBe(text(q.picture!))
+        } else {
+          // the line to reply to is only heard
+          expect(s.q.heard).toEqual([`${q.id}-q`, ...spoken(q, s.opts)])
+          expect(s.q.m).toBeUndefined()
+          expect(s.q.script).toEqual([text(q.prompt!)])
+        }
+      }
+    }
+  })
+
+  it('has a recording for every clip it plays', () => {
+    const at = resolve(import.meta.dirname, '../../content/audio/ja')
+    const ids = all.flatMap((a) => a.steps).flatMap((s) => ('q' in s ? (s.q.heard ?? []) : []))
+    expect(ids.filter((id) => !existsSync(`${at}/${id}.mp3`))).toEqual([])
+    expect(ids.length).toBe(390)
   })
 
   it('puts the text above its four gaps', () => {
@@ -117,7 +151,7 @@ describe('the exam lessons', () => {
         id,
       ).length
     }
-    expect(n).toBe(43)
+    expect(n).toBe(67)
     expect(rows.find((l) => l.id === 'u33l05')!.state).toBe('soon')
   })
 })

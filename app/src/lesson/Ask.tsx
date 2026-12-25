@@ -1,6 +1,6 @@
 // one question. It shows the choices and hands the answer up; judging is done outside
 import { asKana, kana, type Ask as Q, type Phase, drop } from '@n5/core'
-import { useEffect, useRef, useId, type PointerEvent } from 'react'
+import { lazy, Suspense, useEffect, useRef, useId, type PointerEvent } from 'react'
 import { flushSync } from 'react-dom'
 import { Ja } from '../parts/Ja.tsx'
 import { Meaning } from '../parts/Meaning.tsx'
@@ -9,6 +9,9 @@ import { Tap } from '../parts/Tap.tsx'
 import { usePrefs } from '../prefs.ts'
 import { Hear, say } from './Hear.tsx'
 import { Notice } from './Notice.tsx'
+
+// only the listening paper needs it, so it stays out of the first load
+const Listen = lazy(() => import('./Listen.tsx'))
 
 export type Answer = number | string | number[] | null
 
@@ -24,7 +27,7 @@ export function Ask({ s, phase, val, missed, onVal }: Props) {
   const done = phase === 'right' || phase === 'wrong'
   // latin letters under an exam question would pick the answer
   const exam = !!s.q.gap
-  const under = !!(s.q.passage || s.q.notice)
+  const under = !!(s.q.passage || s.q.notice || s.q.heard)
   // the written word is the answer when the question is to hear it
   const hidden = s.t === 'pick' && !done && /hear/i.test(s.ask)
   const mark = (i: number, ans: number): Mark => {
@@ -51,6 +54,11 @@ export function Ask({ s, phase, val, missed, onVal }: Props) {
             </p>
           )}
           {s.q.notice && <Notice n={s.q.notice} />}
+          {s.q.heard && (
+            <Suspense>
+              <Listen ids={s.q.heard} script={s.q.script} done={done} missed={missed} />
+            </Suspense>
+          )}
           {s.q.m &&
             !hidden &&
             (s.q.big ? (
