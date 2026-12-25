@@ -32,7 +32,6 @@ import { Match } from '../lesson/Match.tsx'
 import { Meet } from '../lesson/Meet.tsx'
 import { NoteButton } from '../lesson/Note.tsx'
 import { Keep, Why } from '../lesson/Why.tsx'
-import { Write } from '../lesson/Write.tsx'
 import { poseFor } from '../moment.ts'
 import { Buddy } from '../parts/Buddy.tsx'
 import { Chochi } from '../parts/Chochi.tsx'
@@ -46,6 +45,8 @@ import { store, type Store } from '../store.ts'
 interface Ready {
   d: NonNullable<Awaited<ReturnType<typeof loadLesson>>>
   steps: Step[]
+  // the writing pad, loaded only for a lesson that has something to write
+  Write: typeof import('../lesson/Write.tsx').Write | null
   db: Store | null
   // checks finished here before, so that another try asks other questions
   n: number
@@ -95,7 +96,13 @@ function Lesson({ id }: { id: string }) {
           : d.row.kind === 'check'
             ? checkLesson(d.u, d.pool, seed)
             : newLesson(d.row, d.u, d.pool)
-      setReady({ d, steps, db, n })
+      // it comes with the lesson, so that no step waits for it half way through
+      const pad = steps.some((x) => x.t === 'trace')
+        ? await import('../lesson/Write.tsx').catch(() => 'fail' as const)
+        : null
+      if (off) return
+      if (pad === 'fail') return setReady('fail')
+      setReady({ d, steps, Write: pad?.Write ?? null, db, n })
     })()
     return () => {
       off = true
@@ -143,7 +150,7 @@ function Lesson({ id }: { id: string }) {
       </main>
     )
 
-  const { d, db } = ready
+  const { d, db, Write } = ready
   const s = play.steps[play.at]
 
   const step = (a: Act) => {
@@ -245,7 +252,9 @@ function Lesson({ id }: { id: string }) {
           ) : s.t === 'echo' ? (
             <Echo s={s} />
           ) : s.t === 'trace' ? (
-            <Write s={s} strokes={d.u.strokes} onDone={() => setVal('drawn')} onMemory={() => setUnaided(s.id)} />
+            Write && (
+              <Write s={s} strokes={d.u.strokes} onDone={() => setVal('drawn')} onMemory={() => setUnaided(s.id)} />
+            )
           ) : s.t === 'match' ? (
             <Match s={s} val={Array.isArray(val) ? val : []} onVal={setVal} />
           ) : (
