@@ -70,6 +70,7 @@ export function report(qs: readonly Quest[], sit: Sit, id: string) {
   const byId = new Map(qs.map((q) => [q.id, q]))
   const wrong: Wrong[] = []
   const counts = PAPERS.map((paper, p) => {
+    if (sit.one !== undefined && p !== sit.one) return { right: 0, of: 0 }
     const steps = paperSteps(qs, id, sit.k, p)
     let right = 0
     for (const [i, s] of steps.entries()) {
@@ -108,7 +109,9 @@ export function report(qs: readonly Quest[], sit: Sit, id: string) {
     return { name, right, of, max, min, score: of ? Math.round((right / of) * max) : 0 }
   })
   const [lang, ear] = sections as [(typeof sections)[0], (typeof sections)[0]]
-  return { sections, total: lang.score + ear.score, pass: PASS, verdict: standing(lang.score, ear.score), wrong }
+  // one paper on its own has no pass mark, only a count
+  const one = sit.one === undefined ? undefined : { name: PAPERS[sit.one]!.name, ...counts[sit.one]! }
+  return { sections, total: lang.score + ear.score, pass: PASS, verdict: standing(lang.score, ear.score), one, wrong }
 }
 
 // course words to bring back in reviews, each with its unit, which is how reviews find them

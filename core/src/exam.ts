@@ -15,10 +15,23 @@ export const EXAM_ROWS: Readonly<Record<string, readonly string[]>> = {
   u34l03: ['Text grammar'],
   u34l04: ['Short passages', 'Mid-size passages'],
   u34l05: ['Information retrieval'],
+  // short talks first, to hear each slowly and then as it is
+  u35l01: ['Utterance expressions', 'Quick response'],
   u35l02: ['Task-based comprehension'],
   u35l03: ['Comprehension of key points'],
   u35l04: ['Utterance expressions'],
   u35l05: ['Quick response'],
+}
+
+// the lessons that are sat in the exam player: one paper, a whole mock, or looking over one
+export const EXAM_SITS: Readonly<Record<string, { set: string; paper?: number; look?: true }>> = {
+  u33l05: { set: 'x0', paper: 0 },
+  u34l06: { set: 'x0', paper: 1 },
+  u35l06: { set: 'x0', paper: 2 },
+  u36l01: { set: 'x1' },
+  u36l02: { set: 'x1', look: true },
+  u36l03: { set: 'x2' },
+  u36l04: { set: 'x2', look: true },
 }
 
 const BLANK = '(   )'
