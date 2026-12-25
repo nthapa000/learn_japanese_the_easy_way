@@ -30,6 +30,7 @@ interface Base {
   once?: true // scored, with no review card to follow
   free?: true // never scored, never asked again
   then?: Ask // asked next, only after a miss
+  noEar?: Ask // takes its place when the learner cannot listen
 }
 export interface Pair {
   m: string
@@ -65,7 +66,7 @@ export type Step =
       show: string
     })
   // say a sentence over the recording. Nothing to judge
-  | { t: 'echo'; id: string; item: string; ask: string; q: Q; snd: string }
+  | { t: 'echo'; id: string; item: string; ask: string; q: Q; snd: string; noEar?: Ask; noVoice?: Ask }
   | (Base & { t: 'trace'; ask: string; ch: string; guide: boolean; q: Q })
   // practice only: it never counts for or against anyone
   | (Base & { t: 'match'; ask: string; q: Q; pairs: Pair[]; right: number[] })
@@ -221,6 +222,18 @@ export function maker(u: UnitFile, pool: Pool, r: Rnd) {
         opts: opts.map((o) => ({ id: o.id, m: o.ch })),
         ans,
         why: k.hint,
+        noEar: {
+          t: 'pick',
+          id: `q${n}x`,
+          item: k.id,
+          skill: 'read',
+          recall: false,
+          ask: 'Which one says this?',
+          q: { en: k.ro },
+          opts: opts.map((o) => ({ id: o.id, m: o.ch })),
+          ans,
+          why: k.hint,
+        },
       }
     },
     say: (k: KanaC): Ask => ({
@@ -291,18 +304,29 @@ export function maker(u: UnitFile, pool: Pool, r: Rnd) {
       show: wm(w),
       snd: w.id,
     }),
-    dict: (w: Word): Ask => ({
-      t: 'type',
-      id: id(),
-      item: w.id,
-      skill: 'hear',
-      recall: true,
-      ask: 'Type what you hear',
-      q: { snd: w.id },
-      ok: [w.k, w.w].map((x) => x.replaceAll('〜', '')),
-      show: wm(w),
-      snd: w.id,
-    }),
+    dict: (w: Word): Ask => {
+      const q = {
+        t: 'type' as const,
+        id: id(),
+        item: w.id,
+        skill: 'hear' as const,
+        recall: true,
+        ask: 'Type what you hear',
+        q: { snd: w.id },
+        ok: [w.k, w.w].map((x) => x.replaceAll('〜', '')),
+        show: wm(w),
+        snd: w.id,
+      }
+      // the same answer, asked from the meaning
+      const noEar: Ask = {
+        ...q,
+        id: `${q.id}x`,
+        skill: 'recall',
+        ask: 'Type it in Japanese',
+        q: { en: w.en, ...(!pool.words.some((x) => x.id !== w.id && x.hi === w.hi) && asked(w)) },
+      }
+      return { ...q, noEar }
+    },
     read: (w: Word): Ask => {
       const kanji = /[一-龥]/
       const bad = kanji.test(w.w)
@@ -335,17 +359,27 @@ export function maker(u: UnitFile, pool: Pool, r: Rnd) {
     const other = pool.words.find((x) => w.twin?.includes(x.id))
     if (!other) return null
     const { opts, ans } = place(w, [other], r)
-    return {
-      t: 'pick',
+    const q = {
+      t: 'pick' as const,
       id: `tw${id()}`,
       item: w.id,
-      skill: 'hear',
+      skill: 'hear' as const,
       recall: false,
       ask: 'Which one do you hear?',
       q: { snd: r() < 0.5 ? w.id : `${w.id}-b` },
       opts: opts.map((o) => ({ id: o.id, m: wm(o), en: o.en })),
       ans,
     }
+    // without sound, a pair like this is told apart by what each one means
+    const noEar: Ask = {
+      ...q,
+      id: `${q.id}x`,
+      skill: 'read',
+      ask: 'Which one means this?',
+      q: { en: w.en, ...hi(w) },
+      opts: opts.map((o) => ({ id: o.id, m: wm(o) })),
+    }
+    return { ...q, noEar }
   }
   const badKanji = (k: KanjiC) => {
     const all = [...new Map([...u.kanji, ...(pool.kanji ?? [])].map((x) => [x.id, x])).values()]
@@ -481,15 +515,25 @@ export function maker(u: UnitFile, pool: Pool, r: Rnd) {
       }
     },
   }
-  const echo = (s: Sent, g: string): Step => ({
+  return { kq, wq, jq, gq, produce, silent, twin }
+}
+
+// say a sentence with the voice. `other` is built instead when that cannot be done
+function echoOf(s: Sent, other: Sent, u: UnitFile, pool: Pool): Step {
+  // a maker of its own, so the rest of the lesson keeps its order
+  const { gq } = maker(u, pool, seeded(`swap:${s.id}`))
+  const q = gq.tiles(other) ?? gq.part(other) ?? gq.type(other)
+  const swap: Ask = { ...q, id: `echo_${s.id}x`, free: true }
+  return {
     t: 'echo',
     id: `echo_${s.id}`,
-    item: g,
+    item: s.g,
     ask: 'Say it with the voice',
     q: { m: s.m, en: s.en, ...asked(s) },
     snd: s.id,
-  })
-  return { kq, wq, jq, gq, produce, silent, twin, echo }
+    noEar: swap,
+    noVoice: swap,
+  }
 }
 
 // hear a line of the unit's conversation and pick what comes next
@@ -504,7 +548,7 @@ export function replies(u: UnitFile, r: Rnd): Ask[] {
       .slice(0, 2)
     if (bad.length < 2) return []
     const { opts, ans } = place(b, bad, r)
-    return {
+    const q = {
       t: 'pick' as const,
       id: `re_${a.id}`,
       item: a.id,
@@ -516,6 +560,16 @@ export function replies(u: UnitFile, r: Rnd): Ask[] {
       opts: opts.map((o) => ({ id: o.id, m: o.m, snd: o.id })),
       ans,
     }
+    // the line is read instead, and no choice speaks
+    const noEar: Ask = {
+      ...q,
+      id: `${q.id}x`,
+      skill: 'read',
+      ask: 'What would you reply?',
+      q: { m: a.m },
+      opts: opts.map((o) => ({ id: o.id, m: o.m })),
+    }
+    return { ...q, noEar }
   })
 }
 
@@ -615,7 +669,7 @@ export function newLesson(row: LessonRow, u: UnitFile, pool: Pool, seed = row.id
     const qs = s.flatMap((x) => [m.gq.tiles(x), m.gq.part(x)].filter((q) => q !== null))
     const a = miss(qs[0] ?? m.gq.type(s[0]!))
     // one sentence of the lesson is said aloud
-    const echo: Step[] = g === row.gram[0] ? [m.echo(s[0]!, g)] : []
+    const echo: Step[] = g === row.gram[0] ? [echoOf(s[0]!, s.at(-1)!, u, pool)] : []
     plans.push({
       meet: meet('gram', g),
       notice: [m.gq.mean(s[0]!), ...echo],
@@ -763,7 +817,11 @@ export function reviewAsk(item: string, skill: Skill, u: UnitFile, pool: Pool, s
     // now and then the form itself is what comes back
     if (skill !== 'hear' && r() < 0.34) q = formAsks(item, pool, r, 1)[0] ?? q
   }
-  return q && { ...q, skill, id: `${item}:${skill}` }
+  if (!q) return null
+  const id = `${item}:${skill}`
+  // a swap is practice: the listening card waits until it can be heard
+  const noEar = 'noEar' in q && q.noEar ? { ...q.noEar, id: `${id}x`, free: true as const } : undefined
+  return { ...q, skill, id, ...(noEar && { noEar }) }
 }
 
 export type { Gram }
