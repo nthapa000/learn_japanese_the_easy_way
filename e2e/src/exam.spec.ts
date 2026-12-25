@@ -13,6 +13,10 @@ for (const [id, drawn] of [
   ['u34l03', 'main .card p[lang=ja]'],
   ['u34l04', 'main .card p[lang=ja]'],
   ['u34l05', 'main table[lang=ja]'],
+  ['u35l02', 'main button:has-text("Play")'],
+  ['u35l03', 'main button:has-text("Play")'],
+  ['u35l04', 'main button:has-text("Play")'],
+  ['u35l05', 'main button:has-text("Play")'],
 ] as const)
   test(`exam lesson ${id}: fits, reads in the dark and at large text, and ends`, async ({ page }) => {
     test.slow()
@@ -85,6 +89,26 @@ test.describe('every notice', () => {
       expect((await page.locator('#notice-title').boundingBox())!.width).toBeLessThanOrEqual(room)
       expect((await t.boundingBox())!.height).toBeLessThan(1100)
     })
+})
+
+test('a talk is played line by line, and written out only after the answer', async ({ page }) => {
+  const played: string[] = []
+  page.on('request', (r) => {
+    const id = /\/a\/ja\/(x0_[\w-]+)\.mp3/.exec(r.url())?.[1]
+    if (id) played.push(id)
+  })
+  await page.goto('/lesson/u35l02')
+  await page.getByRole('button', { name: 'Play' }).click()
+  await expect.poll(() => new Set(played).size, { timeout: 20_000 }).toBeGreaterThan(2)
+  await expect(page.locator('[data-script]')).toHaveCount(0)
+  await page.locator('main button[aria-pressed]').first().click()
+  await page.getByRole('button', { name: 'Check' }).click()
+  const again = page.getByRole('button', { name: 'Check' })
+  if (await again.isVisible()) {
+    await page.locator('main button[aria-pressed]:enabled').first().click()
+    await again.click()
+  }
+  await expect(page.locator('[data-script] li').first()).toBeVisible()
 })
 
 // the right choice of a spelling question would be the one that reads like the prompt
