@@ -10,7 +10,7 @@ interface Props {
   className?: string
   // it sits inside a button, so it can have no button of its own
   still?: boolean
-  // one piece of a longer line, which writes the latin letters once for all of it
+  // writes no latin letters: a piece of a longer line, or an exam question
   part?: boolean
 }
 
@@ -23,23 +23,37 @@ export function Ja({ m, gap = false, furi, className = '', still = false, part =
   const show = mode === 'on' || (mode === 'tap' && open)
   const roma = p.romaji && !part ? latin(m) : ''
   // each word group stays whole at the end of a line
-  const body = groups(m).map((g, k) => (
-    <span key={k} className={gap ? 'mr-[0.35em] inline-block' : 'inline-block'}>
-      {bits(g).map((b, i) =>
-        b.r ? (
-          <ruby key={i}>
-            {b.t}
-            <rp>(</rp>
-            {/* the space is kept while hidden, so the line never jumps */}
-            <rt style={show ? undefined : { visibility: 'hidden' }}>{b.r}</rt>
-            <rp>)</rp>
-          </ruby>
+  const read = (s: string) =>
+    bits(s).map((b, i) =>
+      b.r ? (
+        <ruby key={i}>
+          {b.t}
+          <rp>(</rp>
+          {/* the space is kept while hidden, so the line never jumps */}
+          <rt style={show ? undefined : { visibility: 'hidden' }}>{b.r}</rt>
+          <rp>)</rp>
+        </ruby>
+      ) : (
+        <span key={i}>{b.t}</span>
+      ),
+    )
+  const body = groups(m).map((g, k) => {
+    // [ ] is the word an exam question is about, underlined as on the paper
+    const [, a, u, z] = /^(.*)\[(.+)\](.*)$/.exec(g) ?? []
+    return (
+      <span key={k} className={gap ? 'mr-[0.35em] inline-block' : 'inline-block'}>
+        {u === undefined ? (
+          read(g)
         ) : (
-          <span key={i}>{b.t}</span>
-        ),
-      )}
-    </span>
-  ))
+          <>
+            {read(a!)}
+            <u className="decoration-2 underline-offset-8">{read(u)}</u>
+            {read(z!)}
+          </>
+        )}
+      </span>
+    )
+  })
   const tap = mode === 'tap' && !still && m.includes('{')
   return (
     <span lang="ja" className={roma ? `inline-block ${className}` : className}>

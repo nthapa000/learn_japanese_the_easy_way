@@ -380,3 +380,14 @@ Checks: 213 unit tests and 32 browser tests pass. Review of [#8](https://github.
 - To confirm with a Japanese speaker: the new reply pairs, word orders and word pairs.
 
 <img src="img/w25-unit.png" width="220" alt="Word tiles in unit 28">
+
+## 25 December: exam practice questions
+
+- 114 exam-style questions load: words, grammar, the star question and text with gaps. Practice paper x0 opens as lessons in units 33 and 34.
+- Sets x1 and x2 are loaded and tested but have no screen until exam mode is built.
+- Review: nothing blocking. Left for later: on a small phone a long passage needs a scroll to reach the choices, and a screen reader does not announce the underline.
+- Fixed on the way: one reason explained the wrong particle, and with romaji on, two katakana spelling questions gave away their answer.
+- Checks: 506 code tests and the browser tests for exam, home, settings and lessons.
+- Not done: the timed paper, review cards from misses, and a read by a native speaker. Long passages wrap unevenly.
+
+<img src="img/c08-exam.png" width="220" alt="An exam question with a marked word">

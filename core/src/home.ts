@@ -1,5 +1,6 @@
 import type { IndexFile } from '@n5/content'
 import type { Ev } from './events.ts'
+import { EXAM_ROWS } from './exam.ts'
 import { session } from './review.ts'
 import { replay } from './sched.ts'
 import { finished, nextLesson, streak } from './score.ts'
@@ -8,9 +9,7 @@ export type LessonState = 'done' | 'next' | 'open' | 'locked' | 'soon'
 type Row = IndexFile['units'][number]['lessons'][number]
 // scenes, games and exams have no screen yet, so they never hold a learner back
 const BUILT = new Set<Row['kind']>(['new', 'check'])
-// the one exam part with a screen so far
-export const STAR_ROW = 'u34l02'
-const built = (l: Row) => BUILT.has(l.kind) || l.id === STAR_ROW
+const built = (l: Row) => BUILT.has(l.kind) || l.id in EXAM_ROWS
 
 // the unit of the next lesson, or the last one when none is left
 export function reached(ix: IndexFile, evs: readonly Ev[]): number {

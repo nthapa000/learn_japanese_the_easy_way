@@ -7,7 +7,7 @@ import {
   testCheck,
   judge,
   newLesson,
-  starSteps,
+  examSteps,
   restore,
   results,
   streakUp,
@@ -86,8 +86,8 @@ function Lesson({ id }: { id: string }) {
       if (off) return
       setActs(old && old.v === d.v && (old.n ?? 0) === n ? old.acts : [])
       const seed = n ? `${id}:${n}` : id
-      const steps = d.star
-        ? starSteps(d.star, d.row.id)
+      const steps = d.exam
+        ? examSteps(d.exam, d.row.id)
         : d.span
           ? testCheck(d.span, d.pool, seed)
           : d.row.kind === 'check'

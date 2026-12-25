@@ -36,8 +36,8 @@ test('a lesson left halfway says Continue', async ({ page }) => {
 test('units say in words whether they are locked or coming', async ({ page }) => {
   await page.goto('/')
   await expect(page.locator('summary', { hasText: '2. Second wave' })).toContainText('Locked')
-  await expect(page.locator('summary', { hasText: /^33\./ })).toContainText('Coming')
-  await expect(page.locator('summary', { hasText: /^33\./ })).not.toContainText('Locked')
+  await expect(page.locator('summary', { hasText: /^35\./ })).toContainText('Coming')
+  await expect(page.locator('summary', { hasText: /^35\./ })).not.toContainText('Locked')
 })
 
 test('nothing in a unit heading overlaps at 200% text', async ({ page }) => {

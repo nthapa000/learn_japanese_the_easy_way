@@ -39,6 +39,32 @@ for s in load("mock_exams")["sets"]:
         o = [x["text"] for x in q.get("options", q.get("chunks", []))]
         need(len(set(o)) == len(o) and len(o) in (3, 4), q["id"], "options repeat or are missing")
         need(q["why"], q["id"], "has no reason")
+# words and grammar: 38 a set, each marked so that the app can draw it
+for s in load("mock_exams")["sets"]:
+    mine = [q for q in s["questions"] if q["paper"] == "Vocabulary" or q["type"] in ("particle_slot", "find_the_star")]
+    need(len(mine) == 38, s["id"], "has", len(mine), "words and grammar questions, expected 38")
+    for q in mine:
+        m = q.get("prompt", {}).get("markup", "")
+        if q["part"] in ("Kanji reading", "Orthography"):
+            marked = re.findall(r"\[([^\[\] ]+)\]", m)
+            need(len(marked) == 1, q["id"], "needs one marked word")
+            need(q["part"] != "Kanji reading" or "{" not in "".join(marked), q["id"], "gives the reading away")
+        if q["part"] in ("Contextually-defined expressions", "Sentential grammar 1 (form)"):
+            need(m.count("(   )") == 1, q["id"], "needs one blank")
+        if q["part"] == "Text grammar":
+            need(q["passage"]["markup"].count(f"({q['gap']})") == 1, q["id"], "has no gap in its text")
+        if q["type"] == "find_the_star":
+            need(sorted(q["order"]) == [0, 1, 2, 3], q["id"], "order is not the four pieces")
+            need(q["order"][q["star_position"] - 1] == q["answer_chunk"], q["id"], "star and answer disagree")
+    # one reason for each gap, or the first answer tells the other three
+    why = [q["why"] for q in mine if q["part"] == "Text grammar"]
+    need(len(set(why)) == len(why), s["id"], "text grammar shares a reason")
+    # Japanese quoted in a reason is the right answer's, or the reason explains a wrong one
+    for q in mine:
+        if q["part"] == "Text grammar":
+            right = q["options"][q["answer_index"]]["text"]
+            for ja in re.findall(r"[ぁ-ヿ一-龥]+(?: [ぁ-ヿ一-龥]+)*", q["why"]):
+                need(ja in right, q["id"], "reason quotes", ja, "but the answer is", right)
 for x in json.loads((ROOT / "content" / "hindi_bridge.json").read_text("utf-8"))["items"]:
     need(x["grammar_id"] in points, "hindi_bridge", x["grammar_id"])
 
