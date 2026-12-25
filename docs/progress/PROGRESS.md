@@ -485,5 +485,6 @@ Measured on a slowed phone and slow 4G, on a test server (not a real phone).
 
 <img src="img/c10-listening.png" width="660" alt="Three listening questions with Play and Slow buttons, and one answered with its line shown">
 
-- Checks: 562 unit tests, exam and access browser tests.
+- Review round 1 found the talk running on after a wrong answer, the exam clips not saved for offline use, and spoken choices not played. All fixed with failing tests first.
+- Checks: 563 unit tests; exam, access and offline browser tests.
 - Not done: the clips are starter voices and nobody has checked their readings (C-06). No pictures. One play only comes with exam mode (W-38).

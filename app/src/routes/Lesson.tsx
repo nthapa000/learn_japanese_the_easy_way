@@ -227,6 +227,8 @@ function Lesson({ id }: { id: string }) {
     if (empty || val === missed) return
     const right = judge(s, val)
     P.haptic(right ? 'good' : 'miss')
+    // whatever is being said ends here, also with the effects off
+    P.audio.stop()
     say(right ? 'fx/right' : 'fx/wrong')
     if (!right) setMissed(val)
     step(right ? 'ok' : 'bad')

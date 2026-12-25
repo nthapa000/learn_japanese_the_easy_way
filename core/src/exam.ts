@@ -88,7 +88,12 @@ export function examSteps(qs: readonly Quest[], seed: string): Ask[] {
         },
       ]
     const picks = opts.map((m, i) => ({ id: `${q.id}-${i}`, m }))
-    if (heard) return [{ ...base, t: 'pick', ask: heard.ask, q: { ...heard.q, gap: true }, opts: picks, ans }]
+    if (heard) {
+      // in these two parts the choices are spoken too, in the order they stand
+      const said = q.type === 'listen_for_task' ? [] : opts.map((m) => `${q.id}-o${all.indexOf(m) + 1}`)
+      const asked = { ...heard.q, heard: [...heard.q.heard, ...said], gap: true as const }
+      return [{ ...base, t: 'pick', ask: heard.ask, q: asked, opts: picks, ans }]
+    }
     const passage = text(q.passage)
     return [
       {

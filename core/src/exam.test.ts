@@ -15,6 +15,9 @@ const text = (t: { text: string; markup?: string | undefined }) => t.markup ?? t
 
 // the right answer as the pack has it, so a shuffle that loses it is caught
 const right = (q: Quest) => (q.chunks ? text(q.chunks[q.order![q.star_position! - 1]!]!) : text(q.options![0]!))
+// the recording of each choice, in the order they stand on the screen
+const spoken = (q: Quest, opts: readonly { m?: string }[]) =>
+  opts.map((o) => `${q.id}-o${q.options!.map(text).indexOf(o.m!) + 1}`)
 const shown = (s: Ask) => {
   if (s.t === 'pick') return s.opts.map((o) => o.m!)
   if (s.t === 'part' || s.t === 'star') return s.opts
@@ -108,11 +111,11 @@ describe('exam questions', () => {
           expect(s.q.m).toBe(text(q.prompt!))
           expect(s.q.script).toEqual(q.script!.map(text))
         } else if (q.type === 'picture_utterance') {
-          expect(s.q.heard).toEqual([`${q.id}-q`])
+          expect(s.q.heard).toEqual([`${q.id}-q`, ...spoken(q, s.opts)])
           expect(s.q.m).toBe(text(q.picture!))
         } else {
           // the line to reply to is only heard
-          expect(s.q.heard).toEqual([`${q.id}-q`])
+          expect(s.q.heard).toEqual([`${q.id}-q`, ...spoken(q, s.opts)])
           expect(s.q.m).toBeUndefined()
           expect(s.q.script).toEqual([text(q.prompt!)])
         }
@@ -124,7 +127,7 @@ describe('exam questions', () => {
     const at = resolve(import.meta.dirname, '../../content/audio/ja')
     const ids = all.flatMap((a) => a.steps).flatMap((s) => ('q' in s ? (s.q.heard ?? []) : []))
     expect(ids.filter((id) => !existsSync(`${at}/${id}.mp3`))).toEqual([])
-    expect(ids.length).toBe(291)
+    expect(ids.length).toBe(390)
   })
 
   it('puts the text above its four gaps', () => {

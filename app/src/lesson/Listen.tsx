@@ -10,9 +10,10 @@ interface Props {
   ids: readonly string[]
   script?: readonly string[] | undefined
   done: boolean
+  missed: unknown
 }
 
-export default function Listen({ ids, script, done }: Props) {
+export default function Listen({ ids, script, done, missed }: Props) {
   // each press has a number, and an older run ends when it changes
   const run = useRef(0)
   useEffect(
@@ -22,10 +23,10 @@ export default function Listen({ ids, script, done }: Props) {
     },
     [ids],
   )
-  // answering ends the talk, so it never speaks over the result
+  // any answer ends the talk, so it never speaks over the result or the hint
   useEffect(() => {
-    if (done) run.current++
-  }, [done])
+    run.current++
+  }, [done, missed])
 
   const play = async (slow?: boolean) => {
     const me = ++run.current

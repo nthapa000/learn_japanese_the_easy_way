@@ -56,7 +56,7 @@ export function Ask({ s, phase, val, missed, onVal }: Props) {
           {s.q.notice && <Notice n={s.q.notice} />}
           {s.q.heard && (
             <Suspense>
-              <Listen ids={s.q.heard} script={s.q.script} done={done} />
+              <Listen ids={s.q.heard} script={s.q.script} done={done} missed={missed} />
             </Suspense>
           )}
           {s.q.m &&
