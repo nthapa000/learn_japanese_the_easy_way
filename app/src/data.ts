@@ -89,10 +89,10 @@ export async function loadUnits(upTo: number) {
   return { units, v: ix.v }
 }
 
-// a mock exam. The practice paper is used in the lessons, so it is not one
+// a mock exam, or the practice papers, which are only sat one at a time
 export async function loadExam(id: string) {
   const ix = await index()
-  const title = ix.exams.find((e) => e.id === id && id !== 'x0')?.title
+  const title = ix.exams.find((e) => e.id === id)?.title
   if (!title) return null
   const [{ qs }, words] = await Promise.all([
     json<ExamFile>(`/c/${ix.files[id]}`),

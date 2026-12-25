@@ -167,3 +167,34 @@ test('a paper that is not a mock is not offered', async ({ page }) => {
   await page.goto('/exam/x0')
   await expect(page.getByRole('heading', { name: 'There is no such exam' })).toBeVisible()
 })
+
+test('a timed paper of the course is one paper, and ends in a count', async ({ page }) => {
+  await page.goto('/exam/u33l05')
+  await expect(page.getByRole('heading', { name: 'Timed paper' })).toBeVisible()
+  await page.getByRole('button', { name: 'Start the vocabulary paper' }).click()
+  const all = await sit(page)
+  await expect(page.getByRole('heading', { name: 'Vocabulary paper done' })).toBeVisible()
+  await expect(page.getByText(new RegExp(`of ${all} right`))).toBeVisible()
+  await expect(page.getByText('Pass mark')).toHaveCount(0)
+})
+
+test('the mistake review waits for its mock, then counts as done', async ({ page }) => {
+  await page.goto('/exam/u36l02')
+  await expect(page.getByRole('heading', { name: 'Sit Mock exam 1 first' })).toBeVisible()
+  await page.getByRole('link', { name: 'Go to Mock exam 1' }).click()
+  for (const name of ['vocabulary', 'grammar and reading', 'listening']) {
+    await page.getByRole('button', { name: `Start the ${name} paper` }).click()
+    if (name === 'listening') {
+      for (let i = 0; i < 23; i++) await page.getByRole('button', { name: 'Next', exact: true }).click()
+      await page.getByRole('button', { name: 'Finish this paper' }).click()
+    } else await sit(page)
+  }
+  await expect(page.getByText(/In all \d+ of 180/)).toBeVisible()
+  await page.goto('/exam/u36l02')
+  await expect(page.getByRole('heading', { name: /^What you missed/ })).toBeVisible()
+  await expect(page.getByRole('button', { name: 'Sit it again' })).toHaveCount(0)
+  await page.goto('/')
+  // the unit holding what is next opens by itself
+  const rows = page.locator('details[open] a', { hasText: 'Exam' })
+  await expect(rows.filter({ hasText: 'Done' })).toHaveCount(2)
+})

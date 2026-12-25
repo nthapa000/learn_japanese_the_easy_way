@@ -17,37 +17,51 @@ interface Props {
   r: ReturnType<typeof report>
   words: readonly Word[]
   head: RefObject<HTMLHeadingElement | null>
-  again: () => void
+  again?: () => void
 }
 
 export function Report({ r, words, head, again }: Props) {
   const back = weak(r.wrong, words).length
   return (
     <main className="page">
-      <div className="flex flex-col items-center gap-2 text-center">
-        <Chochi pose={r.verdict === 'no' ? 'think' : 'cheer'} size={140} />
-        <h1 ref={head} tabIndex={-1} className="outline-none">
-          {SAY[r.verdict][0]}
-        </h1>
-        <p>{SAY[r.verdict][1]}</p>
-      </div>
-      <ul className="flex flex-col gap-3">
-        {r.sections.map((s) => (
-          <li key={s.name} className="card">
-            <h2 className="text-lg">{s.name}</h2>
-            <p className="font-head text-3xl font-bold">
-              {s.score} of {s.max}
-            </p>
-            <p className="text-mute">
-              {s.right} of {s.of} right. Pass mark {s.min}.
-            </p>
-          </li>
-        ))}
-      </ul>
-      <p className="text-center font-head text-xl font-semibold">
-        In all {r.total} of 180. Pass mark {r.pass}.
-      </p>
-      <p className="text-center text-mute">This is an estimate. The real exam scales its scores in its own way.</p>
+      {r.one ? (
+        <div className="flex flex-col items-center gap-2 text-center">
+          <Chochi pose="cheer" size={140} />
+          <h1 ref={head} tabIndex={-1} className="outline-none">
+            {r.one.name} paper done
+          </h1>
+          <p className="font-head text-2xl font-bold">
+            {r.one.right} of {r.one.of} right
+          </p>
+        </div>
+      ) : (
+        <>
+          <div className="flex flex-col items-center gap-2 text-center">
+            <Chochi pose={r.verdict === 'no' ? 'think' : 'cheer'} size={140} />
+            <h1 ref={head} tabIndex={-1} className="outline-none">
+              {SAY[r.verdict][0]}
+            </h1>
+            <p>{SAY[r.verdict][1]}</p>
+          </div>
+          <ul className="flex flex-col gap-3">
+            {r.sections.map((s) => (
+              <li key={s.name} className="card">
+                <h2 className="text-lg">{s.name}</h2>
+                <p className="font-head text-3xl font-bold">
+                  {s.score} of {s.max}
+                </p>
+                <p className="text-mute">
+                  {s.right} of {s.of} right. Pass mark {s.min}.
+                </p>
+              </li>
+            ))}
+          </ul>
+          <p className="text-center font-head text-xl font-semibold">
+            In all {r.total} of 180. Pass mark {r.pass}.
+          </p>
+          <p className="text-center text-mute">This is an estimate. The real exam scales its scores in its own way.</p>
+        </>
+      )}
       {back > 0 && (
         <p className="text-center">
           {back === 1 ? '1 word' : `${back} words`} you missed will come back in your reviews.
@@ -61,9 +75,11 @@ export function Report({ r, words, head, again }: Props) {
           ))}
         </section>
       )}
-      <button type="button" className="btn w-full" onClick={again}>
-        Sit it again
-      </button>
+      {again && (
+        <button type="button" className="btn w-full" onClick={again}>
+          Sit it again
+        </button>
+      )}
       <Link className="btn btn-main w-full" to="/">
         Go home
       </Link>

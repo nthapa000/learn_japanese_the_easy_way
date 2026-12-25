@@ -14,6 +14,8 @@ import {
   report,
   weak,
   type Sit,
+  EXAM_SITS,
+  finished,
 } from '@n5/core'
 import { useCallback, useEffect, useMemo, useRef, useState, type FormEvent } from 'react'
 import { Link, useParams } from 'react-router'
@@ -41,7 +43,19 @@ const clock = (ms: number) => {
   return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`
 }
 
+// which lesson a whole mock finishes when it is opened by its own address
+const ROW: Record<string, string> = { x1: 'u36l01', x2: 'u36l03' }
+const NAME: Record<string, string> = { x1: 'Mock exam 1', x2: 'Mock exam 2' }
+
 function Exam({ id }: { id: string }) {
+  // a lesson of the course, or a mock by its own name
+  const row = EXAM_SITS[id]
+  const set = row?.set ?? id
+  const one = row?.paper
+  const look = !!row?.look
+  // a lesson and its mock are the same sitting
+  const slot = one === undefined ? `exam-${set}` : `exam-${id}`
+  const lesson = row && !look ? id : ROW[set]
   const [ready, setReady] = useState<Ready | 'none' | 'fail' | null>(null)
   const [sit, setSit] = useState<Sit | null>(null)
   const [now, setNow] = useState(Date.now)
@@ -64,29 +78,31 @@ function Exam({ id }: { id: string }) {
       setSit(next)
       const d = db.current
       if (!d) return
-      void d.set(`exam-${id}`, next)
+      void d.set(slot, next)
       const x = paper3.current
       if (!x || !was || over(was) || !over(next)) return
-      void d.add({ kind: 'exam', item: id, data: { k: next.k, ans: next.ans } }, Date.now(), x.v)
+      void d.add({ kind: 'exam', item: set, data: { k: next.k, ans: next.ans } }, Date.now(), x.v)
+      if (lesson) void d.add({ kind: 'lesson', item: lesson, data: { pass: true } }, Date.now(), x.v)
       // the words behind the wrong answers come back tomorrow
-      for (const { item, u } of weak(report(x.qs, next, id).wrong, x.words))
+      for (const { item, u } of weak(report(x.qs, next, set).wrong, x.words))
         void d.add({ kind: 'setting', item, data: { add: true, soon: true, u } }, Date.now(), x.v)
     },
-    [id],
+    [set, slot, lesson],
   )
 
   useEffect(() => {
     let off = false
     void (async () => {
       try {
-        const [x, d] = await Promise.all([loadExam(id), store()])
+        const [x, d] = await Promise.all([loadExam(set), store()])
         if (off) return
-        if (!x) return setReady('none')
+        // the practice papers are only sat one at a time
+        if (!x || (set === 'x0' && one === undefined)) return setReady('none')
         db.current = d
         paper3.current = x
-        const old = d ? await d.get<Sit | null>(`exam-${id}`, null) : null
+        const old = d ? await d.get<Sit | null>(slot, null) : null
         if (off) return
-        last.current = old ?? newSit(Date.now())
+        last.current = old ?? newSit(Date.now(), one)
         setSit(last.current)
         keep(late(last.current, Date.now()))
         setReady({ x, db: d })
@@ -100,7 +116,7 @@ function Exam({ id }: { id: string }) {
     return () => {
       off = true
     }
-  }, [id, keep])
+  }, [set, one, slot, keep])
 
   const running = !!sit?.end
   useEffect(() => {
@@ -117,12 +133,23 @@ function Exam({ id }: { id: string }) {
   const k = sit?.k
   const steps = useMemo(() => {
     if (!x || k === undefined) return []
-    return paperSteps(x.qs, id, k, n).map((s) => {
+    return paperSteps(x.qs, set, k, n).map((s) => {
       // where the choices are spoken, the paper has only their numbers
       if (s.t !== 'pick' || !s.q.heard?.some((h) => /-o\d+$/.test(h))) return s
       return { ...s, opts: s.opts.map((o, i) => ({ id: o.id, en: `Choice ${i + 1}` })) }
     })
-  }, [x, id, k, n])
+  }, [x, set, k, n])
+
+  // looking a mock over finishes that lesson, once there is something to look at
+  const seen = look && !!sit && over(sit) && typeof ready === 'object'
+  useEffect(() => {
+    const d = db.current
+    if (!seen || !d) return
+    void d.all().then((evs) => {
+      if (!finished(evs).has(id))
+        void d.add({ kind: 'lesson', item: id, data: { pass: true } }, Date.now(), paper3.current!.v)
+    })
+  }, [seen, id])
 
   const at = sit?.at ?? 0
   useEffect(() => {
@@ -151,11 +178,23 @@ function Exam({ id }: { id: string }) {
   if (over(sit))
     return (
       <Report
-        r={report(ready.x.qs, sit, id)}
+        r={report(ready.x.qs, sit, set)}
         words={ready.x.words}
         head={head}
-        again={() => keep(newSit(Date.now()))}
+        {...(!look && { again: () => keep(newSit(Date.now(), one)) })}
       />
+    )
+
+  if (look)
+    return (
+      <main className="page items-center justify-center text-center">
+        <Chochi pose="point" size={160} />
+        <h1>Sit {NAME[set]} first</h1>
+        <p>Its report and the questions you missed will be here.</p>
+        <Link className="btn btn-main w-full" to={`/exam/${ROW[set]}`}>
+          Go to {NAME[set]}
+        </Link>
+      </main>
     )
 
   const paper = PAPERS[sit.n]!
@@ -169,13 +208,14 @@ function Exam({ id }: { id: string }) {
         </Link>
         <div className="flex flex-1 flex-col items-center justify-center gap-4 text-center">
           <h1 ref={head} tabIndex={-1} className="outline-none">
-            {ready.x.title}
+            {one === undefined ? ready.x.title : 'Timed paper'}
           </h1>
           <p className="font-head text-xl">
-            Paper {sit.n + 1} of 3: {paper.name}, {paper.min} minutes
+            {one === undefined && `Paper ${sit.n + 1} of 3: `}
+            {paper.name}, {paper.min} minutes
           </p>
           <p>
-            {sit.n ? 'Rest as long as you like. This pause is not timed. ' : ''}
+            {one === undefined && sit.n ? 'Rest as long as you like. This pause is not timed. ' : ''}
             {ear
               ? 'Each talk plays by itself, once, and you cannot go back. Turn your sound on.'
               : 'No marks are shown until the end. The clock keeps running if you leave.'}

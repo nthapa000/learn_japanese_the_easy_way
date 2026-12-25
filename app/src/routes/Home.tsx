@@ -1,4 +1,14 @@
-import { dailyCap, dayOf, forgeOpen, home, konbiniOpen, switchOpen, testId, type LessonState } from '@n5/core'
+import {
+  EXAM_SITS,
+  dailyCap,
+  dayOf,
+  forgeOpen,
+  home,
+  konbiniOpen,
+  switchOpen,
+  testId,
+  type LessonState,
+} from '@n5/core'
 import { useEffect, useState } from 'react'
 import { Link, useNavigate } from 'react-router'
 import { index, unitOf } from '../data.ts'
@@ -87,7 +97,7 @@ export function Component() {
         {h.next ? (
           <>
             <p className="text-lg">{h.next.title}</p>
-            <Link className="btn btn-main w-full text-xl" to={`/lesson/${h.next.id}`}>
+            <Link className="btn btn-main w-full text-xl" to={opens(h.next.id)}>
               {h.fresh ? 'Start' : 'Continue'}
             </Link>
           </>
@@ -212,6 +222,9 @@ function Mark({ icon, says }: { icon: 'lock' | 'check'; says: string }) {
   )
 }
 
+// papers and mocks have their own screen
+const opens = (id: string) => (id in EXAM_SITS ? `/exam/${id}` : `/lesson/${id}`)
+
 const KIND = { new: 'Lesson', check: 'Unit check', story: 'Scene and game', exam: 'Exam' }
 const NOTE: Record<LessonState, string> = { done: 'Done', next: 'Next', open: '', locked: 'Locked', soon: 'Coming' }
 
@@ -229,7 +242,7 @@ function Lesson({ id, n, kind, state }: { id: string; n: number; kind: keyof typ
   // only what can be opened gets the ink outline
   if (state === 'locked' || state === 'soon') return <span className={`${look} bg-soft text-mute`}>{body}</span>
   return (
-    <Link className={`${look} touch ${state === 'next' ? 'btn-sun' : ''}`} to={`/lesson/${id}`}>
+    <Link className={`${look} touch ${state === 'next' ? 'btn-sun' : ''}`} to={opens(id)}>
       {body}
     </Link>
   )
