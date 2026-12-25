@@ -402,3 +402,12 @@ Checks: 213 unit tests and 32 browser tests pass. Review of [#8](https://github.
 - Review round 1 also found: a green or red mark on a line that nobody judged, the screen reader line in English for a Hindi learner, the keyboard lost after a failed Speak, and a matching test that could not fail. All fixed, with tests.
 
 <img src="img/w30-access.png" width="220" alt="A screen from the access check">
+
+## 25 December: "Why?" and My doubts
+
+- After a wrong answer in a lesson or a review, "Why?" opens the note for that kana, word, kanji or grammar pattern.
+- "Keep as a doubt" puts it on a new screen, My doubts, linked from Home. Each one can be opened and cleared.
+- Changed: after a right answer on the second try, the screen now waits for Continue.
+- Not done: no "Why?" for exam questions or talk replies. Not tried on a real phone.
+
+<img src="img/w47-doubts.png" width="220" alt="The My doubts screen">
