@@ -83,15 +83,16 @@ function Exam({ id }: { id: string }) {
       setSit(next)
       const d = db.current
       if (!d) return
-      void d.set(slot, next)
       const x = paper3.current
-      if (!x || !was || over(was) || !over(next)) return
-      if (one === undefined) void d.set(done, next)
-      void d.add({ kind: 'exam', item: set, data: { k: next.k, ans: next.ans } }, Date.now(), x.v)
-      if (lesson) void d.add({ kind: 'lesson', item: lesson, data: { pass: true } }, Date.now(), x.v)
+      if (!x || !was || over(was) || !over(next)) return void d.set(slot, next)
+      // the end of a sitting is written whole, so a closed tab cannot keep half of it
+      const lines: Parameters<Store['add']>[0][] = [{ kind: 'exam', item: set, data: { k: next.k, ans: next.ans } }]
+      if (lesson) lines.push({ kind: 'lesson', item: lesson, data: { pass: true } })
       // the words behind the wrong answers come back tomorrow
       for (const { item, u } of weak(report(x.qs, next, set).wrong, x.words))
-        void d.add({ kind: 'setting', item, data: { add: true, soon: true, u } }, Date.now(), x.v)
+        lines.push({ kind: 'setting', item, data: { add: true, soon: true, u } })
+      const sets = { [slot]: next, ...(one === undefined && { [done]: next }) }
+      void d.commit(lines, sets, Date.now(), x.v)
     },
     [set, one, slot, done, lesson],
   )

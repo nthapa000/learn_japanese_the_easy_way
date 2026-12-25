@@ -48,15 +48,18 @@ export async function saveUnits(n: number) {
     ...(hindi ? ids.filter((id) => hindi.has(id)).map((id) => `/a/hi/${id}.mp3`) : []),
   ]
   const far = (x: number) => (x === n ? 0 : x === n + 1 ? 1 : n - x + 2)
-  for (const u of ix.units.filter((x) => x.n <= n + 1).sort((a, b) => far(a.n) - far(b.n))) {
-    const file = (await (await fetch(`/c/${ix.files[`unit-${u.n}`]}`)).json()) as UnitFile
+  const unit = async (u: number) => {
+    const file = (await (await fetch(`/c/${ix.files[`unit-${u}`]}`)).json()) as UnitFile
     await clips(both(clipsOf(file)))
   }
-  // the listening paper of unit 35, once it is next or past
+  const near = ix.units.filter((x) => x.n <= n + 1).sort((a, b) => far(a.n) - far(b.n))
+  for (const u of near.filter((x) => x.n >= n)) await unit(u.n)
+  // the listening paper of unit 35, once it is next or past. Ahead of the old units
   if (n + 1 >= 35) {
     const x = (await (await fetch(`/c/${ix.files['x0']}`)).json()) as ExamFile
     await clips(clipsOfExam(x.qs).map((id) => `/a/ja/${id}.mp3`))
   }
+  for (const u of near.filter((x) => x.n < n)) await unit(u.n)
   // the scenes that can be played by then
   for (const { id } of ix.scenes.filter((s) => s.easy || s.from <= n + 1)) {
     const t = (await (await fetch(`/c/${ix.files[id]}`)).json()) as Talk
@@ -64,8 +67,31 @@ export async function saveUnits(n: number) {
   }
 }
 
+// the run lives here and not in a screen, so it goes on when the screen is left
+export interface Run {
+  at: [done: number, of: number] | 'idle' | 'done' | 'failed'
+  hi: boolean // whether Hindi was part of it
+}
+let run: Run = { at: 'idle', hi: false }
+const seen = new Set<() => void>()
+const set = (at: Run['at']) => {
+  run = { ...run, at }
+  seen.forEach((f) => f())
+}
+export const getRun = () => run
+export function watchRun(f: () => void) {
+  seen.add(f)
+  return () => void seen.delete(f)
+}
+export async function startSaveAll() {
+  if (Array.isArray(run.at)) return
+  run = { at: [0, 0], hi: getMeaning() !== 'en' }
+  set([0, 0])
+  set((await saveAll((n, of) => set([n, of]))) ? 'done' : 'failed')
+}
+
 // every sound of the course, on request. True once all of it is on the device
-export async function saveAll(told: (done: number, of: number) => void): Promise<boolean> {
+async function saveAll(told: (done: number, of: number) => void): Promise<boolean> {
   if (!('caches' in window)) return false
   try {
     const ix = await index()
