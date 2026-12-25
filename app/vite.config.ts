@@ -5,6 +5,8 @@ import { readdirSync, readFileSync } from 'node:fs'
 import { defineConfig } from 'vite'
 import { VitePWA } from 'vite-plugin-pwa'
 import { firstLoad } from './first.ts'
+import { marked, safety } from './headers.ts'
+import { publicPages } from './pages.ts'
 
 // sound keeps its name when a recording is bettered, so saved clips are marked with this
 function soundVersion() {
@@ -28,6 +30,8 @@ export default defineConfig({
     react(),
     tailwindcss(),
     firstLoad(),
+    publicPages(),
+    safety(),
     VitePWA({
       // the learner chooses when to update, never in the middle of a lesson
       registerType: 'prompt',
@@ -52,6 +56,9 @@ export default defineConfig({
         // effects are not listed: only the sound store can answer a request for part of a file
         globPatterns: ['**/*.{js,css,html,woff2,svg,png}', 'c/*.json'],
         navigateFallback: '/index.html',
+        // the licence files are plain text, not a screen of the app
+        navigateFallbackDenylist: [/^\/fonts\//],
+        manifestTransforms: [marked(`${import.meta.dirname}/dist`)],
         clientsClaim: true,
         cleanupOutdatedCaches: true,
         runtimeCaching: [

@@ -460,3 +460,31 @@ Measured on a slowed phone and slow 4G, on a test server (not a real phone).
 - Review round 2 found: a finished ladder hid the "days in a row" line on the lesson summary. Fixed, with a test.
 
 <img src="img/w21-listening.png" width="220" alt="The listening ladder">
+## 25 December: public pages
+
+- Seven pages that open without the app: welcome, privacy, credits, sources, delete account, kana chart and a sample scene.
+- Settings now links to About, Privacy and Credits.
+- The privacy page says only what the code does today.
+- Not done: nothing is online yet, the privacy page names no owner or contact, and there is no preview picture until there is a web address.
+- Review round 1 found: the heading font had no credit or licence, the stroke data named the wrong licence version, and two word-list sources were not credited. All fixed, with a test.
+
+<img src="img/w34-welcome.png" width="220" alt="The welcome page">
+
+## 25 December: safety headers and release check
+
+- The build now tells the host to let the app load only its own files and to ask for no permission but the microphone.
+- A release list is in docs/release.md, with the way back if a release is bad.
+- Ten browser test files changed and one was added, as the new rules refuse the style tags they added.
+- Not done: nothing is on a real host yet, so going back in under five minutes is not proven. No screen changed.
+- Review round 1 found: a release that changed only the headers would not reach people who already have the app. Fixed, with a test.
+
+## 25 December: exam reading questions (C-09)
+
+- Short texts, one longer text and a notice now work in the exam lessons of unit 34.
+- Notices are real tables. All three fit a 360 px phone.
+
+<img src="img/c09-reading.png" width="660" alt="Three exam notices as tables on a narrow phone, each with its question and four choices">
+
+- Review round 1 found the question jumping after an answer, and a cut title and stacked letters at large text. Fixed with a failing test first; round 2 found nothing else.
+- Checks: 560 unit tests, exam and access browser tests.
+- Not done: exam mode with a clock (W-38), a native speaker's read.

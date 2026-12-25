@@ -22,7 +22,7 @@ for (const theme of ['light', 'dark'] as const)
     await page.getByText('2. Second wave').click()
     const r = await new AxeBuilder({ page }).analyze()
     expect(r.violations.map((v) => v.id + ': ' + v.nodes.map((n) => n.target).join(' '))).toEqual([])
-    await page.addStyleTag({ content: 'html{font-size:200%}' })
+    await page.evaluate(() => (document.documentElement.style.fontSize = '200%'))
     expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(0)
   })
 
@@ -43,7 +43,7 @@ test('units say in words whether they are locked or coming', async ({ page }) =>
 test('nothing in a unit heading overlaps at 200% text', async ({ page }) => {
   await page.goto('/')
   await page.getByRole('link', { name: 'Start' }).waitFor()
-  await page.addStyleTag({ content: 'html{font-size:200%}' })
+  await page.evaluate(() => (document.documentElement.style.fontSize = '200%'))
   // a child wider than its box is printing over its neighbour
   const over = await page.evaluate(() =>
     [...document.querySelectorAll('summary > span:first-child')]

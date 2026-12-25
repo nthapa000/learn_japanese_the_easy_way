@@ -76,6 +76,9 @@ Updated with every pull request. The task details are in `plan.md`, the reasons 
 | W-42 | て-form forge game | Done. Drag tried with a mouse only, not by touch |
 | W-43 | Konbini counter game | Done except three-item orders. A Japanese speaker should read the order lines |
 | W-21 | Listening ladder | Done. Not tried on a phone or by ear |
+| W-34 | Public pages | Built, not deployed. Privacy page still needs the owner's name and contact |
+| W-35 | Safety headers and release check | Done except on a real host: rollback is untried |
+| C-09 | Exam questions: reading | Done. 15 questions in three sets; lessons show the first set. Not read by a native speaker |
 | C-08 | Exam questions: words and grammar | Done. Practice paper x0 is in units 33 and 34; sets x1 and x2 wait for exam mode. Not read by a native speaker |
 | W-25 | Units 25 to 32 checked in the app | Done. Review screen not played; some right word orders are still marked wrong; a Japanese speaker should confirm |
 | W-29 | Settings | Done. Speed and effects not heard by a person |
