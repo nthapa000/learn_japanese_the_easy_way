@@ -75,6 +75,7 @@ Updated with every pull request. The task details are in `plan.md`, the reasons 
 | W-41 | Particle switchyard game | Done. The voice has not been heard on a real device |
 | W-42 | て-form forge game | Done. Drag tried with a mouse only, not by touch |
 | W-43 | Konbini counter game | Done except three-item orders. A Japanese speaker should read the order lines |
+| Small fixes | Romaji, "Sit it again", time running out, error pages | Done |
 | Use it | A short task at the end of units 1 to 32 | Done. English situations not checked by a second reader |
 | Story rows | "Scene and game" in units 1 to 32 | Done: each plays the unit's short talk. The per-unit games are not built. Not heard by a person |
 | F-09 | Preview for every pull request | Set up for Azure. Off until the token is added, not tried |

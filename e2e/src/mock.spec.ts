@@ -72,6 +72,7 @@ test('the clock keeps running, and time up hands the paper in', async ({ page })
   await page.clock.fastForward('05:00')
   await expect(page.getByRole('button', { name: 'Start the grammar and reading paper' })).toBeVisible()
   await expect(page.getByText('not timed')).toBeVisible()
+  await expect(page.getByText('Time ran out')).toBeVisible()
 })
 
 test('flags, the question list, no marks, and a warning for gaps', async ({ page }) => {
@@ -173,6 +174,18 @@ test('the report shows both sections, the misses with reasons, and sends words t
   await expect(page.getByText('Nothing to review yet')).toHaveCount(0)
 })
 
+test('time running out is not said again when the paper is sat again', async ({ page }) => {
+  await page.clock.install()
+  await page.goto('/exam/u33l05')
+  await page.getByRole('button', { name: /^Start the/ }).click()
+  await page.clock.fastForward('01:00:00')
+  await expect(page.getByText('Time ran out')).toBeVisible()
+  await page.getByRole('button', { name: 'Sit it again' }).click()
+  await page.getByRole('button', { name: 'Yes, start again' }).click()
+  await expect(page.getByRole('button', { name: /^Start the/ })).toBeVisible()
+  await expect(page.getByText('Time ran out')).toHaveCount(0)
+})
+
 test('a paper that is not a mock is not offered', async ({ page }) => {
   await page.goto('/exam/x0')
   await expect(page.getByRole('heading', { name: 'There is no such exam' })).toBeVisible()
@@ -206,6 +219,9 @@ test('the mistake review waits for its mock, then counts as done', async ({ page
   await expect(page.getByText(/In all \d+ of 180/)).toBeVisible()
   // starting it again must not lose the last finished one
   await page.getByRole('button', { name: 'Sit it again' }).click()
+  await expect(page.getByRole('alert')).toContainText('takes this report off the screen')
+  await page.screenshot({ path: '../docs/progress/img/sit-again.png' })
+  await page.getByRole('button', { name: 'Yes, start again' }).click()
   await expect(page.getByRole('button', { name: 'Start the vocabulary paper' })).toBeVisible()
   await page.goto('/exam/u36l02')
   await expect(page.getByRole('heading', { name: /^What you missed/ })).toBeVisible()

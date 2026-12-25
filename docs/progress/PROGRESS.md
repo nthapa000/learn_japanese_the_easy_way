@@ -572,3 +572,12 @@ Measured on a slowed phone and slow 4G, on a test server (not a real phone).
 - Checks: 600 unit tests, all 291 browser tests before those fixes; the task and accessibility tests again after them.
 - Not done: no one has checked whether each situation has only one fair answer, apart from the review. Nobody has tried it on a real phone.
 
+## 26 December: four small fixes
+
+- Romaji no longer writes an apostrophe between ん and the particle を.
+- "Sit it again" on a mock report now asks before the report leaves the screen.
+- When the clock hands a paper in, the next screen says that time ran out.
+- The error page and the "page not here" page have full size buttons.
+
+![Asking before sitting again](img/sit-again.png)
+- Checks: GitHub would not start them (billing). Run here instead: 601 unit tests and all 292 browser tests passed. Review round 2 was clean.

@@ -64,6 +64,8 @@ function Exam({ id }: { id: string }) {
   const [sound, setSound] = useState<'saving' | 'saved' | 'not'>('saving')
   // asked before a paper with gaps is given in
   const [sure, setSure] = useState(false)
+  // the clock handed a paper in, which is said on the screen that follows
+  const [out, setOut] = useState(false)
   const head = useRef<HTMLHeadingElement>(null)
   // the newest sitting, for events that come in between two drawings
   const last = useRef<Sit | null>(null)
@@ -76,6 +78,7 @@ function Exam({ id }: { id: string }) {
     (next: Sit) => {
       const was = last.current
       if (next === was) return
+      if (was?.end && !next.end) setOut(Date.now() >= was.end)
       last.current = next
       setSit(next)
       const d = db.current
@@ -185,7 +188,13 @@ function Exam({ id }: { id: string }) {
         r={report(ready.x.qs, sit, set)}
         words={ready.x.words}
         head={head}
-        {...(!look && { again: () => keep(newSit(Date.now(), one)) })}
+        out={out}
+        {...(!look && {
+          again: () => {
+            setOut(false)
+            keep(newSit(Date.now(), one))
+          },
+        })}
       />
     )
 
@@ -214,6 +223,11 @@ function Exam({ id }: { id: string }) {
           <h1 ref={head} tabIndex={-1} className="outline-none">
             {one === undefined ? ready.x.title : 'Timed paper'}
           </h1>
+          {out && (
+            <p role="status" className="font-semibold">
+              Time ran out, so the last paper was handed in.
+            </p>
+          )}
           <p className="font-head text-xl">
             {one === undefined && `Paper ${sit.n + 1} of 3: `}
             {paper.name}, {paper.min} minutes
