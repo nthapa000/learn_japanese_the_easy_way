@@ -37,6 +37,7 @@ export function load(root: string) {
     bridge: read(root, 'hindi_bridge.json', S.Bridge).items,
     twins: read(root, 'twins.json', S.Twins).pairs,
     fair: read(root, 'fair.json', S.Twins).pairs,
+    easy: read(root, 'survival.json', S.Survival).scenes,
     cast: JSON.parse(readFileSync(join(root, 'cast.json'), 'utf8')) as Record<string, string>,
     hindi: existsSync(join(root, 'hindi.json')) ? read(root, 'hindi.json', S.Hindi) : {},
   }
@@ -253,6 +254,7 @@ export function make(d: Pack): Made {
       can: c.can_do,
       field: c.field,
       from: c.open_from_unit,
+      ...(d.easy.includes(c.id) && { easy: true as const }),
     })),
     exams: d.exams.map((e) => ({ id: e.id, title: e.title })),
     files,

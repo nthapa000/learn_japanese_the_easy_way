@@ -1,6 +1,7 @@
 // every setting works at once and is still there after a restart
 import AxeBuilder from '@axe-core/playwright'
 import { expect, test, type Page } from '@playwright/test'
+import { atUnit } from './seed.ts'
 import { walk } from './walk.ts'
 
 // pictures for the progress page are taken only when asked for
@@ -272,6 +273,8 @@ test('I cannot speak now in a scene leaves only showing the line', async ({ page
     }
     Object.assign(window, { SpeechRecognition: Rec })
   })
+  // the scene opens at unit 9
+  await atUnit(page, 9)
   await page.goto('/scene/c_s01')
   const cant = page.getByRole('button', { name: "I can't speak now" })
   const main = page.locator('footer .btn-main')

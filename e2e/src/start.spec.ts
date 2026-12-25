@@ -1,5 +1,6 @@
 import AxeBuilder from '@axe-core/playwright'
 import { expect, test, type Page } from '@playwright/test'
+import { atUnit } from './seed.ts'
 
 // somebody who has never opened the app
 test.use({ storageState: { cookies: [], origins: [] } })
@@ -70,17 +71,22 @@ test('a check that is not passed starts at the beginning, with no harm', async (
   await expect(page).toHaveURL('/lesson/u01l01')
 })
 
-test('the chosen conversations come first', async ({ page }) => {
+test('the chosen conversations lead once one of them is open', async ({ page }) => {
   await page.goto('/')
   await press(page, 'あ')
   await press(page, 'Continue')
   await press(page, 'Hindi and English')
   await press(page, '5 minutes')
-  await press(page, 'Daily life')
+  await press(page, 'Software team')
   // leaving before the choice is written would lose it
   await page.getByRole('heading', { name: 'Can you already read kana?' }).waitFor()
   await page.goto('/scenes')
-  await expect(page.getByRole('listitem').first()).toContainText('At the convenience store')
+  // all software scenes are shut to a newcomer, so the open ones are shown
+  const set = (name: string) => page.getByRole('button', { name })
+  await expect(set('Daily life')).toHaveAttribute('aria-pressed', 'true')
+  await atUnit(page, 9)
+  await page.goto('/scenes')
+  await expect(set('Software team')).toHaveAttribute('aria-pressed', 'true')
 })
 
 test('it can be skipped', async ({ page }) => {
