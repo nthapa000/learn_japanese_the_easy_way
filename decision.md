@@ -775,6 +775,7 @@ Each entry gives what was weighed, what was picked and why, and what it costs. E
 | Shelf size | all 12; 6 | 6 | fits a phone | less to search through |
 | Reading the order | hidden only; shown on request | on request | quiet rooms, no Japanese voice | can be read instead of heard, with no score penalty |
 | Sound | record clips; device voice | device voice | amounts are combined at run time | quality depends on the device; silent with no Japanese voice |
+| Dearest basket | read 10,000 yen as いちまん; cap prices | cap: umbrella and boxed lunch 400 | the till tables stop at 9,000 | prices less varied |
 | Data file | put tables in each unit file; own file | own `counters` file | only this game reads it | one more small file |
 | Game engine | own state; the lesson player's | the lesson player's | retries, score and focus come ready, as in the forge | pack step is dressed as a pick step |
 | Moving on | by itself as lessons do; Continue | Continue | the answer stays while the shelf is checked | one more press |
