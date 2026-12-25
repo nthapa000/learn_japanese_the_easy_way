@@ -14,3 +14,4 @@
 - Speed: the Japanese body font (two files, about 375 KB) starts loading with the first screen. A smaller first subset would leave more room (from W-31).
 - Speed: load wanakana and the lesson builder only where Japanese is checked or written, about 12 KB less on the first screen. It needs a few things in core moved apart (from W-31).
 - Konbini counter: orders of three things (the course has order lines with one or two only), and recorded voices for the orders in place of the device voice (from W-43).
+- Exam data: in the `kana` field of the first notice, 土 and 日 as day names are written つち and ひ. It is not shown today; fix before anything reads it aloud (from C-09).
