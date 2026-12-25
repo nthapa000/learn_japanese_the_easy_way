@@ -368,3 +368,13 @@ Checks: 213 unit tests and 32 browser tests pass. Review of [#8](https://github.
 - Not done: drag was tried with a mouse only, not on a phone.
 
 <img src="img/w42-forge.png" width="220" alt="The forge with a verb and three furnaces">
+
+## 25 December: exam practice questions
+
+- 114 exam-style questions load: words, grammar, the star question and text with gaps. Practice paper x0 opens as lessons in units 33 and 34.
+- Sets x1 and x2 are loaded and tested but have no screen until exam mode is built.
+- Fixed on the way: one reason explained the wrong particle, and with romaji on, two katakana spelling questions gave away their answer.
+- Checks: 506 code tests and the browser tests for exam, home, settings and lessons.
+- Not done: the timed paper, review cards from misses, and a read by a native speaker. Long passages wrap unevenly.
+
+<img src="img/c08-exam.png" width="220" alt="An exam question with a marked word">
