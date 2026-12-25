@@ -302,3 +302,12 @@ Checks: 213 unit tests and 32 browser tests pass. Review of [#8](https://github.
 - Not done: the 43 stages have not been looked at one by one by a person.
 
 <img src="img/w27-scenes.png" width="220" alt="The scene list">
+
+## 25 December: units 1 to 16 played through
+
+- A script played every new and check lesson of units 1 to 16 with right answers, to find questions that judge wrongly.
+- Fixed: right words and natural word orders that were marked wrong, and wrong choices that were also correct answers.
+- No Japanese line was written or changed.
+- Not done: nobody has played them by hand with sound, and a Japanese speaker should confirm the extra word orders.
+
+<img src="img/w23-tiles.png" width="220" alt="Sentence tiles in unit 16">

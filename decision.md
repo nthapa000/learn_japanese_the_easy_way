@@ -138,6 +138,32 @@ Done: unfinished work saved to wip branches, a handover note written, agents sto
 
 Done: eight builders started. Not more, because the machine has two processors.
 
+**P23, 25 December 2026**
+
+> how are you handling merge conflicts??
+
+Answered: each task has its own branch and copy; only the coordinator edits the three status files; branches merge one at a time, main is merged into the next one and both sides are kept by hand; no force push.
+
+**P24, 25 December 2026**
+
+> so do you think decreasing no. of parallel agent will be wise decision??
+
+**P25, 25 December 2026**
+
+> why agent are not decreasing in no.??
+
+**P26, 25 December 2026**
+
+> two PR are open from one hour both have merge conflict what is scene on them??
+
+Done: conflicts resolved by hand and the older one merged.
+
+**P27, 25 December 2026**
+
+> ohkay keep working on task now dont use much agent if our system doesn't support much
+
+Done: two agents at most from here on.
+
 ## 2. Decisions
 
 | No. | Decision | Why | From |
@@ -546,6 +572,20 @@ Each entry gives what was weighed, what was picked and why, and what it costs. E
 | Short play points | First play, or repeat | Repeat (5); the full play still gets 20 | The full scene is the real first play | A short play alone never earns 20 |
 | Log cannot be read on a scene | Treat as empty, or say so | Say the scene did not load | An empty log would wrongly lock scenes | Scenes do not open while storage is broken |
 | Romaji on in settings, in a scene | Both lines of letters, or one | One, and the scene's Romaji button is hidden | Two were the same letters twice | None seen |
+
+### Units 1 to 16 checked in the app (W-23)
+
+| Weighed | Picked | Why | Cost |
+|---|---|---|---|
+| Accept only words marked the same, any shared sense, or every sense asked | Every sense asked | The question shows only the meaning, and one shared sense would accept "teacher" for "doctor" | Slightly lenient: "morning" also takes "a.m." |
+| Other word orders: list them per sentence, accept any, or move whole phrases before a polite verb | Move whole phrases, give up when unsure | No new Japanese is written | Some right orders are still marked wrong |
+| Replies that are also right: only earlier lines, a word rule, or a list | A list, content/fair.json | A rule cannot see meaning | Judged by reading; later units need the same |
+| A short conversation with one fair wrong line: drop the question, keep a weak one, or two choices | Two choices | Units 6 and 8 would otherwise never test a reply | A guess is right half the time |
+| A word marked the same that carries a note | Accept it only if the note says how it is said (polite, casual, noun) | "film (for a camera)" or "to give (to me)" is another word | "four (things)" is not taken for "four" |
+| Other word orders in a typed answer | Accept them, never quote them | A miss must show only the course's sentence | A near miss in the other order is compared with the first |
+| Words that share the English but not the meaning, such as いつ and とき | A short list in core/src/lesson.ts | No rule in the data tells them apart | The list is in code, and a new clash has to be added by hand |
+| The browser tests passed 167 and were stopped at 11 minutes with 3 not run | Raise the limit, run them less often, or split into two jobs | Limit raised to 16 minutes (job 22). The same tests run at the same times | A push can now use more of GitHub's free minutes; the suite still needs to be made faster |
+| Where to cut a long tile | Only after "but" with a comma | That order is fixed | Other long tiles stay whole |
 
 ### Reply, repeat aloud, say why (W-20)
 

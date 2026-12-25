@@ -80,9 +80,10 @@ export const score = (p: Play) => ({ right: p.log.filter((l) => l.right).length,
 // the choice for pick and particle, the typed text, or the tile numbers in order
 export function judge(s: Ask, a: number | string | number[]): boolean {
   if (s.t === 'pick' || s.t === 'part' || s.t === 'star') return a === s.ans
-  if (s.t === 'type') return check(String(a), s.ok).ok
+  if (s.t === 'type') return check(String(a), [...s.ok, ...(s.also ?? [])]).ok
   if (s.t !== 'tiles' || !Array.isArray(a)) return false
-  return plain(a.map((i) => s.tiles[i]).join(' ')).replace(/[。、]/g, '') === s.ok
+  const got = plain(a.map((i) => s.tiles[i]).join(' ')).replace(/[。、]/g, '')
+  return got === s.ok || !!s.also?.includes(got)
 }
 
 // the answer as words, to keep or to explain
