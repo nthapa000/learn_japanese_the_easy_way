@@ -154,7 +154,7 @@ export function Ask({ s, phase, val, missed, onVal }: Props) {
 }
 
 // keys 1 to 4 pick a choice. Focus then goes to Check, so Enter finishes the job
-function useNumbers(count: number, missed: Answer, pick: (i: number) => void) {
+export function useNumbers(count: number, missed: Answer, pick: (i: number) => void) {
   useEffect(() => {
     const on = (e: KeyboardEvent) => {
       const i = Number(e.key) - 1

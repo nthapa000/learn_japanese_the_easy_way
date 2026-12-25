@@ -1,4 +1,4 @@
-import { dayOf, home, type LessonState } from '@n5/core'
+import { dayOf, forgeOpen, home, type LessonState } from '@n5/core'
 import { useEffect, useState } from 'react'
 import { Link, useNavigate } from 'react-router'
 import { index, unitOf } from '../data.ts'
@@ -9,7 +9,7 @@ import { Update } from '../parts/Update.tsx'
 import { started } from '../start.ts'
 import { store } from '../store.ts'
 
-type Home = ReturnType<typeof home>
+type Home = ReturnType<typeof home> & { forge: boolean }
 
 export function Component() {
   const [h, setH] = useState<Home | 'fail' | null>(null)
@@ -26,7 +26,7 @@ export function Component() {
         const half = made.next && (await db?.get<unknown>(`play:${made.next.id}`, null))
         // a newcomer hears あ first, before the map
         if (!off && !evs.length && !half && !started()) return void go('/start', { replace: true })
-        if (!off) setH({ ...made, fresh: made.fresh && !half })
+        if (!off) setH({ ...made, fresh: made.fresh && !half, forge: forgeOpen(evs) })
         // not awaited. Also run here, because a new version brings new files
         void saveUnits(made.next ? unitOf(made.next.id) : ix.units.length).catch(() => {})
       } catch {
@@ -93,6 +93,14 @@ export function Component() {
         <Link className="btn w-full" to="/scenes">
           Conversations
         </Link>
+        {h.forge && (
+          <Link className="btn w-full" to="/forge">
+            {/* one child, so the button's gap does not split the name */}
+            <span>
+              <span lang="ja">て</span>-form forge
+            </span>
+          </Link>
+        )}
       </section>
 
       <section className="flex flex-col gap-1">
