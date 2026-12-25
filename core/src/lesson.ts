@@ -42,8 +42,8 @@ export type Step =
   | { t: 'meet'; id: string; of: 'kana' | 'word' | 'kanji' | 'gram'; item: string }
   | (Base & { t: 'pick'; ask: string; q: Q; opts: Opt[]; ans: number })
   // sent marks a whole sentence, the only typed answer that can miss a particle
-  | (Base & { t: 'type'; ask: string; q: Q; ok: string[]; show: string; snd?: string; sent?: boolean })
-  // also holds the other word orders that are just as right
+  // also holds the other word orders that are just as right. They are accepted and never quoted
+  | (Base & { t: 'type'; ask: string; q: Q; ok: string[]; also?: string[]; show: string; snd?: string; sent?: boolean })
   | (Base & { t: 'tiles'; ask: string; q: Q; tiles: string[]; ok: string; also?: string[]; show: string; snd?: string })
   | (Base & {
       t: 'part'
@@ -105,13 +105,17 @@ const clash = (a: Word, b: Word) =>
   (!!a.hi && a.hi === b.hi) ||
   parts(a.en).some((p) => parts(b.en).includes(p))
 
+// notes on how a word is said. Any other note, such as (to me), makes it another word
+const REGISTER = /^\((polite|casual|softer|very formal|formal reading|old word|friendly|noun)\)$/
+
 // another word that holds all of this meaning, such as "side, beside" for "beside".
 // A note on this one, such as (very formal), allows no other
 const also = (w: Word, x: Word) => {
   if (w.same.includes(x.id) && x.en === w.en) return true
   // the content marks which notes are about the same thing. An unmarked word with a note is another thing
-  const note = w.same.includes(x.id) ? '(before' : '('
-  return x !== w && !w.en.includes('(') && !x.en.includes(note) && parts(w.en).every((p) => parts(x.en).includes(p))
+  const notes = x.en.match(/\([^)]*\)/g) ?? []
+  const fair = notes.every((n) => w.same.includes(x.id) && REGISTER.test(n))
+  return x !== w && !w.en.includes('(') && fair && parts(w.en).every((p) => parts(x.en).includes(p))
 }
 
 // wrong options: same word class, nearest in the course first, never a second right answer
@@ -507,7 +511,8 @@ export function maker(u: UnitFile, pool: Pool, r: Rnd) {
       recall: true,
       ask: 'Say it in Japanese',
       q: { en: s.en, ...asked(s) },
-      ok: [s.m, ...otherOrders(s.m, s.g)].flatMap((x) => [plain(x), spaced(x)]),
+      ok: [plain(s.m), spaced(s.m)],
+      also: otherOrders(s.m, s.g).flatMap((x) => [plain(x), spaced(x)]),
       sent: true,
       show: s.m,
       snd: s.id,

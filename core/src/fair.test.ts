@@ -6,7 +6,7 @@ import { load, make } from '../../content/src/make.ts'
 import { plain } from './ja.ts'
 import { maker, newLesson, replies, tilesOf, type Ask, type Pool } from './lesson.ts'
 import { otherOrders } from './order.ts'
-import { judge } from './player.ts'
+import { judge, whyWrong } from './player.ts'
 import { seeded } from './rnd.ts'
 
 const { index, files } = make(load(resolve(import.meta.dirname, '../../content')))
@@ -40,6 +40,17 @@ describe('a typed word', () => {
   })
 })
 
+describe('a note that makes it another word', () => {
+  it('keeps that word out', () => {
+    const right = (k: string, en: string, got: string) => judge(typed(k, en), got)
+    expect(right('えいが', 'film', 'フィルム')).toBe(false)
+    expect(right('あげる', 'to give', 'くれる')).toBe(false)
+    expect(right('よん', 'four', 'よっつ')).toBe(false)
+    expect(right('だれ', 'who', 'どなた')).toBe(true)
+    expect(right('あかい', 'red', 'あか')).toBe(true)
+  })
+})
+
 describe('another word order', () => {
   const also = (m: string, g = '') => otherOrders(m, g).map((x) => plain(x))
   it('moves whole phrases, never the end of the sentence', () => {
@@ -61,6 +72,15 @@ describe('another word order', () => {
     expect(also('{服|ふく}を {買|か}いに {行|い}きます。', 'ni_iku_purpose')).toEqual([])
     expect(also('{映画|えいが}を {見|み}ました。それから、ご{飯|はん}を {食|た}べました。')).toEqual([])
     expect(also('{家|いえ}に {帰|かえ}って、ご{飯|はん}を {食|た}べて、{寝|ね}ました。')).toEqual([])
+  })
+  it('is accepted when typed, and never quoted back', () => {
+    const u = units[12]!
+    const s = u.sents.find((x) => plain(x.m) === 'バスで学校へ行きます。')!
+    const q = maker(u, pool, seeded('a')).gq.type(s)
+    expect(judge(q, '学校へバスで行きます')).toBe(true)
+    // a slip in the other order is answered with the sentence of the course
+    expect(whyWrong(q, '学校へバスで行きました') ?? '').not.toContain('学校へバスで')
+    expect((q as Extract<Ask, { t: 'type' }>).ok.join()).not.toContain('学校へバスで')
   })
   it('is accepted from the tiles', () => {
     const u = units[12]!
@@ -106,7 +126,8 @@ describe('wrong choices', () => {
   // judged by reading the conversations: nothing in the words shows it
   it('never offer a line that would answer just as well', () => {
     const not: Record<string, string[]> = {
-      'c_m04-1': ['c_m04-4'],
+      'c_m04-1': ['c_m04-4', 'c_m04-3'],
+      'c_m05-2': ['c_m05-5'],
       'c_m07-2': ['c_m07-5'],
       'c_m07-3': ['c_m07-2'],
       'c_m08-1': ['c_m08-4'],

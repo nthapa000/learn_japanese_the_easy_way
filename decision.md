@@ -533,6 +533,8 @@ Each entry gives what was weighed, what was picked and why, and what it costs. E
 | Other word orders: list them per sentence, accept any, or move whole phrases before a polite verb | Move whole phrases, give up when unsure | No new Japanese is written | Some right orders are still marked wrong |
 | Replies that are also right: only earlier lines, a word rule, or a list | A list, content/fair.json | A rule cannot see meaning | Judged by reading; later units need the same |
 | A short conversation with one fair wrong line: drop the question, keep a weak one, or two choices | Two choices | Units 6 and 8 would otherwise never test a reply | A guess is right half the time |
+| A word marked the same that carries a note | Accept it only if the note says how it is said (polite, casual, noun) | "film (for a camera)" or "to give (to me)" is another word | "four (things)" is not taken for "four" |
+| Other word orders in a typed answer | Accept them, never quote them | A miss must show only the course's sentence | A near miss in the other order is compared with the first |
 | Where to cut a long tile | Only after "but" with a comma | That order is fixed | Other long tiles stay whole |
 
 ### Reply, repeat aloud, say why (W-20)
