@@ -568,6 +568,7 @@ Measured on a slowed phone and slow 4G, on a test server (not a real phone).
 
 ![Use it task](img/use-it.png)
 
-- Checks: 599 unit tests, all 291 browser tests.
+- Review round 1: most tasks could be solved by tapping from the top, and two situations had two fair answers. The lines are now shown in a mixed order and the wording is fixed.
+- Checks: 600 unit tests, all 291 browser tests before those fixes; the task and accessibility tests again after them.
 - Not done: no one has checked whether each situation has only one fair answer, apart from the review. Nobody has tried it on a real phone.
 

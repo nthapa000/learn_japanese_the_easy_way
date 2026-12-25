@@ -32,6 +32,12 @@ describe('the bundles', () => {
     }
     expect(unit(33).use).toBeNull()
   })
+  it('cannot be solved by tapping from the top', () => {
+    const asks = Array.from({ length: 32 }, (_, i) => unit(i + 1).use!.asks)
+    const inPlace = asks.flatMap((a) => a.filter(([, at], i) => at === i))
+    expect(inPlace.length).toBeLessThan(asks.flat().length / 2)
+    expect(asks.filter((a) => a.every(([, at], i) => at === i)).length).toBeLessThan(5)
+  })
   it('refuses a task that uses something not taught yet', () => {
     const late = d.use.map((t) => (t.u === 1 ? { ...t, lines: ['v0700', ...t.lines.slice(1)] } : t))
     expect(() => make({ ...d, use: late })).toThrow(/unit 1: v0700/)

@@ -175,7 +175,11 @@ export function make(d: Pack): Made {
       return { id, m: s.markup, en: s.en, ...hi(s.id, s.en) }
     })
     for (const [q, at] of t.asks) if (!lines[at]) throw new Error(`use.json unit ${n}: no line for "${q}"`)
-    return { title: t.title, lines, asks: t.asks }
+    // shown in a mixed order, the same on every build, so the answers do not run down the screen
+    const mix = (id: string) => createHash('sha256').update(`${n}:${id}`).digest('hex')
+    const shown = [...lines].sort((a, b) => mix(a.id).localeCompare(mix(b.id)))
+    const asks = t.asks.map(([q, at]): [string, number] => [q, shown.indexOf(lines[at]!)])
+    return { title: t.title, lines: shown, asks }
   }
   // the pack's lessons, and the task as one more row at the end of its unit
   const lessonsOf = (n: number) => {
