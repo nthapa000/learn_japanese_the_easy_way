@@ -17,9 +17,12 @@ const FREE = [
   '一緒に',
   '少し',
   '今',
+  '友達と',
+  'もう',
+  '誰も',
 ]
 // these belong to the word after them: A の B, A から B まで, A か B, この B, 静かな B, 新しい B
-const LEANS = /(の|から|まで|か|と|な|しい|きい|いい)$|^(この|その|あの|どの)$/
+const LEANS = /(の|や|から|まで|か|と|な|しい|きい|いい)$|^(この|その|あの|どの)$/
 // で after ん or い is a verb form, and ては is one too
 const MOVES = /((?<!て|んで|いで)は|が|を|に|へ|(?<![んい])で)$/
 
@@ -27,12 +30,17 @@ const MOVES = /((?<!て|んで|いで)は|が|を|に|へ|(?<![んい])で)$/
 const HELPS = /^(いけません|なりません|います|いました|いません|ください)/
 const JOINS = /(て|ては|んで|いで|なくては|なければ)$/
 
+// the points whose sentences end in a plain verb
+const PLAIN_END = new Set(['dictionary_form', 'ta_form'])
+
 export function otherOrders(m: string, gram: string): string[] {
   const g = groups(m)
   let end = g.pop()
   while (end && g.length && HELPS.test(plain(end)) && JOINS.test(plain(g.at(-1)!))) end = `${g.pop()} ${end}`
-  // only a polite verb at the end: a です sentence has nothing to move
-  if (!end || !/(ます|ました|ません|ませんでした|ください|ましょう)か?。?$/.test(plain(end))) return []
+  // only a verb at the end: a です sentence has nothing to move. A plain verb is known by its point
+  const verb =
+    PLAIN_END.has(gram) || /(ます|ました|ません|ませんでした|ください|ましょう)か?。?$/.test(plain(end ?? ''))
+  if (!end || !verb) return []
   // two clauses in one, or に of purpose as in 買いに 行きます: leave them be
   if (/[、。]/.test(g.join('') + end.slice(0, -1)) || gram === 'ni_iku_purpose') return []
   const parts: string[] = []

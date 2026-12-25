@@ -80,7 +80,12 @@ export const score = (p: Play) => ({ right: p.log.filter((l) => l.right).length,
 // the choice for pick and particle, the typed text, or the tile numbers in order
 export function judge(s: Ask, a: number | string | number[]): boolean {
   if (s.t === 'pick' || s.t === 'part' || s.t === 'star') return a === s.ans
-  if (s.t === 'type') return check(String(a), [...s.ok, ...(s.also ?? [])]).ok
+  if (s.t === 'type') {
+    const ok = [...s.ok, ...(s.also ?? [])]
+    // some words in kanji and some in kana: compared again with each kanji read
+    const read = s.reads?.reduce((t, [w, k]) => t.replaceAll(w, k), String(a))
+    return check(String(a), ok).ok || (read !== undefined && check(read, ok).ok)
+  }
   if (s.t !== 'tiles' || !Array.isArray(a)) return false
   const got = plain(a.map((i) => s.tiles[i]).join(' ')).replace(/[。、]/g, '')
   return got === s.ok || !!s.also?.includes(got)
