@@ -138,6 +138,32 @@ Done: unfinished work saved to wip branches, a handover note written, agents sto
 
 Done: eight builders started. Not more, because the machine has two processors.
 
+**P23, 25 December 2026**
+
+> how are you handling merge conflicts??
+
+Answered: each task has its own branch and copy; only the coordinator edits the three status files; branches merge one at a time, main is merged into the next one and both sides are kept by hand; no force push.
+
+**P24, 25 December 2026**
+
+> so do you think decreasing no. of parallel agent will be wise decision??
+
+**P25, 25 December 2026**
+
+> why agent are not decreasing in no.??
+
+**P26, 25 December 2026**
+
+> two PR are open from one hour both have merge conflict what is scene on them??
+
+Done: conflicts resolved by hand and the older one merged.
+
+**P27, 25 December 2026**
+
+> ohkay keep working on task now dont use much agent if our system doesn't support much
+
+Done: two agents at most from here on.
+
 ## 2. Decisions
 
 | No. | Decision | Why | From |
@@ -557,6 +583,7 @@ Each entry gives what was weighed, what was picked and why, and what it costs. E
 | A short conversation with one fair wrong line: drop the question, keep a weak one, or two choices | Two choices | Units 6 and 8 would otherwise never test a reply | A guess is right half the time |
 | A word marked the same that carries a note | Accept it only if the note says how it is said (polite, casual, noun) | "film (for a camera)" or "to give (to me)" is another word | "four (things)" is not taken for "four" |
 | Other word orders in a typed answer | Accept them, never quote them | A miss must show only the course's sentence | A near miss in the other order is compared with the first |
+| Words that share the English but not the meaning, such as いつ and とき | A short list in core/src/lesson.ts | No rule in the data tells them apart | The list is in code, and a new clash has to be added by hand |
 | Where to cut a long tile | Only after "but" with a comma | That order is fixed | Other long tiles stay whole |
 
 ### Reply, repeat aloud, say why (W-20)
