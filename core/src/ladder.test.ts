@@ -4,7 +4,7 @@ import type { Ev } from './events.ts'
 import { byEar, ladderLine, ladderOf } from './ladder.ts'
 import type { Step } from './lesson.ts'
 import { replay } from './sched.ts'
-import { streak } from './score.ts'
+import { streak, streakUp } from './score.ts'
 
 const unit = {
   kana: [{ id: 'h_a', ch: 'あ', ro: 'a' }],
@@ -67,6 +67,10 @@ describe('a finished ladder', () => {
   it('makes no card, as a line of talk could never be asked', () => {
     expect(card([heard('2026-03-10', 't-1')], 't-1:hear')).toBeUndefined()
     expect(card([heard('2026-03-10', 'v0001')], 'v0001:hear')).toBeUndefined()
+  })
+  // written part way through a lesson, before the lesson itself is counted
+  it('does not hide the new streak count from the lesson it was climbed in', () => {
+    expect(streakUp([answer('2026-03-09', 3), heard('2026-03-10')], '2026-03-10')).toBe(2)
   })
   it('is a day of work', () => {
     expect(streak([heard('2026-03-10', 't-1')], '2026-03-10').days).toBe(1)
