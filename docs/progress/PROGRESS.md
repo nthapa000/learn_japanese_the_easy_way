@@ -293,3 +293,12 @@ Checks: 213 unit tests and 32 browser tests pass. Review of [#8](https://github.
 - Not done: writing does not come back in reviews yet. Nobody has listened to the speeds.
 
 <img src="img/w29-settings-light.png" width="220" alt="Settings"> <img src="img/w29-settings-dark.png" width="220" alt="Settings in the dark theme">
+
+## 25 December: units 1 to 16 played through
+
+- A script played every new and check lesson of units 1 to 16 with right answers, to find questions that judge wrongly.
+- Fixed: right words and natural word orders that were marked wrong, and wrong choices that were also correct answers.
+- No Japanese line was written or changed.
+- Not done: nobody has played them by hand with sound, and a Japanese speaker should confirm the extra word orders.
+
+<img src="img/w23-tiles.png" width="220" alt="Sentence tiles in unit 16">

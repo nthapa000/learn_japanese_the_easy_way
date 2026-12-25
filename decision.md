@@ -525,6 +525,16 @@ Each entry gives what was weighed, what was picked and why, and what it costs. E
 | First screen with no sound | Skip the step, or swap it | Swap: the learner still gets a first right answer | One more link on the first screen |
 | Latin letters under a sentence whose words can be tapped | Under each word, or once | Once for the sentence: under each word it broke the line apart | None seen |
 
+### Units 1 to 16 checked in the app (W-23)
+
+| Weighed | Picked | Why | Cost |
+|---|---|---|---|
+| Accept only words marked the same, any shared sense, or every sense asked | Every sense asked | The question shows only the meaning, and one shared sense would accept "teacher" for "doctor" | Slightly lenient: "morning" also takes "a.m." |
+| Other word orders: list them per sentence, accept any, or move whole phrases before a polite verb | Move whole phrases, give up when unsure | No new Japanese is written | Some right orders are still marked wrong |
+| Replies that are also right: only earlier lines, a word rule, or a list | A list, content/fair.json | A rule cannot see meaning | Judged by reading; later units need the same |
+| A short conversation with one fair wrong line: drop the question, keep a weak one, or two choices | Two choices | Units 6 and 8 would otherwise never test a reply | A guess is right half the time |
+| Where to cut a long tile | Only after "but" with a comma | That order is fixed | Other long tiles stay whole |
+
 ### Reply, repeat aloud, say why (W-20)
 
 - "Hear it and reply" uses the unit's own conversation: the answer is the next line, the other two choices are other lines of it. It sits in the unit check, two at most. Weighed: writing new reply lines, which would be Japanese with no source. Cost: now and then a wrong line could pass as a reply.
