@@ -36,7 +36,8 @@ describe('the bundles', () => {
     const asks = Array.from({ length: 32 }, (_, i) => unit(i + 1).use!.asks)
     const inPlace = asks.flatMap((a) => a.filter(([, at], i) => at === i))
     expect(inPlace.length).toBeLessThan(asks.flat().length / 2)
-    expect(asks.filter((a) => a.every(([, at], i) => at === i)).length).toBeLessThan(5)
+    // no unit's answers run one line after the next, down the screen
+    expect(asks.flatMap((a, n) => (a.every(([, at], i) => at === a[0]![1] + i) ? [n + 1] : []))).toEqual([])
   })
   it('refuses a task that uses something not taught yet', () => {
     const late = d.use.map((t) => (t.u === 1 ? { ...t, lines: ['v0700', ...t.lines.slice(1)] } : t))

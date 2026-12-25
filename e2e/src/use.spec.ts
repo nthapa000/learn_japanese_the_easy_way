@@ -23,7 +23,7 @@ test('a wrong line says what it says and can be tried again', async ({ page }) =
   await expect(page.locator('[data-line="0"]')).toContainText('Not this one. It says:')
   await expect(page.locator('[data-line="0"]')).toBeDisabled()
   await expect(page.getByRole('button', { name: 'Next' })).toHaveCount(0)
-  await page.locator('[data-line="1"]').click()
+  await page.locator('[data-line="3"]').click()
   await expect(page.getByRole('button', { name: 'Next' })).toBeFocused()
 })
 
