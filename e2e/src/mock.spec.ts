@@ -190,6 +190,9 @@ test('the mistake review waits for its mock, then counts as done', async ({ page
     } else await sit(page)
   }
   await expect(page.getByText(/In all \d+ of 180/)).toBeVisible()
+  // starting it again must not lose the last finished one
+  await page.getByRole('button', { name: 'Sit it again' }).click()
+  await expect(page.getByRole('button', { name: 'Start the vocabulary paper' })).toBeVisible()
   await page.goto('/exam/u36l02')
   await expect(page.getByRole('heading', { name: /^What you missed/ })).toBeVisible()
   await expect(page.getByRole('button', { name: 'Sit it again' })).toHaveCount(0)

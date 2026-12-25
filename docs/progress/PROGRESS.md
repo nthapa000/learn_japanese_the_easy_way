@@ -535,3 +535,4 @@ Measured on a slowed phone and slow 4G, on a test server (not a real phone).
 - Checks: unit tests; mock, home, exam, test-out and flow browser tests.
 - Not done: not tried on a real phone. No screen changed enough for a new picture.
 
+- Review round 1 found that "Sit it again" on a mock wiped its mistake review. The last finished mock is now kept apart, with a browser test; the advice on the report no longer names a button that is not there.

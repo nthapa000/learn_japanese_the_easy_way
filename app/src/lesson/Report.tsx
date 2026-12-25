@@ -10,7 +10,7 @@ import { Notice } from './Notice.tsx'
 const SAY: Record<Standing, [string, string]> = {
   pass: ['A clear pass', 'You are above every pass mark with room to spare.'],
   close: ['Close', 'You are near the pass marks. A little more work on what you missed.'],
-  no: ['Not yet', 'Go through what you missed, then sit it again.'],
+  no: ['Not yet', 'Go through what you missed below.'],
 }
 
 interface Props {

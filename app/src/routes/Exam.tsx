@@ -56,6 +56,8 @@ function Exam({ id }: { id: string }) {
   // a lesson and its mock are the same sitting
   const slot = one === undefined ? `exam-${set}` : `exam-${id}`
   const lesson = row && !look ? id : ROW[set]
+  // the last finished mock is kept apart, so starting it again does not lose its report
+  const done = `done-${set}`
   const [ready, setReady] = useState<Ready | 'none' | 'fail' | null>(null)
   const [sit, setSit] = useState<Sit | null>(null)
   const [now, setNow] = useState(Date.now)
@@ -81,13 +83,14 @@ function Exam({ id }: { id: string }) {
       void d.set(slot, next)
       const x = paper3.current
       if (!x || !was || over(was) || !over(next)) return
+      if (one === undefined) void d.set(done, next)
       void d.add({ kind: 'exam', item: set, data: { k: next.k, ans: next.ans } }, Date.now(), x.v)
       if (lesson) void d.add({ kind: 'lesson', item: lesson, data: { pass: true } }, Date.now(), x.v)
       // the words behind the wrong answers come back tomorrow
       for (const { item, u } of weak(report(x.qs, next, set).wrong, x.words))
         void d.add({ kind: 'setting', item, data: { add: true, soon: true, u } }, Date.now(), x.v)
     },
-    [set, slot, lesson],
+    [set, one, slot, done, lesson],
   )
 
   useEffect(() => {
@@ -100,7 +103,8 @@ function Exam({ id }: { id: string }) {
         if (!x || (set === 'x0' && one === undefined)) return setReady('none')
         db.current = d
         paper3.current = x
-        const old = d ? await d.get<Sit | null>(slot, null) : null
+        // looking over reads the finished one, whatever is being sat now
+        const old = d ? await d.get<Sit | null>(look ? done : slot, null) : null
         if (off) return
         last.current = old ?? newSit(Date.now(), one)
         setSit(last.current)
@@ -116,7 +120,7 @@ function Exam({ id }: { id: string }) {
     return () => {
       off = true
     }
-  }, [set, one, slot, keep])
+  }, [set, one, slot, look, done, keep])
 
   const running = !!sit?.end
   useEffect(() => {
