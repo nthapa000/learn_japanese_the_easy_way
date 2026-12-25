@@ -369,10 +369,23 @@ Checks: 213 unit tests and 32 browser tests pass. Review of [#8](https://github.
 
 <img src="img/w42-forge.png" width="220" alt="The forge with a verb and three furnaces">
 
+## 25 December: units 25 to 32 checked
+
+- All 48 word, grammar and check lessons of units 25 to 32 were played at 360 px. No errors, nothing running off the side.
+- Fixed: right answers marked wrong (sentences mixing kanji and kana, dates in digits, other word orders, a polite answer where casual was meant).
+- Fixed: wrong choices that were also right, and tiles that glued two parts together.
+- Review round 1 found that reading typed kanji back to kana accepted wrong particles (二 for に, 歯 for は). Rebuilt so a kanji counts only where the sentence has it, with a failing test first.
+- Still marked wrong although right: some orders, such as 日本へ来年行くつもりです, and 猫と犬で made with a spare tile.
+- Not done: story lessons are not built for these units, the review screen was not played, no sound was listened to.
+- To confirm with a Japanese speaker: the new reply pairs, word orders and word pairs.
+
+<img src="img/w25-unit.png" width="220" alt="Word tiles in unit 28">
+
 ## 25 December: exam practice questions
 
 - 114 exam-style questions load: words, grammar, the star question and text with gaps. Practice paper x0 opens as lessons in units 33 and 34.
 - Sets x1 and x2 are loaded and tested but have no screen until exam mode is built.
+- Review: nothing blocking. Left for later: on a small phone a long passage needs a scroll to reach the choices, and a screen reader does not announce the underline.
 - Fixed on the way: one reason explained the wrong particle, and with romaji on, two katakana spelling questions gave away their answer.
 - Checks: 506 code tests and the browser tests for exam, home, settings and lessons.
 - Not done: the timed paper, review cards from misses, and a read by a native speaker. Long passages wrap unevenly.

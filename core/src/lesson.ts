@@ -1,10 +1,11 @@
 import type { Gram, KanaC, KanjiC, LessonRow, Sent, UnitFile, Word } from '@n5/content'
 import { clean } from './check.ts'
 import type { Skill } from './events.ts'
-import { formAsks, rewrites, senses, spellings, type Forms } from './forms.ts'
+import { formAsks, rewrites, senses, type Forms } from './forms.ts'
 import { groups, plain, spaced } from './ja.ts'
 import { otherOrders } from './order.ts'
 import { mix, seeded, type Rnd } from './rnd.ts'
+import { digits, marked, swaps } from './typed.ts'
 
 export interface Opt {
   id: string
@@ -45,7 +46,18 @@ export type Step =
   | (Base & { t: 'pick'; ask: string; q: Q; opts: Opt[]; ans: number })
   // sent marks a whole sentence, the only typed answer that can miss a particle
   // also holds the other word orders that are just as right. They are accepted and never quoted
-  | (Base & { t: 'type'; ask: string; q: Q; ok: string[]; also?: string[]; show: string; snd?: string; sent?: boolean })
+  | (Base & {
+      t: 'type'
+      ask: string
+      q: Q
+      ok: string[]
+      also?: string[]
+      show: string
+      snd?: string
+      sent?: boolean
+      // the marked sentence in each order, for kanji typed in part of it
+      marks?: string[]
+    })
   | (Base & { t: 'tiles'; ask: string; q: Q; tiles: string[]; ok: string; also?: string[]; show: string; snd?: string })
   | (Base & {
       t: 'part'
@@ -91,7 +103,7 @@ const hi = (x: { hi?: string }) => (x.hi ? { hi: x.hi } : {})
 const asked = (x: { id: string; hi?: string }) => (x.hi ? { hi: x.hi, of: x.id } : {})
 
 // words for one thing whose English differs: 洋服 is "western clothes", and just as much 服
-const ALIKE = new Set(['ふく ようふく', 'ようふく ふく'])
+const ALIKE = new Set(['ふく ようふく', 'ようふく ふく', 'でも しかし', 'しかし でも', 'また もういちど'])
 
 // two meanings clash when any part of them is the same: "I, me" and "I, me (very formal)"
 const clash = (a: Word, b: Word) =>
@@ -117,10 +129,16 @@ const APART = new Set([
   'にぎやか げんき',
 ])
 
+// [asked, typed]: another word of the course that says it just as well
+const TOO = new Set(['でも しかし', 'しかし でも', 'また もういちど'])
+// the short form of a word, which the course uses in its talks
+const SHORT: Record<string, string[]> = { すぐに: ['すぐ', '直ぐ'] }
+
 // another word that holds all of this meaning, such as "side, beside" for "beside".
 // A note on this one, such as (very formal), allows no other
 const also = (w: Word, x: Word) => {
   if (APART.has(`${w.k} ${x.k}`)) return false
+  if (TOO.has(`${w.k} ${x.k}`)) return true
   if (w.same.includes(x.id) && x.en === w.en) return true
   if (rewrites(w.w, x.w)) return true
   // the content marks which notes are about the same thing. An unmarked word with a note is another thing
@@ -140,19 +158,25 @@ const longer = (w: Word) => {
 // other ways to say a whole sentence that are as right. They are accepted and never shown
 function sayable(m: string, gram: string): string[] {
   const all = [m, ...otherOrders(m, gram)].flatMap((x) => [plain(x), spaced(x)])
-  const to: [RegExp, string][] = [
-    // へ marks only where to, and に does that too. The other way is safe at 家 alone: a time takes no へ
-    [/へ(?= |行|来|帰)/, 'に'],
-    [/(家|いえ) ?に(?= ?(帰|かえ))/, '$1へ'],
-    [/^どうして/, 'なぜ'],
+  return swaps(all)
+}
+
+// the pack's other spelling that is another word: 外 is mostly そと
+const NOT_H = new Set(['ほか 外'])
+
+// a whole typed word, in every spelling that is right for it
+function spelt(w: Word, pool: readonly Word[]): string[] {
+  const all = [w, ...pool.filter((x) => also(w, x))].flatMap((x) => [
+    x.w,
+    x.k,
+    ...(x.h && !NOT_H.has(`${x.k} ${x.h}`) ? [x.h] : []),
+  ])
+  const more = [
+    ...longer(w),
+    ...(SHORT[w.k] ?? []),
+    ...all.filter((x) => /^[一二三四五六七八九十]+日$/.test(x)).map(digits),
   ]
-  for (const s of all)
-    for (const [a, b] of to) {
-      const t = s.replace(a, b)
-      if (!all.includes(t)) all.push(t)
-    }
-  // the endings are compared without the full stop
-  return [...new Set(all.flatMap((s) => spellings(s.replace(/。$/, ''))))]
+  return [...new Set([...all, ...more].map((x) => x.replaceAll('〜', '')))]
 }
 
 // wrong options: same word class, nearest in the course first, never a second right answer
@@ -215,10 +239,14 @@ export function gapOf(s: Sent, r: Rnd): { before: string; after: string; opts: s
   for (const at of mix(spots, r)) {
     // 写真に撮る is said too, so に is not wrong there
     const photo = at.p === 'を' && g[at.i + 1]!.startsWith('{撮')
+    // 日曜日に is said as well as 日曜日は, and 犬と猫で as well as 犬と猫と before どちら
+    const day = at.p === 'は' && plain(g[at.i]!).endsWith('曜日は')
+    const either = at.p === 'と' && g[at.i + 1]!.startsWith('どちら')
     const fair = PARTICLES.filter(
       (p) =>
         p !== at.p &&
-        !(photo && p === 'に') &&
+        !((photo || day) && p === 'に') &&
+        !(either && p === 'で') &&
         !ALSO[at.p]?.includes(p) &&
         !RIVAL[at.p]?.includes(p) &&
         !RIVAL[p]?.includes(at.p),
@@ -247,7 +275,7 @@ export function gapOf(s: Sent, r: Rnd): { before: string; after: string; opts: s
 export function tilesOf(m: string, max = 8): string[] {
   // two sentences, or two parts joined by "but", て or から, are two tiles: their order is fixed
   const g = groups(m)
-    .flatMap((x) => x.split(/(?<=(?:が|けど|けれども|て|で|から)、|[。？?])(?=.)/))
+    .flatMap((x) => x.split(/(?<=(?:が|けど|けれども|て|で|から|とき\}|はい|いいえ)、|[。？?])(?=.)/))
     .map((x) => x.replace(/[。、]/g, ''))
   while (g.length > max) {
     let k = 0
@@ -256,6 +284,9 @@ export function tilesOf(m: string, max = 8): string[] {
   }
   return g
 }
+
+// the points whose own sentences are in plain style
+const CASUAL = new Set(['plain_form', 'dictionary_form', 'ta_form'])
 
 export function maker(u: UnitFile, pool: Pool, r: Rnd) {
   let n = 0
@@ -363,10 +394,7 @@ export function maker(u: UnitFile, pool: Pool, r: Rnd) {
       // Hindi shared with another word cannot say which one to type, so English does
       q: { en: asks(w.en), ...(!pool.words.some((x) => x.id !== w.id && x.hi === w.hi) && asked(w)) },
       // the question shows only the meaning, so every word for it is right
-      ok: [w, ...pool.words.filter((x) => also(w, x))]
-        .flatMap((x) => [x.w, x.k])
-        .concat(longer(w))
-        .map((x) => x.replaceAll('〜', '')),
+      ok: spelt(w, pool.words),
       show: wm(w),
       snd: w.id,
     }),
@@ -379,7 +407,11 @@ export function maker(u: UnitFile, pool: Pool, r: Rnd) {
         recall: true,
         ask: 'Type what you hear',
         q: { snd: w.id },
-        ok: [w.k, w.w].map((x) => x.replaceAll('〜', '')),
+        ok: [
+          ...new Set(
+            [w.k, w.w, ...(w.h && !NOT_H.has(`${w.k} ${w.h}`) ? [w.h] : [])].map((x) => x.replaceAll('〜', '')),
+          ),
+        ],
         show: wm(w),
         snd: w.id,
       }
@@ -562,11 +594,13 @@ export function maker(u: UnitFile, pool: Pool, r: Rnd) {
       item: s.g,
       skill: 'recall',
       recall: true,
-      ask: 'Say it in Japanese',
+      // the English does not show which style is meant
+      ask: CASUAL.has(s.g) ? 'Say it in casual Japanese' : 'Say it in Japanese',
       q: { en: s.en, ...asked(s) },
       ok: [plain(s.m), spaced(s.m)],
       also: sayable(s.m, s.g),
       sent: true,
+      marks: [s.m, ...otherOrders(s.m, s.g)].map(marked),
       show: s.m,
       snd: s.id,
     }),
@@ -665,10 +699,33 @@ export function replies(u: UnitFile, r: Rnd): Ask[] {
 // the Japanese pieces a pattern is made of
 const pieces = (pat: string): string[] => pat.match(/[ぁ-ヿ一-龥]+/g) ?? []
 
+const TEIRU = /[てで]い(る|ます|ました|ません)/
+// rules whose sentences hold a plain verb, so these three are never wrong for them
+const PLAIN_RULES = new Set(['dictionary_form', 'ta_form', 'plain_form', 'relative_clause'])
+const PLAINLY = new Set([
+  'koto_ga_dekiru',
+  'no_ga_suki',
+  'mae_ni',
+  'tsumori',
+  'ta_koto_ga_aru',
+  'tari',
+  'ato_de',
+  'hou_ga_ii',
+  'toki',
+  'node',
+  'deshou',
+  'n_desu',
+  'to_omoimasu',
+  'relative_clause',
+  'to_itte_imashita',
+])
+
 // rules that a sentence can follow without showing the letters of their pattern
 const HOLDS: Record<string, (said: string, words: readonly Word[]) => boolean> = {
   counters: (s) => /[一二三四五六七八九十百千万何][つ人本枚匹冊台個円時分歳階杯度回年月]/.test(s),
-  arimasu_imasu: (s) => /が[^てで。、]*(あり|い)ま(す|した|せん)/.test(s),
+  arimasu_imasu: (s) => /(が|誰も|何も)[^てで。、]*(あり|い)ま(す|した|せん)/.test(s),
+  te_iru_now: (s) => TEIRU.test(s),
+  te_iru_state: (s) => TEIRU.test(s),
   // the polite present, when the sentence has its past
   masu: (s) => /ました|ませんでした/.test(s),
   adj_noun: (s, words) =>
@@ -694,7 +751,8 @@ function ruled(q: Ask, g: Gram, all: readonly Gram[], words: readonly Word[], r:
         !g.id.startsWith(`${x.id}_`) &&
         x.en !== g.en &&
         !pieces(x.pat).some((p) => said.includes(p)) &&
-        !HOLDS[x.id]?.(said, words),
+        !HOLDS[x.id]?.(said, words) &&
+        !(PLAINLY.has(g.id) && PLAIN_RULES.has(x.id)),
     ),
     r,
   ).slice(0, 2)

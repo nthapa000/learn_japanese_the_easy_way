@@ -316,3 +316,146 @@ describe('a wrong word', () => {
     expect(wrong(three[0]!, three, 2, seeded('y')).map((x) => x.k)).toEqual(['くつ'])
   })
 })
+
+// from here on: found by playing units 25 to 32
+const at = (t: string) => {
+  const n = units.findIndex((u) => u.sents.some((x) => plain(x.m) === t))
+  const u = units[n]!
+  return { u, n, s: sent(n + 1, t), m: maker(u, pool, seeded('a')) }
+}
+const asTyped = (t: string) => at(t).m.gq.type(at(t).s)
+
+describe('a sentence typed partly in kanji', () => {
+  const right = (t: string, got: string) => judge(asTyped(t), got)
+  it('is right, whichever words the learner converts', () => {
+    expect(right('猫の方が好きです。', '猫のほうが好きです')).toBe(true)
+    expect(right('多分来るでしょう。', 'たぶん来るでしょう')).toBe(true)
+    expect(right('寝る前に歯を磨きます。', '寝るまえに歯をみがきます')).toBe(true)
+  })
+  it('may use the kanji of a word the course writes in kana', () => {
+    expect(right('このかばんは高すぎます。', 'この鞄は高過ぎます')).toBe(true)
+    expect(right('昨日食べすぎました。', '昨日食べ過ぎました')).toBe(true)
+  })
+  it('is still wrong with a kanji of another word', () => {
+    expect(right('日本の夏は暑いです。でも、楽しいです。', '日本の夏は熱いです。でも、楽しいです')).toBe(false)
+    expect(right('電車はバスより速いです。', '電車はバスより早いです')).toBe(false)
+    // 貼る is read はる, as 春 is
+    expect(right('季節の中で春が一番好きです。', 'きせつのなかで貼るがいちばんすきです')).toBe(false)
+  })
+  it('takes a kanji only where the sentence has it', () => {
+    // 二 reads に, 歯 reads は, 四 reads し, 九 reads く
+    expect(right('毎朝六時に起きます。', '毎朝六時二起きます')).toBe(false)
+    expect(right('私は歯が痛いです。', 'わたし歯はがいたいです')).toBe(false)
+    expect(right('はじめまして。リナです。', 'はじめま四てリナです')).toBe(false)
+    expect(right('コーヒーを一つください。', 'コーヒーを一つ九ださい')).toBe(false)
+    expect(right('コーヒーを一つください。', 'コーヒーを一つ下さい')).toBe(true)
+    expect(right('私は歯が痛いです。', 'わたしは歯がいたいです')).toBe(true)
+  })
+  it('may write a date in digits', () => {
+    expect(right('誕生日は七月五日です。', '誕生日は7月5日です')).toBe(true)
+    expect(right('試験は十二月六日です。', '試験は12月6日です')).toBe(true)
+  })
+})
+
+describe('a word typed, in the last units', () => {
+  const right = (k: string, en: string, got: string) => judge(typed(k, en), got)
+  it('may be the other common word for it', () => {
+    expect(right('でも', 'but', 'しかし')).toBe(true)
+    expect(right('しかし', 'however', 'でも')).toBe(true)
+    expect(right('また', 'again', 'もう一度')).toBe(true)
+    expect(right('すぐに', 'at once', 'すぐ')).toBe(true)
+  })
+  it('may be written as the dictionary writes it, or a day in digits', () => {
+    expect(right('はる', 'to stick, to paste', '貼る')).toBe(true)
+    expect(right('ついたち', '1st of the month', '1日')).toBe(true)
+    expect(right('はつか', '20th; twenty days', '20日')).toBe(true)
+  })
+  it('is not the dictionary spelling of another word', () => {
+    // 外 is read そと here, and means outside
+    expect(right('ほか', 'other', '外')).toBe(false)
+  })
+  it('never has a word that means the same among the wrong choices', () => {
+    const three = [word('でも', 'but'), word('しかし', 'however'), word('だから', 'so, therefore')]
+    expect(wrong(three[0]!, three, 2, seeded('y')).map((x) => x.k)).toEqual(['だから'])
+  })
+})
+
+describe('plain style', () => {
+  it('is named in the question, so a polite answer is not expected', () => {
+    for (const t of ['明日は休みだ。', '昨日はどこへも行かなかった。', '毎日日本語を勉強する。'])
+      expect((asTyped(t) as Extract<Ask, { t: 'type' }>).ask).toBe('Say it in casual Japanese')
+    expect((asTyped('寒くなりました。') as Extract<Ask, { t: 'type' }>).ask).toBe('Say it in Japanese')
+  })
+})
+
+describe('another word order, to the end of the course', () => {
+  const also = (t: string) => otherOrders(at(t).s.m, at(t).s.g).map((x) => plain(x))
+  it('is found before a plain verb, around もう and 誰も, and with や', () => {
+    expect(also('毎日日本語を勉強する。')).toEqual(['日本語を毎日勉強する。'])
+    expect(also('昨日友達と映画を見た。')).toContain('映画を友達と昨日見た。')
+    expect(also('もう宿題をしましたか。')).toEqual(['宿題をもうしましたか。'])
+    expect(also('部屋に誰もいません。')).toEqual(['誰も部屋にいません。'])
+    expect(also('かばんの中に本やペンなどがあります。')).toEqual(['本やペンなどがかばんの中にあります。'])
+  })
+})
+
+describe('a small word that also fits', () => {
+  const offered = (t: string, p: string) =>
+    Array.from({ length: 60 }, (_, i) => gapOf(at(t).s, seeded(`g${i}`))!)
+      .filter((g) => g.opts[g.ans] === p && /^(本を|どちら)/.test(plain(g.after)))
+      .flatMap((g) => g.opts)
+  it('is not に after a weekday, nor で before どちら', () => {
+    expect(offered('日曜日は本を読んだり、散歩したりします。', 'は')).not.toContain('に')
+    expect(offered('犬と猫とどちらが好きですか。', 'と')).not.toContain('で')
+  })
+})
+
+describe('tiles, to the end of the course', () => {
+  const cut = (t: string) => tilesOf(at(t).s.m).map((x) => plain(x))
+  it('cut after 時 and いいえ with a comma', () => {
+    expect(cut('子供の時、この町に住んでいました。')).toEqual(['子供の', '時', 'この町に', '住んで', 'いました'])
+    expect(cut('いいえ、まだしていません。')).toEqual(['いいえ', 'まだ', 'して', 'いません'])
+  })
+})
+
+describe('which rule was it, to the end of the course', () => {
+  it('never names a second rule that the sentence also follows', () => {
+    const gram = units.flatMap((x) => x.gram)
+    const never: [string, string[]][] = [
+      ['no_ga_suki', ['dictionary_form', 'plain_form']],
+      ['tsumori', ['dictionary_form', 'plain_form']],
+      ['relative_clause', ['plain_form', 'ta_form']],
+      ['to_itte_imashita', ['plain_form', 'te_iru_now', 'te_iru_state']],
+      ['toki', ['te_iru_now', 'te_iru_state']],
+      ['nani_ka_mo', ['arimasu_imasu']],
+    ]
+    for (const [own, others] of never) {
+      const n = units.findIndex((u) => u.gram.some((g) => g.id === own))
+      const u = units[n]!
+      const row = u.lessons.find((l) => l.gram.includes(own))!
+      for (let i = 0; i < 40; i++)
+        for (const s of newLesson(row, u, { ...pool, gram }, `w${i}`))
+          if ('then' in s && s.then?.item === own) {
+            const q = plain((s.then as Extract<Ask, { t: 'pick' }>).q.m!)
+            // only the sentences the other rules hold for
+            const holds: Record<string, RegExp> = { to_itte_imashita: /言って/, toki: /住んで/, nani_ka_mo: /いません/ }
+            if (holds[own] && !holds[own].test(q)) continue
+            for (const o of others)
+              expect(
+                (s.then as Extract<Ask, { t: 'pick' }>).opts.map((x) => x.id),
+                q,
+              ).not.toContain(o)
+          }
+    }
+  })
+})
+
+describe('a reply, in the last units', () => {
+  it('is never offered as wrong when it answers too', () => {
+    const not: Record<string, string> = { 'd26-2': 'd26-4', 'd31-3': 'd31-2', 'd32-3': 'd32-2' }
+    for (const u of units.slice(24, 32))
+      for (let i = 0; i < 20; i++)
+        for (const q of replies(u, seeded(`f${i}`)) as Extract<Ask, { t: 'pick' }>[])
+          for (const o of q.opts) expect(o.id).not.toBe(not[q.item])
+  })
+})
