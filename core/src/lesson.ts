@@ -108,9 +108,13 @@ const clash = (a: Word, b: Word) =>
 // notes on how a word is said. Any other note, such as (to me), makes it another word
 const REGISTER = /^\((polite|casual|softer|very formal|formal reading|old word|friendly|noun)\)$/
 
+// [asked, typed]: the English is shared and the meaning is not
+const APART = new Set(['いつ とき', 'でかける きえる', 'はんぶん はん'])
+
 // another word that holds all of this meaning, such as "side, beside" for "beside".
 // A note on this one, such as (very formal), allows no other
 const also = (w: Word, x: Word) => {
+  if (APART.has(`${w.k} ${x.k}`)) return false
   if (w.same.includes(x.id) && x.en === w.en) return true
   // the content marks which notes are about the same thing. An unmarked word with a note is another thing
   const notes = x.en.match(/\([^)]*\)/g) ?? []

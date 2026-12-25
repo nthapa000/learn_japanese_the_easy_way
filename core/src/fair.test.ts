@@ -49,6 +49,12 @@ describe('a note that makes it another word', () => {
     expect(right('だれ', 'who', 'どなた')).toBe(true)
     expect(right('あかい', 'red', 'あか')).toBe(true)
   })
+  it('keeps out a word that only shares the English', () => {
+    const right = (k: string, en: string, got: string) => judge(typed(k, en), got)
+    expect(right('いつ', 'when', 'とき')).toBe(false)
+    expect(right('でかける', 'to go out', 'きえる')).toBe(false)
+    expect(right('はんぶん', 'half', 'はん')).toBe(false)
+  })
 })
 
 describe('another word order', () => {

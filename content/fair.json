@@ -2,8 +2,8 @@
  "note": "Lines of a unit's talk that answer a line as well as the next one does: [the line heard, the other fair reply]. They are never offered as a wrong reply.",
  "pairs": [
   ["c_m04-1", "c_m04-4"],
-    ["c_m04-1", "c_m04-3"],
-    ["c_m05-2", "c_m05-5"],
+  ["c_m04-1", "c_m04-3"],
+  ["c_m05-2", "c_m05-5"],
   ["c_m07-2", "c_m07-5"],
   ["c_m07-3", "c_m07-2"],
   ["c_m08-1", "c_m08-4"],
