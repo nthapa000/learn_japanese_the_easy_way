@@ -72,6 +72,9 @@ describe('a finished ladder', () => {
   it('does not hide the new streak count from the lesson it was climbed in', () => {
     expect(streakUp([answer('2026-03-09', 3), heard('2026-03-10')], '2026-03-10')).toBe(2)
   })
+  it('still counts an earlier day whose one line is a ladder', () => {
+    expect(streakUp([answer('2026-03-08', 3), heard('2026-03-09')], '2026-03-10')).toBe(3)
+  })
   it('is a day of work', () => {
     expect(streak([heard('2026-03-10', 't-1')], '2026-03-10').days).toBe(1)
   })

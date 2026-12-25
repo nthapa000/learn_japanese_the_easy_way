@@ -35,7 +35,7 @@ export function streak(evs: readonly Ev[], today: string): Streak {
 export function streakUp(evs: readonly Ev[], today: string): number {
   // a ladder is written during a lesson, so it must not count that day before the lesson does
   const s = streak(
-    evs.filter((e) => !e.data.ladder),
+    evs.filter((e) => !(e.data.ladder && e.day === today)),
     today,
   )
   return !s.today && s.days ? s.days + 1 : 0
