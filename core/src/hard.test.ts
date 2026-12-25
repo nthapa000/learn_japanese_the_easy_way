@@ -22,7 +22,12 @@ const mark = (day: string, hard = true, item = 'desu') => ev('setting', day, { i
 const skip = (day: string, item = 'desu') => ev('setting', day, { item, data: { later: true } })
 const card = (evs: Ev[], day: string, key = 'desu:recall'): CardS => replay(evs, day).get(key)!
 // what the scheduler remembers about a card, without the two fields a mark may change
-const memory = (c: CardS) => ({ ...c, due: '', hard: '' })
+const memory = (c: CardS) => ({ ...c, due: '', hard: '', plain: '', wait: '' })
+
+// what a unit check writes for a miss, and "add to reviews"
+const missed = (day: string) => ev('setting', day, { item: 'desu', data: { add: true, soon: true } })
+const add = (day: string) => ev('setting', day, { item: 'desu', data: { add: true } })
+const know = (day: string) => ev('setting', day, { item: 'desu', data: { known: true } })
 
 // right on D0 and again three days later: the plain card waits 14 days
 const D1 = addDays(D0, 3)
@@ -71,6 +76,26 @@ describe('this one is hard', () => {
     const day = addDays(D1, 14)
     const evs = [...two(), mark(day), skip(day), mark(day, false)]
     expect(card(evs, day).due).toBe(addDays(day, 1))
+  })
+  it('taking the mark off keeps what a unit check asked for later', () => {
+    const day = addDays(D1, 2)
+    const evs = [...two(), mark(D1), missed(day), mark(day, false)]
+    expect(card(evs, day).due).toBe(addDays(day, 1))
+  })
+  it('does not bring a card put back into reviews on the same day', () => {
+    const day = addDays(D1, 10)
+    expect(card([...two(), mark(D1), know(day), add(day)], day).due).toBe(addDays(day, 1))
+  })
+  it('gives the same cards when going on from a snapshot, wherever it was cut', () => {
+    const day = addDays(D1, 40)
+    const evs = [...two(), mark(D1), ans(addDays(D1, 7)), skip(addDays(D1, 8)), mark(addDays(D1, 9), false)]
+    evs.push(mark(addDays(D1, 10)), missed(addDays(D1, 11)), ans(addDays(D1, 12)), ans(day))
+    for (let i = 0; i <= evs.length; i++)
+      for (let j = i; j <= evs.length; j++) {
+        const snap = replay(evs.slice(0, i), day)
+        const next = replay(evs.slice(i, j), day, snap)
+        expect(replay(evs.slice(j), day, next)).toEqual(replay(evs, day))
+      }
   })
   it('covers every skill of the item, also one that opens later', () => {
     const v = (day: string) => ans(day, 'v0001', 'read')

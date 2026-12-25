@@ -19,6 +19,8 @@ export interface CardS {
   c: Card
   added?: true // put in by the learner and not yet asked
   hard?: string // the last day of "this one is hard"
+  wait?: string // skipped or put back: the mark cannot bring it in before this day
+  plain?: string // the due day without the mark, when the mark moved it
 }
 export const keyOf = (item: string, skill: Skill) => `${item}:${skill}`
 
@@ -48,8 +50,26 @@ export function review(old: CardS | undefined, item: string, skill: Skill, grade
 
 // how long "this one is hard" lasts
 const HARD = 30
-// half the wait, rounded up. Only the due day moves, so the memory of the card is not touched
-const half = (c: CardS) => addDays(c.last, Math.ceil(c.gap / 2))
+// a card under its mark: half the wait, rounded up, and never on the day of the mark itself.
+// Only the due day moves, so the memory of the card is not touched
+function marked(old: CardS, until: string | undefined): CardS {
+  const c = { ...old }
+  delete c.hard
+  delete c.plain
+  if (!until) return c
+  c.hard = until
+  // answered after the month was over: the full wait
+  if (c.last > until) return c
+  const half = addDays(c.last, Math.ceil(c.gap / 2))
+  const from = addDays(until, 1 - HARD)
+  const floor = c.wait && c.wait > from ? c.wait : from
+  const soon = half > floor ? half : floor
+  if (soon < c.due) {
+    c.plain = c.due
+    c.due = soon
+  }
+  return c
+}
 
 export type Cards = Map<string, CardS>
 // the due day of a card that will not be asked again
@@ -87,59 +107,49 @@ export function replay(evs: readonly Ev[], today: string, from: Cards = new Map(
   // an answer dated ahead comes from a wrong clock and would hide the card for years
   const last = addDays(today, 1)
   const known = new Set<string>()
+  // item to the last day of its mark. A snapshot brings its own, and its real due days
+  const hard = new Map<string, string>()
+  for (const [k, c] of from) {
+    if (c.hard) hard.set(c.item, c.hard)
+    if (c.plain) out.set(k, { ...c, due: c.plain })
+  }
   for (const e of sortEvs(live(evs))) {
     if (e.kind === 'setting' && e.item && e.data.known) known.add(e.item)
     // asked for by the learner: a card from tomorrow, unless one is there already
     if (e.kind === 'setting' && e.item && e.data.add && e.day <= last) {
       const item = e.item
       // after "I know this" its old day has mostly passed, so it is given tomorrow
-      if (known.delete(item))
-        for (const [k, c] of out) if (c.item === item) out.set(k, { ...c, due: addDays(e.day, 1) })
+      const next = addDays(e.day, 1)
+      if (known.delete(item)) for (const [k, c] of out) if (c.item === item) out.set(k, { ...c, due: next, wait: next })
       // words and kanji are read first, grammar is produced, as in lessons
       const skill = /^(v\d|k_)/.test(item) ? 'read' : 'recall'
       if (![...out.values()].some((c) => c.item === item))
         out.set(keyOf(item, skill), { ...opened(item, skill, e.day), added: true })
       // missed in a unit check: back tomorrow, however long it had been given
-      const next = addDays(e.day, 1)
       if (e.data.soon) for (const [k, c] of out) if (c.item === item && c.due > next) out.set(k, { ...c, due: next })
     }
-    // hard: back sooner for a month, never on the day it was marked. false takes the mark off
-    if (e.kind === 'setting' && e.item && typeof e.data.hard === 'boolean' && e.day <= last)
-      for (const [k, c] of out) {
-        if (c.item !== e.item) continue
-        if (e.data.hard) {
-          const next = addDays(e.day, 1)
-          const soon = half(c) > next ? half(c) : next
-          out.set(k, { ...c, hard: addDays(e.day, HARD), due: c.due < soon ? c.due : soon })
-        } else if (c.hard) {
-          const full = addDays(c.last, c.gap)
-          const rest = { ...c, due: c.due > full ? c.due : full }
-          delete rest.hard
-          out.set(k, rest)
-        }
-      }
+    // hard: back sooner for a month. false takes the mark off
+    if (e.kind === 'setting' && e.item && typeof e.data.hard === 'boolean' && e.day <= last) {
+      if (e.data.hard) hard.set(e.item, addDays(e.day, HARD))
+      else hard.delete(e.item)
+    }
     // skipped: the same card, a day later
     if (e.kind === 'setting' && e.item && e.data.later) {
       const next = addDays(e.day, 1)
-      for (const [k, c] of out) if (c.item === e.item && c.due < next) out.set(k, { ...c, due: next })
+      for (const [k, c] of out)
+        if (c.item === e.item) out.set(k, { ...c, due: c.due < next ? next : c.due, wait: next })
     }
     if (e.kind !== 'review' || !e.item || !e.skill || !e.grade || e.day > last) continue
     const k = keyOf(e.item, e.skill)
     const before = isWord(e.item) ? BEFORE[e.skill] : undefined
     if (before && !out.has(k)) continue
-    const old = out.get(k)
-    const card = review(old, e.item, e.skill, e.grade, e.day)
-    const hard = old?.hard
-    // a second answer in a day gives the old card back, and that one may have been skipped
-    if (card !== old && hard) {
-      card.hard = hard
-      if (e.day <= hard) card.due = half(card)
-    }
+    const card = review(out.get(k), e.item, e.skill, e.grade, e.day)
     out.set(k, card)
     const next = isWord(e.item) ? NEXT[e.skill] : undefined
     if (next && card.ok >= OPENS && !out.has(keyOf(e.item, next)))
-      out.set(keyOf(e.item, next), { ...opened(e.item, next, e.day), ...(card.hard && { hard: card.hard }) })
+      out.set(keyOf(e.item, next), opened(e.item, next, e.day))
   }
+  for (const [k, c] of out) out.set(k, marked(c, hard.get(c.item)))
   // marked as known by the learner: never due, and not counted as remembered
   for (const [k, c] of out) if (known.has(c.item)) out.set(k, { ...c, due: NEVER })
   return out
