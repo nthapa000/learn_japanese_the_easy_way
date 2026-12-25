@@ -346,3 +346,14 @@ Checks: 213 unit tests and 32 browser tests pass. Review of [#8](https://github.
 - A shortened wait given inside the 30 days stays after they end.
 
 <img src="img/w48-hard.png" width="220" alt="A review card marked hard">
+
+## 25 December: units 17 to 24 checked
+
+- All 59 word, grammar and check lessons of units 17 to 24 were played at 360 px with right answers. No errors, nothing running off the side.
+- Fixed: right answers that were marked wrong (に for へ, other polite endings, other word orders, なぜ, 見て for 観て).
+- Fixed: wrong choices that were also right (six replies, some "Which rule was it?" lists, matching pairs).
+- Fixed: tiles that glued two parts together in the て-form units.
+- Not done: story lessons and the review screen were not played, no sound was listened to, and long question lists were only read in part.
+- To confirm with a Japanese speaker: the reply pairs, the new word orders, and odd drills such as 分かりましょう.
+
+<img src="img/w24-unit.png" width="220" alt="Word tiles in unit 21">

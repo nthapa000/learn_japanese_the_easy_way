@@ -645,6 +645,19 @@ Each entry gives what was weighed, what was picked and why, and what it costs. E
 | Walk a lesson in the browser test; or seed two cards | Seed | The GitHub suite is near its time limit | The test does not go from a lesson to the mark |
 | Switch in reviews only, or in lessons too | Reviews only | A mark matters where cards come back | A word cannot be marked while it is first learned |
 
+### Units 17 to 24 checked in the app (W-24)
+
+| Choice | Weighed | Picked | Why | Cost |
+|---|---|---|---|---|
+| へ and に | forgive in the checker; accept per sentence | accept に for particle へ; へ for に only in 家に帰 | a time takes no へ (八時へ is wrong) | 学校へ for 学校に行きます is still wrong where the course has に |
+| Polite endings | leave strict; reuse the form-question list | reuse `spellings` for sentences, plus なくてはいけません to なければなりません | one list for both | slightly lenient on じゃ and では |
+| Verbs in two words | leave such sentences unordered (W-23); join them | join て, ては, なくては with いけません, います, ください | たばこをここで is plainly right | one W-23 test line changed |
+| 今 and 少し may move | leave out; add | add | both sentences affected were read | a new sentence with 少し before an adjective needs a look |
+| Tile cuts | が and けど only (W-23); every comma | also after て, で, から with a comma, and between sentences | their order is fixed | more tiles; some right but unusual orders marked wrong |
+| Second true rules | list per sentence in content; a test per rule in core | a test per rule (`HOLDS`) | holds for later units too | pattern matching; may hide a fair wrong choice |
+| Replies | as W-23 | pairs in content/fair.json | judged by reading | each of the six talks' questions now has two choices |
+| Words sharing English | rule; short list | list (`APART`, `ALIKE`) | a rule cannot see meaning | new words need reading |
+
 ### Reply, repeat aloud, say why (W-20)
 
 - "Hear it and reply" uses the unit's own conversation: the answer is the next line, the other two choices are other lines of it. It sits in the unit check, two at most. Weighed: writing new reply lines, which would be Japanese with no source. Cost: now and then a wrong line could pass as a reply.
