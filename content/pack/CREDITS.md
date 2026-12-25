@@ -19,6 +19,7 @@ WaniKani fields and textbook lesson tags found in some open lists were left out.
 
 - This app uses the JMdict and KANJIDIC2 dictionary files, the property of the Electronic Dictionary Research and Development Group (https://www.edrdg.org/), used in conformance with the Group's licence (https://www.edrdg.org/edrdg/licence.html).
 - N5 word and kanji levels adapted from Jonathan Waller's JLPT Resources (http://www.tanos.co.uk/jlpt/), CC BY. Levels are estimates, not official.
+- The word lists and level tags were read from yomitan-jlpt-vocab by Stephen Kraus (https://github.com/stephenmk/yomitan-jlpt-vocab), CC BY-SA 4.0, and kanji-data by David Gouveia (https://github.com/davidluzgouveia/kanji-data), MIT.
 - Stroke order data: KanjiVG (http://kanjivg.tagaini.net), copyright Ulrich Apel, CC BY-SA 3.0.
 - The pitch accent notation, verb particle data, phonetics, homonyms and other additions or modifications to EDICT, KANJIDIC or KRADFILE were provided by Uros O. through his free database.
 - Not affiliated with the Japan Foundation or Japan Educational Exchanges and Services.

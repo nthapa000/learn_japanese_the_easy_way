@@ -456,5 +456,6 @@ Measured on a slowed phone and slow 4G, on a test server (not a real phone).
 - Settings now links to About, Privacy and Credits.
 - The privacy page says only what the code does today.
 - Not done: nothing is online yet, the privacy page names no owner or contact, and there is no preview picture until there is a web address.
+- Review round 1 found: the heading font had no credit or licence, the stroke data named the wrong licence version, and two word-list sources were not credited. All fixed, with a test.
 
 <img src="img/w34-welcome.png" width="220" alt="The welcome page">

@@ -113,14 +113,15 @@ function credits() {
     card(
       'Shared data',
       p(
-        `The word, verb form, kanji and stroke data are treated as ${a('https://creativecommons.org/licenses/by-sa/4.0/', 'CC BY-SA')} material.`,
+        `The word, verb form and kanji data are treated as ${a('https://creativecommons.org/licenses/by-sa/4.0/', 'CC BY-SA 4.0')} material. The stroke files are ${a('https://creativecommons.org/licenses/by-sa/3.0/', 'CC BY-SA 3.0')}.`,
       ),
     ),
     card(
       'Fonts',
-      p('Klee One, Noto Sans JP and Noto Sans Devanagari, under the SIL Open Font License 1.1.') +
+      p('Baloo 2, Klee One, Noto Sans JP and Noto Sans Devanagari, under the SIL Open Font License 1.1.') +
         list(
           [
+            ['Baloo2', 'Baloo 2'],
             ['KleeOne', 'Klee One'],
             ['NotoSansJP', 'Noto Sans JP'],
             ['NotoSansDevanagari', 'Noto Sans Devanagari'],

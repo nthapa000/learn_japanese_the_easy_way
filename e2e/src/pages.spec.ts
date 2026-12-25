@@ -30,6 +30,16 @@ test('each page has its own search preview, with no script', async ({ request })
   expect(meta(home, 'og:description')).toBe(meta(home, 'description'))
 })
 
+test('every font, source and licence version is credited', async ({ page, request }) => {
+  await page.goto('/credits')
+  const main = page.locator('main')
+  for (const name of ['yomitan-jlpt-vocab', 'kanji-data']) await expect(main).toContainText(name)
+  await expect(main.locator('a[href="https://creativecommons.org/licenses/by-sa/3.0/"]')).toHaveCount(1)
+  await expect(main.locator('a[href="https://creativecommons.org/licenses/by-sa/4.0/"]')).toHaveCount(1)
+  await expect(main.getByRole('link', { name: 'Baloo 2 licence' })).toBeVisible()
+  expect(await (await request.get('/fonts/OFL-Baloo2.txt')).text()).toContain('Baloo 2 Project Authors')
+})
+
 test('the credits are the ones the pack asks for', async ({ page }) => {
   await page.goto('/credits')
   const text = (await page.locator('main').innerText()).replace(/\s+/g, ' ')
