@@ -1,5 +1,7 @@
 import 'fake-indexeddb/auto'
 import { describe, expect, it } from 'vitest'
+import { getMeaning, setMeaning } from './meaning.ts'
+import { getPrefs, setPrefs } from './prefs.ts'
 import { openStore } from './store.ts'
 
 let n = 0
@@ -103,5 +105,21 @@ describe('finishing a lesson', () => {
     expect((await s.all()).map((e) => e.item)).toEqual(['x'])
     expect(await s.get('play:x', 'gone')).toBeNull()
     s.close()
+  })
+})
+
+describe('the choices in the file', () => {
+  it('carries the meaning language and the look to another device', async () => {
+    setMeaning('hi')
+    setPrefs({ theme: 'dark', furi: 'off' })
+    const a = await fresh()
+    const file = await a.save()
+    setMeaning('en')
+    setPrefs({ theme: 'light', furi: 'on' })
+    await a.load(file)
+    expect(getMeaning()).toBe('hi')
+    expect(getPrefs()).toMatchObject({ theme: 'dark', furi: 'off' })
+    // they are not progress, so the database does not keep a second copy
+    expect(await a.get('meaning', null)).toBeNull()
   })
 })

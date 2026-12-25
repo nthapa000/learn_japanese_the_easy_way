@@ -221,3 +221,38 @@ describe('the tap effect', () => {
     expect(last().paused).toBe(false)
   })
 })
+
+describe('voice speed and sound effects', () => {
+  it('plays speech at the chosen speed, and slower still on Slow', () => {
+    const p = web(env().e)
+    p.audio.tune({ speed: 0.8, fx: true })
+    void p.audio.play('v0101')
+    expect(last().playbackRate).toBeCloseTo(0.8)
+    void p.audio.play('v0101', { slow: true })
+    expect(last().playbackRate).toBeCloseTo(0.6)
+  })
+  it('leaves effects at their own speed', () => {
+    const p = web(env().e)
+    p.audio.tune({ speed: 1.2, fx: true })
+    void p.audio.play('fx/right')
+    expect(last().playbackRate).toBe(1)
+  })
+  it('gives the chosen speed to the device voice', async () => {
+    const { e, said } = env()
+    const p = web(e)
+    p.audio.tune({ speed: 1.2, fx: true })
+    void p.audio.play('v0101', { text: 'ねこ' })
+    last().onerror!()
+    await tick()
+    expect(said[0]!.rate).toBeCloseTo(1.2)
+  })
+  it('plays no effect when they are off, and lets the voice finish', async () => {
+    const p = web(env().e)
+    void p.audio.play('v0101')
+    const voice = last()
+    p.audio.tune({ speed: 1, fx: false })
+    await p.audio.play('fx/right')
+    expect(last()).toBe(voice)
+    expect(voice.paused).toBe(false)
+  })
+})

@@ -71,7 +71,7 @@ export function Ask({ s, phase, val, missed, onVal }: Props) {
                 {i === s.star ? (
                   // once it is over, the star holds the right piece
                   done || typeof val === 'number' ? (
-                    <Ja m={s.opts[done ? s.ans : (val as number)]!} />
+                    <Ja m={s.opts[done ? s.ans : (val as number)]!} still />
                   ) : (
                     <>
                       <span aria-hidden="true">★</span>
@@ -95,7 +95,7 @@ export function Ask({ s, phase, val, missed, onVal }: Props) {
                 onPick={() => pick(i)}
                 lang="ja"
               >
-                <Ja m={o} />
+                <Ja m={o} still />
               </Opt>
             ))}
           </div>
@@ -114,7 +114,7 @@ export function Ask({ s, phase, val, missed, onVal }: Props) {
               {...(o.m && { lang: 'ja' })}
             >
               {o.m ? (
-                <Ja m={o.m} className="text-2xl" />
+                <Ja m={o.m} className="text-2xl" still />
               ) : o.pat ? (
                 <span>
                   <span lang="ja">{o.pat}</span>: {o.en}
@@ -291,7 +291,7 @@ export function Tiles({
         on()
       }}
     >
-      <Ja m={bare(tiles[i]!)} />
+      <Ja m={bare(tiles[i]!)} still />
     </button>
   )
   const bank = useRef<HTMLDivElement>(null)

@@ -1,6 +1,8 @@
 // progress on this device. Actions are added, never changed
 import { newId, dayOf, sortEvs, type Ev } from '@n5/core'
 import { Dexie, type Table } from 'dexie'
+import { LANGS, savedMeaning, setMeaning } from './meaning.ts'
+import { getPrefs, setPrefs, type Prefs } from './prefs.ts'
 
 export type NewEv = Pick<Ev, 'kind' | 'item' | 'skill' | 'grade' | 'data'>
 interface Row {
@@ -88,22 +90,32 @@ export async function openStore(name = 'n5') {
     // the device id stays behind, so two devices stay two
     async save(): Promise<string> {
       const set = Object.fromEntries((await db.set.toArray()).filter((r) => r.k !== 'dev').map((r) => [r.k, r.v]))
-      return JSON.stringify({ app: 'n5', v: 1, evs: await all(), set })
+      // these two live outside the database
+      const meaning = savedMeaning()
+      return JSON.stringify({
+        app: 'n5',
+        v: 1,
+        evs: await all(),
+        set: { ...set, ...(meaning && { meaning }), prefs: getPrefs() },
+      })
     },
     // returns how many actions were new. Settings from the file win
     async load(json: string): Promise<number> {
       const f = read(json)
-      return db.transaction('rw', db.evs, db.set, async () => {
+      const { meaning, prefs, ...rest } = f.set
+      // this device keeps its own id
+      delete rest.dev
+      const n = await db.transaction('rw', db.evs, db.set, async () => {
         const have = new Set(await db.evs.toCollection().primaryKeys())
         const fresh = [...new Map(f.evs.filter((e) => !have.has(e.id)).map((e) => [e.id, e])).values()]
         await db.evs.bulkAdd(fresh)
-        await db.set.bulkPut(
-          Object.entries(f.set)
-            .filter(([k]) => k !== 'dev')
-            .map(([k, v]) => ({ k, v })),
-        )
+        await db.set.bulkPut(Object.entries(rest).map(([k, v]) => ({ k, v })))
         return fresh.length
       })
+      const lang = LANGS.find(([k]) => k === meaning)
+      if (lang) setMeaning(lang[0])
+      if (prefs) setPrefs(prefs as Prefs)
+      return n
     },
     // asks the browser not to clear the data when space runs low
     keep: async () => (await navigator.storage?.persist?.()) ?? false,

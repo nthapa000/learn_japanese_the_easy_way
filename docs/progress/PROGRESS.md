@@ -276,3 +276,38 @@ Checks: 213 unit tests and 32 browser tests pass. Review of [#8](https://github.
 
 <img src="img/w22-look-up.png" width="660" alt="looking a word up">
 
+
+## 25 December: the server's table
+
+- The table that will hold your progress online, and the rules that let each person see only their own lines. Built and tested on a local database.
+- Found before it could bite: the planned table would have refused every line the app sends.
+- Checks: 23 rule tests, and the same tests fail when the protection is removed. No screen changed, so no screenshot.
+- Not done: no real Supabase project; you create it. The app does not send anything yet.
+
+## 25 December: settings
+
+- Furigana, romaji, voice speed, sound effects, daily amount, calm mode and theme, each working at once.
+- "I can't listen now" and "I can't speak now" swap the exercise instead of stopping you.
+- The review found wrong romaji for borrowed words, for example "fuooku" for "fooku". Fixed, and every katakana word in the course was run through it.
+- "Sound" turns off effects only, not the voice. Five minutes a day now means 30 reviews, not 60.
+- Not done: writing does not come back in reviews yet. Nobody has listened to the speeds.
+
+<img src="img/w29-settings-light.png" width="220" alt="Settings"> <img src="img/w29-settings-dark.png" width="220" alt="Settings in the dark theme">
+
+## 25 December: all 43 scenes
+
+- Scenes in three sets (daily life, software team, other jobs) with search. A scene opens when you reach its unit.
+- Six survival scenes are open from the first day in two of their four takes, with romaji. I chose the six; please confirm them.
+- Review found four failing tests and a list where a newcomer saw only locked cards. Fixed. One offline test had never really waited for the sound.
+- Not done: the 43 stages have not been looked at one by one by a person.
+
+<img src="img/w27-scenes.png" width="220" alt="The scene list">
+
+## 25 December: units 1 to 16 played through
+
+- A script played every new and check lesson of units 1 to 16 with right answers, to find questions that judge wrongly.
+- Fixed: right words and natural word orders that were marked wrong, and wrong choices that were also correct answers.
+- No Japanese line was written or changed.
+- Not done: nobody has played them by hand with sound, and a Japanese speaker should confirm the extra word orders.
+
+<img src="img/w23-tiles.png" width="220" alt="Sentence tiles in unit 16">

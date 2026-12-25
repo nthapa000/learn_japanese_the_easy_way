@@ -23,6 +23,7 @@ import { useAuto } from '../lesson/auto.ts'
 import { why } from '../lesson/why.ts'
 import { useStepFocus } from '../lesson/focus.ts'
 import { Ask, type Answer } from '../lesson/Ask.tsx'
+import { Cant } from '../lesson/Cant.tsx'
 import { Echo } from '../lesson/Echo.tsx'
 import { say } from '../lesson/Hear.tsx'
 import { Match } from '../lesson/Match.tsx'
@@ -133,7 +134,10 @@ function Lesson({ id }: { id: string }) {
     const next = [...acts, a]
     const p: Play = act(play, a)
     setActs(next)
-    if (p.at !== play.at) {
+    const swap = a === 'noEar' || a === 'noVoice'
+    // the button that was pressed is gone, so the new question takes the keyboard
+    if (swap) queueMicrotask(() => head.current?.focus())
+    if (p.at !== play.at || swap) {
       setVal(null)
       setMissed(null)
       P.audio.stop()
@@ -228,6 +232,11 @@ function Lesson({ id }: { id: string }) {
             <Ask s={s} phase={play.phase} val={val} missed={missed} onVal={setVal} />
           )}
         </div>
+        {play.phase === 'ask' && (
+          <div className="flex flex-wrap justify-center gap-x-4">
+            <Cant s={s} on={step} />
+          </div>
+        )}
       </main>
       <footer className="sticky bottom-0 -mx-4 flex flex-col gap-2 bg-bg px-4 pt-2 pb-4">
         {/* capped, so large text cannot push the question off the screen */}
