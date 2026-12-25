@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from 'react'
 import { Ja } from '../parts/Ja.tsx'
 import { Meaning } from '../parts/Meaning.tsx'
 import { Opt, type Mark } from '../parts/Opt.tsx'
+import { usePrefs } from '../prefs.ts'
 import { store } from '../store.ts'
 
 interface Props {
@@ -50,7 +51,7 @@ export function Match({ s, val, onVal }: Props) {
                 setSel(i)
               }}
             >
-              <Ja m={p.m} className="text-2xl" />
+              <Ja m={p.m} className="text-2xl" still />
             </Opt>
           ))}
         </div>
@@ -83,6 +84,8 @@ export function Match({ s, val, onVal }: Props) {
 function Clock({ stop }: { stop: boolean }) {
   const [secs, setSecs] = useState(0)
   const [calm, setCalm] = useState<boolean | null>(null)
+  // calm mode has no clock to show or to hide
+  const quiet = usePrefs().calm
   useEffect(() => {
     let off = false
     void store()
@@ -97,7 +100,7 @@ function Clock({ stop }: { stop: boolean }) {
     const t = setInterval(() => setSecs((n) => n + 1), 1000)
     return () => clearInterval(t)
   }, [stop])
-  if (calm === null) return null
+  if (quiet || calm === null) return null
   const flip = () => {
     setCalm(!calm)
     void store().then((db) => db?.set('calm', !calm))

@@ -1,43 +1,54 @@
 // a sentence whose words can be tapped, for reading, meaning and "add to my reviews"
-import { use, useState } from 'react'
+import { latin } from '@n5/core'
+import { useState } from 'react'
 import { createPortal } from 'react-dom'
 import { Link, useLocation } from 'react-router'
 import { useCourse, type Course } from '../look/course.ts'
 import { WordCard } from '../look/WordCard.tsx'
-import { FuriCtx, Ja, type Furi } from './Ja.tsx'
+import { usePrefs, type Prefs } from '../prefs.ts'
+import { Ja } from './Ja.tsx'
 import { Sheet } from './Sheet.tsx'
 
 interface Props {
   m: string
   gap?: boolean
-  furi?: Furi
+  furi?: Prefs['furi']
   className?: string
+  // an exam question writes no latin letters
+  part?: boolean
 }
 
-export function Tap({ m, gap = false, furi, className }: Props) {
+export function Tap({ m, gap = false, furi, className, part = false }: Props) {
   const c = useCourse()
-  const set = use(FuriCtx)
+  const p = usePrefs()
   const [ids, setIds] = useState<string[] | null>(null)
-  if (!c || c === 'fail') return <Ja m={m} gap={gap} {...(furi && { furi })} {...(className && { className })} />
+  if (!c || c === 'fail')
+    return <Ja m={m} gap={gap} part={part} {...(furi && { furi })} {...(className && { className })} />
   // a word is a button already, so readings shown on a tap stay hidden: the card gives them
-  const mode = furi ?? set
+  const mode = furi ?? p.furi
+  const roma = p.romaji && !part ? latin(m) : ''
   const inner = mode === 'on' ? 'on' : 'off'
   return (
     <span lang="ja" className={className}>
       {c.split(m).map((g, i) => (
         <span key={i} className={gap ? 'mr-[0.35em] inline-block' : 'inline-block'}>
-          {g.map((p, j) =>
-            p.ids.length ? (
-              <button key={j} type="button" className="word" aria-haspopup="dialog" onClick={() => setIds(p.ids)}>
-                <Ja m={p.m} furi={inner} />
+          {g.map((x, j) =>
+            x.ids.length ? (
+              <button key={j} type="button" className="word" aria-haspopup="dialog" onClick={() => setIds(x.ids)}>
+                <Ja m={x.m} furi={inner} part />
               </button>
             ) : (
               // outside the words, a reading can still be asked for with a tap
-              <Ja key={j} m={p.m} furi={mode} />
+              <Ja key={j} m={x.m} furi={mode} part />
             ),
           )}
         </span>
       ))}
+      {roma && (
+        <span lang="ja-Latn" className="block text-base leading-normal font-normal text-mute">
+          {roma}
+        </span>
+      )}
       {/* outside the sentence, which may be inside a paragraph or a form */}
       {ids && createPortal(<Looked c={c} ids={ids} close={() => setIds(null)} />, document.body)}
     </span>

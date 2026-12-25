@@ -276,3 +276,95 @@ Checks: 213 unit tests and 32 browser tests pass. Review of [#8](https://github.
 
 <img src="img/w22-look-up.png" width="660" alt="looking a word up">
 
+
+## 25 December: the server's table
+
+- The table that will hold your progress online, and the rules that let each person see only their own lines. Built and tested on a local database.
+- Found before it could bite: the planned table would have refused every line the app sends.
+- Checks: 23 rule tests, and the same tests fail when the protection is removed. No screen changed, so no screenshot.
+- Not done: no real Supabase project; you create it. The app does not send anything yet.
+
+## 25 December: settings
+
+- Furigana, romaji, voice speed, sound effects, daily amount, calm mode and theme, each working at once.
+- "I can't listen now" and "I can't speak now" swap the exercise instead of stopping you.
+- The review found wrong romaji for borrowed words, for example "fuooku" for "fooku". Fixed, and every katakana word in the course was run through it.
+- "Sound" turns off effects only, not the voice. Five minutes a day now means 30 reviews, not 60.
+- Not done: writing does not come back in reviews yet. Nobody has listened to the speeds.
+
+<img src="img/w29-settings-light.png" width="220" alt="Settings"> <img src="img/w29-settings-dark.png" width="220" alt="Settings in the dark theme">
+
+## 25 December: all 43 scenes
+
+- Scenes in three sets (daily life, software team, other jobs) with search. A scene opens when you reach its unit.
+- Six survival scenes are open from the first day in two of their four takes, with romaji. I chose the six; please confirm them.
+- Review found four failing tests and a list where a newcomer saw only locked cards. Fixed. One offline test had never really waited for the sound.
+- Not done: the 43 stages have not been looked at one by one by a person.
+
+<img src="img/w27-scenes.png" width="220" alt="The scene list">
+
+## 25 December: units 1 to 16 played through
+
+- A script played every new and check lesson of units 1 to 16 with right answers, to find questions that judge wrongly.
+- Fixed: right words and natural word orders that were marked wrong, and wrong choices that were also correct answers.
+- No Japanese line was written or changed.
+- Not done: nobody has played them by hand with sound, and a Japanese speaker should confirm the extra word orders.
+
+<img src="img/w23-tiles.png" width="220" alt="Sentence tiles in unit 16">
+
+## 25 December: unit check and test-out
+
+- A unit check is now ten questions, 8 right to pass. Missed ones come back in reviews the next day; lessons stay done.
+- You can test out of any unit or whole world from the map, also locked ones.
+- Not done: no person has been timed reaching unit 9.
+
+<img src="img/w26-check.png" width="220" alt="The test-out result">
+
+## 25 December: progress page
+
+- A new page shows four bars (words, kanji, grammar, listening), words due this week, the weakest ten and scenes learned by heart. Every number opens what it counts.
+- My reading, please confirm: a scene counts as learned by heart after the full play and all three replays; the weakest ten put a word you just missed first, then rank by how long the memory lasts.
+- Not done: no screen reader or real phone check.
+
+<img src="img/w28-progress.png" width="220" alt="The progress page">
+
+## 25 December: Chochi and small sounds
+
+- The mascot appears beside some questions and at the end of a lesson, with a streak pose when your streak grows.
+- Sounds for a tap, a finished lesson and a streak. The Sound setting mutes them.
+- My reading, please confirm: calm mode now also silences the right and wrong chimes. Voices still play.
+- Not done: nobody has listened to the sounds, and nothing was tried on a real phone.
+
+<img src="img/w32-mascot.png" width="220" alt="The mascot in a lesson">
+
+## 25 December: this one is hard
+
+- A review card has a "This one is hard" switch. For 30 days that item comes back twice as soon, without counting as wrong. You can turn it off.
+- Review round 1 found two faults, both fixed with a test that failed first: the switch forgot its mark after an undo from the end screen, and "I know this" could be lost when due days were worked out from a saved snapshot.
+- Checks: 474 code tests and the browser tests for this screen and for reviews pass.
+- Not done: the switch is not in lessons, and a card already due tomorrow cannot come sooner.
+- A shortened wait given inside the 30 days stays after they end.
+
+<img src="img/w48-hard.png" width="220" alt="A review card marked hard">
+
+## 25 December: units 17 to 24 checked
+
+- All 59 word, grammar and check lessons of units 17 to 24 were played at 360 px with right answers. No errors, nothing running off the side.
+- Fixed: right answers that were marked wrong (に for へ, other polite endings, other word orders, なぜ, 見て for 観て).
+- Fixed: wrong choices that were also right (six replies, some "Which rule was it?" lists, matching pairs).
+- Fixed: tiles that glued two parts together in the て-form units.
+- Not done: story lessons and the review screen were not played, no sound was listened to, and long question lists were only read in part.
+- Review round 1 found that the new rule for other kanji also accepted 熱い for 暑い and 取る for 撮る. It is now a list with 観る and 見る only.
+- To confirm with a Japanese speaker: the reply pairs, the new word orders, and odd drills such as 分かりましょう.
+
+<img src="img/w24-unit.png" width="220" alt="Word tiles in unit 21">
+
+## 25 December: the て-form forge
+
+- A new game. Drop a verb into the furnace for its group (tap, keys 1 to 3, or drag), then type its て form.
+- It opens from Home after the first lesson of unit 21. It makes no review cards.
+- Checks: 498 code tests; the full browser suite passed before the last merge of main, and 19 tests for this game, talk and flows after it.
+- Review round 1 found two small faults, both fixed with a test that failed first: the verb could follow the mouse with no button held, and a round with everything wrong still earned points.
+- Not done: drag was tried with a mouse only, not on a phone.
+
+<img src="img/w42-forge.png" width="220" alt="The forge with a verb and three furnaces">

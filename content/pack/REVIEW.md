@@ -43,3 +43,4 @@ It found 5 wrong items, 24 unnatural ones and 26 matters of taste. All of the fi
 - x2_23 しゅくだいは 一人(   ) しました: が gave a second sentence that can be said (one person did it). The option is now へ.
 - x0_15 かぜを ひきましたから: あそんで いました can happen at home with a cold. The option is now はしって いました, from 走る in the word list and its て form in conjugations.json.
 - The four text grammar questions of a passage shared one reason, which gave the others away. Each now has its own, in English.
+- x0_37 asks for の, but its new reason explained で. It now explains の, and `check.py` fails when a text grammar reason quotes Japanese that is not in the right answer.

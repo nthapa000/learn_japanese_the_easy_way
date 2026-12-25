@@ -62,6 +62,10 @@ describe('words and grammar questions', () => {
     }
   })
 
+  it('marks every question as the paper draws it, so no latin letters are added', () => {
+    expect(all.flatMap((a) => a.steps).filter((s) => !('q' in s && s.q.gap))).toEqual([])
+  })
+
   it('carries the reason, one for each gap of a text', () => {
     for (const { steps } of all) {
       expect(steps.every((s) => 'why' in s && s.why)).toBe(true)

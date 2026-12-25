@@ -59,8 +59,19 @@ for s in load("mock_exams")["sets"]:
     # one reason for each gap, or the first answer tells the other three
     why = [q["why"] for q in mine if q["part"] == "Text grammar"]
     need(len(set(why)) == len(why), s["id"], "text grammar shares a reason")
+    # Japanese quoted in a reason is the right answer's, or the reason explains a wrong one
+    for q in mine:
+        if q["part"] == "Text grammar":
+            right = q["options"][q["answer_index"]]["text"]
+            for ja in re.findall(r"[ぁ-ヿ一-龥]+(?: [ぁ-ヿ一-龥]+)*", q["why"]):
+                need(ja in right, q["id"], "reason quotes", ja, "but the answer is", right)
 for x in json.loads((ROOT / "content" / "hindi_bridge.json").read_text("utf-8"))["items"]:
     need(x["grammar_id"] in points, "hindi_bridge", x["grammar_id"])
+
+
+said = {f"{c['id']}-{i + 1}" for n in ("mini_scenes", "dialogues") for c in load(n) for i in range(len(c["lines"]))}
+for p in json.loads((ROOT / "content" / "fair.json").read_text("utf-8"))["pairs"]:
+    need(set(p) <= said, "fair", p, "names a missing line")
 
 
 def sound(folder, want):

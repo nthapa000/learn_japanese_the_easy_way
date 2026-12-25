@@ -1,4 +1,5 @@
 import type { ReactNode } from 'react'
+import { say } from '../lesson/Hear.tsx'
 import { Icon } from './Icon.tsx'
 
 export type Mark = 'none' | 'pick' | 'good' | 'miss' | 'dim'
@@ -30,7 +31,11 @@ export function Opt({
     <button
       type="button"
       lang={lang}
-      onClick={onPick}
+      onClick={() => {
+        // first, so a voice that the choice starts takes over
+        say('fx/tap')
+        onPick()
+      }}
       disabled={disabled}
       aria-pressed={mark === 'pick'}
       className={`touch flex w-full items-center gap-3 px-4 py-2.5 text-left text-lg disabled:!opacity-100 ${LOOK[mark]}`}

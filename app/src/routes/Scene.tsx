@@ -4,6 +4,7 @@ import {
   beat,
   closeness,
   plain,
+  romaji,
   sceneDue,
   startScene,
   step,
@@ -19,6 +20,8 @@ import { say } from '../lesson/Hear.tsx'
 import { Icon } from '../parts/Icon.tsx'
 import { Ja } from '../parts/Ja.tsx'
 import { Meaning } from '../parts/Meaning.tsx'
+import { Romaji } from '../parts/Romaji.tsx'
+import { usePrefs } from '../prefs.ts'
 import { Tap } from '../parts/Tap.tsx'
 import { Lanterns } from '../parts/Lanterns.tsx'
 import { P } from '../platform.ts'
@@ -41,6 +44,8 @@ const SAID = { clear: 'Heard you clearly', close: 'Close. I heard', other: 'I he
 interface Ready {
   t: Talk
   v: string
+  short: boolean // takes 1 and 2 only, with romaji
+  next: string | undefined
   db: Store | null
   english: boolean
 }
@@ -51,14 +56,16 @@ export function Component() {
 }
 
 function Loader({ id }: { id: string }) {
-  const [ready, setReady] = useState<Ready | 'none' | 'fail' | null>(null)
+  type Shut = { shut: { title: string; from: number } }
+  const [ready, setReady] = useState<Ready | Shut | 'none' | 'fail' | null>(null)
 
   useEffect(() => {
     let off = false
     void (async () => {
-      const d = await loadScene(id).catch(() => 'fail' as const)
-      if (!d || d === 'fail') return void (!off && setReady(d ?? 'none'))
       const db = await store()
+      // a log that cannot be read is a failure: taken as empty, it would shut scenes wrongly
+      const d = await (async () => loadScene(id, (await db?.all()) ?? []))().catch(() => 'fail' as const)
+      if (!d || d === 'fail' || d.shut) return void (!off && setReady(d ?? 'none'))
       const english = (await db?.get('english', true)) ?? true
       if (!off) setReady({ ...d, db, english })
     })()
@@ -69,17 +76,28 @@ function Loader({ id }: { id: string }) {
     }
   }, [id])
 
-  if (ready && typeof ready === 'object') return <Theatre {...ready} />
+  if (ready && typeof ready === 'object' && 't' in ready) return <Theatre {...ready} />
+  const shut = ready && typeof ready === 'object' ? ready.shut : null
   return (
     <main className="page items-center justify-center text-center">
       {ready === null ? (
         <p role="status">Loading</p>
       ) : (
         <>
-          <h1>{ready === 'none' ? 'No such scene' : 'The scene did not load'}</h1>
+          <h1>{shut ? `Opens at unit ${shut.from}` : ready === 'none' ? 'No such scene' : 'The scene did not load'}</h1>
+          {shut && (
+            <p>
+              Do the lessons up to unit {shut.from}, then play {shut.title}.
+            </p>
+          )}
           <Link className="btn btn-main w-full" to="/scenes">
             All scenes
           </Link>
+          {shut && (
+            <Link className="btn w-full" to="/">
+              To the lessons
+            </Link>
+          )}
         </>
       )}
     </main>
@@ -105,11 +123,18 @@ const soundOf = (b: Beat, t: Talk) =>
       ? { id: `${t.id}-q`, text: t.q.m }
       : { id: b.line.id, text: b.line.m }
 
-function Theatre({ t, v, db, english: was }: Ready) {
-  const [s, setS] = useState<SceneS>(() => startScene(t))
+function Theatre({ t, v, short, next: after, db, english: was }: Ready) {
+  const start = () => startScene(t, t.id, short ? 2 : undefined)
+  const [s, setS] = useState<SceneS>(start)
+  const [own, setLatin] = useState(short)
+  // with romaji on in settings every line has its letters already, so the scene adds none
+  const roma = usePrefs().romaji
+  const latin = own && !roma
   const [turn, setTurn] = useState<Turn>(FRESH)
   const [english, setEnglish] = useState(was)
   const [mic, setMic] = useState(false)
+  // for the rest of this scene, lines are thought instead of spoken
+  const [hush, setHush] = useState(false)
   const [end, setEnd] = useState<{ due: string | null; lost?: true } | null>(null)
   const [missed, setMissed] = useState<ReadonlySet<string>>(new Set())
   const head = useRef<HTMLHeadingElement>(null)
@@ -165,7 +190,7 @@ function Theatre({ t, v, db, english: was }: Ready) {
     const free = document.activeElement === document.body || !document.activeElement
     if (main.current && !main.current.disabled) main.current.focus({ preventScroll: true })
     else if (free) head.current?.focus({ preventScroll: true })
-  }, [key, turn.shown])
+  }, [key, turn.shown, hush])
   useEffect(() => {
     const on = document.activeElement
     if (turn.bad.length && (on === document.body || on?.matches(':disabled')))
@@ -177,7 +202,8 @@ function Theatre({ t, v, db, english: was }: Ready) {
     if (!db) return setEnd({ due: null, lost: true })
     let saved = false
     try {
-      await db.add({ kind: 'scene', item: t.id, data: { pass: true, right: n.right, tried: n.tried } }, Date.now(), v)
+      const data = { pass: true, right: n.right, tried: n.tried, ...(short && { short }) }
+      await db.add({ kind: 'scene', item: t.id, data }, Date.now(), v)
       saved = true
       setEnd({ due: sceneDue(await db.all(), t.id).due })
     } catch {
@@ -202,12 +228,12 @@ function Theatre({ t, v, db, english: was }: Ready) {
     setEnd(null)
     setMissed(new Set())
     setTurn(FRESH)
-    setS(startScene(t))
+    setS(start())
   }
 
   if (!b)
     return end ? (
-      <Curtain t={t} missed={missed.size} due={end.due} lost={!!end.lost} again={again} />
+      <Curtain t={t} short={short} next={after} missed={missed.size} due={end.due} lost={!!end.lost} again={again} />
     ) : (
       <main className="page items-center justify-center">
         <p role="status">Saving</p>
@@ -283,26 +309,41 @@ function Theatre({ t, v, db, english: was }: Ready) {
           <h1 ref={head} tabIndex={-1} className="min-w-0 text-xl outline-none [overflow-wrap:anywhere]">
             {TAKE[take.name]}
           </h1>
-          {/* only where there is a meaning to show or hide */}
-          {(take.name === 'watch' || b.k === 'ask' || turn.shown) && (
-            <button
-              type="button"
-              className="btn !px-3 text-base aria-pressed:bg-soft"
-              aria-pressed={english}
-              onClick={() => {
-                setEnglish(!english)
-                void db?.set('english', !english)
-              }}
-            >
-              Meaning
-            </button>
-          )}
+          <span className="flex flex-wrap gap-2">
+            {short && !roma && (
+              <button
+                type="button"
+                className="btn !px-3 text-base aria-pressed:bg-soft"
+                aria-pressed={latin}
+                onClick={() => setLatin(!latin)}
+              >
+                Romaji
+              </button>
+            )}
+            {/* only where there is a meaning to show or hide */}
+            {(take.name === 'watch' || b.k === 'ask' || turn.shown) && (
+              <button
+                type="button"
+                className="btn !px-3 text-base aria-pressed:bg-soft"
+                aria-pressed={english}
+                onClick={() => {
+                  setEnglish(!english)
+                  void db?.set('english', !english)
+                }}
+              >
+                Meaning
+              </button>
+            )}
+          </span>
         </div>
         <Stage t={t} who={speaker} mood={turn.mood} />
 
         {b.k === 'ask' ? (
           <Bubble name="Did you catch it?" {...(sound && { sound })}>
-            <p className="text-xl">{turn.shown ? <Tap m={t.q.m} gap /> : <Ja m={t.q.m} gap />}</p>
+            <p className="text-xl">
+              {turn.shown ? <Tap m={t.q.m} gap /> : <Ja m={t.q.m} gap />}
+              {latin && <Romaji m={t.q.m} />}
+            </p>
             {english && t.q.en && <p className="text-mute">{t.q.en}</p>}
           </Bubble>
         ) : b.k === 'phrase' ? (
@@ -333,6 +374,7 @@ function Theatre({ t, v, db, english: was }: Ready) {
                 <p className="text-xl leading-loose">
                   {/* like the meaning, words wait for the answer after the first take */}
                   {take.name === 'watch' || turn.shown ? <Tap m={b.line.m} gap /> : <Ja m={b.line.m} gap />}
+                  {latin && <Romaji m={b.line.m} />}
                 </p>
                 {/* after the first take, the meaning waits for the answer */}
                 {english && (take.name === 'watch' || turn.shown) && (
@@ -358,6 +400,7 @@ function Theatre({ t, v, db, english: was }: Ready) {
                   </button>
                   <span className="min-w-0 [overflow-wrap:anywhere]">
                     <Ja m={w.m} /> {w.en}
+                    {latin && <Romaji m={w.m} />}
                   </span>
                 </li>
               ))}
@@ -373,7 +416,7 @@ function Theatre({ t, v, db, english: was }: Ready) {
                   key={o}
                   type="button"
                   data-opt
-                  className="btn w-full text-left aria-pressed:border-good aria-pressed:bg-soft"
+                  className="btn w-full flex-col !items-start text-left aria-pressed:border-good aria-pressed:bg-soft"
                   aria-pressed={turn.shown && i === b.ans}
                   disabled={turn.bad.includes(i) || (turn.shown && i !== b.ans)}
                   onClick={() => {
@@ -383,7 +426,8 @@ function Theatre({ t, v, db, english: was }: Ready) {
                     set({ bad: [...turn.bad, i], tries: turn.tries + 1, msg: 'Not that one. Think back to the scene.' })
                   }}
                 >
-                  <Ja m={o} />
+                  <Ja m={o} still />
+                  {latin && <Romaji m={o} />}
                 </button>
               ))}
             </div>
@@ -396,17 +440,19 @@ function Theatre({ t, v, db, english: was }: Ready) {
                   key={o.id}
                   type="button"
                   data-opt
-                  className="btn w-full text-left leading-loose aria-pressed:border-good aria-pressed:bg-soft"
+                  className="btn w-full flex-col !items-start text-left leading-loose aria-pressed:border-good aria-pressed:bg-soft"
                   aria-pressed={turn.shown && i === b.ans}
                   disabled={turn.bad.includes(i) || (turn.shown && i !== b.ans)}
                   onClick={() => {
                     if (turn.shown) return
                     if (i === b.ans) return right(turn.tries ? 'That is it.' : 'Clear. They understood you at once.')
                     const first = b.line.m.split(' ')[0]!
-                    wrong(`They look puzzled. Your line starts with ${plain(first)}`, { bad: [...turn.bad, i] })
+                    const read = latin || roma ? ` (${romaji(first)})` : ''
+                    wrong(`They look puzzled. Your line starts with ${plain(first)}${read}`, { bad: [...turn.bad, i] })
                   }}
                 >
-                  <Ja m={o.m} />
+                  <Ja m={o.m} still />
+                  {latin && <Romaji m={o.m} />}
                 </button>
               ))}
             </div>
@@ -423,8 +469,8 @@ function Theatre({ t, v, db, english: was }: Ready) {
 
           {b.k === 'say' && !turn.shown && (
             <p className="text-mute">
-              Say it out loud, with the picture in your head.
-              {mic && ' If you press Speak, your browser may send the sound to its speech service to read it.'}
+              {hush ? 'Say it in your head, then show your line.' : 'Say it out loud, with the picture in your head.'}
+              {mic && !hush && ' If you press Speak, your browser may send the sound to its speech service to read it.'}
             </p>
           )}
         </div>
@@ -469,13 +515,29 @@ function Theatre({ t, v, db, english: was }: Ready) {
             </>
           ) : (
             <>
-              {mic && primary(turn.listening ? 'Listening' : 'Speak', () => void listen(b.line.m), turn.listening)}
-              {(mic ? other : primary)('Show my line', () => {
+              {mic &&
+                !hush &&
+                primary(turn.listening ? 'Listening' : 'Speak', () => void listen(b.line.m), turn.listening)}
+              {(mic && !hush ? other : primary)('Show my line', () => {
                 at.current++
                 P.speech.stop()
-                right('Compare it with what you said.')
+                right(hush ? 'Compare it with what you had in mind.' : 'Compare it with what you said.')
                 set({ listening: false })
               })}
+              {!hush && (
+                <button
+                  type="button"
+                  className="btn-bare min-h-12 justify-center underline"
+                  onClick={() => {
+                    at.current++
+                    P.speech.stop()
+                    setHush(true)
+                    set({ listening: false, msg: '' })
+                  }}
+                >
+                  I can't speak now
+                </button>
+              )}
             </>
           ))}
         {b.k === 'phrase' &&

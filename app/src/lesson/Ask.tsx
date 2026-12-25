@@ -20,6 +20,8 @@ interface Props {
 
 export function Ask({ s, phase, val, missed, onVal }: Props) {
   const done = phase === 'right' || phase === 'wrong'
+  // latin letters under an exam question would pick the answer
+  const exam = !!s.q.gap
   // the written word is the answer when the question is to hear it
   const hidden = s.t === 'pick' && !done && /hear/i.test(s.ask)
   const mark = (i: number, ans: number): Mark => {
@@ -42,7 +44,7 @@ export function Ask({ s, phase, val, missed, onVal }: Props) {
         <div className="card flex flex-col items-center gap-2 text-center">
           {s.q.passage && (
             <p lang="ja" className="w-full text-left text-xl">
-              <Ja m={s.q.passage} gap />
+              <Ja m={s.q.passage} gap part />
             </p>
           )}
           {s.q.m &&
@@ -53,9 +55,9 @@ export function Ask({ s, phase, val, missed, onVal }: Props) {
               </span>
             ) : done && !s.q.m.includes('[') ? (
               // tapping a word would give the answer away, so only afterwards
-              <Tap m={s.q.m} className="text-3xl" gap={!!s.q.gap} />
+              <Tap m={s.q.m} className="text-3xl" gap={exam} part={exam} />
             ) : (
-              <Ja m={s.q.m} className={s.q.gap ? 'text-2xl' : 'text-3xl'} gap={!!s.q.gap} />
+              <Ja m={s.q.m} className={exam ? 'text-2xl' : 'text-3xl'} gap={exam} part={exam} />
             ))}
           {s.q.en && (
             <div>
@@ -70,13 +72,13 @@ export function Ask({ s, phase, val, missed, onVal }: Props) {
         <>
           {/* the exam's own layout: the sentence with four blanks, one of them starred */}
           <p lang="ja" className="card flex flex-wrap items-end justify-center gap-x-1 gap-y-3 text-2xl">
-            <Ja m={s.before} gap />
+            <Ja m={s.before} gap part={exam} />
             {[0, 1, 2, 3].map((i) => (
               <span key={i} data-blank className="inline-block min-w-10 border-b-4 border-ink text-center">
                 {i === s.star ? (
                   // once it is over, the star holds the right piece
                   done || typeof val === 'number' ? (
-                    <Ja m={s.opts[done ? s.ans : (val as number)]!} />
+                    <Ja m={s.opts[done ? s.ans : (val as number)]!} still part={exam} />
                   ) : (
                     <>
                       <span aria-hidden="true">★</span>
@@ -88,7 +90,7 @@ export function Ask({ s, phase, val, missed, onVal }: Props) {
                 )}
               </span>
             ))}
-            <Ja m={s.after} gap />
+            <Ja m={s.after} gap part={exam} />
           </p>
           <div className="grid grid-cols-2 gap-3">
             {s.opts.map((o, i) => (
@@ -100,7 +102,7 @@ export function Ask({ s, phase, val, missed, onVal }: Props) {
                 onPick={() => pick(i)}
                 lang="ja"
               >
-                <Ja m={o} />
+                <Ja m={o} still part={exam} />
               </Opt>
             ))}
           </div>
@@ -119,7 +121,7 @@ export function Ask({ s, phase, val, missed, onVal }: Props) {
               {...(o.m && { lang: 'ja' })}
             >
               {o.m ? (
-                <Ja m={o.m} className="text-2xl" gap={!!s.q.gap} />
+                <Ja m={o.m} className="text-2xl" gap={exam} still part={exam} />
               ) : o.pat ? (
                 <span>
                   <span lang="ja">{o.pat}</span>: {o.en}
@@ -135,16 +137,16 @@ export function Ask({ s, phase, val, missed, onVal }: Props) {
       {s.t === 'part' && (
         <>
           <p lang="ja" className="text-center text-2xl">
-            <Ja m={s.before} gap />{' '}
+            <Ja m={s.before} gap part={exam} />{' '}
             <span className="inline-block min-w-12 border-b-4 border-ink">
-              {typeof val === 'number' && <Ja m={s.opts[val]!} gap />}
+              {typeof val === 'number' && <Ja m={s.opts[val]!} gap still part />}
             </span>{' '}
-            <Ja m={s.after} gap />
+            <Ja m={s.after} gap part={exam} />
           </p>
           <div className="grid grid-cols-2 gap-3">
             {s.opts.map((o, i) => (
               <Opt key={o} mark={mark(i, s.ans)} disabled={done || i === missed} onPick={() => onVal(i)} lang="ja">
-                <Ja m={o} gap />
+                <Ja m={o} gap still part />
               </Opt>
             ))}
           </div>
@@ -159,7 +161,7 @@ export function Ask({ s, phase, val, missed, onVal }: Props) {
 }
 
 // keys 1 to 4 pick a choice. Focus then goes to Check, so Enter finishes the job
-function useNumbers(count: number, missed: Answer, pick: (i: number) => void) {
+export function useNumbers(count: number, missed: Answer, pick: (i: number) => void) {
   useEffect(() => {
     const on = (e: KeyboardEvent) => {
       const i = Number(e.key) - 1
@@ -292,10 +294,11 @@ export function Tiles({
         const after = moved.current && e.detail
         moved.current = false
         if (after) return
+        say('fx/tap')
         on()
       }}
     >
-      <Ja m={bare(tiles[i]!)} />
+      <Ja m={bare(tiles[i]!)} still />
     </button>
   )
   const bank = useRef<HTMLDivElement>(null)

@@ -1,6 +1,6 @@
 // loads the lesson files. Their names change with their content, so index.json is asked first
 import type { ExamFile, IndexFile, LessonRow, UnitFile } from '@n5/content'
-import { EXAM_ROWS, formsOf, type Pool } from '@n5/core'
+import { EXAM_ROWS, formsOf, joined, testName, testSpan, type Pool } from '@n5/core'
 
 export const unitOf = (lesson: string) => Number(/^u(\d+)l/.exec(lesson)?.[1] ?? 0)
 
@@ -37,8 +37,16 @@ async function json<T>(url: string): Promise<T> {
 
 export const index = () => json<IndexFile>('/c/index.json')
 
-export async function loadLesson(id: string) {
+type Loaded = LessonData & {
+  v: string
+  exam?: ExamFile['qs']
+  span?: UnitFile[] // the units a test-out asks about
+}
+
+export async function loadLesson(id: string): Promise<Loaded | null> {
   const ix = await index()
+  const span = testSpan(id)
+  if (span) return loadTest(ix, id, ...span)
   const n = unitOf(id)
   if (!ix.units.some((x) => x.n === n)) return null
   const units = await Promise.all(
@@ -49,6 +57,17 @@ export async function loadLesson(id: string) {
   const part = EXAM_ROWS[id]
   const exam = part ? (await json<ExamFile>(`/c/${ix.files['x0']}`)).qs.filter((q) => q.part === part) : undefined
   return d && { ...d, v: ix.v, ...(exam && { exam }) }
+}
+
+// a test-out asks over the units of the span, with all that came before them as the pool
+async function loadTest(ix: IndexFile, id: string, from: number, to: number): Promise<Loaded | null> {
+  const title = testName(ix, from, to)
+  if (!title) return null
+  const { units, v } = await loadUnits(to)
+  const last = units.at(-1)!.lessons.find((l) => l.kind === 'check')!
+  const d = lessonData(units, last.id)!
+  const span = units.filter((u) => u.n >= from)
+  return { ...d, row: { ...d.row, id, title }, u: joined(span), span, v }
 }
 
 // every unit the learner has reached, for reviews

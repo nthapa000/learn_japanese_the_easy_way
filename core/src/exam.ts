@@ -28,7 +28,7 @@ export function examSteps(qs: readonly Quest[], seed: string): Ask[] {
   const stars = new Map(starSteps(qs, seed).map((s) => [s.id, s]))
   return qs.flatMap((q): Ask[] => {
     const star = stars.get(q.id)
-    if (star) return [star]
+    if (star) return [{ ...star, q: { gap: true } }]
     if (!ASK[q.type] && q.type !== 'particle_slot') return []
     // its own draw, so one part alone and the whole paper need not agree
     const r = seeded(`${seed}:${q.id}`)

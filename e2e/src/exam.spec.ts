@@ -48,3 +48,12 @@ test('the reason shows only after the answer', async ({ page }) => {
   await check.click()
   await expect(why).toBeVisible()
 })
+
+// the right choice of a spelling question would be the one that reads like the prompt
+for (const id of ['u33l02', 'u34l02'])
+  test(`with romaji on, ${id} writes none before the answer`, async ({ page }) => {
+    await page.addInitScript(() => localStorage.setItem('prefs', '{"romaji":true}'))
+    await page.goto(`/lesson/${id}`)
+    await expect(page.locator('main button[aria-pressed]').first()).toBeVisible()
+    await expect(page.locator('main [lang="ja-Latn"]')).toHaveCount(0)
+  })

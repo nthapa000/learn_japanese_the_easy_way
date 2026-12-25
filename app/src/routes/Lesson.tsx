@@ -1,13 +1,16 @@
 import {
+  dayOf,
   given,
   act,
   checkLesson,
+  checkLines,
+  testCheck,
   judge,
   newLesson,
   examSteps,
   restore,
   results,
-  score,
+  streakUp,
   type Act,
   type Play,
   type Step,
@@ -15,21 +18,25 @@ import {
 } from '@n5/core'
 import { useEffect, useRef, useState, type FormEvent } from 'react'
 import { Link, useParams } from 'react-router'
-import { loadLesson, unitOf } from '../data.ts'
+import { loadLesson } from '../data.ts'
 import { Feedback } from '../lesson/Feedback.tsx'
 import { useAuto } from '../lesson/auto.ts'
 import { why } from '../lesson/why.ts'
 import { useStepFocus } from '../lesson/focus.ts'
 import { Ask, type Answer } from '../lesson/Ask.tsx'
+import { Cant } from '../lesson/Cant.tsx'
 import { Echo } from '../lesson/Echo.tsx'
 import { say } from '../lesson/Hear.tsx'
 import { Match } from '../lesson/Match.tsx'
 import { Meet } from '../lesson/Meet.tsx'
 import { NoteButton } from '../lesson/Note.tsx'
 import { Write } from '../lesson/Write.tsx'
+import { poseFor } from '../moment.ts'
+import { Buddy } from '../parts/Buddy.tsx'
 import { Chochi } from '../parts/Chochi.tsx'
 import { Icon } from '../parts/Icon.tsx'
 import { Lanterns } from '../parts/Lanterns.tsx'
+import { Summary } from '../parts/Summary.tsx'
 import { saveUnits } from '../offline.ts'
 import { P } from '../platform.ts'
 import { store, type Store } from '../store.ts'
@@ -38,9 +45,12 @@ interface Ready {
   d: NonNullable<Awaited<ReturnType<typeof loadLesson>>>
   steps: Step[]
   db: Store | null
+  // checks finished here before, so that another try asks other questions
+  n: number
 }
 interface Saved {
   v: string
+  n?: number
   acts: Act[]
 }
 
@@ -56,6 +66,8 @@ function Lesson({ id }: { id: string }) {
   // the writing step the learner went on to do from memory
   const [unaided, setUnaided] = useState('')
   const [missed, setMissed] = useState<Answer>(null)
+  // the streak's new length if this lesson adds to it, 0 if not, null until known
+  const [up, setUp] = useState<number | null>(null)
   const head = useRef<HTMLHeadingElement>(null)
   const form = useRef<HTMLFormElement>(null)
 
@@ -65,17 +77,23 @@ function Lesson({ id }: { id: string }) {
       const d = await loadLesson(id).catch(() => 'fail' as const)
       if (!d || d === 'fail') return void (!off && setReady(d ?? 'none'))
       // not awaited: the lesson starts while this unit and the next are saved
-      void saveUnits(unitOf(id)).catch(() => {})
+      void saveUnits(d.u.n).catch(() => {})
       const db = await store()
       const old = await db?.get<Saved | null>(`play:${id}`, null)
+      const evs = d.row.kind === 'check' && db ? await db.all() : []
+      // a test-out's own lines have the score, the lines it marks done do not
+      const n = evs.filter((e) => e.kind === 'lesson' && e.item === id && e.data.all !== undefined).length
       if (off) return
-      setActs(old && old.v === d.v ? old.acts : [])
+      setActs(old && old.v === d.v && (old.n ?? 0) === n ? old.acts : [])
+      const seed = n ? `${id}:${n}` : id
       const steps = d.exam
         ? examSteps(d.exam, d.row.id)
-        : d.row.kind === 'check'
-          ? checkLesson(d.u, d.pool, d.row.id)
-          : newLesson(d.row, d.u, d.pool)
-      setReady({ d, steps, db })
+        : d.span
+          ? testCheck(d.span, d.pool, seed)
+          : d.row.kind === 'check'
+            ? checkLesson(d.u, d.pool, seed)
+            : newLesson(d.row, d.u, d.pool)
+      setReady({ d, steps, db, n })
     })()
     return () => {
       off = true
@@ -127,14 +145,23 @@ function Lesson({ id }: { id: string }) {
     const next = [...acts, a]
     const p: Play = act(play, a)
     setActs(next)
-    if (p.at !== play.at) {
+    const swap = a === 'noEar' || a === 'noVoice'
+    // the button that was pressed is gone, so the new question takes the keyboard
+    if (swap) queueMicrotask(() => head.current?.focus())
+    if (p.at !== play.at || swap) {
       setVal(null)
       setMissed(null)
       P.audio.stop()
     }
     if (!db) return
-    if (p.phase !== 'done') return void db.set(`play:${id}`, { v: d.v, acts: next })
-    void db.finish(results(p, id), `play:${id}`, Date.now(), d.v)
+    if (p.phase !== 'done') return void db.set(`play:${id}`, { v: d.v, n: ready.n, acts: next })
+    // read before the write, so this lesson is not yet counted
+    void db
+      .all()
+      .then((evs) => setUp(streakUp(evs, dayOf(Date.now(), new Date().getTimezoneOffset()))))
+      .catch(() => setUp(0))
+    const lines = d.row.kind === 'check' ? checkLines(p, id, d.span ?? [d.u], !!d.span) : results(p, id)
+    void db.finish(lines, `play:${id}`, Date.now(), d.v)
   }
 
   next.current = () => step('next')
@@ -168,7 +195,10 @@ function Lesson({ id }: { id: string }) {
         </Link>
       </main>
     )
-  if (!s) return <Summary play={play} title={d.row.title} />
+  if (!s) {
+    const kind = d.span ? 'test' : d.row.kind === 'check' ? 'check' : 'lesson'
+    return <Summary play={play} title={d.row.title} kind={kind} saved={!!db} up={db ? up : 0} />
+  }
 
   const open = play.phase === 'ask' || play.phase === 'hint'
   // these two are practice and are never marked
@@ -199,9 +229,11 @@ function Lesson({ id }: { id: string }) {
         <Lanterns done={play.at} all={play.steps.length} label="Lesson progress" />
       </header>
       <main className="flex flex-1 flex-col gap-4">
-        <h1 ref={head} tabIndex={-1} className="text-2xl outline-none">
-          {s.t === 'meet' ? 'Something new' : unaided === s.id ? 'Write it' : s.ask}
-        </h1>
+        <Buddy pose={poseFor(s, play.phase)}>
+          <h1 ref={head} tabIndex={-1} className="text-2xl outline-none">
+            {s.t === 'meet' ? 'Something new' : unaided === s.id ? 'Write it' : s.ask}
+          </h1>
+        </Buddy>
         <div key={s.id} className="rise">
           {s.t === 'meet' ? (
             <Meet s={s} u={d.u} />
@@ -215,6 +247,11 @@ function Lesson({ id }: { id: string }) {
             <Ask s={s} phase={play.phase} val={val} missed={missed} onVal={setVal} />
           )}
         </div>
+        {play.phase === 'ask' && (
+          <div className="flex flex-wrap justify-center gap-x-4">
+            <Cant s={s} on={step} />
+          </div>
+        )}
       </main>
       <footer className="sticky bottom-0 -mx-4 flex flex-col gap-2 bg-bg px-4 pt-2 pb-4">
         {/* capped, so large text cannot push the question off the screen */}
@@ -235,28 +272,5 @@ function Lesson({ id }: { id: string }) {
         </button>
       </footer>
     </form>
-  )
-}
-
-function Summary({ play, title }: { play: Play; title: string }) {
-  const { right, all } = score(play)
-  const pass = results(play, '').at(-1)!.data.pass
-  return (
-    <main className="page items-center justify-center text-center">
-      <Chochi pose={pass ? 'cheer' : 'think'} size={160} sway />
-      <h1 ref={(h) => h?.focus()} tabIndex={-1} className="outline-none">
-        {pass ? 'Lesson done' : 'Nearly there'}
-      </h1>
-      <p className="text-xl">{title}</p>
-      {all > 0 && (
-        <p className="text-xl">
-          {right} of {all} right on the first try
-        </p>
-      )}
-      {!pass && <p>Do it once more to light this lantern.</p>}
-      <Link className="btn btn-main w-full" to="/">
-        Continue
-      </Link>
-    </main>
   )
 }
