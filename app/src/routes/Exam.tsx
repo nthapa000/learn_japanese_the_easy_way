@@ -189,7 +189,12 @@ function Exam({ id }: { id: string }) {
         words={ready.x.words}
         head={head}
         out={out}
-        {...(!look && { again: () => keep(newSit(Date.now(), one)) })}
+        {...(!look && {
+          again: () => {
+            setOut(false)
+            keep(newSit(Date.now(), one))
+          },
+        })}
       />
     )
 

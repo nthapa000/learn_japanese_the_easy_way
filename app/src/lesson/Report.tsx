@@ -86,7 +86,16 @@ export function Report({ r, words, head, again, out }: Props) {
       )}
       {again && sure && <p role="alert">Starting again takes this report off the screen.</p>}
       {again && (
-        <button type="button" className="btn w-full" onClick={sure ? again : () => setSure(true)}>
+        <button
+          type="button"
+          className="btn w-full"
+          onClick={(e) => {
+            // the second tap of a double tap is not a yes
+            if (e.detail > 1) return
+            if (sure) again()
+            else setSure(true)
+          }}
+        >
           {sure ? 'Yes, start again' : 'Sit it again'}
         </button>
       )}

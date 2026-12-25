@@ -32,8 +32,9 @@ export const spaced = (m: string) => m.replace(MARK, '$2')
 const END = /([はへ])(?=[。、？！?!」…]*$)/
 const sound = (g: string) =>
   kana(/^はは(?![ぁ-ん])/.test(g) ? g : g.replace(END, (x) => (x === 'は' ? 'わ' : 'え')))
-    // ん before the particle would be written with an apostrophe, as if inside one word
+    // ん before a particle would be written with an apostrophe, as if inside one word
     .replace(/([んン])を/g, '$1 お')
+    .replace(/([んン])え(?=[。、？！?!」…]*$)/, '$1 え')
     .replaceAll('を', 'お')
 
 // sounds borrowed from other languages. wanakana reads the small kana as one of its own

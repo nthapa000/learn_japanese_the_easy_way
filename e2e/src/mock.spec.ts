@@ -174,6 +174,18 @@ test('the report shows both sections, the misses with reasons, and sends words t
   await expect(page.getByText('Nothing to review yet')).toHaveCount(0)
 })
 
+test('time running out is not said again when the paper is sat again', async ({ page }) => {
+  await page.clock.install()
+  await page.goto('/exam/u33l05')
+  await page.getByRole('button', { name: /^Start the/ }).click()
+  await page.clock.fastForward('01:00:00')
+  await expect(page.getByText('Time ran out')).toBeVisible()
+  await page.getByRole('button', { name: 'Sit it again' }).click()
+  await page.getByRole('button', { name: 'Yes, start again' }).click()
+  await expect(page.getByRole('button', { name: /^Start the/ })).toBeVisible()
+  await expect(page.getByText('Time ran out')).toHaveCount(0)
+})
+
 test('a paper that is not a mock is not offered', async ({ page }) => {
   await page.goto('/exam/x0')
   await expect(page.getByRole('heading', { name: 'There is no such exam' })).toBeVisible()
