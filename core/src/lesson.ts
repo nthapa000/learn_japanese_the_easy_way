@@ -242,11 +242,14 @@ export function gapOf(s: Sent, r: Rnd): { before: string; after: string; opts: s
     // 日曜日に is said as well as 日曜日は, and 犬と猫で as well as 犬と猫と before どちら
     const day = at.p === 'は' && plain(g[at.i]!).endsWith('曜日は')
     const either = at.p === 'と' && g[at.i + 1]!.startsWith('どちら')
+    // 土曜日から日曜日です says the same days off
+    const days = at.p === 'と' && plain(g[at.i]!).endsWith('曜日と')
     const fair = PARTICLES.filter(
       (p) =>
         p !== at.p &&
         !((photo || day) && p === 'に') &&
         !(either && p === 'で') &&
+        !(days && p === 'から') &&
         !ALSO[at.p]?.includes(p) &&
         !RIVAL[at.p]?.includes(p) &&
         !RIVAL[p]?.includes(at.p),

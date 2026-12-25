@@ -1,4 +1,4 @@
-import { dailyCap, dayOf, forgeOpen, home, konbiniOpen, testId, type LessonState } from '@n5/core'
+import { dailyCap, dayOf, forgeOpen, home, konbiniOpen, switchOpen, testId, type LessonState } from '@n5/core'
 import { useEffect, useState } from 'react'
 import { Link, useNavigate } from 'react-router'
 import { index, unitOf } from '../data.ts'
@@ -10,7 +10,7 @@ import { Update } from '../parts/Update.tsx'
 import { started } from '../start.ts'
 import { store } from '../store.ts'
 
-type Home = ReturnType<typeof home> & { forge: boolean; konbini: boolean }
+type Home = ReturnType<typeof home> & { forge: boolean; yard: boolean; konbini: boolean }
 
 export function Component() {
   const [h, setH] = useState<Home | 'fail' | null>(null)
@@ -28,7 +28,14 @@ export function Component() {
         const half = made.next && (await db?.get<unknown>(`play:${made.next.id}`, null))
         // a newcomer hears あ first, before the map
         if (!off && !evs.length && !half && !started()) return void go('/start', { replace: true })
-        if (!off) setH({ ...made, fresh: made.fresh && !half, forge: forgeOpen(evs), konbini: konbiniOpen(evs) })
+        if (!off)
+          setH({
+            ...made,
+            fresh: made.fresh && !half,
+            forge: forgeOpen(evs),
+            yard: switchOpen(evs),
+            konbini: konbiniOpen(evs),
+          })
         // not awaited. Also run here, because a new version brings new files
         void saveUnits(made.next ? unitOf(made.next.id) : ix.units.length).catch(() => {})
       } catch {
@@ -95,6 +102,11 @@ export function Component() {
         <Link className="btn w-full" to="/scenes">
           Conversations
         </Link>
+        {h.yard && (
+          <Link className="btn w-full" to="/switchyard">
+            Particle switchyard
+          </Link>
+        )}
         {h.konbini && (
           <Link className="btn w-full" to="/konbini">
             Konbini counter

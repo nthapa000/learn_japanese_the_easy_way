@@ -741,6 +741,44 @@ Each entry gives what was weighed, what was picked and why, and what it costs. E
 | Screens left out of the size check (review round 1) | Check the main ones; check every screen and the writing pad | All | A writing lesson is 196.7 KB, not 192 | A new screen has to be added to the list |
 | GitHub browser run near its limit | Split the run; drop tests; raise the limit | 16 to 19 minutes, job 22 to 26 | Runs took 12.7 to 15.1 minutes. No change to what runs | A hung run is stopped up to 3 minutes later |
 
+### Particle switchyard (W-41)
+
+| Choice | Weighed | Picked | Why | Cost |
+|---|---|---|---|---|
+| Which sentences | All in reached units, or only rules met | Rules met up to the furthest lesson taken | Follows the forge; skipping ahead keeps earlier ones | Early rounds are short |
+| Round size | All, or a short set | 6 | Same as the forge | Many sentences wait |
+| Mix | Pure random, or turns by particle | A turn per right particle | は would fill the round | Not in proportion to the course |
+| When it opens | Unit files, or the log | A unit 9+ lesson in the log | Home loads no unit files; a test ties 9 to the content | Unit number is a constant |
+| Input | Set then send, or one tap | One tap sets and judges | Same as the forge, fewer steps | A slip counts as a miss |
+| Sound of a wrong one | New clips, or device voice | Device voice, written form of the sentence | No clips exist for wrong sentences | Depends on the device; one request for a missing clip file first |
+| Where "You said" goes | Box in the footer, or the card | On the card, plus a hidden line for screen readers | The footer box covered the switches | Once the answer is shown after two misses, the card still shows the wrong line and the right one is in the footer |
+| Sound of a right one | Play the sentence, or the effect | The effect, with "Hear it right" button | Moving on after 1 s would cut the sentence | With auto-advance on, the button shows only briefly |
+| Second miss | End there, or repeat at the end | Repeat at the end, unscored | What the shared player does | Round can run past 6 |
+| Counting the day | New kind, or `lesson` line | `lesson` with `game_particle` | No database rule change | Pays points like a lesson when passed (5 of 6) |
+| Screen name in Japanese | Add one, or English only | English only | No new Japanese allowed | Less flavour than the forge |
+| から between two days (review round 1) | Leave; stop offering it | Not offered after 曜日と, in lessons too | 土曜日から日曜日です says the same. A Japanese speaker should confirm | One wrong choice fewer there |
+| Room on a short phone | Smaller text; move the button; scroll | "Hear it right" in the card, and the switches scrolled into view after a miss | The footer covered what had to be read or tapped | The page moves by itself after a miss |
+| "Hear it right" and auto advance | Cut off; hold the screen | Holds until Continue | The learner asked to hear it | One more tap |
+
+### Konbini counter (W-43)
+
+| Choice | Weighed | Picked | Why | Cost |
+|---|---|---|---|---|
+| Order lines | only whole course lines; fill course patterns | fill the patterns | whole lines give almost no 三本 practice | combinations not read one by one |
+| Things in one order | 1 to 3 | 1 or 2 | the course shows no three-item order | the plan's three-item example is not met |
+| Counters sold | 本 枚 つ; all 18 | 本 枚 つ 個 冊 | shop goods the course teaches; 個 and 冊 add changed sounds | two more than the plan names |
+| "Say the total" | count of things; price | price in yen | mixed counters have no one total; s0028 is a price line | prices are made up, whole hundreds only |
+| Answering | choices; typing; microphone only | typing, microphone as extra | playable without a microphone | typing is slower |
+| Digits | accept typed digits; only from the recogniser | only from the recogniser | typed digits skip the reading; recognisers write prices as digits | the mic cannot judge how the number was read |
+| Microphone miss | counts as a try; free | free | recognisers err | retries are unlimited by voice |
+| Packing | plus and minus buttons; drag; a list from 0 to 10 | list from 0 to 10 | one control each, keyboard and large text work | less like packing a bag |
+| Shelf size | all 12; 6 | 6 | fits a phone | less to search through |
+| Reading the order | hidden only; shown on request | on request | quiet rooms, no Japanese voice | can be read instead of heard, with no score penalty |
+| Sound | record clips; device voice | device voice | amounts are combined at run time | quality depends on the device; silent with no Japanese voice |
+| Data file | put tables in each unit file; own file | own `counters` file | only this game reads it | one more small file |
+| Game engine | own state; the lesson player's | the lesson player's | retries, score and focus come ready, as in the forge | pack step is dressed as a pick step |
+| Moving on | by itself as lessons do; Continue | Continue | the answer stays while the shelf is checked | one more press |
+
 ### Reply, repeat aloud, say why (W-20)
 
 - "Hear it and reply" uses the unit's own conversation: the answer is the next line, the other two choices are other lines of it. It sits in the unit check, two at most. Weighed: writing new reply lines, which would be Japanese with no source. Cost: now and then a wrong line could pass as a reply.

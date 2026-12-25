@@ -72,7 +72,9 @@ Updated with every pull request. The task details are in `plan.md`, the reasons 
 | W-28 | Progress page | Done. "Learned by heart" and the order of the weakest ten need your yes |
 | W-48 | "This one is hard" | Done. In reviews only; the 30 days is my choice |
 | W-24 | Units 17 to 24 checked in the app | Done. Stories and sound not played; a Japanese speaker should confirm reply pairs and word orders |
+| W-41 | Particle switchyard game | Done. The voice has not been heard on a real device |
 | W-42 | て-form forge game | Done. Drag tried with a mouse only, not by touch |
+| W-43 | Konbini counter game | Done except three-item orders. A Japanese speaker should read the order lines |
 | C-08 | Exam questions: words and grammar | Done. Practice paper x0 is in units 33 and 34; sets x1 and x2 wait for exam mode. Not read by a native speaker |
 | W-25 | Units 25 to 32 checked in the app | Done. Review screen not played; some right word orders are still marked wrong; a Japanese speaker should confirm |
 | W-29 | Settings | Done. Speed and effects not heard by a person |

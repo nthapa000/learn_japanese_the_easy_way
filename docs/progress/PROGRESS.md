@@ -429,3 +429,22 @@ Measured on a slowed phone and slow 4G, on a test server (not a real phone).
 - Not tried on a real phone or the real host.
 - Review round 1 found: the timing test ran beside other tests, and the size check missed the writing pad and four screens. Both fixed. A writing lesson is 196.7 KB, 3.3 KB under the limit.
 - The GitHub browser run is now allowed 19 minutes, not 16: recent runs took up to 15.1.
+
+## 25 December: particle switchyard
+
+- A new game, linked from Home after a unit 9 lesson: pick the right small word to switch the sentence onto its track.
+- A wrong switch shows the sentence you made, marked "You said", and reads it aloud.
+- No new Japanese. It uses the lesson's own sentences.
+- Not done: the voice has not been heard on a real device. Early rounds are short (2 sentences).
+- Review round 1 found: a right answer marked wrong (から between two days, in lessons too), "Hear it right" cut off, and the bottom bar covering the screen at large text and on short phones. All fixed, with tests.
+
+<img src="img/w41-switchyard.png" width="220" alt="The particle switchyard game">
+
+## 25 December: konbini counter
+
+- A new game, linked from Home after a unit 20 lesson: hear an order, pack it, then type the total price.
+- Practises counters whose sound changes, most of all 本.
+- The orders are put together from the course's own patterns and counter tables. A Japanese speaker has not read the combinations.
+- Not done: orders have one or two things, not three. The microphone has not been tried with real speech.
+
+<img src="img/w43-konbini.png" width="220" alt="The konbini counter game">

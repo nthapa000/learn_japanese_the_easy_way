@@ -53,6 +53,7 @@ const PAGES = [
   '/look/word/v0001',
   '/look/grammar/desu',
   '/forge',
+  '/switchyard',
   '/konbini',
   '/doubts',
   '/me',
