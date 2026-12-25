@@ -58,6 +58,9 @@ const holds = (u: UnitFile, i: string) => [u.kana, u.words, u.kanji, u.gram].som
 export function checkLines(p: Play, id: string, units: readonly UnitFile[], test: boolean): Line[] {
   const all = results(p, id)
   const end = all.pop()!
+  // lessons are graded on the first answer. A check may ask one point twice, and either miss counts
+  const bad = new Set(p.log.filter((l) => !l.right && !l.once).map((l) => `${l.item}:${l.skill}`))
+  for (const l of all) if (bad.has(`${l.item}:${l.skill}`)) l.grade = 1
   const missed = all.filter((l) => l.grade === 1)
   // a miss is in reviews from tomorrow, even where its own line makes no card
   const back = [...new Set(missed.map((l) => l.item!))].map((item) => ({

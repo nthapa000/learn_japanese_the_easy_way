@@ -601,7 +601,7 @@ Each entry gives what was weighed, what was picked and why, and what it costs. E
 | Offer test-out always, or while work is left | While something in it is not done | No dead links on a finished map | No retaking a test-out for fun |
 | Points for a pass | None | Nothing was studied | Map moves with no reward |
 | Browser test: miss all, or three | Miss three, retry stops at four questions | Suite is near its limit (spec now about 25 s with one worker) | Retry is compared on its first questions only |
-| Where Continue goes after a far test-out is passed | After the last unit passed. The units before it stay open and not marked done | Passing the test says the learner is past them | One test of 10 questions can jump most of the course. Cheap to change |
+| Where Continue goes after a far test-out is passed | After the last unit passed, not at the first unit never passed. The units before it stay open and not marked done | Passing the test says the learner is past them | One test of 10 questions can jump most of the course. Cheap to change |
 
 ### Reply, repeat aloud, say why (W-20)
 

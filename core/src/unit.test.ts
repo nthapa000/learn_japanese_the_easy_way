@@ -195,3 +195,18 @@ describe('the promise on the result screen', () => {
     expect(comesBack([{ ...miss, right: true }])).toBe(false)
   })
 })
+
+describe('one point asked twice in a check', () => {
+  it('goes to reviews when either answer is wrong', () => {
+    const log: Play['log'] = [
+      { item: units[8]!.gram[0]!.id, skill: 'recall', right: true },
+      { item: units[8]!.gram[0]!.id, skill: 'recall', right: false },
+    ]
+    const p: Play = { ...start([]), phase: 'done', log }
+    for (const test of [false, true]) {
+      const lines = checkLines(p, 'x', span(9, 9), test)
+      expect(lines.filter((l) => l.kind === 'review').map((l) => l.grade)).toEqual([1])
+      expect(lines.filter((l) => l.data.soon)).toHaveLength(1)
+    }
+  })
+})
