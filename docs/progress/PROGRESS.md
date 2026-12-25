@@ -439,3 +439,13 @@ Measured on a slowed phone and slow 4G, on a test server (not a real phone).
 - Review round 1 found: a right answer marked wrong (から between two days, in lessons too), "Hear it right" cut off, and the bottom bar covering the screen at large text and on short phones. All fixed, with tests.
 
 <img src="img/w41-switchyard.png" width="220" alt="The particle switchyard game">
+
+## 25 December: konbini counter
+
+- A new game, linked from Home after a unit 20 lesson: hear an order, pack it, then type the total price.
+- Practises counters whose sound changes, most of all 本.
+- The orders are put together from the course's own patterns and counter tables. A Japanese speaker has not read the combinations.
+- Not done: orders have one or two things, not three. The microphone has not been tried with real speech.
+- Review round 1 found: a second miss ended the shift early and saved nothing, a 10,000 yen total showed "undefined", and a right total without です was marked wrong. All fixed, with tests. The umbrella and boxed lunch now cost 400 yen.
+
+<img src="img/w43-konbini.png" width="220" alt="The konbini counter game">

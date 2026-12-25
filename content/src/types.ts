@@ -1,5 +1,5 @@
 import type { z } from 'zod'
-import type { Question } from './shapes.ts'
+import type { Counters, Question } from './shapes.ts'
 
 // what the app loads. Short names, because these files travel to phones
 export interface Word {
@@ -142,6 +142,11 @@ export interface IndexFile {
   files: Record<string, string>
 }
 export type Quest = z.infer<typeof Question>
+export interface TillFile {
+  counters: z.infer<typeof Counters>
+  hundreds: Record<string, string>
+  thousands: Record<string, string>
+}
 export interface ExamFile {
   id: string
   title: string

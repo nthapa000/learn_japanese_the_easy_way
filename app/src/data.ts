@@ -1,5 +1,5 @@
 // loads the lesson files. Their names change with their content, so index.json is asked first
-import type { ExamFile, IndexFile, LessonRow, UnitFile } from '@n5/content'
+import type { ExamFile, IndexFile, LessonRow, TillFile, UnitFile, Word } from '@n5/content'
 import { EXAM_ROWS, formsOf, joined, testName, testSpan, type Pool } from '@n5/core'
 
 export const unitOf = (lesson: string) => Number(/^u(\d+)l/.exec(lesson)?.[1] ?? 0)
@@ -68,6 +68,16 @@ async function loadTest(ix: IndexFile, id: string, from: number, to: number): Pr
   const d = lessonData(units, last.id)!
   const span = units.filter((u) => u.n >= from)
   return { ...d, row: { ...d.row, id, title }, u: joined(span), span, v }
+}
+
+// what the konbini game needs: every word of the course, and the counter and price tables
+export async function loadTill() {
+  const ix = await index()
+  const [words, till] = await Promise.all([
+    json<Word[]>(`/c/${ix.files['words']}`),
+    json<TillFile>(`/c/${ix.files['counters']}`),
+  ])
+  return { words, till, v: ix.v }
 }
 
 // every unit the learner has reached, for reviews

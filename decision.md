@@ -756,10 +756,29 @@ Each entry gives what was weighed, what was picked and why, and what it costs. E
 | Second miss | End there, or repeat at the end | Repeat at the end, unscored | What the shared player does | Round can run past 6 |
 | Counting the day | New kind, or `lesson` line | `lesson` with `game_particle` | No database rule change | Pays points like a lesson when passed (5 of 6) |
 | Screen name in Japanese | Add one, or English only | English only | No new Japanese allowed | Less flavour than the forge |
-
 | から between two days (review round 1) | Leave; stop offering it | Not offered after 曜日と, in lessons too | 土曜日から日曜日です says the same. A Japanese speaker should confirm | One wrong choice fewer there |
 | Room on a short phone | Smaller text; move the button; scroll | "Hear it right" in the card, and the switches scrolled into view after a miss | The footer covered what had to be read or tapped | The page moves by itself after a miss |
 | "Hear it right" and auto advance | Cut off; hold the screen | Holds until Continue | The learner asked to hear it | One more tap |
+
+### Konbini counter (W-43)
+
+| Choice | Weighed | Picked | Why | Cost |
+|---|---|---|---|---|
+| Order lines | only whole course lines; fill course patterns | fill the patterns | whole lines give almost no 三本 practice | combinations not read one by one |
+| Things in one order | 1 to 3 | 1 or 2 | the course shows no three-item order | the plan's three-item example is not met |
+| Counters sold | 本 枚 つ; all 18 | 本 枚 つ 個 冊 | shop goods the course teaches; 個 and 冊 add changed sounds | two more than the plan names |
+| "Say the total" | count of things; price | price in yen | mixed counters have no one total; s0028 is a price line | prices are made up, whole hundreds only |
+| Answering | choices; typing; microphone only | typing, microphone as extra | playable without a microphone | typing is slower |
+| Digits | accept typed digits; only from the recogniser | only from the recogniser | typed digits skip the reading; recognisers write prices as digits | the mic cannot judge how the number was read |
+| Microphone miss | counts as a try; free | free | recognisers err | retries are unlimited by voice |
+| Packing | plus and minus buttons; drag; a list from 0 to 10 | list from 0 to 10 | one control each, keyboard and large text work | less like packing a bag |
+| Shelf size | all 12; 6 | 6 | fits a phone | less to search through |
+| Reading the order | hidden only; shown on request | on request | quiet rooms, no Japanese voice | can be read instead of heard, with no score penalty |
+| Sound | record clips; device voice | device voice | amounts are combined at run time | quality depends on the device; silent with no Japanese voice |
+| Dearest basket | read 10,000 yen as いちまん; cap prices | cap: umbrella and boxed lunch 400 | the till tables stop at 9,000 | prices less varied |
+| Data file | put tables in each unit file; own file | own `counters` file | only this game reads it | one more small file |
+| Game engine | own state; the lesson player's | the lesson player's | retries, score and focus come ready, as in the forge | pack step is dressed as a pick step |
+| Moving on | by itself as lessons do; Continue | Continue | the answer stays while the shelf is checked | one more press |
 
 ### Reply, repeat aloud, say why (W-20)
 
