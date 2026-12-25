@@ -17,7 +17,7 @@ Go down it in order. No live site exists yet, so the host steps have not been tr
 
 ## 3. Version note
 
-- [ ] Add a row below: date, commit (`<address>/version.txt` after the release), what changed, and whether saved data changed.
+- [ ] Add a row below: date, commit (`curl <address>/version.txt` after the release), what changed, and whether saved data changed.
 - [ ] Tag it: `git tag web-<date> <commit>` and push the tag. A release needs the owner's yes.
 
 ## 4. Way back
@@ -28,7 +28,7 @@ Aim: under five minutes.
 2. `curl <address>/version.txt` shows the old commit.
 3. If the dashboard cannot be used: check out the last tag, `pnpm install --frozen-lockfile && pnpm build`, and upload `app/dist` to the host.
 
-What a learner sees: a device that already took the bad release keeps it until "Update now" is pressed on the home screen, or until every tab of the app is closed and it is opened again. If the bad release breaks the home screen, only closing works.
+What a learner sees: a device that already took the bad release keeps it until "Update now" is pressed on the home screen, or until every tab of the app is closed and it is opened again (sometimes twice). If the bad release breaks the home screen, only closing works.
 
 ## Releases
 

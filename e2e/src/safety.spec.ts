@@ -1,4 +1,5 @@
 import { expect, test, type Page } from '@playwright/test'
+import { createHash } from 'node:crypto'
 
 test.use({ serviceWorkers: 'allow' })
 
@@ -55,6 +56,16 @@ test('the app runs under its own rules: screens, sound, scene and offline', asyn
   })
   expect(played).toBe(true)
   expect(bad).toEqual([])
+})
+
+// else a release that only changes a rule never reaches a browser that has the app
+test('the saved pages are marked with the headers they were saved with', async ({ request }) => {
+  const rules = await (await request.get('/_headers')).text()
+  const mark = createHash('sha256').update(rules).digest('hex').slice(0, 8)
+  const sw = await (await request.get('/sw.js')).text()
+  const pages = [...sw.matchAll(/url:"[^"]+\.html",revision:"([^"]+)"/g)].map((m) => m[1])
+  expect(pages.length).toBeGreaterThan(1)
+  for (const r of pages) expect(r).toContain(mark)
 })
 
 test('a script that is not ours does not run', async ({ page }) => {

@@ -66,6 +66,18 @@ function commit() {
   }
 }
 
+// a saved page keeps the headers it came with, so a change to them must count as a change to the page
+export const marked =
+  (dir: string) =>
+  <T extends { url: string; revision: string | null }>(files: T[]) => {
+    const mark = createHash('sha256')
+      .update(readFileSync(`${dir}/_headers`))
+      .digest('hex')
+      .slice(0, 8)
+    const manifest = files.map((f) => (f.url.endsWith('.html') ? { ...f, revision: `${f.revision}-${mark}` } : f))
+    return { manifest, warnings: [] }
+  }
+
 export function safety(): Plugin {
   let out = ''
   return {
