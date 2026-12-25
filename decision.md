@@ -896,3 +896,13 @@ Each entry gives what was weighed, what was picked and why, and what it costs. E
 | Voice speed in the exam | Force normal speed, or keep the learner's setting | Keep the setting | It is their own choice, in Settings | A slowed exam is easier than the real one |
 | A double tap on Next | Ask again, or ignore the second tap | Ignore it | No new step for the learner | None |
 
+### The score report (W-39)
+
+| Choice | What was weighed | Picked | Why | Cost |
+|---|---|---|---|---|
+| Scaled score | The real exam's method, or the share right of each section's maximum | The share right | The real method is not published | An estimate, and it says so |
+| "Close" | A band on the total only, or on every pass mark | A tenth of the maximum either side of each of the three marks | One weak section fails the real exam however high the total | The width is my choice |
+| "Links to its note" | A link to a course page, or the reason under the question | The reason there, with the question and your answer | The questions carry a reason but no course page id | No jump to a grammar page |
+| Weak points to reviews | All wrong answers, or words only | The words behind wrong vocabulary questions | Only those can be matched to a course card | Grammar and listening misses are not scheduled |
+| W-39 before C-11 | Wait for the real item counts, or build on the estimate | Build now | C-11 needs jlpt.jp and two people who passed N5 | Counts may need a change |
+
