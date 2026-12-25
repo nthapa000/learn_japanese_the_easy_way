@@ -89,6 +89,7 @@ export function Component() {
   const [written, setWritten] = useState<{ from: number; ev: Promise<Ev> }[]>([])
   // undo stops at the last card left out, as that line cannot be taken back here
   const [floor, setFloor] = useState(0)
+  const [marks, setMarks] = useState(new Map<string, boolean>())
   // skip and know wake a moment after a card appears, so a double tap cannot reach the next one
   const [armed, setArmed] = useState(-1)
   const head = useRef<HTMLHeadingElement>(null)
@@ -295,6 +296,8 @@ export function Component() {
           <Hard
             item={s.item}
             was={ready.hard.has(s.item)}
+            set={marks}
+            onSet={setMarks}
             off={armed !== play.at}
             save={(hard) => void db.add({ kind: 'setting', item: s.item, data: { hard } }, Date.now(), v)}
           />

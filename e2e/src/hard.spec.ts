@@ -92,6 +92,30 @@ test('the next card starts unmarked', async ({ page }) => {
   await expect(note(page)).toHaveCount(0)
 })
 
+test('undo from the end screen keeps the mark on the switch', async ({ page }) => {
+  await withCards(page)
+  await hard(page).click()
+  await page.getByRole('button', { name: 'Skip today' }).click()
+  await expect(page.getByRole('progressbar')).toHaveAttribute('aria-valuenow', '1')
+  await hard(page).click()
+  await page.locator('main button[aria-pressed]:enabled').first().click()
+  await page.getByRole('button', { name: 'Check' }).click()
+  // a miss comes back, so answer on until the end screen
+  const undo = page.getByRole('button', { name: 'Undo last answer' })
+  const go = page.getByRole('button', { name: 'Continue' })
+  const end = page.getByRole('link', { name: 'Go home' })
+  for (let i = 0; i < 12 && !(await end.isVisible()); i++) {
+    if (await go.isVisible()) await go.click({ timeout: 700 }).catch(() => {})
+    else if (await page.getByRole('button', { name: 'Check' }).isVisible()) {
+      await page.locator('main button[aria-pressed]:enabled').first().click()
+      await page.getByRole('button', { name: 'Check' }).click()
+    }
+    await page.waitForTimeout(300)
+  }
+  await undo.click()
+  await expect(hard(page)).toBeChecked()
+})
+
 test('the marked card has no accessibility faults and fits, in dark, light and at 200% text', async ({ page }) => {
   await withCards(page)
   await hard(page).click()

@@ -643,6 +643,7 @@ Each entry gives what was weighed, what was picked and why, and what it costs. E
 | Halve from the day of marking; or from the last review, never before the next day | From the last review, not before the next day | A marked card does not return the same day | An old long wait can come due the very next day |
 | Toggle with `aria-pressed`; or `role="switch"` | Switch | The browser tests find answer options by `aria-pressed` | A screen reader says on/off, not pressed |
 | Walk a lesson in the browser test; or seed two cards | Seed | The GitHub suite is near its time limit | The test does not go from a lesson to the mark |
+| Switch in reviews only, or in lessons too | Reviews only | A mark matters where cards come back | A word cannot be marked while it is first learned |
 
 ### Reply, repeat aloud, say why (W-20)
 

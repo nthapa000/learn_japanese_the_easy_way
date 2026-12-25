@@ -58,6 +58,7 @@ function marked(old: CardS, until: string | undefined): CardS {
   delete c.plain
   if (!until) return c
   c.hard = until
+  if (c.due === NEVER) return c
   // answered after the month was over: the full wait
   if (c.last > until) return c
   const half = addDays(c.last, Math.ceil(c.gap / 2))
@@ -151,7 +152,7 @@ export function replay(evs: readonly Ev[], today: string, from: Cards = new Map(
   }
   for (const [k, c] of out) out.set(k, marked(c, hard.get(c.item)))
   // marked as known by the learner: never due, and not counted as remembered
-  for (const [k, c] of out) if (known.has(c.item)) out.set(k, { ...c, due: NEVER })
+  for (const [k, c] of out) if (known.has(c.item)) out.set(k, { ...c, due: NEVER, plain: undefined })
   return out
 }
 

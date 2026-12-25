@@ -124,3 +124,10 @@ describe('skip today', () => {
     expect(card([...two(), mark(D1), skip(day)], day).due).toBe(addDays(day, 1))
   })
 })
+
+describe('a marked card and a snapshot', () => {
+  it('keeps "I know this" when replay goes on from it', () => {
+    const snap = replay([...two(), mark(D1), know(D1)], D1)
+    expect(replay([], addDays(D1, 1), snap).get('desu:recall')!.due).toBe('9999-12-31')
+  })
+})

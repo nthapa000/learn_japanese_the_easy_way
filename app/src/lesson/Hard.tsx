@@ -1,17 +1,17 @@
 // "This one is hard": the card comes back sooner for a while, without counting as wrong
-import { useState } from 'react'
 import { Icon } from '../parts/Icon.tsx'
 
 interface Props {
   item: string
   was: boolean // marked before this visit
   off: boolean
+  // held by the screen, which outlives the switch: an undo from the end screen brings it back
+  set: ReadonlyMap<string, boolean>
+  onSet: (m: Map<string, boolean>) => void
   save: (hard: boolean) => void
 }
 
-export function Hard({ item, was, off, save }: Props) {
-  // stays mounted from card to card, so a card asked twice keeps its mark
-  const [set, setSet] = useState(new Map<string, boolean>())
+export function Hard({ item, was, off, set, onSet, save }: Props) {
   const on = set.get(item) ?? was
   return (
     <>
@@ -23,7 +23,7 @@ export function Hard({ item, was, off, save }: Props) {
         className="btn-bare min-h-12 underline aria-checked:bg-soft"
         disabled={off}
         onClick={() => {
-          setSet(new Map(set).set(item, !on))
+          onSet(new Map(set).set(item, !on))
           save(!on)
         }}
       >
