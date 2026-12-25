@@ -24,6 +24,7 @@ export function Ask({ s, phase, val, missed, onVal }: Props) {
   const done = phase === 'right' || phase === 'wrong'
   // latin letters under an exam question would pick the answer
   const exam = !!s.q.gap
+  const under = !!(s.q.passage || s.q.notice)
   // the written word is the answer when the question is to hear it
   const hidden = s.t === 'pick' && !done && /hear/i.test(s.ask)
   const mark = (i: number, ans: number): Mark => {
@@ -56,17 +57,16 @@ export function Ask({ s, phase, val, missed, onVal }: Props) {
               <span lang="ja" className="text-8xl" style={{ fontFamily: 'var(--font-klee)' }}>
                 {s.q.m}
               </span>
+            ) : under ? (
+              // a question under a text is read from the left, as the text is, before and after
+              <div data-question className="w-full text-left text-xl">
+                {done ? <Tap m={s.q.m} gap part /> : <Ja m={s.q.m} gap part />}
+              </div>
             ) : done && !s.q.m.includes('[') ? (
               // tapping a word would give the answer away, so only afterwards
               <Tap m={s.q.m} className="text-3xl" gap={exam} part={exam} />
             ) : (
-              <Ja
-                m={s.q.m}
-                // a question under a text is read from the left, as the text is
-                className={s.q.passage || s.q.notice ? 'w-full text-left text-xl' : exam ? 'text-2xl' : 'text-3xl'}
-                gap={exam}
-                part={exam}
-              />
+              <Ja m={s.q.m} className={exam ? 'text-2xl' : 'text-3xl'} gap={exam} part={exam} />
             ))}
           {s.q.en && (
             <div>

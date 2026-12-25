@@ -65,6 +65,25 @@ test.describe('every notice', () => {
       await expect(t).toBeVisible()
       expect(await t.evaluate((e) => e.scrollWidth <= e.parentElement!.clientWidth)).toBe(true)
       expect(await page.evaluate(narrow)).toBeLessThanOrEqual(360)
+      // the question stays as it was once it is answered
+      const q = page.locator('main [data-question]')
+      const look = () => q.evaluate((e) => `${getComputedStyle(e).fontSize} ${getComputedStyle(e).textAlign}`)
+      const before = await look()
+      await page.locator('main button[aria-pressed]').first().click()
+      await page.getByRole('button', { name: 'Check' }).click()
+      const again = page.getByRole('button', { name: 'Check' })
+      if (await again.isVisible()) {
+        await page.locator('main button[aria-pressed]:enabled').first().click()
+        await again.click()
+      }
+      await expect(page.getByRole('button', { name: 'Continue' })).toBeVisible()
+      expect(await look()).toBe(before)
+      // large text: the title wraps in the card, and words are not stacked letter by letter
+      await page.evaluate(() => (document.documentElement.style.fontSize = '200%'))
+      const box = page.getByRole('region', { name: 'Notice' })
+      const room = await box.evaluate((e) => e.clientWidth)
+      expect((await page.locator('#notice-title').boundingBox())!.width).toBeLessThanOrEqual(room)
+      expect((await t.boundingBox())!.height).toBeLessThan(1100)
     })
 })
 
