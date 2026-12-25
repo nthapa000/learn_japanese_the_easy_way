@@ -177,7 +177,16 @@ function Exam({ id }: { id: string }) {
                 ? 'The sound is saved. You can sit this offline.'
                 : 'The sound is not saved, so stay online.'}
           </p>
-          <button type="button" className="btn btn-main w-full" onClick={() => keep(begin(sit, Date.now()))}>
+          <button
+            type="button"
+            className="btn btn-main w-full"
+            onClick={() => {
+              // the clock is drawn from this moment, not from before the rest
+              const t = Date.now()
+              setNow(t)
+              keep(begin(sit, t))
+            }}
+          >
             Start the {paper.name.toLowerCase()} paper
           </button>
         </div>
@@ -258,7 +267,7 @@ function Exam({ id }: { id: string }) {
                     <li key={q.id}>
                       <button
                         type="button"
-                        className={`touch w-full px-1 font-head font-bold ${has ? 'bg-main text-on' : 'bg-card'} aria-[current=step]:outline-4 aria-[current=step]:outline-offset-2 aria-[current=step]:outline-sun`}
+                        className={`touch w-full px-1 font-head font-bold ${has ? 'bg-main text-on' : 'bg-card'} aria-[current=step]:underline aria-[current=step]:decoration-4 aria-[current=step]:underline-offset-4`}
                         aria-current={i === sit.at ? 'step' : undefined}
                         aria-label={`Question ${i + 1}, ${has ? 'answered' : 'no answer'}${mark ? ', flagged' : ''}`}
                         onClick={() => change((t) => go(t, i))}

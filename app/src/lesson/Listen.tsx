@@ -78,6 +78,7 @@ function Once({ ids, ear }: { ids: readonly string[]; ear: Ear }) {
   const play = async () => {
     const me = ++run.current
     setAt('on')
+    setSay(0)
     let n = 0
     for (const id of ids) {
       if (/-o\d+$/.test(id)) setSay(++n)
