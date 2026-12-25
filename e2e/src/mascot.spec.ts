@@ -19,14 +19,10 @@ const effects = (page: Page) =>
   )
 const lantern = (page: Page, pose: string) => page.locator(`main img[src="/mascot/${pose}.svg"]`)
 
-test('a new thing is read, and a miss makes the lantern sorry', async ({ page }) => {
-  await page.goto('/lesson/u01l01')
-  await expect(lantern(page, 'read')).toBeVisible()
-  await page.getByRole('button', { name: 'Continue' }).click()
-  await expect(lantern(page, 'read')).toBeHidden()
+// answers the first choice until one misses: the right choice moves with each question
+const miss = async (page: Page) => {
   const opts = page.locator('main button[aria-pressed]')
   const sheet = page.locator('[data-waits]')
-  // the right choice moves with each question, so keep going until one misses
   for (let i = 0; i < 20; i++) {
     await page.getByRole('button', { name: /^(Check|Continue)$/ }).waitFor()
     if (!(await opts.first().isVisible())) break
@@ -35,6 +31,14 @@ test('a new thing is read, and a miss makes the lantern sorry', async ({ page })
     if (!(await sheet.filter({ hasText: 'Right' }).isVisible())) break
     await expect(sheet).toBeHidden({ timeout: 3000 })
   }
+}
+
+test('a new thing is read, and a miss makes the lantern sorry', async ({ page }) => {
+  await page.goto('/lesson/u01l01')
+  await expect(lantern(page, 'read')).toBeVisible()
+  await page.getByRole('button', { name: 'Continue' }).click()
+  await expect(lantern(page, 'read')).toBeHidden()
+  await miss(page)
   await expect(lantern(page, 'oops')).toBeVisible()
   const heard = await effects(page)
   expect(heard).toContain('tap')
@@ -98,13 +102,11 @@ test('calm mode has no effects and the lantern holds still', async ({ page }) =>
   await page.emulateMedia({ reducedMotion: 'no-preference' })
   await page.addInitScript(() => localStorage.setItem('prefs', '{"calm":true}'))
   await page.goto('/lesson/u01l01')
-  await expect(lantern(page, 'read')).toBeVisible()
-  const moves = await lantern(page, 'read').evaluate((e) => getComputedStyle(e).animationDuration)
-  expect(parseFloat(moves)).toBeLessThan(0.001)
   await page.getByRole('button', { name: 'Continue' }).click()
-  await page.locator('main button[aria-pressed]').first().click()
-  await page.getByRole('button', { name: 'Check' }).click()
-  await expect(page.locator('[data-waits]')).toBeVisible()
+  await miss(page)
+  // the sorry lantern is the one that shakes
+  const moves = await lantern(page, 'oops').evaluate((e) => getComputedStyle(e).animationDuration)
+  expect(parseFloat(moves)).toBeLessThan(0.001)
   expect(await effects(page)).toEqual([])
 })
 
