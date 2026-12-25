@@ -323,7 +323,7 @@ Checks: 213 unit tests and 32 browser tests pass. Review of [#8](https://github.
 ## 25 December: progress page
 
 - A new page shows four bars (words, kanji, grammar, listening), words due this week, the weakest ten and scenes learned by heart. Every number opens what it counts.
-- My reading, please confirm: a scene counts as learned by heart after the full play and all three replays; the weakest ten are ranked by how long the memory lasts.
+- My reading, please confirm: a scene counts as learned by heart after the full play and all three replays; the weakest ten put a word you just missed first, then rank by how long the memory lasts.
 - Not done: no screen reader or real phone check.
 
 <img src="img/w28-progress.png" width="220" alt="The progress page">
