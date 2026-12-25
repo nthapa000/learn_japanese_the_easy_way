@@ -93,7 +93,8 @@ export function Over({ label, title, children }: { label: string; title: string;
       <dialog
         ref={box}
         aria-label={title}
-        onClose={() => setOpen(false)}
+        // React hands a word card's close up to here as well. Only the box's own close counts
+        onClose={(e) => e.target === e.currentTarget && setOpen(false)}
         className="m-auto max-h-[90dvh] w-[min(32rem,100%)] max-w-[calc(100%-0.5rem)] overflow-y-auto rounded-2xl bg-bg p-1 text-ink backdrop:bg-black/60"
       >
         <div className="sticky top-0 flex justify-end bg-bg py-1">

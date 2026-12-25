@@ -66,6 +66,11 @@ test('after a grammar question the note can be opened, and the lesson waits', as
   await open.click()
   const box = page.getByRole('dialog')
   await expect(box.locator('[data-pattern]')).toBeVisible()
+  // a word card opened over the note and closed leaves the note as it was
+  await box.locator('[data-example] button.word').first().click()
+  await page.keyboard.press('Escape')
+  await expect(page.getByRole('dialog')).toHaveCount(1)
+  await expect(box.locator('[data-pattern]')).toBeVisible()
   // longer than the wait before a right answer moves on
   await page.waitForTimeout(1500)
   await page.keyboard.press('Escape')

@@ -409,5 +409,6 @@ Checks: 213 unit tests and 32 browser tests pass. Review of [#8](https://github.
 - "Keep as a doubt" puts it on a new screen, My doubts, linked from Home. Each one can be opened and cleared.
 - Changed: after a right answer on the second try, the screen now waits for Continue.
 - Not done: no "Why?" for exam questions or talk replies. Not tried on a real phone.
+- Review and the GitHub check found: the note box went blank after looking up a word in it (this broke "Grammar note" too), and My doubts was not on the accessibility list. Both fixed, with tests.
 
 <img src="img/w47-doubts.png" width="220" alt="The My doubts screen">
