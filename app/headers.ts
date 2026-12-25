@@ -84,6 +84,8 @@ function commit() {
 export const marked =
   (dir: string) =>
   <T extends { url: string; revision: string | null }>(files: T[]) => {
+    // missing only when the build already failed, and that error is the one to show
+    if (!existsSync(`${dir}/_headers`)) return { manifest: files, warnings: [] }
     const mark = createHash('sha256')
       .update(readFileSync(`${dir}/_headers`))
       .digest('hex')
