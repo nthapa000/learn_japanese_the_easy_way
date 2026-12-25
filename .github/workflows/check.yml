@@ -12,6 +12,16 @@ jobs:
   check:
     runs-on: ubuntu-latest
     timeout-minutes: 15
+    # an empty Postgres for the rule tests, gone with the job. No password, it holds nothing
+    services:
+      postgres:
+        image: postgres:17
+        env:
+          POSTGRES_HOST_AUTH_METHOD: trust
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U postgres" --health-interval 5s --health-timeout 5s --health-retries 10
     steps:
       - uses: actions/checkout@v4
         with:
@@ -26,6 +36,8 @@ jobs:
           cache: pnpm
       - run: pnpm install --frozen-lockfile
       - run: pnpm check
+      - name: Access rules of the server table
+        run: pnpm rules
       - name: Install the browser
         run: pnpm --filter @n5/e2e exec playwright install --with-deps --only-shell chromium
       - run: pnpm e2e
