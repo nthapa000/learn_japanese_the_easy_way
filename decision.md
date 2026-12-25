@@ -826,6 +826,19 @@ Each entry gives what was weighed, what was picked and why, and what it costs. E
 | Question under a text | Centred, or from the left | From the left | It reads like the text above it | None |
 | Sets x1 and x2 | Open in lessons, or keep for mocks | Keep for mocks | A mock must be unseen | Checked in tests by swapping the file |
 
+### Exam listening questions (C-10)
+
+| Choice | What was weighed | Picked | Why | Cost |
+|---|---|---|---|---|
+| How a talk plays | One joined file, or the clips in turn | The clips in turn, 0.4 s apart | The clips exist; no new files | A slower network can lengthen a gap |
+| Plays in lessons | Once, as in the exam, or as often as wanted | As often as wanted, with Slow | A lesson teaches. One play belongs to the exam player (W-38) | Easier than the real paper |
+| Words on the page | Show the script, or hear it first | Script, and the line to reply to, only after the answer | Otherwise it is reading | No way to read along first |
+| Spoken choices | Print only, or print and speak | Both, in the order on screen, for "what do you say" and "reply" | The paper speaks them and the clips exist | Reading them is still possible |
+| Offline | Save all three papers, or the one in use | The first paper, once unit 35 is next | The lessons use only that one | About 100 more clips saved |
+| Pictures | Draw 15 pictures, or describe the scene | Keep the written scene | Plan C-10 allows it | Unlike the real paper |
+| Player code | With the lesson, or loaded when needed | Loaded when needed | The lesson's first load is 199 of 200 KB | One small extra request |
+| Sound check (C-06) | Wait for it, or ship starter clips | Ship, and say they are unchecked | No speech-to-text check is set up | A wrong reading could be heard |
+
 ### Reply, repeat aloud, say why (W-20)
 
 - "Hear it and reply" uses the unit's own conversation: the answer is the next line, the other two choices are other lines of it. It sits in the unit check, two at most. Weighed: writing new reply lines, which would be Japanese with no source. Cost: now and then a wrong line could pass as a reply.

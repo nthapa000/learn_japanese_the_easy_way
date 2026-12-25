@@ -13,6 +13,10 @@ for (const [id, drawn] of [
   ['u34l03', 'main .card p[lang=ja]'],
   ['u34l04', 'main .card p[lang=ja]'],
   ['u34l05', 'main table[lang=ja]'],
+  ['u35l02', 'main button:has-text("Play")'],
+  ['u35l03', 'main button:has-text("Play")'],
+  ['u35l04', 'main button:has-text("Play")'],
+  ['u35l05', 'main button:has-text("Play")'],
 ] as const)
   test(`exam lesson ${id}: fits, reads in the dark and at large text, and ends`, async ({ page }) => {
     test.slow()
@@ -86,6 +90,50 @@ test.describe('every notice', () => {
       expect((await t.boundingBox())!.height).toBeLessThan(1100)
     })
 })
+
+test('a talk is played line by line, and written out only after the answer', async ({ page }) => {
+  const played: string[] = []
+  page.on('request', (r) => {
+    const id = /\/a\/ja\/(x0_[\w-]+)\.mp3/.exec(r.url())?.[1]
+    if (id) played.push(id)
+  })
+  await page.goto('/lesson/u35l02')
+  await page.getByRole('button', { name: 'Play' }).click()
+  await expect.poll(() => new Set(played).size, { timeout: 20_000 }).toBeGreaterThan(2)
+  await expect(page.locator('[data-script]')).toHaveCount(0)
+  await page.locator('main button[aria-pressed]').first().click()
+  await page.getByRole('button', { name: 'Check' }).click()
+  const again = page.getByRole('button', { name: 'Check' })
+  if (await again.isVisible()) {
+    await page.locator('main button[aria-pressed]:enabled').first().click()
+    await again.click()
+  }
+  await expect(page.locator('[data-script] li').first()).toBeVisible()
+})
+
+for (const fx of [true, false])
+  test(`a wrong answer ends the talk, effects ${fx ? 'on' : 'off'}`, async ({ page }) => {
+    await page.addInitScript((fx) => {
+      localStorage.setItem('prefs', JSON.stringify({ fx }))
+      const w = window as unknown as { played: number }
+      w.played = 0
+      const play = HTMLMediaElement.prototype.play
+      HTMLMediaElement.prototype.play = function () {
+        if (!this.src.includes('/fx/')) w.played++
+        return play.call(this)
+      }
+    }, fx)
+    const played = () => page.evaluate(() => (window as unknown as { played: number }).played)
+    await page.goto('/lesson/u35l02')
+    await page.getByRole('button', { name: 'Play' }).click()
+    await expect.poll(played).toBe(1)
+    await page.locator('main button[aria-pressed]').filter({ hasNotText: 'しめます' }).first().click()
+    await page.getByRole('button', { name: 'Check' }).click()
+    await expect(page.getByText('Not quite')).toBeVisible()
+    const n = await played()
+    await page.waitForTimeout(9000)
+    expect(await played()).toBe(n)
+  })
 
 // the right choice of a spelling question would be the one that reads like the prompt
 for (const id of ['u33l02', 'u34l02'])

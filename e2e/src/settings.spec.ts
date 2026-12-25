@@ -137,10 +137,25 @@ test('voice speed and sound effects reach the sound', async ({ page }) => {
   expect((await played(page)).filter(([src]) => src.includes('/fx/'))).toEqual([])
 })
 
+const stored = (page: Page, k: string) =>
+  page.evaluate(
+    (k) =>
+      new Promise<unknown>((done) => {
+        indexedDB.open('n5').onsuccess = (e) => {
+          const db = (e.target as IDBOpenDBRequest).result
+          db.transaction('set').objectStore('set').get(k).onsuccess = (r) =>
+            done((r.target as IDBRequest<{ v: unknown } | undefined>).result?.v)
+        }
+      }),
+    k,
+  )
+
 test('the daily amount limits the reviews and stays', async ({ page }) => {
   await set(page)
   await radio(page, /Each day/, '5 minutes, up to 30 reviews').check()
   await box(page, 'Meaning in conversations').uncheck()
+  // the save is not instant, and a reload can overtake it on a slow runner
+  await expect.poll(() => stored(page, 'english')).toBe(false)
   await page.reload()
   await expect(radio(page, /Each day/, '5 minutes, up to 30 reviews')).toBeChecked()
   await expect(box(page, 'Meaning in conversations')).not.toBeChecked()
