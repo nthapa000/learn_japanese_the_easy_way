@@ -5,6 +5,7 @@ import { index, unitOf } from '../data.ts'
 import { saveUnits } from '../offline.ts'
 import { Chochi } from '../parts/Chochi.tsx'
 import { Icon } from '../parts/Icon.tsx'
+import { Meter } from '../parts/Meter.tsx'
 import { Update } from '../parts/Update.tsx'
 import { started } from '../start.ts'
 import { store } from '../store.ts'
@@ -101,18 +102,19 @@ export function Component() {
           <span className="font-head font-semibold">
             N5 remembered: {h.known} of {h.total}
           </span>
-          <progress
-            className="h-3 w-full appearance-none overflow-hidden rounded-full bg-soft [&::-moz-progress-bar]:bg-main [&::-webkit-progress-bar]:bg-soft [&::-webkit-progress-value]:bg-main"
-            value={h.known}
-            max={h.total}
-          />
+          <Meter value={h.known} max={h.total} />
         </label>
         <p className="text-sm text-mute">An item counts once you can do the same task with it after a week away.</p>
       </section>
 
-      <Link className="btn-bare min-h-12 justify-center underline" to="/settings">
-        Settings
-      </Link>
+      <nav className="flex flex-wrap justify-center gap-x-6">
+        <Link className="btn-bare min-h-12 underline" to="/me">
+          Progress
+        </Link>
+        <Link className="btn-bare min-h-12 underline" to="/settings">
+          Settings
+        </Link>
+      </nav>
 
       {h.worlds.map((w) => (
         <section key={w.name} className="flex flex-col gap-3">

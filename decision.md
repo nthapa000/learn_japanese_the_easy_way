@@ -603,6 +603,22 @@ Each entry gives what was weighed, what was picked and why, and what it costs. E
 | Browser test: miss all, or three | Miss three, retry stops at four questions | Suite is near its limit (spec now about 25 s with one worker) | Retry is compared on its first questions only |
 | Where Continue goes after a far test-out is passed | After the last unit passed, not at the first unit never passed. The units before it stay open and not marked done | Passing the test says the learner is past them | One test of 10 questions can jump most of the course. Cheap to change |
 
+### Progress page (W-28)
+
+| Weighed | Picked | Why | Cost |
+|---|---|---|---|
+| By heart: one full play, or the whole replay plan | Plan done: first play, then the 1, 3 and 7 day replays | Same idea as the bars: it has to survive a week. My definition, the plan has none: **owner should confirm** | At least 11 days before the first scene counts. Self-marked memory take is not looked at. Short plays do not count |
+| Weakest: chance of recall today, or FSRS stability | A miss last time first, then stability (how long the memory lasts), lapses and chance | Chance is 100% again right after a miss, so a word just missed would rank as strongest | Differs from the review queue order. An old weak item and a new one look the same |
+| Weakest: per card or per item | Per item, its weakest skill named on the row | Ten different things | Other weak skills of that item are hidden |
+| Weakest: all, or only missed | Anything answered | A list of ten even with few misses | A new learner sees right answers called weakest |
+| This week: calendar week, or seven days | Today and six more days, late words under Today, each word once on its first day | No week-start to choose; matches when reviews open | "This week" is a rolling window. The daily limit is not applied, so today can show more than reviews will ask |
+| Week: all cards, or words | Words only | The task says words | Kanji, grammar and signs due are not listed |
+| Signs: own bar, or not | No bar, counted in Listening as before (K-07 code) | Task says four bars | Reading of signs has no number here |
+| Behind a bar: only remembered, or all three | All three | "of 744" is also a number | Long lists, so 50 at a time |
+| Sheet, separate page, or fold | Native details, nested | Keyboard and screen reader work with no code | Open folds close on coming back from a word page |
+| Streak and points on this page | Left out | Not in the task | Noted in docs/later.md |
+| Screen reader meter name | Words in the summary beside the bar | Same text, axe passes | The bar has no name of its own |
+
 ### Mascot and small sounds (W-32)
 
 | Choice | Weighed | Picked and why | Cost |
