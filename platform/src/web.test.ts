@@ -94,6 +94,36 @@ describe('playing', () => {
   })
 })
 
+describe('saying whether a clip was heard', () => {
+  it('is true when it ends', async () => {
+    const done = web(env().e).audio.play('a')
+    last().onended!()
+    expect(await done).toBe(true)
+  })
+  it('is false when the clip cannot load', async () => {
+    const done = web(env().e).audio.play('a')
+    last().onerror!()
+    expect(await done).toBe(false)
+  })
+  it('is false when the browser refuses sound', async () => {
+    const { e } = env({
+      clip: (src) => Object.assign(new Clip(src), { play: () => Promise.reject({ name: 'NotAllowedError' }) }),
+    })
+    expect(await web(e).audio.play('a')).toBe(false)
+  })
+  it('is false when it is stopped part way', async () => {
+    const p = web(env().e)
+    const done = p.audio.play('a')
+    p.audio.stop()
+    expect(await done).toBe(false)
+  })
+  it("is true when the browser's voice reads it instead", async () => {
+    const done = web(env().e).audio.play('a', { text: 'あ' })
+    last().onerror!()
+    expect(await done).toBe(true)
+  })
+})
+
 describe('loading a unit', () => {
   it('fetches every clip once and reports progress', async () => {
     const { e } = env()

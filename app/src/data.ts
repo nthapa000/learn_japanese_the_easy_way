@@ -88,3 +88,12 @@ export async function loadUnits(upTo: number) {
   )
   return { units, v: ix.v }
 }
+
+// a mock exam. The practice paper is used in the lessons, so it is not one
+export async function loadExam(id: string) {
+  const ix = await index()
+  const title = ix.exams.find((e) => e.id === id && id !== 'x0')?.title
+  if (!title) return null
+  const { qs } = await json<ExamFile>(`/c/${ix.files[id]}`)
+  return { title, qs, v: ix.v }
+}

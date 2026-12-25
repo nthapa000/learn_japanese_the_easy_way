@@ -37,7 +37,7 @@ const path = (id: string) => `/a/${id.includes('/') ? '' : 'ja/'}${id}.mp3`
 export function web(env: Env): Platform {
   let stop = () => {}
   // what is sounding now
-  let live: Promise<void> | null = null
+  let live: Promise<boolean> | null = null
   let rec: Rec | null = null
   const kept = new Map<string, string>()
   let tuned = { speed: 1, fx: true }
@@ -61,17 +61,17 @@ export function web(env: Env): Platform {
       play(id, o) {
         const fx = id.startsWith('fx/')
         // nothing is stopped, so a voice that is talking goes on. The tap is only a touch of sound
-        if ((fx && !tuned.fx) || (id === 'fx/tap' && live)) return Promise.resolve()
+        if ((fx && !tuned.fx) || (id === 'fx/tap' && live)) return Promise.resolve(true)
         stop()
         const rate = fx ? 1 : tuned.speed * (o?.slow ? SLOW : 1)
-        const now = new Promise<void>((done) => {
+        const now = new Promise<boolean>((done) => {
           const c = env.clip(kept.get(id) ?? path(id))
           c.preservesPitch = true
           c.playbackRate = rate
           let over = false
-          const end = () => {
+          const end = (heard = false) => {
             over = true
-            done()
+            done(heard)
           }
           stop = () => {
             c.pause()
@@ -81,10 +81,13 @@ export function web(env: Env): Platform {
           const spare = () => {
             if (over) return
             over = true
-            if (!o?.text) return done()
-            void env.say(o.text, id.startsWith('hi/') ? 'hi-IN' : 'ja-JP', rate).then(done, done)
+            if (!o?.text) return done(false)
+            void env.say(o.text, id.startsWith('hi/') ? 'hi-IN' : 'ja-JP', rate).then(
+              () => done(true),
+              () => done(false),
+            )
           }
-          c.onended = end
+          c.onended = () => end(true)
           c.onerror = spare
           // a browser may refuse sound before the first tap: stay silent, do not fail
           c.play().catch((e: { name?: string }) => (e?.name === 'NotAllowedError' ? end() : spare()))

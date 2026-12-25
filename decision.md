@@ -164,6 +164,12 @@ Done: conflicts resolved by hand and the older one merged.
 
 Done: two agents at most from here on.
 
+**P28, 25 December 2026**
+
+> man you need to merge PR their are 3 fucking active PR
+
+Done: pull requests 50, 51 and 46 merged, each with main brought in first and green checks.
+
 ## 2. Decisions
 
 | No. | Decision | Why | From |
@@ -872,4 +878,21 @@ Each entry gives what was weighed, what was picked and why, and what it costs. E
 - The conversation lines are now saved for offline use with the rest of a unit.
 - After review: "Which rule was it?" never offers a rule the sentence also uses, and is left out for a particle question whose counted rule does not mention that particle. Weighed: naming a rule for each particle, which the content does not hold. Cost: many particle questions have no follow-up.
 - A lesson left half done across this update may replay its saved answers slightly out of step. Left, as nobody is using the app yet.
+
+### The exam player (W-38)
+
+| Choice | What was weighed | Picked | Why | Cost |
+|---|---|---|---|---|
+| The clock | Count down while the screen is open, or a fixed end time | A fixed end time | Shutting the page does not stop an exam | A phone call eats exam time, as it would in the hall |
+| Where a sitting is kept | Memory, or saved after every step | Saved after every step | A phone may close the page at any time | A small write per tap |
+| Listening: going back | Free, or forward only | Forward only, no list | The talk is heard once | A slip cannot be repaired |
+| A clip that fails | Count it as played, or allow another try | Another try | A lost sound is not the learner's doing | A talk can be heard twice this way |
+| Spoken choices | Print them, or numbers only | Numbers only, with the number being spoken named | The real paper prints nothing there | Harder than the lesson version |
+| A page closed during a talk | Play again, or count as played | Play again | It was not heard to the end | A reload can replay a talk |
+| Finishing with gaps | A pop-up, or a second press | A second press, with the number left | Works the same on every phone | One more tap |
+| Sound for offline | With the units, or when the exam is opened | When the exam is opened | Most learners never reach it early | The first visit must be online |
+| Which exams | All three sets, or the two mocks | x1 and x2 | x0 is used up in the lessons | None |
+| Knowing a talk was heard | Trust that play ended, or have it say | It says true or false | It never rejected, so a lost clip counted as heard | A change to the sound interface |
+| Voice speed in the exam | Force normal speed, or keep the learner's setting | Keep the setting | It is their own choice, in Settings | A slowed exam is easier than the real one |
+| A double tap on Next | Ask again, or ignore the second tap | Ignore it | No new step for the learner | None |
 

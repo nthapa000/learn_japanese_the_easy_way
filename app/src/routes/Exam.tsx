@@ -1,3 +1,313 @@
+// a mock exam: three timed papers, no marks until the end, and a rest between them
+import { answer, begin, examSteps, flag, go, hand, hear, late, newSit, over, PAPERS, type Sit } from '@n5/core'
+import { useCallback, useEffect, useMemo, useRef, useState, type FormEvent } from 'react'
+import { Link, useParams } from 'react-router'
+import { loadExam } from '../data.ts'
+import { Ask } from '../lesson/Ask.tsx'
+import { saveExam } from '../offline.ts'
+import { P } from '../platform.ts'
+import { Chochi } from '../parts/Chochi.tsx'
+import { Icon } from '../parts/Icon.tsx'
+import { store, type Store } from '../store.ts'
+
+interface Ready {
+  x: NonNullable<Awaited<ReturnType<typeof loadExam>>>
+  db: Store | null
+}
+
 export function Component() {
-  return <h1>Mock exam</h1>
+  const { id = '' } = useParams()
+  return <Exam key={id} id={id} />
+}
+
+const clock = (ms: number) => {
+  const s = Math.max(0, Math.ceil(ms / 1000))
+  return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`
+}
+
+function Exam({ id }: { id: string }) {
+  const [ready, setReady] = useState<Ready | 'none' | 'fail' | null>(null)
+  const [sit, setSit] = useState<Sit | null>(null)
+  const [now, setNow] = useState(Date.now)
+  const [sound, setSound] = useState<'saving' | 'saved' | 'not'>('saving')
+  // asked before a paper with gaps is given in
+  const [sure, setSure] = useState(false)
+  const head = useRef<HTMLHeadingElement>(null)
+  // the newest sitting, for events that come in between two drawings
+  const last = useRef<Sit | null>(null)
+  const db = useRef<Store | null>(null)
+  const v = useRef('')
+
+  // every change is saved at once, and the last paper also goes into the log
+  const keep = useCallback(
+    (next: Sit) => {
+      const was = last.current
+      if (next === was) return
+      last.current = next
+      setSit(next)
+      const d = db.current
+      if (!d) return
+      void d.set(`exam-${id}`, next)
+      if (was && !over(was) && over(next))
+        void d.add({ kind: 'exam', item: id, data: { k: next.k, ans: next.ans } }, Date.now(), v.current)
+    },
+    [id],
+  )
+
+  useEffect(() => {
+    let off = false
+    void (async () => {
+      try {
+        const [x, d] = await Promise.all([loadExam(id), store()])
+        if (off) return
+        if (!x) return setReady('none')
+        db.current = d
+        v.current = x.v
+        const old = d ? await d.get<Sit | null>(`exam-${id}`, null) : null
+        if (off) return
+        last.current = old ?? newSit(Date.now())
+        setSit(last.current)
+        keep(late(last.current, Date.now()))
+        setReady({ x, db: d })
+        void saveExam(x.qs)
+          .catch(() => false)
+          .then((ok) => !off && setSound(ok ? 'saved' : 'not'))
+      } catch {
+        if (!off) setReady('fail')
+      }
+    })()
+    return () => {
+      off = true
+    }
+  }, [id, keep])
+
+  const running = !!sit?.end
+  useEffect(() => {
+    if (!running) return
+    const t = setInterval(() => {
+      setNow(Date.now())
+      if (last.current) keep(late(last.current, Date.now()))
+    }, 500)
+    return () => clearInterval(t)
+  }, [running, keep])
+
+  const x = typeof ready === 'object' ? ready?.x : null
+  const n = sit?.n ?? 0
+  const k = sit?.k
+  const steps = useMemo(() => {
+    const paper = PAPERS[n]
+    if (!x || k === undefined || !paper) return []
+    const qs = x.qs.filter((q) => q.paper === paper.name)
+    return examSteps(qs, `${id}:${k}`).map((s) => {
+      // where the choices are spoken, the paper has only their numbers
+      if (s.t !== 'pick' || !s.q.heard?.some((h) => /-o\d+$/.test(h))) return s
+      return { ...s, opts: s.opts.map((o, i) => ({ id: o.id, en: `Choice ${i + 1}` })) }
+    })
+  }, [x, id, k, n])
+
+  const at = sit?.at ?? 0
+  useEffect(() => {
+    setSure(false)
+    head.current?.focus()
+  }, [n, at, running])
+
+  if (ready === 'none' || ready === 'fail')
+    return (
+      <main className="page items-center justify-center text-center">
+        <Chochi pose="sleep" size={160} />
+        <h1>{ready === 'none' ? 'There is no such exam' : 'The exam could not load'}</h1>
+        {ready === 'fail' && (
+          <button type="button" className="btn w-full" onClick={() => location.reload()}>
+            Try again
+          </button>
+        )}
+        <Link className="btn btn-main w-full" to="/">
+          Go home
+        </Link>
+      </main>
+    )
+
+  if (!ready || !sit) return <main className="page" aria-busy="true" />
+
+  if (over(sit))
+    return (
+      <main className="page items-center justify-center text-center">
+        <Chochi pose="cheer" size={160} />
+        <h1 ref={head} tabIndex={-1}>
+          All three papers are in
+        </h1>
+        <p>
+          {Object.keys(sit.ans).length} of {ready.x.qs.length} answered. The score report is not built yet.
+        </p>
+        <button type="button" className="btn w-full" onClick={() => keep(newSit(Date.now()))}>
+          Sit it again
+        </button>
+        <Link className="btn btn-main w-full" to="/">
+          Go home
+        </Link>
+      </main>
+    )
+
+  const paper = PAPERS[sit.n]!
+  const ear = paper.name === 'Listening'
+
+  if (!sit.end)
+    return (
+      <main className="page">
+        <Link to="/" className="btn-bare self-start" aria-label="Leave the exam">
+          <Icon n="close" />
+        </Link>
+        <div className="flex flex-1 flex-col items-center justify-center gap-4 text-center">
+          <h1 ref={head} tabIndex={-1} className="outline-none">
+            {ready.x.title}
+          </h1>
+          <p className="font-head text-xl">
+            Paper {sit.n + 1} of 3: {paper.name}, {paper.min} minutes
+          </p>
+          <p>
+            {sit.n ? 'Rest as long as you like. This pause is not timed. ' : ''}
+            {ear
+              ? 'Each talk plays by itself, once, and you cannot go back. Turn your sound on.'
+              : 'No marks are shown until the end. The clock keeps running if you leave.'}
+          </p>
+          <p role="status" className="text-mute">
+            {sound === 'saving'
+              ? 'Saving the sound for offline use.'
+              : sound === 'saved'
+                ? 'The sound is saved. You can sit this offline.'
+                : 'The sound is not saved, so stay online.'}
+          </p>
+          <button
+            type="button"
+            className="btn btn-main w-full"
+            onClick={() => {
+              // the clock is drawn from this moment, not from before the rest
+              const t = Date.now()
+              setNow(t)
+              keep(begin(sit, t))
+            }}
+          >
+            Start the {paper.name.toLowerCase()} paper
+          </button>
+        </div>
+      </main>
+    )
+
+  const s = steps[sit.at]!
+  // the exam only chooses
+  if (s.t !== 'pick' && s.t !== 'part' && s.t !== 'star') return null
+  const final = sit.at === steps.length - 1
+  const open = steps.filter((q) => sit.ans[q.id] === undefined).length
+  const left = sit.end - now
+
+  // the answer of the moment, not of the last drawing
+  const change = (f: (t: Sit) => Sit) => keep(f(late(last.current!, Date.now())))
+  const give = () => {
+    // the listening paper cannot be gone back over, so there is nothing to ask
+    if (open && !sure && !ear) return setSure(true)
+    P.audio.stop()
+    keep(hand(sit))
+  }
+  const onward = (e: FormEvent) => {
+    e.preventDefault()
+    if (final) return give()
+    P.audio.stop()
+    change((t) => go(t, t.at + 1))
+  }
+
+  return (
+    <form className="page" onSubmit={onward}>
+      <header className="flex flex-wrap items-center gap-3">
+        <Link to="/" className="btn-bare" aria-label="Leave the exam">
+          <Icon n="close" />
+        </Link>
+        <span className="flex-1 font-head font-semibold">{paper.name}</span>
+        <span role="timer" aria-label="Time left" className="font-head text-xl font-bold tabular-nums">
+          {clock(left)}
+        </span>
+      </header>
+      {/* said once, not every second */}
+      <p role="status" className={left <= 5 * 60_000 ? 'text-center font-head font-semibold' : 'sr-only'}>
+        {left <= 60_000 ? 'Less than 1 minute left' : left <= 5 * 60_000 ? 'Less than 5 minutes left' : ''}
+      </p>
+      <main className="flex flex-1 flex-col gap-4">
+        <h1 ref={head} tabIndex={-1} className="text-2xl outline-none">
+          Question {sit.at + 1} of {steps.length}
+        </h1>
+        <p>{s.ask}</p>
+        <div key={s.id}>
+          <Ask
+            s={s}
+            phase="ask"
+            val={sit.ans[s.id] ?? null}
+            missed={null}
+            onVal={(i) => typeof i === 'number' && change((t) => answer(t, s.id, i, Date.now()))}
+            ear={ear ? { played: sit.heard.includes(s.id), start: () => change((t) => hear(t, s.id)) } : undefined}
+          />
+        </div>
+        {!ear && (
+          <>
+            <button
+              type="button"
+              className="btn self-center"
+              aria-pressed={sit.flags.includes(s.id)}
+              onClick={() => change((t) => flag(t, s.id))}
+            >
+              <Icon n="star" fill={sit.flags.includes(s.id)} /> {sit.flags.includes(s.id) ? 'Flagged' : 'Flag'}
+            </button>
+            <details>
+              <summary className="touch flex items-center justify-center font-head font-semibold">
+                All questions
+              </summary>
+              <ol className="mt-3 grid grid-cols-[repeat(auto-fill,minmax(3rem,1fr))] gap-2">
+                {steps.map((q, i) => {
+                  const has = sit.ans[q.id] !== undefined
+                  const mark = sit.flags.includes(q.id)
+                  return (
+                    <li key={q.id}>
+                      <button
+                        type="button"
+                        className={`touch w-full px-1 font-head font-bold ${has ? 'bg-main text-on' : 'bg-card'} aria-[current=step]:underline aria-[current=step]:decoration-4 aria-[current=step]:underline-offset-4`}
+                        aria-current={i === sit.at ? 'step' : undefined}
+                        aria-label={`Question ${i + 1}, ${has ? 'answered' : 'no answer'}${mark ? ', flagged' : ''}`}
+                        onClick={() => change((t) => go(t, i))}
+                      >
+                        {i + 1}
+                        {mark && '*'}
+                      </button>
+                    </li>
+                  )
+                })}
+              </ol>
+              <button type="button" className="btn mt-3 w-full" onClick={give}>
+                Finish this paper
+              </button>
+            </details>
+          </>
+        )}
+      </main>
+      <footer className="sticky bottom-0 -mx-4 flex flex-col gap-2 bg-bg px-4 pt-2 pb-4">
+        <p role="status" className={sure && open ? 'text-center' : 'sr-only'}>
+          {sure && open ? `${open} without an answer. Press finish once more to give the paper in.` : ''}
+        </p>
+        <div className="flex gap-3">
+          {!ear && (
+            <button
+              type="button"
+              className="btn"
+              disabled={!sit.at}
+              onClick={() => change((t) => go(t, t.at - 1))}
+              aria-label="Previous question"
+            >
+              <Icon n="back" />
+            </button>
+          )}
+          {/* a double tap must not skip a talk, which cannot be gone back to */}
+          <button type="submit" className="btn btn-main flex-1" onClick={(e) => e.detail > 1 && e.preventDefault()}>
+            {final ? 'Finish this paper' : 'Next'}
+          </button>
+        </div>
+      </footer>
+    </form>
+  )
 }

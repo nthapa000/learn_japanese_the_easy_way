@@ -505,3 +505,14 @@ Measured on a slowed phone and slow 4G, on a test server (not a real phone).
 - Checks: `python tools/content/check.py --hindi` finds no problem; the text is the same on the laptop and in the project.
 - The GitHub check found the lesson screen over its size limit with the longer clip list. The list now loads only when sound is saved (196 KB, was 200).
 - Not done: nobody has listened to the clips.
+
+## 25 December: the exam player (W-38, and the end of W-44)
+
+- A mock exam at `/exam/x1` and `/exam/x2`: three timed papers, no marks until the end, a rest between papers that is not timed.
+- Written papers have flags, a list of all questions and a way back. The listening paper plays each talk once and only goes forward.
+
+<img src="img/w38-exam.png" width="260" alt="A vocabulary question in the mock exam with the clock at the top">
+
+- Checks: a full 67-question mock was finished with the network off. The clock, the time running out, flags, gaps, one play only, 360 px, dark theme and 200% text have tests.
+- Not done: the score report (W-39), a link from Home (W-40), and a try on a real phone. Safari may refuse to start a talk by itself; then there is a Try again button.
+- Review round 1 found that a talk which failed to load counted as played. Fixed, with tests; also the double tap, the mark on the current question and a wrong "0 without an answer".

@@ -4,8 +4,8 @@ export interface Platform {
   kind: 'web' | 'android'
   audio: {
     // ends when the clip ends. id is a clip name such as 'v0101', 'hi/v0101' or 'fx/right'
-    // text is read by the device's own voice if the clip cannot play
-    play(id: string, o?: { slow?: boolean; text?: string }): Promise<void>
+    // text is read by the device's own voice if the clip cannot play. False if it was not heard
+    play(id: string, o?: { slow?: boolean; text?: string }): Promise<boolean>
     stop(): void
     // the speed of every voice, and whether the little effects sound
     tune(o: { speed: number; fx: boolean }): void

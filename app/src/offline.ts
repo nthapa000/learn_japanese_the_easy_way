@@ -18,15 +18,26 @@ async function keep(cache: Cache, url: string) {
     await cache.put(url, new Response(await r.blob(), { headers: { 'content-type': type, 'x-v': __SOUND__ } }))
 }
 
+const batches = async (cache: Cache, urls: string[]) => {
+  for (let i = 0; i < urls.length; i += AT_ONCE)
+    await Promise.all(urls.slice(i, i + AT_ONCE).map((u) => keep(cache, u)))
+}
+
+// all the sound of one mock exam, so that it can be sat with no network. True if it is all there
+export async function saveExam(qs: ExamFile['qs']): Promise<boolean> {
+  if (!('caches' in window)) return false
+  const cache = await caches.open('sound')
+  const urls = clipsOfExam(qs).map((id) => `/a/ja/${id}.mp3`)
+  await batches(cache, urls)
+  return (await Promise.all(urls.map((u) => cache.match(u)))).every(Boolean)
+}
+
 // this unit first, then the next, then the earlier ones for reviews and checks
 export async function saveUnits(n: number) {
   if (!('caches' in window)) return
   const ix = await index()
   const cache = await caches.open('sound')
-  const clips = async (urls: string[]) => {
-    for (let i = 0; i < urls.length; i += AT_ONCE)
-      await Promise.all(urls.slice(i, i + AT_ONCE).map((u) => keep(cache, u)))
-  }
+  const clips = (urls: string[]) => batches(cache, urls)
   await clips(FX.map((f) => `/a/fx/${f}.mp3`))
   const hindi = getMeaning() !== 'en' && (await import('./hindiIds.ts')).default
   // Japanese first, then the Hindi of the same lines

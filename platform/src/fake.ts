@@ -8,7 +8,7 @@ export function fake(hears: Heard = { err: 'none' }): Platform & { log: string[]
     log,
     kind: 'web',
     audio: {
-      play: async (id, o) => void log.push(`play ${id}${o?.slow ? ' slow' : ''}`),
+      play: async (id, o) => !!log.push(`play ${id}${o?.slow ? ' slow' : ''}`),
       stop: () => void log.push('stop'),
       tune: (o) => void log.push(`tune ${o.speed} ${o.fx ? 'fx' : 'no fx'}`),
       get: async (_u, f) => f?.(100),
