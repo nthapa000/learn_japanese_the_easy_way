@@ -368,3 +368,14 @@ Checks: 213 unit tests and 32 browser tests pass. Review of [#8](https://github.
 - Not done: drag was tried with a mouse only, not on a phone.
 
 <img src="img/w42-forge.png" width="220" alt="The forge with a verb and three furnaces">
+
+## 25 December: units 25 to 32 checked
+
+- All 48 word, grammar and check lessons of units 25 to 32 were played at 360 px. No errors, nothing running off the side.
+- Fixed: right answers marked wrong (sentences mixing kanji and kana, dates in digits, other word orders, a polite answer where casual was meant).
+- Fixed: wrong choices that were also right, and tiles that glued two parts together.
+- Still marked wrong although right: some orders, such as 日本へ来年行くつもりです, and 猫と犬で made with a spare tile.
+- Not done: story lessons are not built for these units, the review screen was not played, no sound was listened to.
+- To confirm with a Japanese speaker: the new reply pairs, word orders and word pairs.
+
+<img src="img/w25-unit.png" width="220" alt="Word tiles in unit 28">

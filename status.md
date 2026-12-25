@@ -73,6 +73,7 @@ Updated with every pull request. The task details are in `plan.md`, the reasons 
 | W-48 | "This one is hard" | Done. In reviews only; the 30 days is my choice |
 | W-24 | Units 17 to 24 checked in the app | Done. Stories and sound not played; a Japanese speaker should confirm reply pairs and word orders |
 | W-42 | て-form forge game | Done. Drag tried with a mouse only, not by touch |
+| W-25 | Units 25 to 32 checked in the app | Done. Review screen not played; some right word orders are still marked wrong; a Japanese speaker should confirm |
 | W-29 | Settings | Done. Speed and effects not heard by a person |
 | W-22 | Tap to look up, and search | Done. Speed not tried on a phone |
 | W-45 | Meaning in Hindi, English or both | Some conversation word lists have no Hindi |
