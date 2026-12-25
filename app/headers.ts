@@ -103,7 +103,9 @@ export function safety(): Plugin {
       writeFileSync(`${out}/version.txt`, `${commit()}\n`)
     },
     // after the public pages are written
-    closeBundle() {
+    closeBundle(err?: Error) {
+      // after a failed build there is nothing to read, and the real error must show
+      if (err) return
       const got = azure(readFileSync(`${out}/_headers`, 'utf8'), readdirSync(out))
       writeFileSync(`${out}/staticwebapp.config.json`, JSON.stringify(got, null, 2) + '\n')
     },

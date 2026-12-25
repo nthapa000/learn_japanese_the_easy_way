@@ -546,3 +546,4 @@ Measured on a slowed phone and slow 4G, on a test server (not a real phone).
 - Checks: unit tests for the host file. No screen changed.
 - Not done: never run against Azure, so the addresses, the headers and going back are untried.
 
+- Review round 1: a merge could cancel the live deploy, the token was visible while building, and a failed build showed the wrong error. All three fixed.
