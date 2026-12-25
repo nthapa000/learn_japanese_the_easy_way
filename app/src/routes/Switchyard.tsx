@@ -100,6 +100,9 @@ function Round({ sents, db, v, seed, again }: Ready & { seed: string; again: () 
   const steps = useMemo(() => switchSteps(sents, seed), [sents, seed])
   const [acts, setActs] = useState<Act[]>([])
   const [missed, setMissed] = useState<number | null>(null)
+  // the step whose right sentence was asked for, which the screen then does not leave by itself
+  const [heard, setHeard] = useState<number | null>(null)
+  const points = useRef<HTMLDivElement>(null)
   const head = useRef<HTMLHeadingElement>(null)
   const form = useRef<HTMLFormElement>(null)
   const next = useRef(() => {})
@@ -108,7 +111,7 @@ function Round({ sents, db, v, seed, again }: Ready & { seed: string; again: () 
   const s = play.steps[play.at] as Part | undefined
   const open = play.phase === 'ask' || play.phase === 'hint'
   useStepFocus(form, head, play.at, play.phase)
-  const stray = useAuto(play.phase, play.at, false, () => next.current())
+  const stray = useAuto(play.phase, play.at, heard === play.at, () => next.current())
 
   const step = (a: Act) => {
     const p = act(play, a)
@@ -125,6 +128,11 @@ function Round({ sents, db, v, seed, again }: Ready & { seed: string; again: () 
       )
   }
   next.current = () => step('next')
+
+  // on a short phone the footer would cover the switches, which are needed for the second try
+  useEffect(() => {
+    if (missed !== null && open) points.current?.scrollIntoView({ block: 'nearest' })
+  }, [missed, open])
 
   const answer = (i: number) => {
     if (!s || !open || i === missed) return
@@ -185,7 +193,14 @@ function Round({ sents, db, v, seed, again }: Ready & { seed: string; again: () 
         </h1>
         <div key={s.id} className="rise flex flex-col gap-4">
           <div className="card flex flex-col items-center gap-3 border-2 border-ink text-center">
-            {said !== null && <p className="font-head font-semibold text-miss">You said</p>}
+            {said !== null && (
+              <div className="flex flex-wrap items-center justify-center gap-x-3">
+                <p className="font-head font-semibold text-miss">You said</p>
+                <button type="button" className="btn-bare underline" onClick={() => sayWrong(s, said)}>
+                  <Icon n="play" fill /> Hear it again
+                </button>
+              </div>
+            )}
             <p lang="ja" data-line className="text-2xl">
               <Ja m={s.before} gap part />
               <span className="mx-1 inline-block min-w-12 border-b-4 border-ink">
@@ -199,20 +214,32 @@ function Round({ sents, db, v, seed, again }: Ready & { seed: string; again: () 
               </span>{' '}
               <Ja m={s.after} gap part />
             </p>
-            {said !== null && (
-              <button type="button" className="btn-bare min-h-12 underline" onClick={() => sayWrong(s, said)}>
-                <Icon n="play" fill /> Hear it again
-              </button>
-            )}
             {s.q.en && (
               <div>
                 <Meaning en={s.q.en} {...(s.q.hi && { hi: s.q.hi })} {...(s.q.of && { of: s.q.of })} cls="text-xl" />
               </div>
             )}
+            {done && (
+              <button
+                type="button"
+                className="btn"
+                onClick={() => {
+                  setHeard(play.at)
+                  say(s.snd!)
+                }}
+              >
+                <Icon n="play" fill /> Hear it right
+              </button>
+            )}
           </div>
           <Track n={s.opts.length} set={set} good={done} />
           {/* sized in rem, so large text wraps them */}
-          <div role="group" aria-label="Switches" className="grid grid-cols-[repeat(auto-fit,minmax(4rem,1fr))] gap-3">
+          <div
+            ref={points}
+            role="group"
+            aria-label="Switches"
+            className="scroll-mb-28 grid grid-cols-[repeat(auto-fit,minmax(4rem,1fr))] gap-3"
+          >
             {s.opts.map((o, i) => {
               const good = done && i === s.ans
               const bad = i === missed
@@ -255,14 +282,9 @@ function Round({ sents, db, v, seed, again }: Ready & { seed: string; again: () 
           </div>
         </div>
         {done && (
-          <div className="flex flex-wrap gap-3">
-            <button type="button" className="btn flex-1" onClick={() => say(s.snd!)}>
-              <Icon n="play" fill /> Hear it right
-            </button>
-            <button type="submit" className="btn btn-main flex-1">
-              Continue
-            </button>
-          </div>
+          <button type="submit" className="btn btn-main w-full">
+            Continue
+          </button>
         )}
       </footer>
     </form>

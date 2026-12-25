@@ -2,7 +2,7 @@
 import AxeBuilder from '@axe-core/playwright'
 import { expect, test, type Page } from '@playwright/test'
 
-test.use({ viewport: { width: 360, height: 760 } })
+test.use({ viewport: { width: 360, height: 640 } })
 
 const fits = (page: Page) => page.evaluate(() => document.documentElement.scrollWidth)
 const faults = async (page: Page) => (await new AxeBuilder({ page }).analyze()).violations
@@ -45,6 +45,9 @@ test('a wrong particle is read back, and the round ends by keyboard', async ({ p
   const wrong = page.getByRole('button', { name: 'Hear it again' })
   const next = page.getByRole('button', { name: 'Continue' })
   const end = page.getByRole('heading', { name: 'Round done' })
+  const right = page.getByRole('button', { name: 'Hear it right' })
+  const free = () => page.evaluate(() => document.querySelector('form footer')!.getBoundingClientRect().top)
+  let asked = false
   let heard = false
   for (let i = 0; i < 80 && !(await end.isVisible()); i++) {
     if (await next.isVisible()) await page.keyboard.press('Enter')
@@ -57,9 +60,25 @@ test('a wrong particle is read back, and the round ends by keyboard', async ({ p
       await page.evaluate(() => (document.documentElement.style.fontSize = '200%'))
       expect(await fits(page)).toBeLessThanOrEqual(360)
       await page.evaluate(() => (document.documentElement.style.fontSize = ''))
+      // on a short phone the switches can still be reached after a miss
+      await expect(switches.first()).toBeInViewport({ ratio: 1 })
+      const low = () => switches.first().evaluate((b) => b.getBoundingClientRect().bottom)
+      await expect.poll(async () => (await free()) - (await low())).toBeGreaterThanOrEqual(0)
+    }
+    // asked for, the right sentence is heard out: the screen waits for Continue
+    if (heard && !asked && (await right.isVisible())) {
+      asked = true
+      await right.click()
+      await page.waitForTimeout(1500)
+      await expect(next).toBeVisible()
+      // and at large text most of the screen is still the question
+      await page.evaluate(() => (document.documentElement.style.fontSize = '200%'))
+      expect(await free()).toBeGreaterThan(200)
+      await page.evaluate(() => (document.documentElement.style.fontSize = ''))
+      await next.focus()
     }
     await page.waitForTimeout(100)
   }
-  expect(heard).toBe(true)
+  expect(heard && asked).toBe(true)
   await expect(page.getByText(/of 6 right at the first try/)).toBeVisible()
 })

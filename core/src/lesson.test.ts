@@ -148,6 +148,13 @@ describe('pieces', () => {
     }
     expect(gapOf({ id: 's', g: 'x', en: '', words: [], m: 'とても {暑|あつ}いです。' }, seeded('a'))).toBeNull()
   })
+  it('does not offer から between two days, which can be said too', () => {
+    const s = units.flatMap((u) => u.sents).find((s) => plain(s.m).includes('土曜日と日曜日'))!
+    for (let i = 0; i < 40; i++) {
+      const g = gapOf(s, seeded(`${i}`))!
+      if (g.opts[g.ans] === 'と') expect(g.opts).not.toContain('から')
+    }
+  })
   it('never makes more than eight tiles', () => expect(tilesOf('{a|a} b c d e f g h i j。')).toHaveLength(8))
   it('covers each kind of item in the unit check', () => {
     const k = checkLesson(units[8]!, poolOf(9), 'a')

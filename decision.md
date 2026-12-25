@@ -757,6 +757,10 @@ Each entry gives what was weighed, what was picked and why, and what it costs. E
 | Counting the day | New kind, or `lesson` line | `lesson` with `game_particle` | No database rule change | Pays points like a lesson when passed (5 of 6) |
 | Screen name in Japanese | Add one, or English only | English only | No new Japanese allowed | Less flavour than the forge |
 
+| から between two days (review round 1) | Leave; stop offering it | Not offered after 曜日と, in lessons too | 土曜日から日曜日です says the same. A Japanese speaker should confirm | One wrong choice fewer there |
+| Room on a short phone | Smaller text; move the button; scroll | "Hear it right" in the card, and the switches scrolled into view after a miss | The footer covered what had to be read or tapped | The page moves by itself after a miss |
+| "Hear it right" and auto advance | Cut off; hold the screen | Holds until Continue | The learner asked to hear it | One more tap |
+
 ### Reply, repeat aloud, say why (W-20)
 
 - "Hear it and reply" uses the unit's own conversation: the answer is the next line, the other two choices are other lines of it. It sits in the unit check, two at most. Weighed: writing new reply lines, which would be Japanese with no source. Cost: now and then a wrong line could pass as a reply.
