@@ -427,4 +427,5 @@ Measured on a slowed phone and slow 4G, on a test server (not a real phone).
 - The build now fails if a screen needs more than 200 KB of code.
 - Not met: a lesson opened before anything is saved is over the limit, and the first visit sits right on it. The automatic test allows 3.2 s on the first visit, so that a slow test machine does not fail it at random.
 - Not tried on a real phone or the real host.
-
+- Review round 1 found: the timing test ran beside other tests, and the size check missed the writing pad and four screens. Both fixed. A writing lesson is 196.7 KB, 3.3 KB under the limit.
+- The GitHub browser run is now allowed 19 minutes, not 16: recent runs took up to 15.1.

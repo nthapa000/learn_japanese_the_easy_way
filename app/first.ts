@@ -17,9 +17,15 @@ const SCREENS: Record<string, string> = {
   forge: 'Forge',
   me: 'Me',
   settings: 'Settings',
+  doubts: 'Doubts',
+  exam: 'Exam',
+  about: 'About',
+  parts: 'Parts',
 }
+// loaded with its screen when it is needed, so it counts towards that screen's limit
+const ALSO: Record<string, string> = { lesson: '/lesson/Write.tsx' }
 // these read the list of course files before they show anything
-const COURSE = ['', 'lesson', 'review', 'scenes', 'scene', 'look', 'search', 'forge', 'me']
+const COURSE = ['', 'lesson', 'review', 'scenes', 'scene', 'look', 'search', 'forge', 'doubts', 'me']
 
 export function firstLoad(): Plugin {
   return {
@@ -45,7 +51,10 @@ export function firstLoad(): Plugin {
           const own = name ? chunks.find((c) => c.facadeModuleId?.endsWith(`/routes/${name}.tsx`)) : undefined
           if (name && !own) throw new Error(`no screen called ${name}`)
           const files = own ? [...need(own.fileName)] : []
-          const code = [...new Set([...base, ...files])].map((f) => chunks.find((c) => c.fileName === f)!.code)
+          const late = ALSO[path] && chunks.find((c) => c.facadeModuleId?.endsWith(ALSO[path]!))
+          if (ALSO[path] && !late) throw new Error(`no file called ${ALSO[path]}`)
+          const counted = [...base, ...files, ...(late ? need(late.fileName) : [])]
+          const code = [...new Set(counted)].map((f) => chunks.find((c) => c.fileName === f)!.code)
           const n = [...code, ...css.map((f) => (f as Rollup.OutputAsset).source)].reduce((a, s) => a + size(s), 0)
           console.log(`first load /${path}: ${(n / 1000).toFixed(1)} KB of code`)
           if (n > LIMIT) throw new Error(`first load of /${path} is over ${LIMIT / 1000} KB`)
@@ -69,6 +78,7 @@ export function firstLoad(): Plugin {
   }
 }`
         // before the stylesheets, or the script would wait for them
+        if (!html.includes('<!-- first -->')) throw new Error('index.html has no place for the first-load script')
         return html.replace('<!-- first -->', () => `<script>${script}</script>`)
       },
     },

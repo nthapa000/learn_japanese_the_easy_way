@@ -8,7 +8,7 @@ export default defineConfig({
   testDir: './src',
   timeout: 60_000,
   // stop by ourselves before the job is cut off, so the traces are still uploaded
-  globalTimeout: process.env.CI ? 16 * 60_000 : 0,
+  globalTimeout: process.env.CI ? 19 * 60_000 : 0,
   fullyParallel: true,
   // GitHub's small machine would run one test at a time. Most of a test is waiting
   ...(process.env.CI && { workers: 2 }),

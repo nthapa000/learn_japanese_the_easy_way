@@ -7,7 +7,8 @@ test.use({ serviceWorkers: 'allow', storageState: { cookies: [], origins: [] } }
 const shown = async (page: Page) =>
   (await page.waitForFunction(() => (window as { seen?: number }).seen)).jsonValue() as Promise<number>
 
-test('quick on a slow phone, first visit and later', async ({ page }) => {
+// a timing test runs on its own, after the others
+test('quick on a slow phone, first visit and later', { tag: '@timing' }, async ({ page }) => {
   await page.addInitScript(() => {
     new MutationObserver((_, o) => {
       if (!document.querySelector('main button, a.btn-main')) return

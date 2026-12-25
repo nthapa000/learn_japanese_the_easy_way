@@ -738,6 +738,9 @@ Each entry gives what was weighed, what was picked and why, and what it costs. E
 | First visit bar in the test | 2.5 s (would fail at times); no timing; 3.2 s | 3.2 s | Keeps the gain from being lost | Weaker than the plan |
 | Tap timing | One tap; middle of three | Middle of three | A busy machine only adds time | One slow tap in three goes unnoticed; about 1 s more |
 
+| Screens left out of the size check (review round 1) | Check the main ones; check every screen and the writing pad | All | A writing lesson is 196.7 KB, not 192 | A new screen has to be added to the list |
+| GitHub browser run near its limit | Split the run; drop tests; raise the limit | 16 to 19 minutes, job 22 to 26 | Runs took 12.7 to 15.1 minutes. No change to what runs | A hung run is stopped up to 3 minutes later |
+
 ### Reply, repeat aloud, say why (W-20)
 
 - "Hear it and reply" uses the unit's own conversation: the answer is the next line, the other two choices are other lines of it. It sits in the unit check, two at most. Weighed: writing new reply lines, which would be Japanese with no source. Cost: now and then a wrong line could pass as a reply.
