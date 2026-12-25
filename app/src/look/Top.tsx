@@ -13,15 +13,18 @@ export function Top({ title, search = true }: { title: string; search?: boolean 
           <Icon n="back" />
         </button>
       ) : null}
-      <h1 className="min-w-0 flex-1 text-2xl [overflow-wrap:anywhere]">{title}</h1>
-      {search && (
-        <Link className="btn-bare" to="/search" aria-label="Search">
-          <Icon n="find" />
+      {/* as wide as its words, so at large text the buttons move down and the title stays whole */}
+      <h1 className="min-w-0 flex-auto text-2xl [overflow-wrap:anywhere]">{title}</h1>
+      <span className="ml-auto flex gap-2">
+        {search && (
+          <Link className="btn-bare" to="/search" aria-label="Search">
+            <Icon n="find" />
+          </Link>
+        )}
+        <Link className="btn-bare" to="/" aria-label="Home">
+          <Icon n="home" />
         </Link>
-      )}
-      <Link className="btn-bare" to="/" aria-label="Home">
-        <Icon n="home" />
-      </Link>
+      </span>
     </header>
   )
 }
