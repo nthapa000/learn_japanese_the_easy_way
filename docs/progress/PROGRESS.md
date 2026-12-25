@@ -581,3 +581,13 @@ Measured on a slowed phone and slow 4G, on a test server (not a real phone).
 
 ![Asking before sitting again](img/sit-again.png)
 - Checks: GitHub would not start them (billing). Run here instead: 601 unit tests and all 292 browser tests passed. Review round 2 was clean.
+
+## 26 December: save all the sound for offline use
+
+- Settings has "Without internet": one button saves the sound of every unit, scene and listening paper, with the size shown first and a progress bar.
+- If the network drops or the device is full it says so, and tapping again carries on with what is missing.
+- Not done: not tried on a real phone, where the browser may clear saved files when space runs low.
+
+![Save all sound](img/download.png)
+
+- Review: an old recording that failed to update could be reported as saved. Fixed, and round 2 was clean. Checks run here: 602 unit tests, all 295 browser tests.

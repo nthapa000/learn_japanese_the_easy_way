@@ -1,7 +1,7 @@
 import tailwindcss from '@tailwindcss/vite'
 import react from '@vitejs/plugin-react'
 import { createHash } from 'node:crypto'
-import { readdirSync, readFileSync } from 'node:fs'
+import { readdirSync, readFileSync, statSync } from 'node:fs'
 import { defineConfig } from 'vite'
 import { VitePWA } from 'vite-plugin-pwa'
 import { firstLoad } from './first.ts'
@@ -18,9 +18,16 @@ function soundVersion() {
   return h.digest('hex').slice(0, 8)
 }
 
+// shown before the learner asks for all of it
+function megabytes(d: string) {
+  const at = new URL(`../content/audio/${d}/`, import.meta.url)
+  return Math.ceil(readdirSync(at).reduce((n, f) => n + statSync(new URL(f, at)).size, 0) / 1e6)
+}
+
 export default defineConfig({
   define: {
     __SOUND__: JSON.stringify(soundVersion()),
+    __MB__: JSON.stringify({ ja: megabytes('ja'), hi: megabytes('hi') }),
     // the lines that have a Hindi recording, so no other is asked for
     __HINDI__: JSON.stringify(
       readdirSync(new URL('../content/audio/hi/', import.meta.url)).map((f) => f.replace('.mp3', '')),

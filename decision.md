@@ -226,6 +226,18 @@ Answered: not finished. Most of the rest needs the owner; small left-overs are b
 
 GitHub would not start its checks (billing or spending limit). Decided by the owner: tests run locally, and a pull request is merged when all of them pass here.
 
+**P39, 26 December 2026**
+
+> but still do PR review if problem test them locally only
+
+Kept: every pull request is reviewed and the review posted; tests run locally.
+
+**P40, 26 December 2026**
+
+> go
+
+Start on the offline download, the first of the items offered.
+
 ## 2. Decisions
 
 | No. | Decision | Why | From |
@@ -1007,4 +1019,12 @@ Each entry gives what was weighed, what was picked and why, and what it costs. E
 | "Sit it again" | Keep past reports, or ask first | Ask with a second tap | Small, and stops a report going in one tap | Old reports are still not kept |
 | Time running out | A pop-up, or a line on the next screen | A line on the next screen | Nothing to close, and it is where the learner lands | Not said again after a reload |
 | んを in romaji | A space, or nothing | A space | を is its own particle | None |
+
+### Saving all the sound (plan 11.6)
+
+| Choice | What was weighed | Picked | Why | Cost |
+|---|---|---|---|---|
+| What is offered | A button per unit or world, or one for everything | One button for everything | Lessons near the learner are already saved; the rest is a one time thing | No way to save only a part |
+| The size shown | Counted on the device, or at build time | At build time, from the clip files | Shown before anything is loaded | Effect sounds and the few unused clips make it approximate |
+| Hindi | Always, or only if meanings show Hindi | Only if Hindi is shown | It is the larger half | Turning Hindi on later needs a second tap on the button |
 

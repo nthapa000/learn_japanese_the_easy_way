@@ -3,7 +3,7 @@ import { existsSync } from 'node:fs'
 import { resolve } from 'node:path'
 import { expect, it } from 'vitest'
 import { load, make } from '../../content/src/make.ts'
-import { clipsOf, clipsOfExam, clipsOfTalk } from './offline.ts'
+import { clipsOf, clipsOfCourse, clipsOfExam, clipsOfTalk } from './offline.ts'
 
 const root = resolve(import.meta.dirname, '../..')
 const { index, files } = make(load(resolve(root, 'content')))
@@ -44,4 +44,16 @@ it('lists every sound of a listening paper, and each one has a file', () => {
   expect(ids).toEqual(expect.arrayContaining(['x0_44-s', 'x0_44-1', 'x0_57-o3', 'x0_62-q']))
   expect(ids.length).toBe(new Set(ids).size)
   for (const id of ids) expect(existsSync(resolve(root, `content/audio/ja/${id}.mp3`)), id).toBe(true)
+})
+
+it('lists the whole course once each: units, scenes and listening papers', () => {
+  const read = <T>(id: string) => JSON.parse(files[index.files[id]!]!) as T
+  const talks = index.scenes.map((s) => read<Talk>(s.id))
+  const exams = index.exams.map((e) => read<ExamFile>(e.id).qs)
+  const all = clipsOfCourse(units, talks, exams)
+  expect(all.length).toBe(new Set(all).size)
+  const has = new Set(all)
+  for (const id of [...units.flatMap(clipsOf), ...talks.flatMap(clipsOfTalk), ...exams.flatMap(clipsOfExam)])
+    expect(has.has(id), id).toBe(true)
+  expect(all.filter((id) => !existsSync(resolve(root, `content/audio/ja/${id}.mp3`)))).toEqual([])
 })

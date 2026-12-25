@@ -1,6 +1,6 @@
 // saves the sound of what the learner has reached. The course itself is saved at install
 import type { ExamFile, Talk, UnitFile } from '@n5/content'
-import { clipsOf, clipsOfExam, clipsOfTalk } from '@n5/core'
+import { clipsOf, clipsOfCourse, clipsOfExam, clipsOfTalk } from '@n5/core'
 import { index } from './data.ts'
 import { getMeaning } from './meaning.ts'
 
@@ -9,13 +9,15 @@ const AT_ONCE = 6
 const FX = ['lesson', 'right', 'scene', 'streak', 'tap', 'wrong']
 
 // __SOUND__ names the recordings the app was built with, kept on each saved clip
-async function keep(cache: Cache, url: string) {
-  if ((await cache.match(url))?.headers.get('x-v') === __SOUND__) return
+// true when the copy of this build is on the device
+async function keep(cache: Cache, url: string): Promise<boolean> {
+  if ((await cache.match(url))?.headers.get('x-v') === __SOUND__) return true
   // the query skips the service worker's saved copy. The old one stays until this one arrives
   const r = await fetch(`${url}?v=${__SOUND__}`)
   const type = r.headers.get('content-type') ?? ''
-  if (r.ok && type.startsWith('audio'))
-    await cache.put(url, new Response(await r.blob(), { headers: { 'content-type': type, 'x-v': __SOUND__ } }))
+  if (!r.ok || !type.startsWith('audio')) return false
+  await cache.put(url, new Response(await r.blob(), { headers: { 'content-type': type, 'x-v': __SOUND__ } }))
+  return true
 }
 
 const batches = async (cache: Cache, urls: string[]) => {
@@ -59,5 +61,35 @@ export async function saveUnits(n: number) {
   for (const { id } of ix.scenes.filter((s) => s.easy || s.from <= n + 1)) {
     const t = (await (await fetch(`/c/${ix.files[id]}`)).json()) as Talk
     await clips(both(clipsOfTalk(t)))
+  }
+}
+
+// every sound of the course, on request. True once all of it is on the device
+export async function saveAll(told: (done: number, of: number) => void): Promise<boolean> {
+  if (!('caches' in window)) return false
+  try {
+    const ix = await index()
+    const read = async <T>(id: string) => (await (await fetch(`/c/${ix.files[id]}`)).json()) as T
+    const units = await Promise.all(ix.units.map((u) => read<UnitFile>(`unit-${u.n}`)))
+    const talks = await Promise.all(ix.scenes.map((s) => read<Talk>(s.id)))
+    const exams = await Promise.all(ix.exams.map(async (e) => (await read<ExamFile>(e.id)).qs))
+    const ids = clipsOfCourse(units, talks, exams)
+    const hindi = getMeaning() !== 'en' && (await import('./hindiIds.ts')).default
+    const urls = [
+      ...FX.map((f) => `/a/fx/${f}.mp3`),
+      ...ids.map((id) => `/a/ja/${id}.mp3`),
+      ...(hindi ? ids.filter((id) => hindi.has(id)).map((id) => `/a/hi/${id}.mp3`) : []),
+    ]
+    const cache = await caches.open('sound')
+    let all = true
+    for (let i = 0; i < urls.length; i += AT_ONCE) {
+      const got = await Promise.all(urls.slice(i, i + AT_ONCE).map((u) => keep(cache, u)))
+      all &&= got.every(Boolean)
+      told(Math.min(i + AT_ONCE, urls.length), urls.length)
+    }
+    return all
+  } catch {
+    // no network, or no room left on the device
+    return false
   }
 }
