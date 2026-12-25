@@ -283,3 +283,13 @@ Checks: 213 unit tests and 32 browser tests pass. Review of [#8](https://github.
 - Found before it could bite: the planned table would have refused every line the app sends.
 - Checks: 23 rule tests, and the same tests fail when the protection is removed. No screen changed, so no screenshot.
 - Not done: no real Supabase project; you create it. The app does not send anything yet.
+
+## 25 December: settings
+
+- Furigana, romaji, voice speed, sound effects, daily amount, calm mode and theme, each working at once.
+- "I can't listen now" and "I can't speak now" swap the exercise instead of stopping you.
+- The review found wrong romaji for borrowed words, for example "fuooku" for "fooku". Fixed, and every katakana word in the course was run through it.
+- "Sound" turns off effects only, not the voice. Five minutes a day now means 30 reviews, not 60.
+- Not done: writing does not come back in reviews yet. Nobody has listened to the speeds.
+
+<img src="img/w29-settings-light.png" width="220" alt="Settings"> <img src="img/w29-settings-dark.png" width="220" alt="Settings in the dark theme">
