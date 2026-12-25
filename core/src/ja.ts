@@ -31,7 +31,10 @@ export const spaced = (m: string) => m.replace(MARK, '$2')
 // inside a reading mark, and a group that is only はは means mother
 const END = /([はへ])(?=[。、？！?!」…]*$)/
 const sound = (g: string) =>
-  kana(/^はは(?![ぁ-ん])/.test(g) ? g : g.replace(END, (x) => (x === 'は' ? 'わ' : 'え'))).replaceAll('を', 'お')
+  kana(/^はは(?![ぁ-ん])/.test(g) ? g : g.replace(END, (x) => (x === 'は' ? 'わ' : 'え')))
+    // ん before the particle would be written with an apostrophe, as if inside one word
+    .replace(/([んン])を/g, '$1 お')
+    .replaceAll('を', 'お')
 
 // sounds borrowed from other languages. wanakana reads the small kana as one of its own
 const LOAN = {

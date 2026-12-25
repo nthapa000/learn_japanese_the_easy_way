@@ -72,6 +72,7 @@ test('the clock keeps running, and time up hands the paper in', async ({ page })
   await page.clock.fastForward('05:00')
   await expect(page.getByRole('button', { name: 'Start the grammar and reading paper' })).toBeVisible()
   await expect(page.getByText('not timed')).toBeVisible()
+  await expect(page.getByText('Time ran out')).toBeVisible()
 })
 
 test('flags, the question list, no marks, and a warning for gaps', async ({ page }) => {
@@ -206,6 +207,9 @@ test('the mistake review waits for its mock, then counts as done', async ({ page
   await expect(page.getByText(/In all \d+ of 180/)).toBeVisible()
   // starting it again must not lose the last finished one
   await page.getByRole('button', { name: 'Sit it again' }).click()
+  await expect(page.getByRole('alert')).toContainText('takes this report off the screen')
+  await page.screenshot({ path: '../docs/progress/img/sit-again.png' })
+  await page.getByRole('button', { name: 'Yes, start again' }).click()
   await expect(page.getByRole('button', { name: 'Start the vocabulary paper' })).toBeVisible()
   await page.goto('/exam/u36l02')
   await expect(page.getByRole('heading', { name: /^What you missed/ })).toBeVisible()

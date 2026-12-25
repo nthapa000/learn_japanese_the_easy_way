@@ -84,3 +84,10 @@ describe('a line in more than one script', () => {
       }),
     ))
 })
+
+describe('particle を in romaji', () => {
+  it('keeps ん and the particle を apart with a space, not an apostrophe', () => {
+    expect(latin('チェックインを')).toBe('chekkuin o')
+    expect(latin('ほんを')).toBe('hon o')
+  })
+})

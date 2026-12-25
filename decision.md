@@ -210,6 +210,16 @@ Answered: about 15% of the web tasks; most of the rest needs the owner.
 
 Answered: nothing is broken. The starter voice is robotic; a better one needs a Google Cloud key, then a listen by ear.
 
+**P36, 26 December 2026**
+
+> what is current status??
+
+**P37, 26 December 2026**
+
+> keep on building is building done??
+
+Answered: not finished. Most of the rest needs the owner; small left-overs are being fixed meanwhile.
+
 ## 2. Decisions
 
 | No. | Decision | Why | From |
@@ -983,4 +993,12 @@ Each entry gives what was weighed, what was picked and why, and what it costs. E
 | Where its Japanese comes from | New menus and signs, or words and sentences already in the course | Only ids of existing words and sentences (`content/use.json`) | No line without a source | Reads more like picking the right note than a real menu or sign |
 | What the learner does | Typing, speaking, or picking | Read the lines, pick the one the situation calls for; a wrong one says what it means | One screen works for all 32 units | Only reading is practised |
 | Its place | An extra, or a row after the unit check | A row, numbered like any lesson | Shows on Home and is kept like any lesson | The next unit waits for it |
+
+### Small left-overs (26 December)
+
+| Choice | What was weighed | Picked | Why | Cost |
+|---|---|---|---|---|
+| "Sit it again" | Keep past reports, or ask first | Ask with a second tap | Small, and stops a report going in one tap | Old reports are still not kept |
+| Time running out | A pop-up, or a line on the next screen | A line on the next screen | Nothing to close, and it is where the learner lands | Not said again after a reload |
+| んを in romaji | A space, or nothing | A space | を is its own particle | None |
 

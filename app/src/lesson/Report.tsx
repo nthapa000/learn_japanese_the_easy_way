@@ -1,7 +1,7 @@
 // the result of a mock: two sections against their pass marks, and every wrong answer with its reason
 import { weak, type Wrong, type report, type Standing } from '@n5/core'
 import type { Word } from '@n5/content'
-import type { RefObject } from 'react'
+import { useState, type RefObject } from 'react'
 import { Link } from 'react-router'
 import { Chochi } from '../parts/Chochi.tsx'
 import { Ja } from '../parts/Ja.tsx'
@@ -14,16 +14,25 @@ const SAY: Record<Standing, [string, string]> = {
 }
 
 interface Props {
+  // the clock handed the last paper in
+  out?: boolean
   r: ReturnType<typeof report>
   words: readonly Word[]
   head: RefObject<HTMLHeadingElement | null>
   again?: () => void
 }
 
-export function Report({ r, words, head, again }: Props) {
+export function Report({ r, words, head, again, out }: Props) {
   const back = weak(r.wrong, words).length
+  // one tap must not throw the report away
+  const [sure, setSure] = useState(false)
   return (
     <main className="page">
+      {out && (
+        <p role="status" className="text-center font-semibold">
+          Time ran out, so the paper was handed in.
+        </p>
+      )}
       {r.one ? (
         <div className="flex flex-col items-center gap-2 text-center">
           <Chochi pose="cheer" size={140} />
@@ -75,9 +84,10 @@ export function Report({ r, words, head, again }: Props) {
           ))}
         </section>
       )}
+      {again && sure && <p role="alert">Starting again takes this report off the screen.</p>}
       {again && (
-        <button type="button" className="btn w-full" onClick={again}>
-          Sit it again
+        <button type="button" className="btn w-full" onClick={sure ? again : () => setSure(true)}>
+          {sure ? 'Yes, start again' : 'Sit it again'}
         </button>
       )}
       <Link className="btn btn-main w-full" to="/">
