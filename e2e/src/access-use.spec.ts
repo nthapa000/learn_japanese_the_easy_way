@@ -150,6 +150,8 @@ test('a joined pair and a wrong one differ by colour, icon, words and sound', as
     const joined = await left.nth(0).isDisabled()
     const mark = joined ? left.nth(0) : m
     seen.add(await colour(mark))
+    // each is coloured, not left as a word nobody has tried
+    expect(await colour(mark)).not.toBe(await colour(left.nth(1)))
     await expect(mark.locator('svg')).toBeVisible()
     await expect(mark).toContainText(joined ? 'Right answer' : 'Not this one')
     await expect(page.getByText(joined ? /Matched|All joined/ : 'Not a pair')).toBeVisible()
@@ -273,7 +275,7 @@ test('a scene marks only what was judged, speaks Hindi, and keeps the keyboard',
       onend?: () => void
       start() {
         setTimeout(() => {
-          this.onerror?.({ error: 'no-speech' })
+          this.onerror?.({ error: (window as unknown as { deaf?: string }).deaf ?? 'no-speech' })
           this.onend?.()
         }, 50)
       }
@@ -294,6 +296,8 @@ test('a scene marks only what was judged, speaks Hindi, and keeps the keyboard',
     const tile = page.locator('[data-row="bank"] button:enabled')
     if (!hinted && (await hint.isVisible())) {
       hinted = true
+      // a turn does not open on a Check that cannot be pressed yet, which is past the tiles
+      await expect(main).not.toBeFocused()
       await tile.last().click()
       await main.click()
       await hint.click()
@@ -307,6 +311,11 @@ test('a scene marks only what was judged, speaks Hindi, and keeps the keyboard',
   await expect(page.locator('[data-told] [lang="hi"]')).toHaveText(/[ऀ-ॿ]/)
   await speak.press('Enter')
   await expect(said).toContainText('did not catch')
+  await held(page)
+  // a refused microphone takes the Speak button away
+  await page.evaluate(() => ((window as unknown as { deaf: string }).deaf = 'not-allowed'))
+  await speak.press('Enter')
+  await expect(said).toContainText('not allowed')
   await held(page)
   await page.getByRole('button', { name: 'Show my line' }).click()
   await expect(said).toContainText('Compare it')

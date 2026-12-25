@@ -191,10 +191,11 @@ function Theatre({ t, v, short, next: after, db, english: was }: Ready) {
   useEffect(() => {
     // Next becomes a Check that cannot be pressed yet, and would drop the keyboard a moment later
     const on = document.activeElement
-    const free = !on || on === document.body || on.matches(':disabled')
-    if (main.current && !main.current.disabled) main.current.focus({ preventScroll: true })
+    const free = !on || on === document.body || on.matches(':disabled, [aria-disabled="true"]')
+    const go = main.current
+    if (go && go.getAttribute('aria-disabled') !== 'true') go.focus({ preventScroll: true })
     else if (free) head.current?.focus({ preventScroll: true })
-  }, [key, turn.shown, hush])
+  }, [key, turn.shown, hush, mic])
   useEffect(() => {
     const on = document.activeElement
     if (turn.bad.length && (on === document.body || on?.matches(':disabled')))
