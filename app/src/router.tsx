@@ -1,14 +1,15 @@
 import { createBrowserRouter, Outlet } from 'react-router'
+import { Component as Home } from './routes/Home.tsx'
 import { Oops } from './routes/Oops.tsx'
 
-// each screen is its own file and loads only when it is opened
+// each screen is its own file and loads only when it is opened. Home is what is opened first, so it comes at once
 export const router = createBrowserRouter([
   {
     element: <Outlet />,
     errorElement: <Oops />,
     hydrateFallbackElement: <p role="status">Loading</p>,
     children: [
-      { path: '/', lazy: () => import('./routes/Home.tsx') },
+      { path: '/', Component: Home },
       { path: '/start', lazy: () => import('./routes/Start.tsx') },
       { path: '/lesson/:id', lazy: () => import('./routes/Lesson.tsx') },
       { path: '/review', lazy: () => import('./routes/Review.tsx') },
