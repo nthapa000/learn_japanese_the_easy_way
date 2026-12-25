@@ -9,13 +9,15 @@ const AT_ONCE = 6
 const FX = ['lesson', 'right', 'scene', 'streak', 'tap', 'wrong']
 
 // __SOUND__ names the recordings the app was built with, kept on each saved clip
-async function keep(cache: Cache, url: string) {
-  if ((await cache.match(url))?.headers.get('x-v') === __SOUND__) return
+// true when the copy of this build is on the device
+async function keep(cache: Cache, url: string): Promise<boolean> {
+  if ((await cache.match(url))?.headers.get('x-v') === __SOUND__) return true
   // the query skips the service worker's saved copy. The old one stays until this one arrives
   const r = await fetch(`${url}?v=${__SOUND__}`)
   const type = r.headers.get('content-type') ?? ''
-  if (r.ok && type.startsWith('audio'))
-    await cache.put(url, new Response(await r.blob(), { headers: { 'content-type': type, 'x-v': __SOUND__ } }))
+  if (!r.ok || !type.startsWith('audio')) return false
+  await cache.put(url, new Response(await r.blob(), { headers: { 'content-type': type, 'x-v': __SOUND__ } }))
+  return true
 }
 
 const batches = async (cache: Cache, urls: string[]) => {
@@ -79,13 +81,13 @@ export async function saveAll(told: (done: number, of: number) => void): Promise
       ...(hindi ? ids.filter((id) => hindi.has(id)).map((id) => `/a/hi/${id}.mp3`) : []),
     ]
     const cache = await caches.open('sound')
+    let all = true
     for (let i = 0; i < urls.length; i += AT_ONCE) {
-      await Promise.all(urls.slice(i, i + AT_ONCE).map((u) => keep(cache, u)))
+      const got = await Promise.all(urls.slice(i, i + AT_ONCE).map((u) => keep(cache, u)))
+      all &&= got.every(Boolean)
       told(Math.min(i + AT_ONCE, urls.length), urls.length)
     }
-    // one look at the list is far quicker than asking for each
-    const have = new Set((await cache.keys()).map((r) => new URL(r.url).pathname))
-    return urls.every((u) => have.has(u))
+    return all
   } catch {
     // no network, or no room left on the device
     return false

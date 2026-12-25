@@ -6,6 +6,7 @@ import { Link } from 'react-router'
 import { index } from '../data.ts'
 import { Hear } from '../lesson/Hear.tsx'
 import { getMeaning, LANGS, setMeaning } from '../meaning.ts'
+import { saveAll } from '../offline.ts'
 import { Ja } from '../parts/Ja.tsx'
 import { Meaning } from '../parts/Meaning.tsx'
 import { setPrefs, usePrefs, type Prefs } from '../prefs.ts'
@@ -175,7 +176,6 @@ function Download({ mb }: { mb: number }) {
   const busy = Array.isArray(at)
   const go = async () => {
     setAt([0, 0])
-    const { saveAll } = await import('../offline.ts')
     setAt((await saveAll((n, of) => setAt([n, of]))) ? 'done' : 'failed')
   }
   return (

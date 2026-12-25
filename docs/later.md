@@ -18,3 +18,4 @@
 - Score report: meaning questions and changed verb forms are not matched to a course word (from W-39 review).
 - Build: the service worker mark reads `app/dist` by name; a changed output folder would ship it unmarked (from F-09 review).
 - A game for each unit, as named in units.json (Lantern Match, Day Planner and others). Only three games are built.
+- Save all sound: leaving Settings does not stop it, and coming back shows an idle button. Keep the run and its progress outside the screen (from the download review).
