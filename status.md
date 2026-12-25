@@ -70,6 +70,7 @@ Updated with every pull request. The task details are in `plan.md`, the reasons 
 | W-26 | Unit check and test-out | Done. Not timed with a person |
 | W-32 | Mascot and small sounds | Done. Sounds not heard by a person |
 | W-28 | Progress page | Done. "Learned by heart" and the order of the weakest ten need your yes |
+| W-48 | "This one is hard" | Done. In reviews only; the 30 days is my choice |
 | W-29 | Settings | Done. Speed and effects not heard by a person |
 | W-22 | Tap to look up, and search | Done. Speed not tried on a phone |
 | W-45 | Meaning in Hindi, English or both | Some conversation word lists have no Hindi |
