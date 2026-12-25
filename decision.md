@@ -632,6 +632,19 @@ Each entry gives what was weighed, what was picked and why, and what it costs. E
 | Streak moment | Every day, or only when a run grows | Only when a run grows, on a passed ending | Nothing on day one. A failed lesson still counts for the streak but says nothing about it |
 | Summary tests | Browser lessons by trial, or a component test | Component test (`app/src/summary.test.tsx`); browser spec is 4 tests, about 5 s | The wiring from a finished lesson to the streak moment has no browser test (review has one) |
 
+### "This one is hard" (W-48)
+
+| Weighed | Picked | Why | Cost |
+|---|---|---|---|
+| Rewrite the due day at each mark (as inherited); or apply the mark once after the whole log | Apply once, keeping the real due day in `plain` | Taking the mark off cannot lose a skip, a unit check miss or a re-add. Skills that open later are covered with no extra code | Two more card fields (`plain`, `wait`) and a few lines to go on from a snapshot |
+| Count it as a miss or a lower grade; change the recall target; halve the wait | Halve the wait | "Without counting it as wrong". Easy to explain and undo | Later reviews come early, so the scheduler grows the wait more slowly, also after the month |
+| Mark lasts until removed; or for a while | 30 days | The task says "for a while". 30 is my number | A still-hard item has to be marked again |
+| Mark one skill; or the whole item | Whole item | The learner thinks of the word, not the skill | More extra reviews than one skill would give |
+| Halve from the day of marking; or from the last review, never before the next day | From the last review, not before the next day | A marked card does not return the same day | An old long wait can come due the very next day |
+| Toggle with `aria-pressed`; or `role="switch"` | Switch | The browser tests find answer options by `aria-pressed` | A screen reader says on/off, not pressed |
+| Walk a lesson in the browser test; or seed two cards | Seed | The GitHub suite is near its time limit | The test does not go from a lesson to the mark |
+| Switch in reviews only, or in lessons too | Reviews only | A mark matters where cards come back | A word cannot be marked while it is first learned |
+
 ### Reply, repeat aloud, say why (W-20)
 
 - "Hear it and reply" uses the unit's own conversation: the answer is the next line, the other two choices are other lines of it. It sits in the unit check, two at most. Weighed: writing new reply lines, which would be Japanese with no source. Cost: now and then a wrong line could pass as a reply.
