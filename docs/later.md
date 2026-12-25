@@ -9,7 +9,6 @@
 - Progress page: show the streak and points (worked out by K-07, not in the W-28 list; points are shown nowhere yet).
 - Screen reader: furigana may be read twice (the word, then its reading). Listen on NVDA, VoiceOver and TalkBack before changing it (from W-30).
 - The error page and the "not here" page are plain, with small touch targets (from W-30).
-- The "daily amount" settings test can fail once on a slow runner: it reloads before the save has landed (seen 25 December).
 - Speed: a lesson opened cold (no saved copy yet) takes about 4 s on slow 4G at unit 1 and 5.5 s at unit 10, as it asks for every earlier unit (from W-31).
 - Speed: the Japanese body font (two files, about 375 KB) starts loading with the first screen. A smaller first subset would leave more room (from W-31).
 - Speed: load wanakana and the lesson builder only where Japanese is checked or written, about 12 KB less on the first screen. It needs a few things in core moved apart (from W-31).
