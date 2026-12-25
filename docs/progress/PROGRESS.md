@@ -548,3 +548,13 @@ Measured on a slowed phone and slow 4G, on a test server (not a real phone).
 
 - Review round 1: a merge could cancel the live deploy, the token was visible while building, and a failed build showed the wrong error. All three fixed.
 - Review round 2: the error could still be hidden when the header step itself failed. Fixed.
+
+## 26 December: the scene lessons
+
+- The 32 "Scene and game" rows in units 1 to 32 said "Coming". Each now plays the unit's short talk, then leads on to the unit check.
+- Units 1 to 8 have two takes with romaji; later units have all four.
+- Checks: unit tests; story, lesson, home, flow, test-out and scene browser tests. The end screen was checked at 360 px, dark theme and 200% text.
+- Not done: the games named for each unit are not built. Nobody has heard these talks.
+
+<img src="img/story-end.png" width="260" alt="The end of a unit's scene: a clean run, a tip and a Continue button">
+
