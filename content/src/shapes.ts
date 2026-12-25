@@ -166,6 +166,20 @@ export const Rules = z.object({
   rules: z.array(z.object({ id, title: z.string(), rule: z.string(), pairs: z.array(z.array(z.string()).length(4)) })),
   look_alike_sets: z.array(z.array(z.string())),
 })
+// readings from 1 up, for the konbini game
+export const Counters = z.array(
+  z.object({
+    counter: z.string(),
+    kana: kanaOnly,
+    counts: z.string(),
+    readings: z.array(z.string()).min(10),
+    irregular: z.array(z.number()),
+  }),
+)
+export const Numbers = z.object({
+  hundreds: z.record(z.string(), kanaOnly),
+  thousands: z.record(z.string(), kanaOnly),
+})
 // some verbs have no wish form, such as to rain, so a form may be empty
 export const Forms = z.array(
   z.object({
