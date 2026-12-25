@@ -18,6 +18,7 @@ export const router = createBrowserRouter([
       { path: '/look/:kind/:id', lazy: () => import('./routes/Look.tsx') },
       { path: '/search', lazy: () => import('./routes/Search.tsx') },
       { path: '/forge', lazy: () => import('./routes/Forge.tsx') },
+      { path: '/switchyard', lazy: () => import('./routes/Switchyard.tsx') },
       { path: '/doubts', lazy: () => import('./routes/Doubts.tsx') },
       { path: '/me', lazy: () => import('./routes/Me.tsx') },
       { path: '/settings', lazy: () => import('./routes/Settings.tsx') },

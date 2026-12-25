@@ -741,6 +741,26 @@ Each entry gives what was weighed, what was picked and why, and what it costs. E
 | Screens left out of the size check (review round 1) | Check the main ones; check every screen and the writing pad | All | A writing lesson is 196.7 KB, not 192 | A new screen has to be added to the list |
 | GitHub browser run near its limit | Split the run; drop tests; raise the limit | 16 to 19 minutes, job 22 to 26 | Runs took 12.7 to 15.1 minutes. No change to what runs | A hung run is stopped up to 3 minutes later |
 
+### Particle switchyard (W-41)
+
+| Choice | Weighed | Picked | Why | Cost |
+|---|---|---|---|---|
+| Which sentences | All in reached units, or only rules met | Rules met up to the furthest lesson taken | Follows the forge; skipping ahead keeps earlier ones | Early rounds are short |
+| Round size | All, or a short set | 6 | Same as the forge | Many sentences wait |
+| Mix | Pure random, or turns by particle | A turn per right particle | は would fill the round | Not in proportion to the course |
+| When it opens | Unit files, or the log | A unit 9+ lesson in the log | Home loads no unit files; a test ties 9 to the content | Unit number is a constant |
+| Input | Set then send, or one tap | One tap sets and judges | Same as the forge, fewer steps | A slip counts as a miss |
+| Sound of a wrong one | New clips, or device voice | Device voice, written form of the sentence | No clips exist for wrong sentences | Depends on the device; one request for a missing clip file first |
+| Where "You said" goes | Box in the footer, or the card | On the card, plus a hidden line for screen readers | The footer box covered the switches | Once the answer is shown after two misses, the card still shows the wrong line and the right one is in the footer |
+| Sound of a right one | Play the sentence, or the effect | The effect, with "Hear it right" button | Moving on after 1 s would cut the sentence | With auto-advance on, the button shows only briefly |
+| Second miss | End there, or repeat at the end | Repeat at the end, unscored | What the shared player does | Round can run past 6 |
+| Counting the day | New kind, or `lesson` line | `lesson` with `game_particle` | No database rule change | Pays points like a lesson when passed (5 of 6) |
+| Screen name in Japanese | Add one, or English only | English only | No new Japanese allowed | Less flavour than the forge |
+
+| から between two days (review round 1) | Leave; stop offering it | Not offered after 曜日と, in lessons too | 土曜日から日曜日です says the same. A Japanese speaker should confirm | One wrong choice fewer there |
+| Room on a short phone | Smaller text; move the button; scroll | "Hear it right" in the card, and the switches scrolled into view after a miss | The footer covered what had to be read or tapped | The page moves by itself after a miss |
+| "Hear it right" and auto advance | Cut off; hold the screen | Holds until Continue | The learner asked to hear it | One more tap |
+
 ### Reply, repeat aloud, say why (W-20)
 
 - "Hear it and reply" uses the unit's own conversation: the answer is the next line, the other two choices are other lines of it. It sits in the unit check, two at most. Weighed: writing new reply lines, which would be Japanese with no source. Cost: now and then a wrong line could pass as a reply.
