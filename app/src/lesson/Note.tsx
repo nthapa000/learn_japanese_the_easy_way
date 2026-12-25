@@ -2,13 +2,14 @@
 import type { Sent } from '@n5/content'
 import { bits, type Point } from '@n5/core'
 import { useRef } from 'react'
-import { Ja } from '../parts/Ja.tsx'
 import { Meaning } from '../parts/Meaning.tsx'
+import { Tap } from '../parts/Tap.tsx'
+import { Bridge } from './Bridge.tsx'
 import { Hear } from './Hear.tsx'
 
 const Example = ({ s }: { s: Sent }) => (
   <div data-example className="rounded-2xl bg-soft p-3">
-    <Ja m={s.m} gap className="text-xl" />
+    <Tap m={s.m} gap className="text-xl" />
     <p>
       <Meaning en={s.en} {...(s.hi && { hi: s.hi, of: s.id })} />
     </p>
@@ -27,6 +28,7 @@ export function Note({ g, ex }: Point) {
       </p>
       <p className="font-head text-xl font-bold">{g.en}</p>
       <p>{g.form}</p>
+      {g.hi && <Bridge hi={g.hi} />}
       <p data-trap>
         <span className="font-head font-semibold">Watch out: </span>
         {/* readings above, and the English left to wrap as English */}

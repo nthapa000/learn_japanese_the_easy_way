@@ -56,6 +56,8 @@ export function make(d: Pack): Made {
     // no kanji is taught in the first eight units
     w: v.unit <= 8 ? v.kana : v.display,
     k: v.kana,
+    // so a word written in kana can still be found by its kanji
+    ...(v.word !== (v.unit <= 8 ? v.kana : v.display) && { h: v.word }),
     en: v.meaning,
     ...hi(v.id, v.meaning),
     pos: v.pos,

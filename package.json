@@ -14,6 +14,7 @@
     "lint": "eslint . && prettier --check .",
     "fix": "eslint . --fix && prettier --write .",
     "test": "vitest run",
+    "rules": "vitest run --root . --config supabase/vitest.config.ts",
     "e2e": "pnpm --filter @n5/e2e e2e",
     "content": "python3 tools/content/check.py && node content/src/build.ts",
     "check": "pnpm types && pnpm lint && pnpm test && pnpm content && pnpm build"

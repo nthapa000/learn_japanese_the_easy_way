@@ -10,16 +10,18 @@ interface Props {
   className?: string
   // it sits inside a button, so it can have no button of its own
   still?: boolean
+  // one piece of a longer line, which writes the latin letters once for all of it
+  part?: boolean
 }
 
-export function Ja({ m, gap = false, furi, className = '', still = false }: Props) {
+export function Ja({ m, gap = false, furi, className = '', still = false, part = false }: Props) {
   const p = usePrefs()
   const mode = furi ?? p.furi
   // the line that was opened, so the next one starts hidden again
   const [seen, setSeen] = useState('')
   const open = seen === m
   const show = mode === 'on' || (mode === 'tap' && open)
-  const roma = p.romaji ? latin(m) : ''
+  const roma = p.romaji && !part ? latin(m) : ''
   // each word group stays whole at the end of a line
   const body = groups(m).map((g, k) => (
     <span key={k} className={gap ? 'mr-[0.35em] inline-block' : 'inline-block'}>

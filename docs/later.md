@@ -6,3 +6,4 @@
 - At 200% text on a 360 px screen, the meanings column of the matching game breaks one letter per line. One column at large text would fix it.
 - Settings: a switch for the number-key shortcuts in lessons (WCAG 2.1.4, promised in decision.md under W-03). Not in the W-29 list.
 - Writing comes back in reviews, as a choice in settings. It needs the pad to judge and lessons to make write cards first.
+- Look up: take a word out of reviews again from its page (from W-22).

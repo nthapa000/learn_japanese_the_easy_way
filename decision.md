@@ -126,6 +126,18 @@ Answers to the follow-up questions:
 
 > you can work upto 5 agents parallely its fine
 
+**P21, 25 December 2026**
+
+> hey i am switching to claud duet now
+
+Done: unfinished work saved to wip branches, a handover note written, agents stopped.
+
+**P22, 25 December 2026**
+
+> you start again friend you can run as many agent you want to run in parallely start immediately
+
+Done: eight builders started. Not more, because the machine has two processors.
+
 ## 2. Decisions
 
 | No. | Decision | Why | From |
@@ -458,10 +470,40 @@ Each entry gives what was weighed, what was picked and why, and what it costs. E
 - Afterwards the learner's own lines sit on the model, one stroke at a time. Weighed: two pads side by side, too small on a phone. Cost: one tap for each stroke.
 - Writing is still not scored and makes no review card.
 
+### Hindi beside each grammar point (W-46)
+
+- The Hindi comparison is open for people who chose Hindi or both, and closed but one tap away for English only. Weighed: always open, or hidden for English only. Cost: closing it is not remembered.
+- Headings, the "same or not" line and the note stay in English even for Hindi only, because the map has no Hindi note and none may be written.
+- Two boxes side by side that wrap when text is large. Weighed: a two-column grid, too narrow at 200% text.
+- Each Japanese or Hindi run gets its own language tag by script, for the right font and screen reader voice. Weighed: one tag for each box, wrong for mixed lines.
+- "These work the same way" and "These two do not match" are said in words, not colour, since blue and orange already mean right and wrong.
+- The map's own example sentence is not shown; the card already has two.
+
+### Tap to look up, and search (W-22)
+
+- Tapped words are found by the longest match against the course's words and verb and adjective forms. Weighed: word ids in the content (conversation lines have none) or a tokenizer package (too big). Cost: only course words are tappable, and a word written in kana can be read as another that sounds the same.
+- Words cannot be tapped before a question is answered, or in a scene while the meaning is hidden, so answers are not given away.
+- "Add to my reviews" makes the word due the next day. Words and kanji are asked to read, grammar to produce. A review of a word from a later unit may ask kanji not yet taught.
+- Search reads all the unit files already saved on the device. Verb and adjective forms match from their start, never from the middle, or an ending like ます would match every verb.
+- The 50 ms limit is kept. After review the timed test runs alone, after the other browser tests, with no retries. It measures a test machine, not a phone.
+
 ### Working with several agents (from 25 December)
 
 - At most five agents at once (three at first, raised the same day), builders and reviewers together. Builders work on tasks that touch different screens, each in its own copy of the code and on its own test port. Pull requests, review posts and merges stay one at a time.
 - Cost: the machine has two processors, so browser tests run slower side by side, and a later merge may need conflicts sorted out.
+
+### Server and action table (B-01)
+
+| Weighed | Picked | Why | Cost |
+|---|---|---|---|
+| A new migration, or editing 0001 | A new one, 0002 | Numbered history stays as written | Two files to apply |
+| Content version as text, or the app sending a number | Text | The app sends a hash, which the old number column would have refused | Versions cannot be put in order |
+| The server's default grants, or removing all first | Remove all, then allow read and add | Old and new projects end up the same | Four lines of SQL |
+| A local Postgres with a stand-in sign-in, PGlite, or Supabase's own tools | Local Postgres | No new package and no Docker | Real sign-in is not tested |
+| Rules inside `pnpm check`, or apart | Apart, `pnpm rules` | `pnpm check` must work with no Postgres | Easy to forget locally; CI runs it |
+| A step in the check job, or a new job | A step | That job already gates merging | Every run also starts Postgres |
+
+- After review: the version, item and skill are capped at 64 bytes, as one row could hold 20 million characters. The longest id in the content is far below that. The tests now send a forged line without "skip if present", which had hidden a broken insert rule.
 
 ### Reply, repeat aloud, say why (W-20)
 

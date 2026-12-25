@@ -5,6 +5,7 @@ import { flushSync } from 'react-dom'
 import { Ja } from '../parts/Ja.tsx'
 import { Meaning } from '../parts/Meaning.tsx'
 import { Opt, type Mark } from '../parts/Opt.tsx'
+import { Tap } from '../parts/Tap.tsx'
 import { Hear, say } from './Hear.tsx'
 
 export type Answer = number | string | number[] | null
@@ -45,6 +46,9 @@ export function Ask({ s, phase, val, missed, onVal }: Props) {
               <span lang="ja" className="text-8xl" style={{ fontFamily: 'var(--font-klee)' }}>
                 {s.q.m}
               </span>
+            ) : done ? (
+              // tapping a word would give the answer away, so only afterwards
+              <Tap m={s.q.m} className="text-3xl" />
             ) : (
               <Ja m={s.q.m} className="text-3xl" />
             ))}

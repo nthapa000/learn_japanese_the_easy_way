@@ -14,6 +14,8 @@ Updated with every pull request. The task details are in `plan.md`, the reasons 
 
 ## Waiting for the owner
 
+- B-01: create the Supabase project and apply `supabase/migrations` (both files).
+
 - [x] Put the Sarvam key in `.env`
 - [ ] Run `python tools/sarvam/make_hindi.py` once more, to make the sound of the 382 corrected lines (C-13)
 - [ ] Cloudflare account and token, for a public preview (F-09)
@@ -56,9 +58,12 @@ Updated with every pull request. The task details are in `plan.md`, the reasons 
 | W-09 | Trace exercise | Done |
 | W-10 | Feedback sheet | Done. The one second is not yet tried by a person |
 | W-17 | Grammar notes | Done. 21 points have one example |
+| B-01 | Server and action table | Done in the repo. No Supabase project yet |
 | W-18 | Change the form, find the star | Done. Only four star questions until the exam papers are built |
 | W-19 | Write from memory | Done. Not yet tried with a finger or pen |
 | W-20 | Reply, repeat aloud, say why | Done. Repeat aloud is by ear, no recording |
+| W-46 | Hindi beside each grammar point | Done. The Hindi still needs a second reader |
+| W-22 | Tap to look up, and search | Done. Speed not tried on a phone |
 | W-45 | Meaning in Hindi, English or both | Some conversation word lists have no Hindi |
 | W-16 | Whole-flow tests | Six flows at phone and laptop size |
 | W-15 | Install and offline | Units and reviews work offline. Five scenes' sound is saved. Download of other units (11.6) not built |

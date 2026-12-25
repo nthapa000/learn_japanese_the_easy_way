@@ -247,3 +247,13 @@
   animation: sway 3.2s ease-in-out infinite;
   transform-origin: 50% 0;
 }
+
+/* a word that can be looked up: a dotted line, lighter than the ink outline of a button */
+.word {
+  text-decoration: underline dotted var(--mute) 2px;
+  text-underline-offset: 0.3em;
+  border-radius: 0.25rem;
+}
+.word:active {
+  background: var(--soft);
+}

@@ -35,6 +35,8 @@ export default defineConfig({
     command: `pnpm --filter @n5/app exec vite preview --port ${port} --strictPort`,
     url,
     reuseExistingServer: !process.env.CI,
+    // asked to stop, not killed, so it clears its lock before the timed test starts its own
+    gracefulShutdown: { signal: 'SIGINT', timeout: 5_000 },
     cwd: '..',
   },
 })

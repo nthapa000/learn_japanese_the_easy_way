@@ -24,7 +24,8 @@ export function Sheet({
       ref={ref}
       aria-label={title}
       onClose={onClose}
-      onClick={(e) => e.target === ref.current && onClose()}
+      // closed by the dialog itself, which puts the keyboard back where it was. onClose follows
+      onClick={(e) => e.target === ref.current && ref.current?.close()}
       className="rise mx-auto mt-auto mb-0 w-full max-w-xl rounded-t-3xl bg-card p-0 text-ink backdrop:bg-[#1d1a4b99]"
     >
       <div className="flex max-h-[85dvh] flex-col gap-4 overflow-y-auto p-5 pb-8">

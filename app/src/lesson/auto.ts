@@ -19,6 +19,8 @@ export function useAuto(phase: Play['phase'] | undefined, at: number | undefined
   useEffect(() => {
     if (phase !== 'right' || read || calm) return
     const t = setTimeout(() => {
+      // a word being looked up holds the screen, then Continue moves on
+      if (document.querySelector('dialog[open]')) return
       moved.current = performance.now()
       run.current()
     }, WAIT)

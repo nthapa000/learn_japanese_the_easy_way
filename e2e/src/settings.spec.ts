@@ -317,6 +317,9 @@ test('a lesson with romaji on has no faults and fits large text', async ({ page 
     if (e !== seen) throw e
   })
   await expect(page.locator('main [lang="ja-Latn"]').first()).toBeVisible()
+  // a sentence whose words can be tapped writes its latin letters once, not under each word
+  const line = page.locator('main span[lang="ja"]:has(button.word)').first()
+  await expect(line.locator('[lang="ja-Latn"]')).toHaveCount(1)
   await sound(page, 'romaji')
   // the same step with readings on tap: the line has its button, and no choice gets one inside it
   await page.evaluate(() => localStorage.setItem('prefs', '{"romaji":true,"furi":"tap"}'))
