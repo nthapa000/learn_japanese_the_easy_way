@@ -38,19 +38,24 @@ export function Ask({ s, phase, val, missed, onVal }: Props) {
   useNumbers((s.t === 'pick' || s.t === 'star') && !done ? s.opts.length : 0, missed, pick)
   return (
     <div className="flex flex-col gap-4">
-      {s.t !== 'star' && (
+      {s.t !== 'star' && (s.t !== 'part' || s.q.en) && (
         <div className="card flex flex-col items-center gap-2 text-center">
+          {s.q.passage && (
+            <p lang="ja" className="w-full text-left text-xl">
+              <Ja m={s.q.passage} gap />
+            </p>
+          )}
           {s.q.m &&
             !hidden &&
             (s.q.big ? (
               <span lang="ja" className="text-8xl" style={{ fontFamily: 'var(--font-klee)' }}>
                 {s.q.m}
               </span>
-            ) : done ? (
+            ) : done && !s.q.m.includes('[') ? (
               // tapping a word would give the answer away, so only afterwards
-              <Tap m={s.q.m} className="text-3xl" />
+              <Tap m={s.q.m} className="text-3xl" gap={!!s.q.gap} />
             ) : (
-              <Ja m={s.q.m} className="text-3xl" />
+              <Ja m={s.q.m} className={s.q.gap ? 'text-2xl' : 'text-3xl'} gap={!!s.q.gap} />
             ))}
           {s.q.en && (
             <div>
@@ -114,7 +119,7 @@ export function Ask({ s, phase, val, missed, onVal }: Props) {
               {...(o.m && { lang: 'ja' })}
             >
               {o.m ? (
-                <Ja m={o.m} className="text-2xl" />
+                <Ja m={o.m} className="text-2xl" gap={!!s.q.gap} />
               ) : o.pat ? (
                 <span>
                   <span lang="ja">{o.pat}</span>: {o.en}
@@ -132,14 +137,14 @@ export function Ask({ s, phase, val, missed, onVal }: Props) {
           <p lang="ja" className="text-center text-2xl">
             <Ja m={s.before} gap />{' '}
             <span className="inline-block min-w-12 border-b-4 border-ink">
-              {typeof val === 'number' ? s.opts[val] : ''}
+              {typeof val === 'number' && <Ja m={s.opts[val]!} gap />}
             </span>{' '}
             <Ja m={s.after} gap />
           </p>
           <div className="grid grid-cols-2 gap-3">
             {s.opts.map((o, i) => (
               <Opt key={o} mark={mark(i, s.ans)} disabled={done || i === missed} onPick={() => onVal(i)} lang="ja">
-                {o}
+                <Ja m={o} gap />
               </Opt>
             ))}
           </div>

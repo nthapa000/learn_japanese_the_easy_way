@@ -36,3 +36,10 @@ It found 5 wrong items, 24 unnatural ones and 26 matters of taste. All of the fi
 - A separate reader answered all 201 without the key and with shuffled options. All 201 answers matched. It also found two questions to fix and fifteen lines that could sound better. All seventeen were changed. That reader was an AI model, not a native speaker.
 - Every reading was compared with a second reading engine, Open JTalk. The rows that differed were checked one by one.
 - Item counts follow the blueprint, which still has to be checked on jlpt.jp.
+
+## Words and grammar questions, read again for one answer each (C-08)
+
+- All 114 were read again, option by option. Two wrong options were changed, so two is what a native reader should look at first.
+- x2_23 しゅくだいは 一人(   ) しました: が gave a second sentence that can be said (one person did it). The option is now へ.
+- x0_15 かぜを ひきましたから: あそんで いました can happen at home with a cold. The option is now はしって いました, from 走る in the word list and its て form in conjugations.json.
+- The four text grammar questions of a passage shared one reason, which gave the others away. Each now has its own, in English.

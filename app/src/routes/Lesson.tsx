@@ -4,7 +4,7 @@ import {
   checkLesson,
   judge,
   newLesson,
-  starSteps,
+  examSteps,
   restore,
   results,
   score,
@@ -70,8 +70,8 @@ function Lesson({ id }: { id: string }) {
       const old = await db?.get<Saved | null>(`play:${id}`, null)
       if (off) return
       setActs(old && old.v === d.v ? old.acts : [])
-      const steps = d.star
-        ? starSteps(d.star, d.row.id)
+      const steps = d.exam
+        ? examSteps(d.exam, d.row.id)
         : d.row.kind === 'check'
           ? checkLesson(d.u, d.pool, d.row.id)
           : newLesson(d.row, d.u, d.pool)

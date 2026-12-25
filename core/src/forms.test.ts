@@ -93,12 +93,12 @@ describe('forms in reviews, and the star on the home map', () => {
     const asks = Array.from({ length: 30 }, (_, i) => reviewAsk('te_kudasai', 'recall', u, poolAt(u.n), `s${i}`)!)
     expect(asks.some((q) => q.ask.startsWith('Change to'))).toBe(true)
   })
-  it('opens the star part and leaves the other exam parts for later', () => {
+  it('opens the star part and leaves the timed paper for later', () => {
     const rows = home(index, [], '2026-12-25')
       .worlds.flatMap((w) => w.units)
       .find((x) => x.n === 34)!.lessons
     expect(rows.find((l) => l.id === 'u34l02')!.state).not.toBe('soon')
-    expect(rows.find((l) => l.id === 'u34l01')!.state).toBe('soon')
+    expect(rows.find((l) => l.id === 'u34l06')!.state).toBe('soon')
   })
 })
 
