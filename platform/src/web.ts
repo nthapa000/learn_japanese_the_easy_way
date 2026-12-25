@@ -36,8 +36,11 @@ const path = (id: string) => `/a/${id.includes('/') ? '' : 'ja/'}${id}.mp3`
 
 export function web(env: Env): Platform {
   let stop = () => {}
+  // what is sounding now
+  let live: Promise<void> | null = null
   let rec: Rec | null = null
   const kept = new Map<string, string>()
+  let tuned = { speed: 1, fx: true }
 
   // the whole clip is held in memory, so a tap never waits for the network
   async function load(id: string) {
@@ -56,9 +59,12 @@ export function web(env: Env): Platform {
     kind: 'web',
     audio: {
       play(id, o) {
+        const fx = id.startsWith('fx/')
+        // nothing is stopped, so a voice that is talking goes on. The tap is only a touch of sound
+        if ((fx && !tuned.fx) || (id === 'fx/tap' && live)) return Promise.resolve()
         stop()
-        const rate = o?.slow ? SLOW : 1
-        return new Promise<void>((done) => {
+        const rate = fx ? 1 : tuned.speed * (o?.slow ? SLOW : 1)
+        const now = new Promise<void>((done) => {
           const c = env.clip(kept.get(id) ?? path(id))
           c.preservesPitch = true
           c.playbackRate = rate
@@ -83,8 +89,13 @@ export function web(env: Env): Platform {
           // a browser may refuse sound before the first tap: stay silent, do not fail
           c.play().catch((e: { name?: string }) => (e?.name === 'NotAllowedError' ? end() : spare()))
         })
+        live = now
+        return now.finally(() => {
+          if (live === now) live = null
+        })
       },
       stop: () => stop(),
+      tune: (o) => void (tuned = o),
       async get(ids, onPct) {
         for (let i = 0; i < ids.length; i++) {
           await load(ids[i]!)

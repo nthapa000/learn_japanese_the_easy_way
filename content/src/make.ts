@@ -36,6 +36,8 @@ export function load(root: string) {
     strokes: read(root, p('strokes'), S.Strokes),
     bridge: read(root, 'hindi_bridge.json', S.Bridge).items,
     twins: read(root, 'twins.json', S.Twins).pairs,
+    fair: read(root, 'fair.json', S.Twins).pairs,
+    easy: read(root, 'survival.json', S.Survival).scenes,
     cast: JSON.parse(readFileSync(join(root, 'cast.json'), 'utf8')) as Record<string, string>,
     hindi: existsSync(join(root, 'hindi.json')) ? read(root, 'hindi.json', S.Hindi) : {},
   }
@@ -47,6 +49,11 @@ export function make(d: Pack): Made {
   const hi = (id: string, en: string) => {
     const h = d.hindi[id]
     return h && h.en === en ? { hi: h.hi } : {}
+  }
+  // other lines that would answer this one too, so are never offered as a wrong reply
+  const fairTo = (id: string) => {
+    const f = d.fair.flatMap(([a, b]) => (a === id ? [b] : []))
+    return f.length ? { fair: f } : {}
   }
   const twinsOf = (id: string) => d.twins.flatMap(([a, b]) => (a === id ? [b] : b === id ? [a] : []))
   const words: Word[] = d.vocab.map((v) => ({
@@ -95,6 +102,7 @@ export function make(d: Pack): Made {
       m: l.markup,
       en: l.en,
       ...hi(`${c.id}-${i + 1}`, l.en),
+      ...fairTo(`${c.id}-${i + 1}`),
     })),
     q: {
       m: c.question.markup,
@@ -143,6 +151,7 @@ export function make(d: Pack): Made {
         m: l.markup,
         en: l.en,
         ...hi(`${x.id}-${i + 1}`, l.en),
+        ...fairTo(`${x.id}-${i + 1}`),
       })),
       q: { m: x.question_markup, opts: [right, ...x.options_markup.filter((o) => o !== right)] },
       phrases: [],
@@ -245,6 +254,7 @@ export function make(d: Pack): Made {
       can: c.can_do,
       field: c.field,
       from: c.open_from_unit,
+      ...(d.easy.includes(c.id) && { easy: true as const }),
     })),
     exams: d.exams.map((e) => ({ id: e.id, title: e.title })),
     files,

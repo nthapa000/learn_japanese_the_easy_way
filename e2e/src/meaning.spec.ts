@@ -1,5 +1,6 @@
 // meaning in Hindi, English or both
 import { expect, test } from '@playwright/test'
+import { atUnit } from './seed.ts'
 
 const HINDI = /[ऀ-ॿ]/
 
@@ -18,6 +19,7 @@ test('the choice made in settings is used in a conversation, with sound', async 
   await page.goto('/')
   await page.getByRole('link', { name: 'Settings' }).click()
   await page.getByRole('radio', { name: 'Hindi', exact: true }).check()
+  await atUnit(page, 9)
   await page.goto('/scene/c_s01')
   const line = page.locator('[lang="hi"]').first()
   await expect(line).toHaveText(HINDI)
@@ -30,6 +32,7 @@ test('the choice made in settings is used in a conversation, with sound', async 
 test('English alone shows no Hindi', async ({ page }) => {
   await page.goto('/settings')
   await page.getByRole('radio', { name: 'English', exact: true }).check()
+  await atUnit(page, 9)
   await page.goto('/scene/c_s01')
   await expect(page.locator('footer .btn-main')).toBeVisible()
   await expect(page.locator('[lang="hi"]')).toHaveCount(0)
@@ -39,12 +42,14 @@ test.describe('no network', () => {
   test.use({ serviceWorkers: 'allow' })
   test('a scene line shows and speaks Hindi offline', async ({ page, context }) => {
     test.slow()
+    // the scene is in reach from unit 9, so its sound is saved there
+    await atUnit(page, 9)
     await page.goto('/')
     await page.waitForFunction(() => !!navigator.serviceWorker.controller)
     // the home page saves the sound of what is in reach
-    await page.waitForFunction(async () => !!(await (await caches.open('sound')).match('/a/hi/c_s01-1.mp3')), null, {
-      timeout: 60_000,
-    })
+    // polled from here: waitForFunction takes the promise of an async check as a yes, and waits for nothing
+    const kept = () => page.evaluate(async () => !!(await (await caches.open('sound')).match('/a/hi/c_s01-1.mp3')))
+    await expect.poll(kept, { timeout: 60_000 }).toBe(true)
     await context.setOffline(true)
     await page.goto('/scene/c_s01')
     await expect(page.locator('[lang="hi"]').first()).toHaveText(HINDI)
@@ -93,6 +98,7 @@ test('with Hindi alone, the answer is given in Hindi', async ({ page }) => {
 
 test('after the first take, a line that is heard keeps its meaning back', async ({ page }) => {
   test.slow()
+  await atUnit(page, 9)
   await page.goto('/scene/c_s01')
   const main = page.locator('footer .btn-main')
   const second = page.getByRole('heading', { name: /Take 2/ })

@@ -93,6 +93,28 @@ test('the verb can be dragged into a furnace', async ({ page }) => {
   await expect(said).toContainText(/Right|Here is the answer.*Group [123]/s)
 })
 
+// with "When I tap", the verb itself is the button that shows its reading
+test('a verb that shows its reading on a tap can still be dragged by the word', async ({ page }) => {
+  await page.addInitScript(() => localStorage.setItem('prefs', '{"furi":"tap"}'))
+  await learner(page)
+  await page.goto('/forge')
+  const word = page.locator('[data-verb]').getByRole('button', { name: /[ぁ-ん一-龥]/ })
+  // a round is mixed anew each visit, and a verb in kana alone has no reading to show
+  await expect(async () => {
+    await page.reload()
+    await expect(word).toBeVisible({ timeout: 1500 })
+  }).toPass()
+  await word.click()
+  await expect(word).toHaveAttribute('aria-pressed', 'true')
+  const from = (await word.boundingBox())!
+  const to = (await furnaces(page).nth(0).boundingBox())!
+  await page.mouse.move(from.x + from.width / 2, from.y + from.height / 2)
+  await page.mouse.down()
+  await page.mouse.move(to.x + to.width / 2, to.y + to.height / 2, { steps: 20 })
+  await page.mouse.up()
+  await expect(page.locator('footer [aria-live]')).toContainText(/Right|Try once more/)
+})
+
 test('before the て form lesson the forge says when it opens', async ({ page }) => {
   await page.goto('/forge')
   await expect(page.getByRole('heading', { name: 'The forge is still cold' })).toBeVisible()

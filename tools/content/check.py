@@ -43,6 +43,11 @@ for x in json.loads((ROOT / "content" / "hindi_bridge.json").read_text("utf-8"))
     need(x["grammar_id"] in points, "hindi_bridge", x["grammar_id"])
 
 
+said = {f"{c['id']}-{i + 1}" for n in ("mini_scenes", "dialogues") for c in load(n) for i in range(len(c["lines"]))}
+for p in json.loads((ROOT / "content" / "fair.json").read_text("utf-8"))["pairs"]:
+    need(set(p) <= said, "fair", p, "names a missing line")
+
+
 def sound(folder, want):
     # every line has a clip, and the clip is not empty
     d = ROOT / "content" / "audio" / folder

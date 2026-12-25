@@ -233,15 +233,21 @@ function Furnaces({ s, phase, missed, onDrop }: FurnaceProps) {
           done ? '' : 'relative z-10 cursor-grab touch-none select-none'
         }`}
         onPointerDown={(e) => {
-          // the sound button inside stays a button
-          if (done || grab.current || e.button !== 0 || (e.target as Element).closest('button')) return
+          // the sound button stays a button. The word may be one too, and can still be dragged
+          const on = (e.target as Element).closest('button')
+          if (done || !e.isPrimary || e.button !== 0 || (on && !on.closest('[lang="ja"]'))) return
           grab.current = { id: e.pointerId, x: e.clientX, y: e.clientY }
-          e.currentTarget.setPointerCapture(e.pointerId)
         }}
         onPointerMove={(e) => {
           const g = grab.current
-          if (g?.id === e.pointerId)
-            e.currentTarget.style.transform = `translate(${e.clientX - g.x}px, ${e.clientY - g.y}px)`
+          if (g?.id !== e.pointerId) return
+          const [x, y] = [e.clientX - g.x, e.clientY - g.y]
+          // held only once it moves, so a plain tap on the word still reaches it
+          if (!e.currentTarget.hasPointerCapture(e.pointerId)) {
+            if (Math.hypot(x, y) < 8) return
+            e.currentTarget.setPointerCapture(e.pointerId)
+          }
+          e.currentTarget.style.transform = `translate(${x}px, ${y}px)`
         }}
         onPointerUp={let_go}
         onPointerCancel={let_go}

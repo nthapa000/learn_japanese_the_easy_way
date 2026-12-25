@@ -126,6 +126,44 @@ Answers to the follow-up questions:
 
 > you can work upto 5 agents parallely its fine
 
+**P21, 25 December 2026**
+
+> hey i am switching to claud duet now
+
+Done: unfinished work saved to wip branches, a handover note written, agents stopped.
+
+**P22, 25 December 2026**
+
+> you start again friend you can run as many agent you want to run in parallely start immediately
+
+Done: eight builders started. Not more, because the machine has two processors.
+
+**P23, 25 December 2026**
+
+> how are you handling merge conflicts??
+
+Answered: each task has its own branch and copy; only the coordinator edits the three status files; branches merge one at a time, main is merged into the next one and both sides are kept by hand; no force push.
+
+**P24, 25 December 2026**
+
+> so do you think decreasing no. of parallel agent will be wise decision??
+
+**P25, 25 December 2026**
+
+> why agent are not decreasing in no.??
+
+**P26, 25 December 2026**
+
+> two PR are open from one hour both have merge conflict what is scene on them??
+
+Done: conflicts resolved by hand and the older one merged.
+
+**P27, 25 December 2026**
+
+> ohkay keep working on task now dont use much agent if our system doesn't support much
+
+Done: two agents at most from here on.
+
 ## 2. Decisions
 
 | No. | Decision | Why | From |
@@ -479,6 +517,133 @@ Each entry gives what was weighed, what was picked and why, and what it costs. E
 
 - At most five agents at once (three at first, raised the same day), builders and reviewers together. Builders work on tasks that touch different screens, each in its own copy of the code and on its own test port. Pull requests, review posts and merges stay one at a time.
 - Cost: the machine has two processors, so browser tests run slower side by side, and a later merge may need conflicts sorted out.
+
+### Server and action table (B-01)
+
+| Weighed | Picked | Why | Cost |
+|---|---|---|---|
+| A new migration, or editing 0001 | A new one, 0002 | Numbered history stays as written | Two files to apply |
+| Content version as text, or the app sending a number | Text | The app sends a hash, which the old number column would have refused | Versions cannot be put in order |
+| The server's default grants, or removing all first | Remove all, then allow read and add | Old and new projects end up the same | Four lines of SQL |
+| A local Postgres with a stand-in sign-in, PGlite, or Supabase's own tools | Local Postgres | No new package and no Docker | Real sign-in is not tested |
+| Rules inside `pnpm check`, or apart | Apart, `pnpm rules` | `pnpm check` must work with no Postgres | Easy to forget locally; CI runs it |
+| A step in the check job, or a new job | A step | That job already gates merging | Every run also starts Postgres |
+
+- After review: the version, item and skill are capped at 64 bytes, as one row could hold 20 million characters. The longest id in the content is far below that. The tests now send a forged line without "skip if present", which had hidden a broken insert rule.
+
+### Settings and swaps (W-29)
+
+| Choice | Weighed | Picked and why | Cost |
+|---|---|---|---|
+| Where new choices live | Dexie, or localStorage | localStorage `prefs` for look and sound, as they are needed before first draw. `pace` and `english` stay in Dexie where they already were | Two places. Export has to join them |
+| "English" | A fourth language control, or the scene meaning line | The scene meaning line. The language choice already exists | It does not hide English in lessons, where it is often the question |
+| "Sound" | Mute everything, or effects only | Effects only. Muting voices breaks listening questions; "I can't listen now" covers that | No master mute |
+| Furigana "tap" inside choices and tiles | Button inside a button, readings shown, readings hidden | Hidden (`still` on `Ja`). Nested buttons fail access checks, and showing them ignores the choice | On tap, readings cannot be opened on a choice or tile |
+| Romaji on single signs | Everywhere, or not on one sign | Not on one sign or an unread kanji, or "which do you hear" answers itself | No romaji help on single-kana screens |
+| Daily amount | Card counts, or the minutes already asked | Minutes, six reviews each, so the start screen answer counts. No choice stays at 60 and shows as 10 minutes | Ratio is a guess. A learner who picked 5 at the start now gets 30, not 60 |
+| How a swap is stored | Screen state, or an act | An act (`noEar`, `noVoice`), so a lesson reopened keeps it. Swaps are copies, so lesson order is unchanged | Lasts one lesson or review, not "15 minutes" |
+| Swap score in a lesson | Unscored, or scored as the new skill | Scored as what it now tests (read or recall), never as hearing. Built sentence in place of speaking is unscored | A kana met with sound off gets no listening card from that lesson |
+| Swap score in a review | Count it, postpone, or practice only | Practice only. The listening card stays due | It shows again next visit. The done screen says "Done for now" and why |
+| Scene "I can't speak now" | Turn the turn into build, or drop the mic | Drop the mic, smallest Scene edit | The exercise changes less than in lessons |
+| Writing back in reviews | Add the choice now, or leave it | Left out. Not small: the pad gives no judgement, traces make no card, and Review filters writing out | Still open (in docs/later.md) |
+| Borrowed sounds in romaji | Own romaniser, or a table over wanakana | Table: small, no new package | A new combination needs a line |
+| Theme before first paint | Inline script, script file, or leave it | Inline: no extra request. No CSP was found in the repo | Reads `prefs` in a second place |
+| First screen with no sound | Skip the step, or swap it | Swap: the learner still gets a first right answer | One more link on the first screen |
+| Latin letters under a sentence whose words can be tapped | Under each word, or once | Once for the sentence: under each word it broke the line apart | None seen |
+
+### All 43 scenes and the job track (W-27)
+
+| Choice | Weighed | Picked | Why | Cost |
+|---|---|---|---|---|
+| Which six survival scenes (plan and pack name none) | d01 neighbour, d11 lost bag, d16 taxi | c_d02 way to station, d03 convenience store, d04 dinner, d05 train, d06 clinic, d15 not understanding | getting around, buying, eating, being ill, being lost for words | **My judgement, owner should confirm.** One list: content/survival.json |
+| "Reached unit N" | lessons finished in unit N | unit of the next lesson | a scene opens as the unit starts; works with the kana test-out | none found |
+| The five scenes open to all since W-11 | keep them open | follow the unit gate | the task says so | a newcomer loses "First day on the team" (unit 9) and the other four until their units, except the convenience store in 2 takes |
+| Scene already played through | gate it anyway | stays open | replay days must stay reachable | none found |
+| Short play | count as a play | saved with `short: true`: no replay days, not a "play" | replays are for the full scene | points() still treats it as the first play of the scene (20, the later full play 5); streak counts it |
+| Encore in short play | include it | left out | task says takes 1 and 2 | key phrases wait for the unit; also phrases have no word spaces, so particle romaji would be wrong there |
+| Romaji | hand-written in the pack; wanakana on the whole line | derived from kana; particle は/へ read wa/e only when it ends a word group and is outside a reading mark; を always o; はは alone stays | no new Japanese content | relies on the pack's word spacing; long vowels read as typed (ou, ei) |
+| Romaji after the unit | keep a toggle | only in the short play | a romaji setting is W-29 | a learner at the unit who cannot read kana has no romaji |
+| Three sets | three headed sections | toggle buttons | 43 cards is a long scroll at 200% text | one tap to see another set |
+| Survival list location | constant in code | content/survival.json, checked by shape (exactly six) | content is data | a mistyped id is caught only by the unit test |
+| Stage drawings | draw new | prototype's, unchanged, plus its two signs (3番線, 日本語; given lang="ja") | already sourced in the repo | the station is also used for the taxi and lost bag scenes |
+| Puppets for new names | all identical | skin and shirt by stage place, long hair from cast.json voice | tells speakers apart | simple looks |
+| Robot test | Playwright clicks (minutes for 43) | robot inside the page, four tests of 10 or 11 scenes | CI cap | it uses DOM clicks, so it does not check that a button is visible or unobstructed |
+| Chosen set is all locked | A line pointing to Daily life, or opening it | Open Daily life | A newcomer should see something to play | The choice does not show until a scene in it opens |
+| Short play points | First play, or repeat | Repeat (5); the full play still gets 20 | The full scene is the real first play | A short play alone never earns 20 |
+| Log cannot be read on a scene | Treat as empty, or say so | Say the scene did not load | An empty log would wrongly lock scenes | Scenes do not open while storage is broken |
+| Romaji on in settings, in a scene | Both lines of letters, or one | One, and the scene's Romaji button is hidden | Two were the same letters twice | None seen |
+
+### Units 1 to 16 checked in the app (W-23)
+
+| Weighed | Picked | Why | Cost |
+|---|---|---|---|
+| Accept only words marked the same, any shared sense, or every sense asked | Every sense asked | The question shows only the meaning, and one shared sense would accept "teacher" for "doctor" | Slightly lenient: "morning" also takes "a.m." |
+| Other word orders: list them per sentence, accept any, or move whole phrases before a polite verb | Move whole phrases, give up when unsure | No new Japanese is written | Some right orders are still marked wrong |
+| Replies that are also right: only earlier lines, a word rule, or a list | A list, content/fair.json | A rule cannot see meaning | Judged by reading; later units need the same |
+| A short conversation with one fair wrong line: drop the question, keep a weak one, or two choices | Two choices | Units 6 and 8 would otherwise never test a reply | A guess is right half the time |
+| A word marked the same that carries a note | Accept it only if the note says how it is said (polite, casual, noun) | "film (for a camera)" or "to give (to me)" is another word | "four (things)" is not taken for "four" |
+| Other word orders in a typed answer | Accept them, never quote them | A miss must show only the course's sentence | A near miss in the other order is compared with the first |
+| Words that share the English but not the meaning, such as いつ and とき | A short list in core/src/lesson.ts | No rule in the data tells them apart | The list is in code, and a new clash has to be added by hand |
+| The browser tests passed 167 and were stopped at 11 minutes with 3 not run | Raise the limit, run them less often, or split into two jobs | Limit raised to 16 minutes (job 22). The same tests run at the same times | A push can now use more of GitHub's free minutes; the suite still needs to be made faster |
+| Where to cut a long tile | Only after "but" with a comma | That order is fixed | Other long tiles stay whole |
+
+### Unit check and test-out (W-26)
+
+| Weighed | Picked | Why | Cost |
+|---|---|---|---|
+| Keep 12 or use 10 | 10 for checks and test-outs | Task says ten | Each check samples a little less |
+| Any span, or unit and world | Unit or whole world only | Ten questions must not skip the course | Two worlds need two tests |
+| Record all answers of a test-out, or only misses | Only misses | A card for something never taught, from a unit not reached, could not be shown | Skipped items answered right never enter reviews |
+| Failed check reopens lessons, or not | Lessons stay done | Task: misses go to reviews, not a restart | A weak unit still shows as mostly done |
+| Same or new questions on a retry | New, seeded by the number of finished tries | A retry should not be memory of the last one | Retries are unlimited, so luck can add up |
+| World of kana: all item types or signs | Signs only where a span has no grammar | Words are not known yet | Kana words are not tested |
+| Conversation replies in a world test | Left out | Lines of two talks do not answer each other | World tests have no listening reply |
+| Offer test-out always, or while work is left | While something in it is not done | No dead links on a finished map | No retaking a test-out for fun |
+| Points for a pass | None | Nothing was studied | Map moves with no reward |
+| Browser test: miss all, or three | Miss three, retry stops at four questions | Suite is near its limit (spec now about 25 s with one worker) | Retry is compared on its first questions only |
+| Where Continue goes after a far test-out is passed | After the last unit passed, not at the first unit never passed. The units before it stay open and not marked done | Passing the test says the learner is past them | One test of 10 questions can jump most of the course. Cheap to change |
+
+### Progress page (W-28)
+
+| Weighed | Picked | Why | Cost |
+|---|---|---|---|
+| By heart: one full play, or the whole replay plan | Plan done: first play, then the 1, 3 and 7 day replays | Same idea as the bars: it has to survive a week. My definition, the plan has none: **owner should confirm** | At least 11 days before the first scene counts. Self-marked memory take is not looked at. Short plays do not count |
+| Weakest: chance of recall today, or FSRS stability | A miss last time first, then stability (how long the memory lasts), lapses and chance | Chance is 100% again right after a miss, so a word just missed would rank as strongest | Differs from the review queue order. An old weak item and a new one look the same |
+| Weakest: per card or per item | Per item, its weakest skill named on the row | Ten different things | Other weak skills of that item are hidden |
+| Weakest: all, or only missed | Anything answered | A list of ten even with few misses | A new learner sees right answers called weakest |
+| This week: calendar week, or seven days | Today and six more days, late words under Today, each word once on its first day | No week-start to choose; matches when reviews open | "This week" is a rolling window. The daily limit is not applied, so today can show more than reviews will ask |
+| Week: all cards, or words | Words only | The task says words | Kanji, grammar and signs due are not listed |
+| Signs: own bar, or not | No bar, counted in Listening as before (K-07 code) | Task says four bars | Reading of signs has no number here |
+| Behind a bar: only remembered, or all three | All three | "of 744" is also a number | Long lists, so 50 at a time |
+| Sheet, separate page, or fold | Native details, nested | Keyboard and screen reader work with no code | Open folds close on coming back from a word page |
+| Streak and points on this page | Left out | Not in the task | Noted in docs/later.md |
+| Screen reader meter name | Words in the summary beside the bar | Same text, axe passes | The bar has no name of its own |
+
+### Mascot and small sounds (W-32)
+
+| Choice | Weighed | Picked and why | Cost |
+|---|---|---|---|
+| What calm mode does to sound | Motion only, or motion and effects | Both, so one switch meets "sounds and motion can be switched off together". Voices stay | Right and wrong chimes, on main before this, now also go quiet in calm mode. No chimes without motion. The Sound effects box stays ticked while calm is on |
+| Where calm mutes | A check in `say()` (first commit), or the existing `tune` call | `tune`: one gate in `platform` for both settings | None seen |
+| When the lantern shows | Every question, or only moments | Only where there is something to do or a miss, so it stays an event. "Listen" is picked by the question having only sound, or "hear" in its wording | A reworded question could lose the pose |
+| Large text | Shrink the lantern, hide it, or wrap it | Wraps under the heading; words are not broken | Takes a row of height at 200% |
+| Tap sound | Always, or only in silence | Skipped while anything is sounding, so a voice is never cut off | No tap during a voice |
+| Sounds at the end | Lesson and streak both, or one | One: streak replaces lesson | None |
+| Streak moment | Every day, or only when a run grows | Only when a run grows, on a passed ending | Nothing on day one. A failed lesson still counts for the streak but says nothing about it |
+| Summary tests | Browser lessons by trial, or a component test | Component test (`app/src/summary.test.tsx`); browser spec is 4 tests, about 5 s | The wiring from a finished lesson to the streak moment has no browser test (review has one) |
+
+### "This one is hard" (W-48)
+
+| Weighed | Picked | Why | Cost |
+|---|---|---|---|
+| Rewrite the due day at each mark (as inherited); or apply the mark once after the whole log | Apply once, keeping the real due day in `plain` | Taking the mark off cannot lose a skip, a unit check miss or a re-add. Skills that open later are covered with no extra code | Two more card fields (`plain`, `wait`) and a few lines to go on from a snapshot |
+| Count it as a miss or a lower grade; change the recall target; halve the wait | Halve the wait | "Without counting it as wrong". Easy to explain and undo | Later reviews come early, so the scheduler grows the wait more slowly, also after the month |
+| Mark lasts until removed; or for a while | 30 days | The task says "for a while". 30 is my number | A still-hard item has to be marked again |
+| Mark one skill; or the whole item | Whole item | The learner thinks of the word, not the skill | More extra reviews than one skill would give |
+| Halve from the day of marking; or from the last review, never before the next day | From the last review, not before the next day | A marked card does not return the same day | An old long wait can come due the very next day |
+| Toggle with `aria-pressed`; or `role="switch"` | Switch | The browser tests find answer options by `aria-pressed` | A screen reader says on/off, not pressed |
+| Walk a lesson in the browser test; or seed two cards | Seed | The GitHub suite is near its time limit | The test does not go from a lesson to the mark |
+| Switch in reviews only, or in lessons too | Reviews only | A mark matters where cards come back | A word cannot be marked while it is first learned |
 
 ### Reply, repeat aloud, say why (W-20)
 

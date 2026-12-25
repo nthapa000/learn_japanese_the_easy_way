@@ -61,6 +61,7 @@ export interface Line {
   m: string
   en: string
   hi?: string
+  fair?: string[] // other lines that answer this one as well as the next does
 }
 export interface Phrase {
   id: string
@@ -134,7 +135,8 @@ export interface IndexFile {
     lessons: Pick<LessonRow, 'id' | 'n' | 'kind' | 'title'>[]
     size: [number, number, number, number]
   }[]
-  scenes: { id: string; title: string; place: string; can: string; field: string; from: number }[]
+  // easy: a survival scene, open in part from unit 1
+  scenes: { id: string; title: string; place: string; can: string; field: string; from: number; easy?: true }[]
   exams: { id: string; title: string }[]
   // name to file: the file name changes with its content, so it can be kept for ever
   files: Record<string, string>

@@ -11,6 +11,13 @@
     <meta name="theme-color" content="#17143a" media="(prefers-color-scheme: dark)" />
     <link rel="icon" href="/icons/favicon.svg" type="image/svg+xml" />
     <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png" />
+    <!-- a chosen theme is set before the first paint, so the other one does not flash. look.ts does the rest -->
+    <script>
+      try {
+        const t = JSON.parse(localStorage.getItem('prefs')).theme
+        if (t === 'light' || t === 'dark') document.documentElement.dataset.theme = t
+      } catch {}
+    </script>
     <link rel="stylesheet" href="/fonts/fonts.css" />
     <title>Learn Japanese the easy way</title>
   </head>
