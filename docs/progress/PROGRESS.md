@@ -590,3 +590,4 @@ Measured on a slowed phone and slow 4G, on a test server (not a real phone).
 
 ![Save all sound](img/download.png)
 
+- Review: an old recording that failed to update could be reported as saved. Fixed, and round 2 was clean. Checks run here: 602 unit tests, all 295 browser tests.
