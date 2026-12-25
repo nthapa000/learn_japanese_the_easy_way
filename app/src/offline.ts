@@ -1,6 +1,6 @@
 // saves the sound of what the learner has reached. The course itself is saved at install
 import type { ExamFile, Talk, UnitFile } from '@n5/content'
-import { clipsOf, clipsOfExam, clipsOfTalk } from '@n5/core'
+import { clipsOf, clipsOfCourse, clipsOfExam, clipsOfTalk } from '@n5/core'
 import { index } from './data.ts'
 import { getMeaning } from './meaning.ts'
 
@@ -59,5 +59,35 @@ export async function saveUnits(n: number) {
   for (const { id } of ix.scenes.filter((s) => s.easy || s.from <= n + 1)) {
     const t = (await (await fetch(`/c/${ix.files[id]}`)).json()) as Talk
     await clips(both(clipsOfTalk(t)))
+  }
+}
+
+// every sound of the course, on request. True once all of it is on the device
+export async function saveAll(told: (done: number, of: number) => void): Promise<boolean> {
+  if (!('caches' in window)) return false
+  try {
+    const ix = await index()
+    const read = async <T>(id: string) => (await (await fetch(`/c/${ix.files[id]}`)).json()) as T
+    const units = await Promise.all(ix.units.map((u) => read<UnitFile>(`unit-${u.n}`)))
+    const talks = await Promise.all(ix.scenes.map((s) => read<Talk>(s.id)))
+    const exams = await Promise.all(ix.exams.map(async (e) => (await read<ExamFile>(e.id)).qs))
+    const ids = clipsOfCourse(units, talks, exams)
+    const hindi = getMeaning() !== 'en' && (await import('./hindiIds.ts')).default
+    const urls = [
+      ...FX.map((f) => `/a/fx/${f}.mp3`),
+      ...ids.map((id) => `/a/ja/${id}.mp3`),
+      ...(hindi ? ids.filter((id) => hindi.has(id)).map((id) => `/a/hi/${id}.mp3`) : []),
+    ]
+    const cache = await caches.open('sound')
+    for (let i = 0; i < urls.length; i += AT_ONCE) {
+      await Promise.all(urls.slice(i, i + AT_ONCE).map((u) => keep(cache, u)))
+      told(Math.min(i + AT_ONCE, urls.length), urls.length)
+    }
+    // one look at the list is far quicker than asking for each
+    const have = new Set((await cache.keys()).map((r) => new URL(r.url).pathname))
+    return urls.every((u) => have.has(u))
+  } catch {
+    // no network, or no room left on the device
+    return false
   }
 }

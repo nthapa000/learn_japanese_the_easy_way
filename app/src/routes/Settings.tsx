@@ -128,6 +128,9 @@ export function Component() {
         />
       </div>
 
+      <h2>Without internet</h2>
+      <Download mb={__MB__.ja + (lang === 'en' ? 0 : __MB__.hi)} key={lang === 'en' ? 'ja' : 'both'} />
+
       <h2>Study and screen</h2>
       {/* nothing is picked until the saved value is read. With no choice, the limit is the ten minute one */}
       <Radios
@@ -163,6 +166,30 @@ export function Component() {
         ))}
       </nav>
     </main>
+  )
+}
+
+// the units near the learner are saved by themselves. This is for the rest
+function Download({ mb }: { mb: number }) {
+  const [at, setAt] = useState<[number, number] | 'idle' | 'done' | 'failed'>('idle')
+  const busy = Array.isArray(at)
+  const go = async () => {
+    setAt([0, 0])
+    const { saveAll } = await import('../offline.ts')
+    setAt((await saveAll((n, of) => setAt([n, of]))) ? 'done' : 'failed')
+  }
+  return (
+    <div className="card flex flex-col gap-2">
+      <p>Lessons near yours are saved as you go. You can also save the sound of every unit now.</p>
+      <button type="button" className="btn w-full" disabled={busy} onClick={() => void go()}>
+        Save all sound, about {mb} MB
+      </button>
+      {busy && <progress className="w-full" aria-label="Saving sound" value={at[0]} max={at[1] || 1} />}
+      <p role="status">
+        {at === 'done' && 'All the sound is saved on this device.'}
+        {at === 'failed' && 'Some sound did not save. Check the connection and free space, then try again.'}
+      </p>
+    </div>
   )
 }
 

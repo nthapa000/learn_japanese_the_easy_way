@@ -24,3 +24,8 @@ export const clipsOfTalk = (t: Talk): string[] => [
 export const clipsOfExam = (qs: ExamFile['qs']): string[] => [
   ...new Set(examSteps(qs, '').flatMap((s) => ('q' in s ? (s.q.heard ?? []) : []))),
 ]
+
+// everything there is to hear, for somebody who wants it all on the device
+export const clipsOfCourse = (units: UnitFile[], talks: Talk[], exams: ExamFile['qs'][]): string[] => [
+  ...new Set([...units.flatMap(clipsOf), ...talks.flatMap(clipsOfTalk), ...exams.flatMap(clipsOfExam)]),
+]
