@@ -1,10 +1,11 @@
 import type { Gram, KanaC, KanjiC, LessonRow, Sent, UnitFile, Word } from '@n5/content'
 import { clean } from './check.ts'
 import type { Skill } from './events.ts'
-import { formAsks, rewrites, senses, spellings, type Forms } from './forms.ts'
-import { bits, groups, plain, spaced } from './ja.ts'
+import { formAsks, rewrites, senses, type Forms } from './forms.ts'
+import { groups, plain, spaced } from './ja.ts'
 import { otherOrders } from './order.ts'
 import { mix, seeded, type Rnd } from './rnd.ts'
+import { digits, marked, swaps } from './typed.ts'
 
 export interface Opt {
   id: string
@@ -52,7 +53,8 @@ export type Step =
       show: string
       snd?: string
       sent?: boolean
-      reads?: [string, string][]
+      // the marked sentence in each order, for kanji typed in part of it
+      marks?: string[]
     })
   | (Base & { t: 'tiles'; ask: string; q: Q; tiles: string[]; ok: string; also?: string[]; show: string; snd?: string })
   | (Base & {
@@ -130,15 +132,6 @@ const TOO = new Set(['でも しかし', 'しかし でも', 'また もうい�
 // the short form of a word, which the course uses in its talks
 const SHORT: Record<string, string[]> = { すぐに: ['すぐ', '直ぐ'] }
 
-// 七月五日 is typed 7月5日 as often
-const TENS = '一二三四五六七八九'
-const digits = (s: string) =>
-  s.replace(/([一二三]?十[一二三四五六七八九]?|[一二三四五六七八九])(?=[月日])/g, (n) => {
-    const [ten, one] = n.includes('十') ? n.split('十') : ['', n]
-    const tens = n.includes('十') ? (ten ? TENS.indexOf(ten) + 1 : 1) : 0
-    return String(tens * 10 + (one ? TENS.indexOf(one) + 1 : 0))
-  })
-
 // another word that holds all of this meaning, such as "side, beside" for "beside".
 // A note on this one, such as (very formal), allows no other
 const also = (w: Word, x: Word) => {
@@ -163,47 +156,25 @@ const longer = (w: Word) => {
 // other ways to say a whole sentence that are as right. They are accepted and never shown
 function sayable(m: string, gram: string): string[] {
   const all = [m, ...otherOrders(m, gram)].flatMap((x) => [plain(x), spaced(x)])
-  const to: [RegExp, string][] = [
-    // へ marks only where to, and に does that too. The other way is safe at 家 alone: a time takes no へ
-    [/へ(?= |行|来|帰)/, 'に'],
-    [/(家|いえ) ?に(?= ?(帰|かえ))/, '$1へ'],
-    [/^どうして/, 'なぜ'],
-    // what a keyboard offers for a word the course writes in kana
-    [/すぎ(?=ます|ました)/, '過ぎ'],
-  ]
-  for (const s of all)
-    for (const [a, b] of to) {
-      const t = s.replace(a, b)
-      if (!all.includes(t)) all.push(t)
-    }
-  // the endings are compared without the full stop
-  return [...new Set([...all, ...all.map(digits)].flatMap((s) => spellings(s.replace(/。$/, ''))))]
+  return swaps(all)
 }
+
+// the pack's other spelling that is another word: 外 is mostly そと
+const NOT_H = new Set(['ほか 外'])
 
 // a whole typed word, in every spelling that is right for it
 function spelt(w: Word, pool: readonly Word[]): string[] {
-  const all = [w, ...pool.filter((x) => also(w, x))].flatMap((x) => [x.w, x.k, ...(x.h ? [x.h] : [])])
+  const all = [w, ...pool.filter((x) => also(w, x))].flatMap((x) => [
+    x.w,
+    x.k,
+    ...(x.h && !NOT_H.has(`${x.k} ${x.h}`) ? [x.h] : []),
+  ])
   const more = [
     ...longer(w),
     ...(SHORT[w.k] ?? []),
     ...all.filter((x) => /^[一二三四五六七八九十]+日$/.test(x)).map(digits),
   ]
   return [...new Set([...all, ...more].map((x) => x.replaceAll('〜', '')))]
-}
-
-// the kanji a learner may convert in part of a sentence, with the reading to compare
-function readsOf(m: string, words: readonly Word[]): [string, string][] {
-  const own = bits(m).flatMap((b): [string, string][] => (b.r ? [[b.t, b.r]] : []))
-  // what the sentence itself writes in kana, so 貼る never stands for 春
-  const said = bits(m)
-    .map((b) => (b.r ? ' ' : b.t))
-    .join('')
-  // only words the course writes in kana, so 熱い never stands for 暑い
-  const more = words.flatMap((w): [string, string][] =>
-    w.h && w.w === w.k && /[一-龥]/.test(w.h) && said.includes(w.k) ? [[w.h, w.k]] : [],
-  )
-  // the longest first, so 日本語 is read before 日
-  return [...more, ...own].sort((a, b) => b[0].length - a[0].length)
 }
 
 // wrong options: same word class, nearest in the course first, never a second right answer
@@ -434,7 +405,11 @@ export function maker(u: UnitFile, pool: Pool, r: Rnd) {
         recall: true,
         ask: 'Type what you hear',
         q: { snd: w.id },
-        ok: [...new Set([w.k, w.w, ...(w.h ? [w.h] : [])].map((x) => x.replaceAll('〜', '')))],
+        ok: [
+          ...new Set(
+            [w.k, w.w, ...(w.h && !NOT_H.has(`${w.k} ${w.h}`) ? [w.h] : [])].map((x) => x.replaceAll('〜', '')),
+          ),
+        ],
         show: wm(w),
         snd: w.id,
       }
@@ -623,7 +598,7 @@ export function maker(u: UnitFile, pool: Pool, r: Rnd) {
       ok: [plain(s.m), spaced(s.m)],
       also: sayable(s.m, s.g),
       sent: true,
-      reads: readsOf(s.m, pool.words),
+      marks: [s.m, ...otherOrders(s.m, s.g)].map(marked),
       show: s.m,
       snd: s.id,
     }),

@@ -342,6 +342,15 @@ describe('a sentence typed partly in kanji', () => {
     // 貼る is read はる, as 春 is
     expect(right('季節の中で春が一番好きです。', 'きせつのなかで貼るがいちばんすきです')).toBe(false)
   })
+  it('takes a kanji only where the sentence has it', () => {
+    // 二 reads に, 歯 reads は, 四 reads し, 九 reads く
+    expect(right('毎朝六時に起きます。', '毎朝六時二起きます')).toBe(false)
+    expect(right('私は歯が痛いです。', 'わたし歯はがいたいです')).toBe(false)
+    expect(right('はじめまして。リナです。', 'はじめま四てリナです')).toBe(false)
+    expect(right('コーヒーを一つください。', 'コーヒーを一つ九ださい')).toBe(false)
+    expect(right('コーヒーを一つください。', 'コーヒーを一つ下さい')).toBe(true)
+    expect(right('私は歯が痛いです。', 'わたしは歯がいたいです')).toBe(true)
+  })
   it('may write a date in digits', () => {
     expect(right('誕生日は七月五日です。', '誕生日は7月5日です')).toBe(true)
     expect(right('試験は十二月六日です。', '試験は12月6日です')).toBe(true)
@@ -360,6 +369,10 @@ describe('a word typed, in the last units', () => {
     expect(right('はる', 'to stick, to paste', '貼る')).toBe(true)
     expect(right('ついたち', '1st of the month', '1日')).toBe(true)
     expect(right('はつか', '20th; twenty days', '20日')).toBe(true)
+  })
+  it('is not the dictionary spelling of another word', () => {
+    // 外 is read そと here, and means outside
+    expect(right('ほか', 'other', '外')).toBe(false)
   })
   it('never has a word that means the same among the wrong choices', () => {
     const three = [word('でも', 'but'), word('しかし', 'however'), word('だから', 'so, therefore')]

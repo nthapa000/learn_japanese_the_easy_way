@@ -678,8 +678,8 @@ Each entry gives what was weighed, what was picked and why, and what it costs. E
 
 | Choice | Weighed | Picked | Why | Cost |
 |---|---|---|---|---|
-| Part kanji, part kana | list every mix; read the typed kanji back to kana | read back with the sentence's own furigana, then compare | no list to keep, small | a kanji put where its reading is another word would pass |
-| Kanji for kana words | any dictionary spelling in the pool; only words the sentence writes in kana | the latter, plus 過ぎ by name | 貼る must not stand for 春 | other verb endings need adding by hand |
+| Part kanji, part kana | rewrite typed kanji to their reading; build the spellings from the marked sentence | build them, each kanji only in its own place | rewriting took 二 for に and 歯 for は (found in review) | a few more strings compared on a miss |
+| Kanji for kana words | any dictionary spelling; a short list | a list: 鞄, 下さい, 煙草, 欲しい, お腹, 過ぎ | a list cannot let another word in | a new word needs adding by hand |
 | Typed words | leave; accept the pack's dictionary spelling | accept it (also 為る, 然し) | source is the pack, never shown | rare spellings pass |
 | Same-meaning words | rule on Hindi or English; list | list (でも/しかし, また to もう一度, すぐ) | prefer explicit lists | new pairs need reading. すぐ is from conversations.json |
 | Plain style | accept polite too; add "(casual)" to the English; change the task line | change the task line | visible with Hindi alone, no content change | tile questions say nothing, which is fine |
