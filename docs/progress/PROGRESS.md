@@ -358,3 +358,13 @@ Checks: 213 unit tests and 32 browser tests pass. Review of [#8](https://github.
 - To confirm with a Japanese speaker: the reply pairs, the new word orders, and odd drills such as 分かりましょう.
 
 <img src="img/w24-unit.png" width="220" alt="Word tiles in unit 21">
+
+## 25 December: the て-form forge
+
+- A new game. Drop a verb into the furnace for its group (tap, keys 1 to 3, or drag), then type its て form.
+- It opens from Home after the first lesson of unit 21. It makes no review cards.
+- Checks: 498 code tests; the full browser suite passed before the last merge of main, and 19 tests for this game, talk and flows after it.
+- Review round 1 found two small faults, both fixed with a test that failed first: the verb could follow the mouse with no button held, and a round with everything wrong still earned points.
+- Not done: drag was tried with a mouse only, not on a phone.
+
+<img src="img/w42-forge.png" width="220" alt="The forge with a verb and three furnaces">
