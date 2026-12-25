@@ -190,6 +190,24 @@ describe('a typed word, further on', () => {
   })
 })
 
+describe('two words read the same', () => {
+  const right = (k: string, en: string, got: string) => judge(typed(k, en), got)
+  it('are not two ways to write one word', () => {
+    expect(right('あつい', 'hot (weather)', '熱い')).toBe(false)
+    expect(right('あつい', 'hot (to touch)', '暑い')).toBe(false)
+    expect(right('とる', 'to take (a photo)', '取る')).toBe(false)
+  })
+  it('keep their own forms', () => {
+    const forms = formsOf(
+      units,
+      units.flatMap((u) => u.lessons),
+    ).filter((f) => f.h === '撮る')
+    const [q] = formAsks('te_kudasai', { forms, words: all }, seeded('a'), 1)
+    expect(judge(q!, '撮って')).toBe(true)
+    expect(judge(q!, '取って')).toBe(false)
+  })
+})
+
 describe('a form of 観る', () => {
   it('may be written with 見', () => {
     const forms = formsOf(

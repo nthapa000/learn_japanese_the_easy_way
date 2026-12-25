@@ -354,6 +354,7 @@ Checks: 213 unit tests and 32 browser tests pass. Review of [#8](https://github.
 - Fixed: wrong choices that were also right (six replies, some "Which rule was it?" lists, matching pairs).
 - Fixed: tiles that glued two parts together in the て-form units.
 - Not done: story lessons and the review screen were not played, no sound was listened to, and long question lists were only read in part.
+- Review round 1 found that the new rule for other kanji also accepted 熱い for 暑い and 取る for 撮る. It is now a list with 観る and 見る only.
 - To confirm with a Japanese speaker: the reply pairs, the new word orders, and odd drills such as 分かりましょう.
 
 <img src="img/w24-unit.png" width="220" alt="Word tiles in unit 21">

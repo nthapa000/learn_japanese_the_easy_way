@@ -657,6 +657,8 @@ Each entry gives what was weighed, what was picked and why, and what it costs. E
 | Second true rules | list per sentence in content; a test per rule in core | a test per rule (`HOLDS`) | holds for later units too | pattern matching; may hide a fair wrong choice |
 | Replies | as W-23 | pairs in content/fair.json | judged by reading | each of the six talks' questions now has two choices |
 | Words sharing English | rule; short list | list (`APART`, `ALIKE`) | a rule cannot see meaning | new words need reading |
+| Other kanji for a typed word | any word read the same with the same English; a short list | a list, 観る taken as 見る only | 暑い and 熱い, or 撮る and 取る, read the same and are two words | a new pair must be added by hand |
+| "(used as 一緒に)" | show the note; hide it and accept both | hide it when asking for Japanese, accept 一緒 and 一緒に | the note gave the answer away | only notes in this exact shape are read |
 
 ### Reply, repeat aloud, say why (W-20)
 

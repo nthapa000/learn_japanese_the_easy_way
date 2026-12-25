@@ -120,7 +120,7 @@ const APART = new Set([
 const also = (w: Word, x: Word) => {
   if (APART.has(`${w.k} ${x.k}`)) return false
   if (w.same.includes(x.id) && x.en === w.en) return true
-  if (x !== w && rewrites(w, x)) return true
+  if (rewrites(w.w, x.w)) return true
   // the content marks which notes are about the same thing. An unmarked word with a note is another thing
   const notes = x.en.match(/\([^)]*\)/g) ?? []
   const fair = notes.every((n) => w.same.includes(x.id) && REGISTER.test(n))

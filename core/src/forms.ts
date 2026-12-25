@@ -97,9 +97,9 @@ export const senses = (en: string) =>
     .map((s) => s.trim())
     .filter(Boolean)
 
-type Named = { k: string; en: string }
-// one word in two kanji, such as 観る and 見る: x is read the same and means all that w does
-export const rewrites = (w: Named, x: Named) => w.k === x.k && senses(w.en).every((p) => senses(x.en).includes(p))
+// kanji a keyboard may offer for a word. A list: 暑い and 熱い read the same and are two words
+const OTHER: Record<string, string> = { 観る: '見る' }
+export const rewrites = (w: string | undefined, x: string | undefined) => !!w && OTHER[w] === x
 
 // verbs and adjectives of the lessons taken so far, so no question asks for a word not met
 export function formsOf(units: readonly UnitFile[], lessons: readonly { words: readonly string[] }[]): Forms[] {
@@ -146,9 +146,7 @@ export function formAsks(
       const other = key === 'negative' ? (f.alt ?? []) : []
       const word = pool.words.find((x) => x.id === f.id)
       // the keyboard may offer the other kanji of the same word
-      const too = pool.words.filter(
-        (x) => word?.k && x.id !== f.id && x.w && rewrites({ k: word.k, en: word.en }, { k: x.k!, en: x.en }),
-      )
+      const too = pool.words.filter((x) => rewrites(word?.w, x.w))
       const written = [f.h, ...too.map((x) => x.w)].flatMap((h) => inKanji({ ...f, ...(h && { h }) }, k))
       return {
         t: 'type',

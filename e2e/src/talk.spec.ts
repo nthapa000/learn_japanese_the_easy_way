@@ -54,7 +54,7 @@ test('the unit check asks for a reply to a line that is heard', async ({ page })
   // only the sound, until it is answered
   await expect(card.locator('[lang="ja"]')).toHaveCount(0)
   // a short talk may have only one fair wrong line
-  await expect(page.locator('main button[aria-pressed]').nth(1)).toBeVisible()
+  await expect(page.locator('main button[aria-pressed]')).toHaveCount(2)
   await sound(page)
   await page.keyboard.press('1')
   await page.getByRole('button', { name: 'Check' }).click()
