@@ -478,3 +478,9 @@ Measured on a slowed phone and slow 4G, on a test server (not a real phone).
 - Review round 1 found the question jumping after an answer, and a cut title and stacked letters at large text. Fixed with a failing test first; round 2 found nothing else.
 - Checks: 560 unit tests, exam and access browser tests.
 - Not done: exam mode with a clock (W-38), a native speaker's read.
+
+## 25 December: the last Hindi sound (C-13)
+
+- The owner ran the Sarvam tool for the 382 corrected lines. Every course line now has Hindi sound.
+- Checks: `python tools/content/check.py --hindi` finds no problem; the text is the same on the laptop and in the project.
+- Not done: nobody has listened to the clips.
