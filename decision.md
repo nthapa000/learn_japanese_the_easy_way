@@ -780,6 +780,24 @@ Each entry gives what was weighed, what was picked and why, and what it costs. E
 | Game engine | own state; the lesson player's | the lesson player's | retries, score and focus come ready, as in the forge | pack step is dressed as a pick step |
 | Moving on | by itself as lessons do; Continue | Continue | the answer stays while the shelf is checked | one more press |
 
+### Listening ladder (W-21)
+
+| Choice | Weighed | Picked | Why | Cost |
+|---|---|---|---|---|
+| Where the ladder lives | A new screen `/ladder/:id`; a sheet over the question | Sheet | Nothing is lost in a lesson or review, and Review keeps its undo | No address of its own, so nothing added to SCREENS or PAGES; its own spec does the axe, 360 px, dark and 200% checks |
+| What counts as missed by ear | Sentences and talk lines only; every question scored as listening that has a clip | Every such question (signs, words, sentences, talk lines) | One rule, and near-twin words gain most | A single sign gets five steps, which is a lot for one sound |
+| When it is offered | At once after the first miss; after the question is over | Once it is over (shown after two misses, or right on the second try) | Step 3 shows the words, which would give away the second try | Not offered between the two tries |
+| Offer later (summary, progress page) | Also list missed lines later; only at the miss | Only at the miss | Smallest thing that meets the task | Once you press Continue it is gone |
+| Right on the second try | Move on after a second as before; wait | Wait | The button would vanish after one second | One more tap (Continue) |
+| What finishing writes | Nothing but a setting line; a review line with no grade; a review line, hear, grade 2 | Review, hear, grade 2 (heard with help), marked `ladder` | It is a real listening review in the log | Adds 4 points (points are not shown yet) |
+| Ladder and the miss on the same day | Ladder overrides; first line wins (old rule); the question's answer wins in any order | The answer wins, in `replay` | A lesson writes its answers when it ends, after the ladder, so "first wins" would have erased the miss | Offered only right after a miss, so in practice it does not move the card's due day. It counts when the answer is undone or there is none that day |
+| Line with no listening card (talk reply, word whose hearing is not open yet) | Make a card; make none | Make none | A card for a talk line can never be asked and would inflate the due count | For these the line is only a day of work and points |
+| Daily limit | Count it in today's reviews; do not | Do not (`due` not set) | It is extra practice, not a due card | Not in "cards reviewed today" |
+| Sound at each step | A button only; play when the step opens | Plays on the tap that opens the step, with "Play again" | Phones allow sound from a tap | A sound starts without a separate Play press |
+| Words in "normal again" | Keep on screen; hide | Hide (shown in "read" and "say aloud") | The step is for the ear | None known |
+| Climbing twice | Write each time; once per miss | Once per miss | No points for repeating | After a page reload it could write a second line; the schedule ignores it |
+| Loading | Lazy file; part of Lesson and Review | Part of them | Simple, and still under the limit | /lesson first load 197.0 to 198.1 KB of 200 KB |
+
 ### Reply, repeat aloud, say why (W-20)
 
 - "Hear it and reply" uses the unit's own conversation: the answer is the next line, the other two choices are other lines of it. It sits in the unit check, two at most. Weighed: writing new reply lines, which would be Japanese with no source. Cost: now and then a wrong line could pass as a reply.

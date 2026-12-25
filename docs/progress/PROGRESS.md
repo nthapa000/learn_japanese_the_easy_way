@@ -449,3 +449,12 @@ Measured on a slowed phone and slow 4G, on a test server (not a real phone).
 - Review round 1 found: a second miss ended the shift early and saved nothing, a 10,000 yen total showed "undefined", and a right total without です was marked wrong. All fixed, with tests. The umbrella and boxed lunch now cost 400 yen.
 
 <img src="img/w43-konbini.png" width="220" alt="The konbini counter game">
+
+## 25 December: listening ladder
+
+- After you miss a listening question, "Listen step by step" appears: slow, normal, read the words, normal again, say it aloud.
+- Finishing it is saved as a listening review. Closing part way saves nothing.
+- No new Japanese. The words come from the course files.
+- Not done: scenes do not offer it, and nobody has listened to the clips at these speeds.
+
+<img src="img/w21-listening.png" width="220" alt="The listening ladder">
