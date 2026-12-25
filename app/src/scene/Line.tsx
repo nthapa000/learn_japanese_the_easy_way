@@ -4,12 +4,16 @@ import type { ReactNode } from 'react'
 import { say } from '../lesson/Hear.tsx'
 import { Icon } from '../parts/Icon.tsx'
 
-export const who = (t: Talk, ja: string) => (
-  <>
-    <span lang="ja">{ja}</span> {t.roles.find((r) => r.ja === ja)?.en}
-    {ja === t.me && ' (you)'}
-  </>
-)
+export const who = (t: Talk, ja: string) => {
+  const en = t.roles.find((r) => r.ja === ja)?.en
+  return (
+    <>
+      {/* the short talks name their speakers A and B, which needs saying once */}
+      <span lang="ja">{ja}</span> {en !== ja && en !== 'You' && en}
+      {ja === t.me && ' (you)'}
+    </>
+  )
+}
 
 interface Props {
   name: ReactNode

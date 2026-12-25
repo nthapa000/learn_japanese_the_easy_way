@@ -11,6 +11,8 @@ export const clipsOf = (u: UnitFile): string[] => [
     ...u.sents.map((s) => s.id),
     // the unit's conversation is heard in its check
     ...(u.talk?.lines.map((l) => l.id) ?? []),
+    // the scene lesson asks its question too. Only the talks of the kana units have it recorded
+    ...(u.talk && u.n <= 8 ? [`${u.talk.id}-q`] : []),
   ]),
 ]
 

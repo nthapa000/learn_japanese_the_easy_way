@@ -192,6 +192,12 @@ Done: Azure Static Web Apps replaces Cloudflare (section 4).
 
 Done: the deploy is set up and stays off until the token is added.
 
+**P33, 26 December 2026**
+
+> so how agent are working now??
+
+Answered: none running; one reviewer at a time when a pull request is ready.
+
 ## 2. Decisions
 
 | No. | Decision | Why | From |
@@ -948,4 +954,13 @@ Each entry gives what was weighed, what was picked and why, and what it costs. E
 | Deploy before the app exists | Add it later, or add it now and skip without a token | Now, skipping | The owner creates the Azure app when the app is done | Not tried against Azure |
 | When it deploys | After the checks, or on each push and pull request | Each push and pull request | Previews are wanted early, and only green work is merged | A preview can show a change that fails its checks |
 | Way back | Re-run an old deploy, or revert on main | Re-run, revert if the run is gone | No build by hand | Old runs are kept for a limited time |
+
+### The scene lesson of each unit
+
+| Choice | What was weighed | Picked | Why | Cost |
+|---|---|---|---|---|
+| What the row plays | A new game for each unit, or the short talk already written | The talk, in the scene theatre | 32 rows said "Coming" while their talks sat unused; no new Japanese | The per-unit games described in the pack are not built |
+| Units 1 to 8 | All four takes, or two | Watch and choose, with romaji | Kana learners cannot build or recall a line yet | No recall in the first units |
+| What finishing writes | A scene play too, or only the lesson | The lesson | These talks are not in the scene list, so a return date would lead nowhere | No "play it again" date |
+| The row and the unit check | Optional, or in order | In order, before the check | It is how the course lists them | A learner must play it to reach the check |
 

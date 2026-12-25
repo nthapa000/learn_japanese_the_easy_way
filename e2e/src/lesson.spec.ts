@@ -125,9 +125,10 @@ test('a unit check asks questions', async ({ page }) => {
   await expect(page.getByRole('progressbar')).toHaveAttribute('aria-valuemax', /[1-9]/)
 })
 
-test('a story lesson says it is not built yet', async ({ page }) => {
+test('a story lesson opens the scene of its unit', async ({ page }) => {
   await page.goto('/lesson/u01l04')
-  await expect(page.getByRole('heading', { name: 'Not built yet' })).toBeVisible()
+  await expect(page).toHaveURL(/\/story\/u01l04$/)
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText(/Watch and listen/)
 })
 
 test('a failed load offers to try again', async ({ page }) => {

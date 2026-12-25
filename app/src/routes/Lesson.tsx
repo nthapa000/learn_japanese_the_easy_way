@@ -20,7 +20,7 @@ import {
   ladderOf,
 } from '@n5/core'
 import { useEffect, useRef, useState, type FormEvent } from 'react'
-import { Link, useParams } from 'react-router'
+import { Link, Navigate, useParams } from 'react-router'
 import { loadLesson } from '../data.ts'
 import { Feedback } from '../lesson/Feedback.tsx'
 import { useAuto } from '../lesson/auto.ts'
@@ -200,7 +200,10 @@ function Lesson({ id }: { id: string }) {
     )?.focus()
   }
 
-  // scenes and games are not built, so there is nothing to finish yet
+  // the scene lesson of a unit is played in the theatre
+  if (d.row.kind === 'story') return <Navigate to={`/story/${id}`} replace />
+
+  // an address can name a lesson with nothing to ask
   if (!ready.steps.length)
     return (
       <main className="page items-center justify-center text-center">

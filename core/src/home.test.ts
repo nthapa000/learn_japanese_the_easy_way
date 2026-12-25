@@ -31,14 +31,19 @@ describe('home', () => {
   it('starts a new learner at the first lesson, with the rest locked', () => {
     const h = home(ix, [], '2026-12-24')
     expect(h.next?.id).toBe('u01l01')
-    expect(states(h)).toEqual([['next', 'soon', 'locked'], ['locked'], ['locked']])
+    expect(states(h)).toEqual([['next', 'locked', 'locked'], ['locked'], ['locked']])
     expect(h.worlds.map((w) => w.name)).toEqual(['A', 'B'])
     expect([h.total, h.known, h.due, h.days]).toEqual([15, 0, 0, 0])
   })
-  it('skips parts that are not built when choosing what comes next', () => {
+  it('puts the scene before the unit check', () => {
     const h = home(ix, [done('u01l01')], '2026-12-24')
-    expect(h.next?.id).toBe('u01l03')
-    expect(states(h)[0]).toEqual(['done', 'soon', 'next'])
+    expect(h.next?.id).toBe('u01l02')
+    expect(states(h)[0]).toEqual(['done', 'next', 'locked'])
+  })
+  it('does not send a learner back to a scene they are past', () => {
+    const h = home(ix, [done('u01l01'), done('u01l03')], '2026-12-24')
+    expect(h.next?.id).toBe('u02l01')
+    expect(states(h)[0]).toEqual(['done', 'open', 'done'])
   })
   it('does not count a lesson that was not passed', () => {
     expect(home(ix, [done('u01l01', '2026-12-24', false)], '2026-12-24').next?.id).toBe('u01l01')
@@ -55,7 +60,7 @@ describe('home', () => {
     expect(home(ix, [review], '2026-12-24').days).toBe(1)
   })
   it('has nothing next when everything built is done', () => {
-    const all = ['u01l01', 'u01l03', 'u02l01', 'u03l01'].map((x) => done(x))
+    const all = ['u01l01', 'u01l02', 'u01l03', 'u02l01', 'u03l01'].map((x) => done(x))
     expect(home(ix, all, '2026-12-24').next).toBeNull()
   })
 })
