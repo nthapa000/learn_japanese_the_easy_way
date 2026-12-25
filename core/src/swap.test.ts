@@ -31,6 +31,7 @@ const talk = {
 } as Talk
 const words = [word('v1', 'かさ', 'umbrella', ['v2']), word('v2', 'かざ', 'two'), word('v3', 'ねこ', 'cat')]
 const unit: UnitFile = {
+  use: null,
   n: 9,
   world: '',
   title: '',

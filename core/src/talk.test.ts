@@ -39,6 +39,7 @@ const sent = (id: string, g: string): Sent => ({
   words: [],
 })
 const unit: UnitFile = {
+  use: null,
   n: 9,
   world: '',
   title: '',

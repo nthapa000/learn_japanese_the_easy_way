@@ -21,7 +21,27 @@ describe('the bundles', () => {
     expect(all.flatMap((u) => u.words)).toHaveLength(744)
     expect(all.flatMap((u) => u.kanji)).toHaveLength(103)
     expect(all.flatMap((u) => u.gram)).toHaveLength(102)
-    expect(all.flatMap((u) => u.lessons)).toHaveLength(273)
+    expect(all.flatMap((u) => u.lessons)).toHaveLength(305)
+  })
+  it('ends units 1 to 32 with a task made of what is already taught', () => {
+    for (let n = 1; n <= 32; n++) {
+      const u = unit(n)
+      expect(u.lessons.at(-1)!.kind, `unit ${n}`).toBe('use')
+      expect(index.units[n - 1]!.lessons.at(-1)!.id).toBe(u.lessons.at(-1)!.id)
+      for (const [q, at] of u.use!.asks) expect(u.use!.lines[at], q).toBeDefined()
+    }
+    expect(unit(33).use).toBeNull()
+  })
+  it('cannot be solved by tapping from the top', () => {
+    const asks = Array.from({ length: 32 }, (_, i) => unit(i + 1).use!.asks)
+    const inPlace = asks.flatMap((a) => a.filter(([, at], i) => at === i))
+    expect(inPlace.length).toBeLessThan(asks.flat().length / 2)
+    // no unit's answers run one line after the next, down the screen
+    expect(asks.flatMap((a, n) => (a.every(([, at], i) => at === a[0]![1] + i) ? [n + 1] : []))).toEqual([])
+  })
+  it('refuses a task that uses something not taught yet', () => {
+    const late = d.use.map((t) => (t.u === 1 ? { ...t, lines: ['v0700', ...t.lines.slice(1)] } : t))
+    expect(() => make({ ...d, use: late })).toThrow(/unit 1: v0700/)
   })
   it('shows no kanji in the first eight units', () => {
     for (let n = 1; n <= 8; n++)

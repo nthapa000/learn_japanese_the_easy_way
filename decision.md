@@ -198,6 +198,18 @@ Done: the deploy is set up and stays off until the token is added.
 
 Answered: none running; one reviewer at a time when a pull request is ready.
 
+**P34, 26 December 2026**
+
+> how much percent is left??
+
+Answered: about 15% of the web tasks; most of the rest needs the owner.
+
+**P35, 26 December 2026**
+
+> what is problem with voice and audio
+
+Answered: nothing is broken. The starter voice is robotic; a better one needs a Google Cloud key, then a listen by ear.
+
 ## 2. Decisions
 
 | No. | Decision | Why | From |
@@ -963,4 +975,12 @@ Each entry gives what was weighed, what was picked and why, and what it costs. E
 | Units 1 to 8 | All four takes, or two | Watch and choose, with romaji | Kana learners cannot build or recall a line yet | No recall in the first units |
 | What finishing writes | A scene play too, or only the lesson | The lesson | These talks are not in the scene list, so a return date would lead nowhere | No "play it again" date |
 | The row and the unit check | Optional, or in order | In order, before the check | It is how the course lists them | A learner must play it to reach the check |
+
+### The "Use it" task (decision 24)
+
+| Choice | What was weighed | Picked | Why | Cost |
+|---|---|---|---|---|
+| Where its Japanese comes from | New menus and signs, or words and sentences already in the course | Only ids of existing words and sentences (`content/use.json`) | No line without a source | Reads more like picking the right note than a real menu or sign |
+| What the learner does | Typing, speaking, or picking | Read the lines, pick the one the situation calls for; a wrong one says what it means | One screen works for all 32 units | Only reading is practised |
+| Its place | An extra, or a row after the unit check | A row, numbered like any lesson | Shows on Home and is kept like any lesson | The next unit waits for it |
 

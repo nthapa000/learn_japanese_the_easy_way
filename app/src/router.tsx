@@ -12,6 +12,7 @@ export const router = createBrowserRouter([
       { path: '/', Component: Home },
       { path: '/start', lazy: () => import('./routes/Start.tsx') },
       { path: '/lesson/:id', lazy: () => import('./routes/Lesson.tsx') },
+      { path: '/use/:id', lazy: () => import('./routes/Use.tsx') },
       { path: '/review', lazy: () => import('./routes/Review.tsx') },
       { path: '/scenes', lazy: () => import('./routes/Scenes.tsx') },
       { path: '/scene/:id', lazy: () => import('./routes/Scene.tsx') },

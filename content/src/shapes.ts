@@ -30,6 +30,16 @@ export const Lesson = z.object({
   kanji: z.array(z.string()),
   grammar_ids: z.array(id),
 })
+export const Use = z.object({
+  tasks: z.array(
+    z.object({
+      u: z.number(),
+      title: z.string(),
+      lines: z.array(id).min(3),
+      asks: z.array(z.tuple([z.string(), z.number().int().nonnegative()])).min(3),
+    }),
+  ),
+})
 export const Kana = z.object({
   id,
   char: z.string(),

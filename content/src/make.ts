@@ -3,7 +3,7 @@ import { existsSync, readFileSync } from 'node:fs'
 import { join } from 'node:path'
 import type { z } from 'zod'
 import * as S from './shapes.ts'
-import type { ExamFile, Gram, IndexFile, Talk, TillFile, UnitFile, Word } from './types.ts'
+import type { ExamFile, Gram, IndexFile, Talk, TillFile, UnitFile, UseTask, Word } from './types.ts'
 
 export interface Made {
   index: IndexFile
@@ -31,6 +31,7 @@ export function load(root: string) {
     scenes: read(root, p('conversations'), S.Scene.array()),
     minis: read(root, p('mini_scenes'), S.Scene.array().length(8)),
     exams: read(root, p('mock_exams'), S.Exams).sets,
+    use: read(root, 'use.json', S.Use).tasks,
     rules: read(root, p('kana_rules'), S.Rules),
     counters: read(root, p('counters'), S.Counters),
     numbers: read(root, p('numbers_dates'), S.Numbers),
@@ -161,6 +162,50 @@ export function make(d: Pack): Made {
       words: [],
     }
   }
+  // a task may use only words and sentences taught by its unit
+  const use = (n: number): UseTask | null => {
+    const t = d.use.find((x) => x.u === n)
+    if (!t) return null
+    const lines = t.lines.map((id) => {
+      const w = words.find((x) => x.id === id && x.u <= n)
+      if (w) return { id, m: w.w === w.k ? w.w : `{${w.w}|${w.k}}`, en: w.en, ...(w.hi && { hi: w.hi }) }
+      const s = d.sentences.find((x) => x.id === id)
+      const g = s && gram.find((x) => x.id === s.grammar_id)
+      if (!s || !g || g.u > n) throw new Error(`use.json unit ${n}: ${id} is not taught by then`)
+      return { id, m: s.markup, en: s.en, ...hi(s.id, s.en) }
+    })
+    for (const [q, at] of t.asks) if (!lines[at]) throw new Error(`use.json unit ${n}: no line for "${q}"`)
+    // shown in a mixed order, the same on every build, and one where the answers do not run down the screen
+    let shown = lines
+    let asks = t.asks
+    for (let salt = 0; salt < 20; salt++) {
+      const mix = (id: string) => createHash('sha256').update(`${n}:${salt}:${id}`).digest('hex')
+      shown = [...lines].sort((a, b) => mix(a.id).localeCompare(mix(b.id)))
+      asks = t.asks.map(([q, at]): [string, number] => [q, shown.indexOf(lines[at]!)])
+      if (!asks.every(([, at], i) => at === asks[0]![1] + i)) break
+    }
+    return { title: t.title, lines: shown, asks }
+  }
+  // the pack's lessons, and the task as one more row at the end of its unit
+  const lessonsOf = (n: number) => {
+    const own = d.lessons.filter((l) => l.unit === n)
+    if (!d.use.some((t) => t.u === n)) return own
+    return [
+      ...own,
+      {
+        // numbered like any lesson: the unit is read out of the id all over the app
+        id: `u${String(n).padStart(2, '0')}l${String(own.length + 1).padStart(2, '0')}`,
+        unit: n,
+        n: own.length + 1,
+        kind: 'use' as const,
+        title: `${d.units[n - 1]!.title}: use it`,
+        kana: [],
+        vocab_ids: [],
+        kanji: [],
+        grammar_ids: [],
+      },
+    ]
+  }
   const out: Record<string, string> = {}
   const files: Record<string, string> = {}
   const put = (name: string, data: unknown) => {
@@ -196,20 +241,19 @@ export function make(d: Pack): Made {
       sents: d.sentences
         .filter((s) => u.grammar_ids.includes(s.grammar_id))
         .map((s) => ({ id: s.id, m: s.markup, en: s.en, ...hi(s.id, s.en), g: s.grammar_id, words: s.vocab_ids })),
-      lessons: d.lessons
-        .filter((l) => l.unit === u.unit)
-        .map((l) => ({
-          id: l.id,
-          u: l.unit,
-          n: l.n,
-          kind: l.kind,
-          title: l.title,
-          kana: l.kana,
-          words: l.vocab_ids,
-          kanji: l.kanji,
-          gram: l.grammar_ids,
-        })),
+      lessons: lessonsOf(u.unit).map((l) => ({
+        id: l.id,
+        u: l.unit,
+        n: l.n,
+        kind: l.kind,
+        title: l.title,
+        kana: l.kana,
+        words: l.vocab_ids,
+        kanji: l.kanji,
+        gram: l.grammar_ids,
+      })),
       talk: talk(u.unit, u.dialogue_id),
+      use: use(u.unit),
       strokes: Object.fromEntries(chars.flatMap((c) => (d.strokes[c] ? [[c, d.strokes[c]!]] : []))),
       forms: d.forms
         .filter((f) => u.vocab_ids.includes(f.vocab_id))
@@ -246,9 +290,7 @@ export function make(d: Pack): Made {
       world: u.world,
       title: u.title,
       can: u.can_do,
-      lessons: d.lessons
-        .filter((l) => l.unit === u.unit)
-        .map((l) => ({ id: l.id, n: l.n, kind: l.kind, title: l.title })),
+      lessons: lessonsOf(u.unit).map((l) => ({ id: l.id, n: l.n, kind: l.kind, title: l.title })),
       size: [u.kana.length, u.vocab_ids.length, u.kanji.length, u.grammar_ids.length],
     })),
     scenes: d.scenes.map((c) => ({

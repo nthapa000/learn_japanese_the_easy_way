@@ -559,3 +559,16 @@ Measured on a slowed phone and slow 4G, on a test server (not a real phone).
 <img src="img/story-end.png" width="260" alt="The end of a unit's scene: a clean run, a tip and a Continue button">
 
 - Review round 1: tapping a word in these scenes offered a link that lost the play, speaker names read "B You (you)", and one sound was not saved for offline use. All three fixed.
+
+## 26 December: "Use it" at the end of each unit
+
+- After the unit check, each of units 1 to 32 now has a "Use it" task: a few lines to read, three situations, pick the line that fits. A wrong pick shows what that line says and can be tried again.
+- The Japanese is only words and sentences already in the course. The build refuses a task that uses something not taught by its unit.
+- The next unit now opens after this task.
+
+![Use it task](img/use-it.png)
+
+- Review round 1: most tasks could be solved by tapping from the top, and two situations had two fair answers. The lines are now shown in a mixed order and the wording is fixed.
+- Checks: 600 unit tests, all 291 browser tests before those fixes; the task and accessibility tests again after them.
+- Not done: no one has checked whether each situation has only one fair answer, apart from the review. Nobody has tried it on a real phone.
+

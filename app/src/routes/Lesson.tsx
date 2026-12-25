@@ -203,6 +203,8 @@ function Lesson({ id }: { id: string }) {
   // the scene lesson of a unit is played in the theatre
   if (d.row.kind === 'story') return <Navigate to={`/story/${id}`} replace />
 
+  if (d.row.kind === 'use') return <Navigate to={`/use/${id}`} replace />
+
   // an address can name a lesson with nothing to ask
   if (!ready.steps.length)
     return (

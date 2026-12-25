@@ -225,7 +225,7 @@ function Mark({ icon, says }: { icon: 'lock' | 'check'; says: string }) {
 // papers and mocks have their own screen
 const opens = (id: string) => (id in EXAM_SITS ? `/exam/${id}` : `/lesson/${id}`)
 
-const KIND = { new: 'Lesson', check: 'Unit check', story: 'Scene and game', exam: 'Exam' }
+const KIND = { new: 'Lesson', check: 'Unit check', story: 'Scene and game', exam: 'Exam', use: 'Use it' }
 const NOTE: Record<LessonState, string> = { done: 'Done', next: 'Next', open: '', locked: 'Locked', soon: 'Coming' }
 
 function Lesson({ id, n, kind, state }: { id: string; n: number; kind: keyof typeof KIND; state: LessonState }) {
