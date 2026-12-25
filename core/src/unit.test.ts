@@ -189,7 +189,7 @@ describe('after a unit check', () => {
 
 describe('the promise on the result screen', () => {
   it('is made only for a miss that gets a card', () => {
-    const miss = { item: 'a', skill: 'see' as const, right: false }
+    const miss: Play['log'][number] = { item: 'a', skill: 'hear', right: false }
     expect(comesBack([miss])).toBe(true)
     expect(comesBack([{ ...miss, once: true }])).toBe(false)
     expect(comesBack([{ ...miss, right: true }])).toBe(false)
