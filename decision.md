@@ -697,6 +697,19 @@ Each entry gives what was weighed, what was picked and why, and what it costs. E
 | Wrong reason x0_37 | restore the shared reason; write one | write one in English | the shared one gave other gaps away | one new English line |
 | Guard for it | test in core; rule in check.py | check.py | content rules live there | only catches reasons that quote Japanese |
 
+### Access for everyone (W-30)
+
+| Choice | Weighed | Picked | Why | Cost |
+|---|---|---|---|---|
+| Which axe rules in each look | All four times; all once and size/colour rules after | The second | Much faster | A structural fault that shows only in dark or at 200% is missed |
+| Sound for a right scene answer | Chime then the line; the line alone | The line | A second play outside the tap may be refused on iPhone, and a chime would cut the line | Right is told by voice, wrong by chime |
+| Number keys (2.1.4) | Only while a choice has focus; a setting | Setting, on by default | Keeps the shortcut as it is | One more setting; number badges hide when off |
+| Matching at large text | Two narrow columns; one column when narrow | One column (rem sized) | Words stay whole | Must scroll between a word and its meaning |
+| Reduced motion transitions | 0.01ms; 0s | 0s | Colours change at once | No transitionend events (none are used) |
+| Telling a screen reader of a new turn | Make the bubble live; a hidden line | Hidden line with take and prompt | Does not talk over the Japanese audio | The take name is in the page twice for a reader |
+| Verdict after speaking (take 4) | Mark right/wrong; leave neutral | Neutral | The learner judges it, not the app | No colour or icon there |
+| Sound on the pad | Each stroke; miss and finished character | The second | A chime per stroke is noise | A good stroke shows only as the ink line and count |
+
 ### Reply, repeat aloud, say why (W-20)
 
 - "Hear it and reply" uses the unit's own conversation: the answer is the next line, the other two choices are other lines of it. It sits in the unit check, two at most. Weighed: writing new reply lines, which would be Japanese with no source. Cost: now and then a wrong line could pass as a reply.
