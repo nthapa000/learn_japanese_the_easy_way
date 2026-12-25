@@ -7,6 +7,16 @@ const count = (page: Page) => page.getByRole('heading', { name: /^Question \d+ o
 const choice = (page: Page) => page.locator('main button[aria-pressed]:not(:has-text("Flag"))').first()
 const faults = async (page: Page) => (await new AxeBuilder({ page }).analyze()).violations
 
+// a screen holds up in the dark and with large text
+async function fits(page: Page) {
+  await page.emulateMedia({ colorScheme: 'dark' })
+  expect(await faults(page)).toEqual([])
+  await page.evaluate(() => (document.documentElement.style.fontSize = '200%'))
+  expect(await page.evaluate(narrow)).toBeLessThanOrEqual(360)
+  await page.evaluate(() => (document.documentElement.style.fontSize = ''))
+  await page.emulateMedia({ colorScheme: 'light' })
+}
+
 // answers every question of the paper on screen and gives it in
 async function sit(page: Page) {
   await expect(count(page)).toBeVisible()
@@ -171,16 +181,20 @@ test('a paper that is not a mock is not offered', async ({ page }) => {
 test('a timed paper of the course is one paper, and ends in a count', async ({ page }) => {
   await page.goto('/exam/u33l05')
   await expect(page.getByRole('heading', { name: 'Timed paper' })).toBeVisible()
+  await fits(page)
+  await page.screenshot({ path: '../docs/progress/img/w40-paper.png' })
   await page.getByRole('button', { name: 'Start the vocabulary paper' }).click()
   const all = await sit(page)
   await expect(page.getByRole('heading', { name: 'Vocabulary paper done' })).toBeVisible()
   await expect(page.getByText(new RegExp(`of ${all} right`))).toBeVisible()
   await expect(page.getByText('Pass mark')).toHaveCount(0)
+  await fits(page)
 })
 
 test('the mistake review waits for its mock, then counts as done', async ({ page }) => {
   await page.goto('/exam/u36l02')
   await expect(page.getByRole('heading', { name: 'Sit Mock exam 1 first' })).toBeVisible()
+  await fits(page)
   await page.getByRole('link', { name: 'Go to Mock exam 1' }).click()
   for (const name of ['vocabulary', 'grammar and reading', 'listening']) {
     await page.getByRole('button', { name: `Start the ${name} paper` }).click()

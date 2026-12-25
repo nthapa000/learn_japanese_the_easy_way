@@ -915,5 +915,4 @@ Each entry gives what was weighed, what was picked and why, and what it costs. E
 | Mistake review and final report | New screens, or the report of the mock before | The report of mock 1 and of mock 2 | It already lists every miss with its reason | No mixed review across both mocks |
 | Timed single paper | Pass marks, or a count | A count of right answers | One paper cannot be set against section pass marks | Less feedback than a mock |
 | When the lesson counts as done | Only on a pass, or on finishing | On finishing | An exam row should not block the path | A weak result still shows as Done |
-
 | A retaken mock | Show the old report until the retake ends, or lose it | Keep the last finished sitting apart | Opening a retake must not undo what was learned from the first | One more saved record |

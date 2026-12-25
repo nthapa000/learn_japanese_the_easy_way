@@ -532,7 +532,9 @@ Measured on a slowed phone and slow 4G, on a test server (not a real phone).
 - Units 33 to 36 are open: practice by part, three timed papers, two mock exams, the mistake review and the final report.
 - The mistake review is the report of mock 1; the final report is that of mock 2. Each asks for its mock first.
 - A single timed paper shows how many were right, with no pass marks.
-- Checks: unit tests; mock, home, exam, test-out and flow browser tests.
-- Not done: not tried on a real phone. No screen changed enough for a new picture.
+- Checks: unit tests; mock, home, exam, test-out and flow browser tests. The new screens were checked at 360 px, dark theme and 200% text.
+- Not done: not tried on a real phone.
+
+<img src="img/w40-paper.png" width="260" alt="The start page of a timed paper">
 
 - Review round 1 found that "Sit it again" on a mock wiped its mistake review. The last finished mock is now kept apart, with a browser test; the advice on the report no longer names a button that is not there.
