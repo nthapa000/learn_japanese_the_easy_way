@@ -8,3 +8,4 @@
 - Writing comes back in reviews, as a choice in settings. It needs the pad to judge and lessons to make write cards first.
 - Look up: take a word out of reviews again from its page (from W-22).
 - Romaji puts an apostrophe between ん and を (chekkuin'oo). It should be a space or nothing (from W-29 review).
+- Progress page: show the streak and points (worked out by K-07, not in the W-28 list; points are shown nowhere yet).
