@@ -119,6 +119,9 @@ export function Component() {
         <Link className="btn-bare min-h-12 underline" to="/me">
           Progress
         </Link>
+        <Link className="btn-bare min-h-12 underline" to="/doubts">
+          My doubts
+        </Link>
         <Link className="btn-bare min-h-12 underline" to="/settings">
           Settings
         </Link>

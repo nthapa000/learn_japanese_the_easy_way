@@ -1,12 +1,18 @@
 // a new item, shown before anything is asked about it
 import type { UnitFile } from '@n5/content'
-import { wordMark, type Step, pointOf } from '@n5/core'
+import { wordMark, type Step, pointOf, type Play } from '@n5/core'
 import { Ja } from '../parts/Ja.tsx'
 import { Meaning } from '../parts/Meaning.tsx'
 import { Hear } from './Hear.tsx'
 import { Note } from './Note.tsx'
 
-export function Meet({ s, u }: { s: Extract<Step, { t: 'meet' }>; u: UnitFile }) {
+interface Props {
+  s: Extract<Step, { t: 'meet' }>
+  u: UnitFile
+  play?: Play // when opened in the middle of a lesson
+}
+
+export function Meet({ s, u, play }: Props) {
   if (s.of === 'kana') {
     const k = u.kana.find((x) => x.id === s.item)!
     return (
@@ -44,5 +50,5 @@ export function Meet({ s, u }: { s: Extract<Step, { t: 'meet' }>; u: UnitFile })
       </div>
     )
   }
-  return <Note {...pointOf(u, s.item)!} />
+  return <Note {...pointOf(u, s.item, play)!} />
 }

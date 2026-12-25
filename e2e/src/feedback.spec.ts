@@ -10,7 +10,9 @@ async function rightSheet(page: Page, lesson: string, waits: boolean) {
   for (let i = 0; i < 120; i++) {
     await go.waitFor()
     if (await sheet.filter({ hasText: 'Right' }).isVisible()) {
-      if ((await sheet.getAttribute('data-waits')) === String(waits)) return sheet
+      // after a miss the sheet stays for "Why?", so it is not one that moves on
+      const missed = await page.getByRole('button', { name: 'Why?' }).isVisible()
+      if ((await sheet.getAttribute('data-waits')) === String(waits) && (waits || !missed)) return sheet
     }
     if (await page.getByRole('group', { name: 'Meanings' }).isVisible()) await solve(page)
     if ((await go.textContent()) !== 'Check') {
@@ -22,7 +24,11 @@ async function rightSheet(page: Page, lesson: string, waits: boolean) {
     if (await box.isVisible()) {
       const ja = page.locator('main [lang="ja"]:not([data-made])')
       await box.fill(((await ja.count()) && (await ja.first().textContent())) || `x${i}`)
-    } else await page.locator('main button[aria-pressed]:enabled').first().click()
+    } else {
+      const bank = page.getByRole('group', { name: 'Words to use' }).getByRole('button')
+      const opts = (await bank.count()) ? bank : page.locator('main button[aria-pressed]:enabled')
+      await opts.first().click()
+    }
     await go.click()
   }
   throw new Error('no such sheet in this lesson')

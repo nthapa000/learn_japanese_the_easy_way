@@ -43,10 +43,13 @@ test('after a grammar question the note can be opened, and the lesson waits', as
   test.slow()
   await page.setViewportSize({ width: 360, height: 640 })
   await page.goto('/lesson/u09l01')
-  const open = page.getByRole('button', { name: 'Grammar note' })
+  // after a miss it is offered as "Why?"
+  const open = page.getByRole('button', { name: /^(Grammar note|Why\?)$/ })
   const seen = new Error('seen')
   await walk(page, /Lesson done|Nearly there/, async () => {
-    if (await open.isVisible()) throw seen
+    // a missed word offers Why? too, so stop at a sentence question
+    const built = page.getByRole('heading', { name: /^(Which small word fits\?|Build the sentence)$/ })
+    if ((await built.isVisible()) && (await open.isVisible())) throw seen
   }).catch((e: unknown) => {
     if (e !== seen) throw e
   })

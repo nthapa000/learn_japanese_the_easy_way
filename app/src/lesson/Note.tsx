@@ -1,7 +1,7 @@
 // the half-minute card for one grammar point
 import type { Sent } from '@n5/content'
 import { bits, type Point } from '@n5/core'
-import { useRef } from 'react'
+import { useRef, useState, type ReactNode } from 'react'
 import { Meaning } from '../parts/Meaning.tsx'
 import { Tap } from '../parts/Tap.tsx'
 import { Bridge } from './Bridge.tsx'
@@ -67,15 +67,33 @@ export function Note({ g, ex }: Point) {
 
 // opened over a question that has been answered
 export function NoteButton(p: Point) {
+  return (
+    <Over label="Grammar note" title="Grammar note">
+      <Note {...p} />
+    </Over>
+  )
+}
+
+// a button, and the box it opens. The content is made only while it is open
+export function Over({ label, title, children }: { label: string; title: string; children: ReactNode }) {
   const box = useRef<HTMLDialogElement>(null)
+  const [open, setOpen] = useState(false)
   return (
     <>
-      <button type="button" className="btn-bare min-h-12 underline" onClick={() => box.current?.showModal()}>
-        Grammar note
+      <button
+        type="button"
+        className="btn-bare min-h-12 underline"
+        onClick={() => {
+          setOpen(true)
+          box.current?.showModal()
+        }}
+      >
+        {label}
       </button>
       <dialog
         ref={box}
-        aria-label="Grammar note"
+        aria-label={title}
+        onClose={() => setOpen(false)}
         className="m-auto max-h-[90dvh] w-[min(32rem,100%)] max-w-[calc(100%-0.5rem)] overflow-y-auto rounded-2xl bg-bg p-1 text-ink backdrop:bg-black/60"
       >
         <div className="sticky top-0 flex justify-end bg-bg py-1">
@@ -83,7 +101,7 @@ export function NoteButton(p: Point) {
             Close
           </button>
         </div>
-        <Note {...p} />
+        {open && children}
       </dialog>
     </>
   )
