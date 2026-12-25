@@ -24,6 +24,8 @@ export interface Q {
   of?: string // the recording of the Hindi prompt
   passage?: string // a short text that the question is about
   notice?: { title: string; rows: string[][] } // a sign or timetable to read
+  heard?: string[] // clips played one after another, as the listening paper does
+  script?: string[] // the words of those clips, shown once it is answered
   gap?: true // an exam question: word spaces and no latin letters, as on the paper
 }
 interface Base {

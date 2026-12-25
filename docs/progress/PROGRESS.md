@@ -488,3 +488,13 @@ Measured on a slowed phone and slow 4G, on a test server (not a real phone).
 - Review round 1 found the question jumping after an answer, and a cut title and stacked letters at large text. Fixed with a failing test first; round 2 found nothing else.
 - Checks: 560 unit tests, exam and access browser tests.
 - Not done: exam mode with a clock (W-38), a native speaker's read.
+
+## 25 December: exam listening questions (C-10)
+
+- The four listening lessons of unit 35 now work: play, slow, answer, then read what was said.
+
+<img src="img/c10-listening.png" width="660" alt="Three listening questions with Play and Slow buttons, and one answered with its line shown">
+
+- Review round 1 found the talk running on after a wrong answer, the exam clips not saved for offline use, and spoken choices not played. All fixed with failing tests first.
+- Checks: 563 unit tests; exam, access and offline browser tests.
+- Not done: the clips are starter voices and nobody has checked their readings (C-06). No pictures. One play only comes with exam mode (W-38).

@@ -1,9 +1,9 @@
-import type { Talk, UnitFile } from '@n5/content'
+import type { ExamFile, Talk, UnitFile } from '@n5/content'
 import { existsSync } from 'node:fs'
 import { resolve } from 'node:path'
 import { expect, it } from 'vitest'
 import { load, make } from '../../content/src/make.ts'
-import { clipsOf, clipsOfTalk } from './offline.ts'
+import { clipsOf, clipsOfExam, clipsOfTalk } from './offline.ts'
 
 const root = resolve(import.meta.dirname, '../..')
 const { index, files } = make(load(resolve(root, 'content')))
@@ -36,4 +36,12 @@ it('lists every sound of a scene, and each one has a file', () => {
 
 it('saves the conversation of a unit, which its check plays', () => {
   for (const u of units) expect(clipsOf(u)).toEqual(expect.arrayContaining(u.talk?.lines.map((l) => l.id) ?? []))
+})
+
+it('lists every sound of a listening paper, and each one has a file', () => {
+  const x = JSON.parse(files[index.files['x0']!]!) as ExamFile
+  const ids = clipsOfExam(x.qs)
+  expect(ids).toEqual(expect.arrayContaining(['x0_44-s', 'x0_44-1', 'x0_57-o3', 'x0_62-q']))
+  expect(ids.length).toBe(new Set(ids).size)
+  for (const id of ids) expect(existsSync(resolve(root, `content/audio/ja/${id}.mp3`)), id).toBe(true)
 })
