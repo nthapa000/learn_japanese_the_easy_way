@@ -20,6 +20,7 @@ import { Link } from 'react-router'
 import { loadUnits } from '../data.ts'
 import { Ask, type Answer } from '../lesson/Ask.tsx'
 import { Feedback } from '../lesson/Feedback.tsx'
+import { Hard } from '../lesson/Hard.tsx'
 import { useAuto } from '../lesson/auto.ts'
 import { NoteButton } from '../lesson/Note.tsx'
 import { why } from '../lesson/why.ts'
@@ -36,6 +37,7 @@ interface Ready {
   units: UnitFile[]
   steps: Asked[]
   done: number // answered earlier today
+  hard: Set<string> // items marked as hard
   db: Store
   v: string
 }
@@ -67,7 +69,8 @@ async function load(): Promise<Ready | 'none'> {
     const q = u && reviewAsk(c.item, c.skill, u, pool, `${c.key}:${day}`)
     return q && q.t !== 'trace' && q.t !== 'match' ? [q as Asked] : []
   })
-  return { steps, done, db, v, units }
+  const hard = new Set(cards.flatMap((c) => (c.hard && c.hard >= day ? [c.item] : [])))
+  return { steps, done, hard, db, v, units }
 }
 
 export function Component() {
@@ -266,6 +269,12 @@ export function Component() {
             </>
           )}
           {back}
+          <Hard
+            item={s.item}
+            was={ready.hard.has(s.item)}
+            off={armed !== play.at}
+            save={(hard) => void db.add({ kind: 'setting', item: s.item, data: { hard } }, Date.now(), v)}
+          />
         </div>
       </main>
       <footer className="sticky bottom-0 -mx-4 flex flex-col gap-2 bg-bg px-4 pt-2 pb-4">
