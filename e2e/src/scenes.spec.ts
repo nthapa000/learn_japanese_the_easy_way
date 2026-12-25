@@ -110,6 +110,13 @@ test('a newcomer plays takes 1 and 2 of a survival scene, with romaji', async ({
   await expect(item(page, 'Which way to the station?')).toContainText('Played takes 1 and 2')
 })
 
+test('with romaji on in settings, a scene writes each line in latin letters once', async ({ page }) => {
+  await page.addInitScript(() => localStorage.setItem('prefs', '{"romaji":true}'))
+  await page.goto('/scene/c_d02')
+  await expect(page.getByText('sumimasen, ekiwa dokodesuka.')).toHaveCount(1)
+  await expect(page.getByRole('button', { name: 'Romaji' })).toHaveCount(0)
+})
+
 test('a scene at its unit has all four takes and no romaji', async ({ page }) => {
   await atUnit(page, 21)
   await page.goto('/scene/c_d02')

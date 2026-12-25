@@ -19,7 +19,7 @@ export function reached(ix: IndexFile, evs: readonly Ev[]): number {
   return at ? ix.units.find((u) => u.lessons.some((l) => l.id === at))!.n : ix.units.length
 }
 
-export function home(ix: IndexFile, evs: readonly Ev[], today: string) {
+export function home(ix: IndexFile, evs: readonly Ev[], today: string, daily?: number) {
   const done = finished(evs)
   const order = ix.units.flatMap((u) => u.lessons.filter(built).map((l) => l.id))
   const at = nextLesson(order, done)
@@ -49,7 +49,7 @@ export function home(ix: IndexFile, evs: readonly Ev[], today: string) {
   return {
     worlds,
     next: at ? ix.units.flatMap((u) => u.lessons).find((l) => l.id === at)! : null,
-    due: session(evs, today).cards.length,
+    due: session(evs, today, daily).cards.length,
     // remembered means it came back right after a week or more
     known: new Set(cards.filter((c) => c.held >= 7).map((c) => c.item)).size,
     total: ix.units.reduce((n, u) => n + u.size.reduce((a, b) => a + b, 0), 0),
