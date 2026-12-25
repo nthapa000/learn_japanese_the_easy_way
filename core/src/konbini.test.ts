@@ -5,7 +5,7 @@ import { load, make } from '../../content/src/make.ts'
 import { check } from './check.ts'
 import type { Ev } from './events.ts'
 import { kana, plain } from './ja.ts'
-import { amount, GOODS, heardTotal, konbiniOpen, konbiniRound, packed, price } from './konbini.ts'
+import { amount, GOODS, heardTotal, konbiniOpen, konbiniRound, MOST, packed, price } from './konbini.ts'
 
 const { index, files } = make(load(resolve(import.meta.dirname, '../../content')))
 const file = <T>(name: string) => JSON.parse(files[index.files[name]!]!) as T
@@ -37,6 +37,12 @@ describe('amounts and prices, from the course tables', () => {
     expect(price(till, 800)).toBe('{八百円|はっぴゃくえん}')
     expect(price(till, 1000)).toBe('{千円|せんえん}')
     expect(price(till, 3600)).toBe('{三千六百円|さんぜんろっぴゃくえん}')
+  })
+  it('can price the dearest basket the shop can be asked for', () => {
+    const [a, b] = GOODS.map((g) => g.yen).sort((x, y) => y - x)
+    const most = MOST * (a! + b!)
+    expect(most).toBeLessThanOrEqual(9900)
+    expect(price(till, most)).not.toContain('undefined')
   })
   it('sells words the course teaches by unit 20', () => {
     for (const g of GOODS) expect(words.find((w) => w.id === g.id)).toBeDefined()
@@ -83,7 +89,15 @@ describe('a round at the counter', () => {
   })
   it('accepts the total in kana, kanji or romaji, and not another number', () => {
     for (const c of rounds[0]!) {
-      for (const a of [kana(c.say), plain(c.say), plain(c.yen), kana(c.yen)]) expect(check(a, c.ok).ok).toBe(true)
+      for (const a of [
+        kana(c.say),
+        plain(c.say),
+        plain(c.yen),
+        kana(c.yen),
+        `ぜんぶで${kana(c.yen)}`,
+        `全部で${plain(c.yen)}`,
+      ])
+        expect(check(a, c.ok).ok).toBe(true)
       expect(check(kana(price(till, c.total + 100)), c.ok).ok).toBe(false)
       // digits are not the number said
       expect(check(String(c.total), c.ok).ok).toBe(false)

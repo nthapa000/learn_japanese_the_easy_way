@@ -446,5 +446,6 @@ Measured on a slowed phone and slow 4G, on a test server (not a real phone).
 - Practises counters whose sound changes, most of all 本.
 - The orders are put together from the course's own patterns and counter tables. A Japanese speaker has not read the combinations.
 - Not done: orders have one or two things, not three. The microphone has not been tried with real speech.
+- Review round 1 found: a second miss ended the shift early and saved nothing, a 10,000 yen total showed "undefined", and a right total without です was marked wrong. All fixed, with tests. The umbrella and boxed lunch now cost 400 yen.
 
 <img src="img/w43-konbini.png" width="220" alt="The konbini counter game">

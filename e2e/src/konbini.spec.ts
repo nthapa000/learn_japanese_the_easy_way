@@ -77,6 +77,54 @@ test('an order is packed and its total said, by keyboard and with no microphone'
   await expect(page.locator('footer [aria-live]')).toContainText(/Here is the answer.*円/s)
 })
 
+test('a shift with every step missed twice asks each again, and still counts', async ({ page }) => {
+  await atUnit(page, 21)
+  await page.goto('/konbini')
+  const foot = page.locator('footer [aria-live]')
+  const next = page.getByRole('button', { name: 'Continue' })
+  const done = page.getByRole('heading', { name: 'Shift done' })
+  const hand = page.getByRole('button', { name: 'Hand it over' })
+  const box = page.getByRole('textbox')
+  let steps = 0
+  while (steps < 20) {
+    await expect(done.or(hand).or(box)).toBeVisible()
+    if (await done.isVisible()) break
+    if (await hand.isVisible()) {
+      // one of everything is never an order, nor is two
+      for (const n of ['1', '2']) {
+        for (const s of await page.getByRole('combobox').all()) await s.selectOption(n)
+        await hand.click()
+      }
+    } else {
+      for (const a of ['x', 'y']) {
+        await box.fill(a)
+        await box.press('Enter')
+      }
+    }
+    await expect(foot).toContainText('Here is the answer')
+    await next.click()
+    steps++
+  }
+  // eight steps, and each one once more
+  expect(steps).toBe(16)
+  await expect(page.getByText('0 of 8 right at the first try.')).toBeVisible()
+  const lines = () =>
+    page.evaluate(
+      () =>
+        new Promise<number>((ok) => {
+          const open = indexedDB.open('n5')
+          open.onsuccess = () => {
+            const all = open.result.transaction('evs').objectStore('evs').getAll()
+            all.onsuccess = () => {
+              open.result.close()
+              ok((all.result as { item?: string }[]).filter((e) => e.item === 'game_konbini').length)
+            }
+          }
+        }),
+    )
+  await expect.poll(lines).toBe(1)
+})
+
 test('before the counting lessons the shop says when it opens', async ({ page }) => {
   await page.goto('/konbini')
   await expect(page.getByRole('heading', { name: 'The shop is still shut' })).toBeVisible()

@@ -111,17 +111,18 @@ function Round({ till, words, db, v, seed, again }: Ready & { seed: string; agai
   const play = restore(steps, acts)
   const s = play.steps[play.at] as Extract<Q, { t: 'pick' | 'type' }> | undefined
   const open = play.phase === 'ask' || play.phase === 'hint'
-  const done = play.phase === 'done'
-  const c = round[Math.floor(play.at / 2)]
+  // a step asked again sits at the end, so its customer is read from its id
+  const who = Number(s?.id.slice(1).split('-')[0] ?? 0)
+  const c = round[who]
   const packing = s?.t === 'pick'
   useStepFocus(form, head, play.at, play.phase)
 
-  // each customer speaks as they come to the counter
-  const order = done ? undefined : c?.order
-  const who = Math.floor(play.at / 2)
+  // each customer speaks as they come to the counter, and again if their order is asked again
+  const heard = s?.t === 'pick' ? s.id : ''
+  const order = c?.order
   useEffect(() => {
-    if (order) say(CLIP, order)
-  }, [order, who])
+    if (heard && order) say(CLIP, order)
+  }, [heard, order])
 
   const step = (a: Act) => {
     const p = act(play, a)
@@ -129,7 +130,7 @@ function Round({ till, words, db, v, seed, again }: Ready & { seed: string; agai
     if (p.at === play.at) return
     setVal(null)
     setMissed(null)
-    if (p.at % 2 === 0) setBasket({})
+    if (p.steps[p.at]?.t === 'pick') setBasket({})
     P.audio.stop()
     P.speech.stop()
     // one line for a finished round, so the day counts. Points need a pass. Reviews are left as they were

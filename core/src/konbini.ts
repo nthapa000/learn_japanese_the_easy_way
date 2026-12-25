@@ -15,7 +15,7 @@ export const MOST = 10 // the counter table stops here
 export const GOODS = [
   { id: 'v0081', c: '本', yen: 100 }, // pen
   { id: 'v0179', c: '本', yen: 100 }, // pencil
-  { id: 'v0182', c: '本', yen: 500 }, // umbrella
+  { id: 'v0182', c: '本', yen: 400 }, // umbrella
   { id: 'v0056', c: '本', yen: 200 }, // juice
   { id: 'v0403', c: '個', yen: 100 }, // egg
   { id: 'v0080', c: '冊', yen: 200 }, // notebook
@@ -24,7 +24,7 @@ export const GOODS = [
   { id: 'v0480', c: '枚', yen: 100 }, // envelope
   { id: 'v0051', c: 'つ', yen: 200 }, // bread
   { id: 'v0055', c: 'つ', yen: 300 }, // cake
-  { id: 'v0430', c: 'つ', yen: 500 }, // boxed lunch
+  { id: 'v0430', c: 'つ', yen: 400 }, // boxed lunch
 ] as const
 export type Good = (typeof GOODS)[number]
 
@@ -107,7 +107,7 @@ export function konbiniRound(t: TillFile, words: readonly Word[], seed: string):
       order: `${what.join('と、')} ください。`,
       yen,
       say,
-      ok: [say, `${yen}です`, yen].flatMap((m) => [spaced(m), plain(m)]),
+      ok: [say, `${yen}です`, yen, `{全部|ぜんぶ}で ${yen}`].flatMap((m) => [spaced(m), plain(m)]),
     }
   })
 }
@@ -143,7 +143,7 @@ export function konbiniSteps(round: readonly Customer[]): Ask[] {
         t: 'type',
         id: `k${i}-total`,
         ask: 'Say the total',
-        q: { en: 'How much for all of it? Write the number as you would say it.' },
+        q: { en: 'How much for all of it? Write the price as you would say it, with えん.' },
         ok: c.ok,
         show: c.say,
       },
