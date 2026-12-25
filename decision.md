@@ -711,6 +711,19 @@ Each entry gives what was weighed, what was picked and why, and what it costs. E
 | Verdict after speaking (take 4) | Mark right/wrong; leave neutral | Neutral | The learner judges it, not the app | No colour or icon there |
 | Sound on the pad | Each stroke; miss and finished character | The second | A chime per stroke is noise | A good stroke shows only as the ink line and count |
 
+### Why, and My doubts (W-47)
+
+| Choice | Weighed | Picked | Why | Cost |
+|---|---|---|---|---|
+| When "Why?" shows | At the first miss; only after two misses; once the question is over after any miss | Once over, after any miss | At the first miss the note gives the answer away. Most misses are put right on the second try | After a recovered miss the learner taps Continue |
+| What "the note" is | A new "why" text; the existing cards | Existing meet card and grammar note | No new Japanese, one look for each thing | A word's card has only reading, meaning and sound |
+| "Why?" and "Grammar note" | Both; one | "Why?" takes its place after a miss | They open the same card | The name of the button differs between right and wrong |
+| Where the two buttons go | Both above the answer; both below; split | "Why?" above, "Keep as a doubt" below | Both above cut the answer off at 200% text | They are not side by side |
+| How a doubt is stored | New log kind; setting line; a list in settings | Setting line, like "this one is hard" | Old files and imports accept it, merges by time | None seen |
+| Which items can be kept | All; only those with a note | Only those with a note | The list has something to open | No exam or talk doubts |
+| Clearing | Clear all; one at a time with undo; one at a time | One at a time, no undo | Simple, and the line stays in the log | A mistaken tap needs the item to be missed again |
+| Link on Home | Only when there are doubts; always | Always | Easy to find | One more link on Home |
+
 ### Reply, repeat aloud, say why (W-20)
 
 - "Hear it and reply" uses the unit's own conversation: the answer is the next line, the other two choices are other lines of it. It sits in the unit check, two at most. Weighed: writing new reply lines, which would be Japanese with no source. Cost: now and then a wrong line could pass as a reply.

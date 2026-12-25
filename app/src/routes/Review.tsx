@@ -14,6 +14,7 @@ import {
   type Ev,
   type Play,
   noteFor,
+  noteOf,
   formsOf,
   reach,
   streakUp,
@@ -28,6 +29,7 @@ import { Hard } from '../lesson/Hard.tsx'
 import { useAuto } from '../lesson/auto.ts'
 import { NoteButton } from '../lesson/Note.tsx'
 import { why } from '../lesson/why.ts'
+import { Keep, Why } from '../lesson/Why.tsx'
 import { useStepFocus } from '../lesson/focus.ts'
 import { say } from '../lesson/Hear.tsx'
 import { poseFor } from '../moment.ts'
@@ -118,7 +120,11 @@ export function Component() {
   }, [at])
 
   const note = ready && typeof ready === 'object' ? noteFor(ready.units, play) : null
-  const stray = useAuto(play?.phase, play?.at, !!why(play) || !!note, () => next.current())
+  // the note offered after a miss, also when the second try was right
+  const missedOne =
+    play && (play.phase === 'wrong' || (play.phase === 'right' && missed !== null)) ? play.steps[play.at] : null
+  const asked = ready && typeof ready === 'object' && missedOne ? noteOf(ready.units, missedOne.item) : null
+  const stray = useAuto(play?.phase, play?.at, !!why(play) || !!note || !!asked, () => next.current())
 
   if (ready === 'fail' || ready === 'none')
     return (
@@ -306,10 +312,15 @@ export function Component() {
       <footer className="sticky bottom-0 -mx-4 flex flex-col gap-2 bg-bg px-4 pt-2 pb-4">
         {/* capped, so large text cannot push the question off the screen */}
         <div tabIndex={play.phase === 'ask' ? undefined : 0} className="max-h-[40vh] overflow-y-auto">
-          {note && <NoteButton key={`note-${s.id}`} {...note} />}
+          {asked ? (
+            <Why key={`why-${s.id}`} n={asked} play={play} />
+          ) : (
+            note && <NoteButton key={`note-${s.id}`} {...note} />
+          )}
           <div aria-live="polite">
             <Feedback s={s} phase={play.phase} missed={missed} onDispute={dispute} />
           </div>
+          {asked && <Keep key={`keep-${s.id}`} item={asked.item} db={db} v={v} />}
         </div>
         <button type="submit" className="btn btn-main w-full" disabled={open && (empty || val === missed)}>
           {open ? 'Check' : 'Continue'}
