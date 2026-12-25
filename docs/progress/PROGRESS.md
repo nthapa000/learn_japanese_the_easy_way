@@ -558,3 +558,4 @@ Measured on a slowed phone and slow 4G, on a test server (not a real phone).
 
 <img src="img/story-end.png" width="260" alt="The end of a unit's scene: a clean run, a tip and a Continue button">
 
+- Review round 1: tapping a word in these scenes offered a link that lost the play, speaker names read "B You (you)", and one sound was not saved for offline use. All three fixed.

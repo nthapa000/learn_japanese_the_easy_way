@@ -57,7 +57,7 @@ export function Tap({ m, gap = false, furi, className, part = false }: Props) {
 
 function Looked({ c, ids, close }: { c: Course; ids: string[]; close: () => void }) {
   // leaving a scene would lose the takes played so far
-  const stay = useLocation().pathname.startsWith('/scene')
+  const stay = /^\/(scene|story)\//.test(useLocation().pathname)
   // shut before it is taken away, so focus returns to the word
   const [open, setOpen] = useState(true)
   return (

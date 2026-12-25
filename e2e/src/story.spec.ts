@@ -26,6 +26,13 @@ async function play(page: Page) {
   throw new Error('the scene never ended')
 }
 
+test('a word tapped in a unit scene does not lead away from it', async ({ page }) => {
+  await page.goto('/story/u12l08')
+  await page.locator('main button.word').first().click()
+  await expect(page.getByRole('dialog')).toBeVisible()
+  await expect(page.getByRole('link', { name: 'More about this word' })).toHaveCount(0)
+})
+
 for (const [id, after, row] of [
   ['u01l04', 'u01l05', '1. First sounds'],
   ['u12l08', 'u12l09', '12. A normal day'],
