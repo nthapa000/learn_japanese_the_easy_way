@@ -13,7 +13,7 @@ import {
   type SceneS,
   type TakeName,
 } from '@n5/core'
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useRef, useState, type ReactNode } from 'react'
 import { Link, useParams } from 'react-router'
 import { Tiles } from '../lesson/Ask.tsx'
 import { say } from '../lesson/Hear.tsx'
@@ -24,6 +24,7 @@ import { Romaji } from '../parts/Romaji.tsx'
 import { usePrefs } from '../prefs.ts'
 import { Tap } from '../parts/Tap.tsx'
 import { Lanterns } from '../parts/Lanterns.tsx'
+import { inChosen } from '../meaning.ts'
 import { P } from '../platform.ts'
 import { Curtain } from '../scene/Curtain.tsx'
 import { loadScene } from '../scene/data.ts'
@@ -112,9 +113,10 @@ interface Turn {
   shown: boolean // the line or answer is on screen
   msg: string
   mood: 'good' | 'puzzled' | null
+  ok: boolean | null // the last answer, if it was judged
   listening: boolean
 }
-const FRESH: Turn = { tries: 0, bad: [], tiles: [], shown: false, msg: '', mood: null, listening: false }
+const FRESH: Turn = { tries: 0, bad: [], tiles: [], shown: false, msg: '', mood: null, ok: null, listening: false }
 
 const soundOf = (b: Beat, t: Talk) =>
   b.k === 'phrase'
@@ -187,10 +189,13 @@ function Theatre({ t, v, short, next: after, db, english: was }: Ready) {
 
   // the keyboard goes to the next thing to do
   useEffect(() => {
-    const free = document.activeElement === document.body || !document.activeElement
-    if (main.current && !main.current.disabled) main.current.focus({ preventScroll: true })
+    // Next becomes a Check that cannot be pressed yet, and would drop the keyboard a moment later
+    const on = document.activeElement
+    const free = !on || on === document.body || on.matches(':disabled, [aria-disabled="true"]')
+    const go = main.current
+    if (go && go.getAttribute('aria-disabled') !== 'true') go.focus({ preventScroll: true })
     else if (free) head.current?.focus({ preventScroll: true })
-  }, [key, turn.shown, hush])
+  }, [key, turn.shown, hush, mic])
   useEffect(() => {
     const on = document.activeElement
     if (turn.bad.length && (on === document.body || on?.matches(':disabled')))
@@ -245,7 +250,9 @@ function Theatre({ t, v, short, next: after, db, english: was }: Ready) {
     P.haptic('good')
     const x = soundOf(b, t)
     if (x) say(x.id, x.text)
-    set({ shown: true, msg, mood: b.k === 'ask' || b.k === 'choose' || b.k === 'build' ? 'good' : null })
+    // a line said or shown is not judged, so it gets no mark
+    const judged = b.k === 'ask' || b.k === 'choose' || b.k === 'build'
+    set({ shown: true, msg, ok: judged ? true : null, mood: judged ? 'good' : null })
   }
   // one wrong try gets a hint, the second gets the answer
   const wrong = (hint: string, more: Partial<Turn> = {}) => {
@@ -256,6 +263,7 @@ function Theatre({ t, v, short, next: after, db, english: was }: Ready) {
       ...more,
       tries,
       mood: 'puzzled',
+      ok: false,
       msg: tries === 1 ? hint : 'Here is the line. Say it once out loud.',
       shown: tries > 1,
     })
@@ -263,7 +271,7 @@ function Theatre({ t, v, short, next: after, db, english: was }: Ready) {
 
   const listen = async (line: string) => {
     const mine = at.current
-    set({ listening: true, msg: '' })
+    set({ listening: true, msg: '', ok: null })
     const h = await P.speech.listen(LISTEN)
     if (mine !== at.current) return
     if ('err' in h) {
@@ -282,11 +290,15 @@ function Theatre({ t, v, short, next: after, db, english: was }: Ready) {
 
   // the line the learner has to produce stays hidden until it is earned
   const secret = (b.k === 'choose' || b.k === 'build' || b.k === 'say') && !turn.shown
+  const phrase = b.k === 'phrase' && !turn.shown ? b.p : null
+  const asked = secret ? b.line : phrase
+  const told = asked && inChosen(asked.en, asked.hi)
   const speaker = b.k === 'ask' ? null : b.k === 'phrase' ? t.me : b.line.who
   const sound = soundOf(b, t)
 
-  const primary = (label: string, on: () => void, off = false) => (
-    <button ref={main} type="button" className="btn btn-main w-full" disabled={off} onClick={on}>
+  // busy, not disabled: a disabled button drops the keyboard to the top of the page
+  const primary = (label: string, on: () => void, busy = false) => (
+    <button ref={main} type="button" className="btn btn-main w-full" aria-disabled={busy} onClick={() => !busy && on()}>
       {label}
     </button>
   )
@@ -416,18 +428,21 @@ function Theatre({ t, v, short, next: after, db, english: was }: Ready) {
                   key={o}
                   type="button"
                   data-opt
-                  className="btn w-full flex-col !items-start text-left aria-pressed:border-good aria-pressed:bg-soft"
+                  className={choice(turn.shown && i === b.ans, turn.bad.includes(i))}
                   aria-pressed={turn.shown && i === b.ans}
                   disabled={turn.bad.includes(i) || (turn.shown && i !== b.ans)}
                   onClick={() => {
                     if (turn.shown) return
                     if (i === b.ans) return right('Yes. Now it is your turn to speak.')
                     say('fx/wrong')
-                    set({ bad: [...turn.bad, i], tries: turn.tries + 1, msg: 'Not that one. Think back to the scene.' })
+                    const msg = 'Not that one. Think back to the scene.'
+                    set({ bad: [...turn.bad, i], tries: turn.tries + 1, ok: false, msg })
                   }}
                 >
-                  <Ja m={o} still />
-                  {latin && <Romaji m={o} />}
+                  <Marked good={turn.shown && i === b.ans} bad={turn.bad.includes(i)}>
+                    <Ja m={o} still />
+                    {latin && <Romaji m={o} />}
+                  </Marked>
                 </button>
               ))}
             </div>
@@ -440,7 +455,7 @@ function Theatre({ t, v, short, next: after, db, english: was }: Ready) {
                   key={o.id}
                   type="button"
                   data-opt
-                  className="btn w-full flex-col !items-start text-left leading-loose aria-pressed:border-good aria-pressed:bg-soft"
+                  className={`leading-loose ${choice(turn.shown && i === b.ans, turn.bad.includes(i))}`}
                   aria-pressed={turn.shown && i === b.ans}
                   disabled={turn.bad.includes(i) || (turn.shown && i !== b.ans)}
                   onClick={() => {
@@ -451,8 +466,10 @@ function Theatre({ t, v, short, next: after, db, english: was }: Ready) {
                     wrong(`They look puzzled. Your line starts with ${plain(first)}${read}`, { bad: [...turn.bad, i] })
                   }}
                 >
-                  <Ja m={o.m} still />
-                  {latin && <Romaji m={o.m} />}
+                  <Marked good={turn.shown && i === b.ans} bad={turn.bad.includes(i)}>
+                    <Ja m={o.m} still />
+                    {latin && <Romaji m={o.m} />}
+                  </Marked>
                 </button>
               ))}
             </div>
@@ -474,8 +491,25 @@ function Theatre({ t, v, short, next: after, db, english: was }: Ready) {
             </p>
           )}
         </div>
-        <p ref={said} role="status" className="font-semibold">
+        <p
+          ref={said}
+          role="status"
+          className={`font-semibold ${turn.ok === null ? '' : turn.ok ? 'text-good' : 'text-miss'}`}
+        >
+          {turn.msg && turn.ok !== null && (
+            <span className="mr-2 inline-block align-middle">
+              <Icon n={turn.ok ? 'check' : 'cross'} />
+            </span>
+          )}
           {turn.msg}
+        </p>
+        {/* a new take and a line to be said are told to a screen reader. The buttons alone say neither */}
+        <p data-told aria-live="polite" className="sr-only">
+          {TAKE[take.name]}
+          {b.k === 'ask' && '. Did you catch it?'}
+          {told && (phrase ? '. Recall the phrase: ' : '. Your line: ')}
+          {told?.hi && <span lang="hi">{told.hi} </span>}
+          {told?.en}
         </p>
       </main>
 
@@ -503,7 +537,7 @@ function Theatre({ t, v, short, next: after, db, english: was }: Ready) {
               )}
               {other('Hint', () => {
                 const first = b.tiles.findIndex((x) => b.ok.startsWith(plain(x)))
-                set({ tiles: [first], msg: 'The first tile is in place.' })
+                set({ tiles: [first], msg: 'The first tile is in place.', ok: null })
               })}
             </>
           ))}
@@ -551,5 +585,25 @@ function Theatre({ t, v, short, next: after, db, english: was }: Ready) {
           ))}
       </footer>
     </div>
+  )
+}
+
+// right and wrong by colour, as well as the icon and words in Marked
+const choice = (good: boolean, bad: boolean) =>
+  `btn w-full !justify-between text-left disabled:!opacity-100 ${
+    good ? '!border-good !bg-good-bg !text-good' : bad ? '!border-miss !bg-miss-bg !text-miss' : 'disabled:!opacity-45'
+  }`
+
+function Marked({ good, bad, children }: { good: boolean; bad: boolean; children: ReactNode }) {
+  return (
+    <>
+      <span className="min-w-0">{children}</span>
+      {(good || bad) && (
+        <>
+          <Icon n={good ? 'check' : 'cross'} />
+          <span className="sr-only">{good ? 'Right answer' : 'Not this one'}</span>
+        </>
+      )}
+    </>
   )
 }

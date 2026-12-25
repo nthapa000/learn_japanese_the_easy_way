@@ -76,6 +76,7 @@ Updated with every pull request. The task details are in `plan.md`, the reasons 
 | C-08 | Exam questions: words and grammar | Done. Practice paper x0 is in units 33 and 34; sets x1 and x2 wait for exam mode. Not read by a native speaker |
 | W-25 | Units 25 to 32 checked in the app | Done. Review screen not played; some right word orders are still marked wrong; a Japanese speaker should confirm |
 | W-29 | Settings | Done. Speed and effects not heard by a person |
+| W-30 | Access for everyone | Done except the screen reader pass, which a person has to do |
 | W-22 | Tap to look up, and search | Done. Speed not tried on a phone |
 | W-45 | Meaning in Hindi, English or both | Some conversation word lists have no Hindi |
 | W-16 | Whole-flow tests | Six flows at phone and laptop size |

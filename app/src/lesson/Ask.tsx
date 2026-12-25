@@ -6,6 +6,7 @@ import { Ja } from '../parts/Ja.tsx'
 import { Meaning } from '../parts/Meaning.tsx'
 import { Opt, type Mark } from '../parts/Opt.tsx'
 import { Tap } from '../parts/Tap.tsx'
+import { usePrefs } from '../prefs.ts'
 import { Hear, say } from './Hear.tsx'
 
 export type Answer = number | string | number[] | null
@@ -162,11 +163,13 @@ export function Ask({ s, phase, val, missed, onVal }: Props) {
 
 // keys 1 to 4 pick a choice. Focus then goes to Check, so Enter finishes the job
 export function useNumbers(count: number, missed: Answer, pick: (i: number) => void) {
+  // single keys can be turned off, for speech input and for slips of the hand
+  const { keys } = usePrefs()
   useEffect(() => {
     const on = (e: KeyboardEvent) => {
       const i = Number(e.key) - 1
       if (e.ctrlKey || e.metaKey || e.altKey || e.repeat || !Number.isInteger(i)) return
-      if (i < 0 || i >= count || i === missed) return
+      if (!keys || i < 0 || i >= count || i === missed) return
       // drawn at once, as Check is off until something is picked
       flushSync(() => pick(i))
       document.querySelector<HTMLButtonElement>('button[type=submit]')?.focus()
@@ -307,7 +310,8 @@ export function Tiles({
   useEffect(() => {
     if (!used.current || document.activeElement !== document.body) return
     const next = bank.current?.querySelector('button')
-    ;(next ?? document.querySelector<HTMLButtonElement>('button[type=submit]'))?.focus()
+    // a lesson has a submit button, a scene has its Check
+    ;(next ?? document.querySelector<HTMLButtonElement>('button[type=submit], footer .btn-main:enabled'))?.focus()
   }, [val])
   return (
     <>

@@ -58,7 +58,7 @@ export function Curtain({ t, short, next, missed, due, lost, again }: Props) {
                 {t.goals.map((g) => (
                   <li key={g.url + g.where}>
                     {g.can}.{' '}
-                    <a href={g.url} target="_blank" rel="noopener">
+                    <a className="underline" href={g.url} target="_blank" rel="noopener">
                       {g.source}
                     </a>
                     , {g.where}
@@ -71,7 +71,7 @@ export function Curtain({ t, short, next, missed, due, lost, again }: Props) {
                 <li key={g.pat}>
                   <Ja m={g.pat} /> {g.en}.{' '}
                   {g.refs.map((r) => (
-                    <a key={r.url + r.where} className="mr-2" href={r.url} target="_blank" rel="noopener">
+                    <a key={r.url + r.where} className="mr-2 underline" href={r.url} target="_blank" rel="noopener">
                       {r.source}, {r.where}
                     </a>
                   ))}

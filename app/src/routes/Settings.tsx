@@ -145,6 +145,12 @@ export function Component() {
           on={p.calm}
           set={(calm) => setPrefs({ calm })}
         />
+        <Check
+          label="Number keys"
+          note="A keyboard's 1 to 4 pick an answer."
+          on={p.keys}
+          set={(keys) => setPrefs({ keys })}
+        />
       </div>
       <Radios title="Theme" name="theme" opts={THEME} value={p.theme} onPick={(theme) => setPrefs({ theme })} />
     </main>
