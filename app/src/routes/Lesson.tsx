@@ -3,6 +3,8 @@ import {
   given,
   act,
   checkLesson,
+  checkLines,
+  testCheck,
   judge,
   newLesson,
   starSteps,
@@ -16,7 +18,7 @@ import {
 } from '@n5/core'
 import { useEffect, useRef, useState, type FormEvent } from 'react'
 import { Link, useParams } from 'react-router'
-import { loadLesson, unitOf } from '../data.ts'
+import { loadLesson } from '../data.ts'
 import { Feedback } from '../lesson/Feedback.tsx'
 import { useAuto } from '../lesson/auto.ts'
 import { why } from '../lesson/why.ts'
@@ -43,9 +45,12 @@ interface Ready {
   d: NonNullable<Awaited<ReturnType<typeof loadLesson>>>
   steps: Step[]
   db: Store | null
+  // checks finished here before, so that another try asks other questions
+  n: number
 }
 interface Saved {
   v: string
+  n?: number
   acts: Act[]
 }
 
@@ -72,17 +77,23 @@ function Lesson({ id }: { id: string }) {
       const d = await loadLesson(id).catch(() => 'fail' as const)
       if (!d || d === 'fail') return void (!off && setReady(d ?? 'none'))
       // not awaited: the lesson starts while this unit and the next are saved
-      void saveUnits(unitOf(id)).catch(() => {})
+      void saveUnits(d.u.n).catch(() => {})
       const db = await store()
       const old = await db?.get<Saved | null>(`play:${id}`, null)
+      const evs = d.row.kind === 'check' && db ? await db.all() : []
+      // a test-out's own lines have the score, the lines it marks done do not
+      const n = evs.filter((e) => e.kind === 'lesson' && e.item === id && e.data.all !== undefined).length
       if (off) return
-      setActs(old && old.v === d.v ? old.acts : [])
+      setActs(old && old.v === d.v && (old.n ?? 0) === n ? old.acts : [])
+      const seed = n ? `${id}:${n}` : id
       const steps = d.star
         ? starSteps(d.star, d.row.id)
-        : d.row.kind === 'check'
-          ? checkLesson(d.u, d.pool, d.row.id)
-          : newLesson(d.row, d.u, d.pool)
-      setReady({ d, steps, db })
+        : d.span
+          ? testCheck(d.span, d.pool, seed)
+          : d.row.kind === 'check'
+            ? checkLesson(d.u, d.pool, seed)
+            : newLesson(d.row, d.u, d.pool)
+      setReady({ d, steps, db, n })
     })()
     return () => {
       off = true
@@ -143,13 +154,14 @@ function Lesson({ id }: { id: string }) {
       P.audio.stop()
     }
     if (!db) return
-    if (p.phase !== 'done') return void db.set(`play:${id}`, { v: d.v, acts: next })
+    if (p.phase !== 'done') return void db.set(`play:${id}`, { v: d.v, n: ready.n, acts: next })
     // read before the write, so this lesson is not yet counted
     void db
       .all()
       .then((evs) => setUp(streakUp(evs, dayOf(Date.now(), new Date().getTimezoneOffset()))))
       .catch(() => setUp(0))
-    void db.finish(results(p, id), `play:${id}`, Date.now(), d.v)
+    const lines = d.row.kind === 'check' ? checkLines(p, id, d.span ?? [d.u], !!d.span) : results(p, id)
+    void db.finish(lines, `play:${id}`, Date.now(), d.v)
   }
 
   next.current = () => step('next')
@@ -183,7 +195,10 @@ function Lesson({ id }: { id: string }) {
         </Link>
       </main>
     )
-  if (!s) return <Summary play={play} title={d.row.title} up={db ? up : 0} />
+  if (!s) {
+    const kind = d.span ? 'test' : d.row.kind === 'check' ? 'check' : 'lesson'
+    return <Summary play={play} title={d.row.title} kind={kind} saved={!!db} up={db ? up : 0} />
+  }
 
   const open = play.phase === 'ask' || play.phase === 'hint'
   // these two are practice and are never marked

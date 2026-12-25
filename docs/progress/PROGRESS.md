@@ -311,3 +311,11 @@ Checks: 213 unit tests and 32 browser tests pass. Review of [#8](https://github.
 - Not done: nobody has played them by hand with sound, and a Japanese speaker should confirm the extra word orders.
 
 <img src="img/w23-tiles.png" width="220" alt="Sentence tiles in unit 16">
+
+## 25 December: unit check and test-out
+
+- A unit check is now ten questions, 8 right to pass. Missed ones come back in reviews the next day; lessons stay done.
+- You can test out of any unit or whole world from the map, also locked ones.
+- Not done: no person has been timed reaching unit 9.
+
+<img src="img/w26-check.png" width="220" alt="The test-out result">

@@ -1,4 +1,4 @@
-import { dailyCap, dayOf, home, type LessonState } from '@n5/core'
+import { dailyCap, dayOf, home, testId, type LessonState } from '@n5/core'
 import { useEffect, useState } from 'react'
 import { Link, useNavigate } from 'react-router'
 import { index, unitOf } from '../data.ts'
@@ -117,6 +117,7 @@ export function Component() {
       {h.worlds.map((w) => (
         <section key={w.name} className="flex flex-col gap-3">
           <h2>{w.name}</h2>
+          <TestOut units={w.units} label={`Test out of ${w.name}`} />
           {w.units.map((u) => (
             <details
               key={u.n}
@@ -146,12 +147,28 @@ export function Component() {
                     </li>
                   ))}
                 </ol>
+                <TestOut units={[u]} label="Test out of this unit" />
               </div>
             </details>
           ))}
         </section>
       ))}
     </main>
+  )
+}
+
+// ten questions to skip what is already known. Offered while something there is left to do
+function TestOut({ units, label }: { units: Home['worlds'][number]['units']; label: string }) {
+  const has = units.filter((u) => u.lessons.some((l) => l.kind === 'check'))
+  const left = has.some((u) => u.lessons.some((l) => l.state !== 'done' && l.state !== 'soon'))
+  if (!left) return null
+  return (
+    <Link
+      className="btn-bare min-h-12 justify-center text-center underline"
+      to={`/lesson/${testId(has[0]!.n, has.at(-1)!.n)}`}
+    >
+      {label}
+    </Link>
   )
 }
 

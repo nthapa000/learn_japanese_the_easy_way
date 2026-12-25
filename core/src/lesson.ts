@@ -799,8 +799,8 @@ function spread(steps: Step[]): Step[] {
   return out
 }
 
-// the unit check, also used to test out: twelve questions over the whole unit
-export function checkLesson(u: UnitFile, pool: Pool, seed: string, count = 12): Ask[] {
+// the unit check, also used to test out: ten questions over the whole unit
+export function checkLesson(u: UnitFile, pool: Pool, seed: string, count = 10): Ask[] {
   const r = seeded(seed)
   const m = maker(u, pool, r)
   const signs = mix(

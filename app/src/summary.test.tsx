@@ -19,7 +19,7 @@ const failed = { ...passed, log: [{ item: 'a', skill: 'read', right: false }] } 
 const end = (play: Play, up: number | null) =>
   render(
     <MemoryRouter>
-      <Summary play={play} title="t" up={up} />
+      <Summary play={play} title="t" kind="lesson" saved up={up} />
     </MemoryRouter>,
   )
 const pose = () => document.querySelector('img')!.getAttribute('src')
