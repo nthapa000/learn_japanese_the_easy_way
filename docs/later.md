@@ -20,3 +20,4 @@
 - Mock exam: setting the device clock back adds time (from W-38 review).
 - Score report: "Sit it again" throws the report away in one tap. Ask first, or keep past reports (from W-39 review).
 - Score report: meaning questions and changed verb forms are not matched to a course word (from W-39 review).
+- Build: the service worker mark reads `app/dist` by name; a changed output folder would ship it unmarked (from F-09 review).

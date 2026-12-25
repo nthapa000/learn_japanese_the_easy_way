@@ -7,7 +7,7 @@ Go down it in order. No live site exists yet, so the host steps have not been tr
 - [ ] The check on GitHub is green for the commit being released.
 - [ ] `pnpm check`, `pnpm rules` and `pnpm e2e` pass. The browser tests run under the same safety headers the host sends.
 - [ ] On the preview address, `curl -I <address>/` shows `content-security-policy`, and the browser console shows nothing refused.
-- [ ] A new outside address the app must call (the server, crash reports) is added to `app/headers.ts`. Without it the browser refuses the call.
+- [ ] A new outside address the app must call (the server, crash reports) is added to `app/headers.ts`, which writes the header file of every host. Without it the browser refuses the call.
 
 ## 2. Copy of data
 
@@ -24,9 +24,9 @@ Go down it in order. No live site exists yet, so the host steps have not been tr
 
 Aim: under five minutes.
 
-1. Cloudflare dashboard, Workers & Pages, the project, Deployments. On the last good one: the three-dot menu, "Rollback to this deployment", confirm. ([Cloudflare's page](https://developers.cloudflare.com/pages/configuration/rollbacks/). Only production deployments that built can be chosen.)
+1. GitHub, Actions, `deploy`. Open the run of the last good commit on `main` and press "Re-run all jobs". It puts that commit back. Azure Static Web Apps has no rollback button.
 2. `curl <address>/version.txt` shows the old commit.
-3. If the dashboard cannot be used: check out the last tag, `pnpm install --frozen-lockfile && pnpm build`, and upload `app/dist` to the host.
+3. If that run is gone: revert the bad merge on `main`, and the deploy runs by itself.
 
 What a learner sees: a device that already took the bad release keeps it until "Update now" is pressed on the home screen, or until every tab of the app is closed and it is opened again (sometimes twice). If the bad release breaks the home screen, only closing works.
 
@@ -34,3 +34,12 @@ What a learner sees: a device that already took the bad release keeps it until "
 
 | Date | Commit | What changed | Saved data changed |
 |---|---|---|---|
+
+## First time on Azure
+
+- [ ] Azure portal: create a Static Web App, Free plan, deployment source "Other".
+- [ ] Copy its deployment token into the repo secret `AZURE_STATIC_WEB_APPS_API_TOKEN`.
+- [ ] Re-run the last `deploy` run on `main`.
+- [ ] Open the address and `/welcome`, then run the checks in section 1.
+- [ ] "Custom domains": add the domain and make the DNS record Azure shows.
+

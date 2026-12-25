@@ -538,3 +538,13 @@ Measured on a slowed phone and slow 4G, on a test server (not a real phone).
 <img src="img/w40-paper.png" width="260" alt="The start page of a timed paper">
 
 - Review round 1 found that "Sit it again" on a mock wiped its mistake review. The last finished mock is now kept apart, with a browser test; the advice on the report no longer names a button that is not there.
+
+## 26 December: ready for Azure (F-09)
+
+- The app can be put on Azure Static Web Apps, with a preview for each pull request. It uses the same safety headers as before.
+- The deploy does nothing until the token is added to the repo, which the owner will do when the app is done.
+- Checks: unit tests for the host file. No screen changed.
+- Not done: never run against Azure, so the addresses, the headers and going back are untried.
+
+- Review round 1: a merge could cancel the live deploy, the token was visible while building, and a failed build showed the wrong error. All three fixed.
+- Review round 2: the error could still be hidden when the header step itself failed. Fixed.

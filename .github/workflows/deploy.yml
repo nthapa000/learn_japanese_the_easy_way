@@ -1,0 +1,58 @@
+# puts the app on Azure Static Web Apps. Does nothing until the token is in the repo secrets
+name: deploy
+on:
+  push:
+    branches: [main]
+  pull_request:
+    types: [opened, synchronize, reopened, closed]
+permissions:
+  contents: read
+  # the preview address is written on the pull request
+  pull-requests: write
+concurrency:
+  # by number: a merged pull request's closing run has main as its ref
+  group: deploy-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      # only whether it is there. The token itself goes to the Azure steps alone
+      SET: ${{ secrets.AZURE_STATIC_WEB_APPS_API_TOKEN != '' }}
+    steps:
+      - name: Not set up yet
+        if: env.SET != 'true'
+        run: echo "No AZURE_STATIC_WEB_APPS_API_TOKEN, nothing to deploy."
+      - uses: actions/checkout@v4
+        if: env.SET == 'true' && github.event.action != 'closed'
+        with:
+          persist-credentials: false
+      - uses: pnpm/action-setup@v4
+        if: env.SET == 'true' && github.event.action != 'closed'
+      - uses: actions/setup-node@v4
+        if: env.SET == 'true' && github.event.action != 'closed'
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+      - name: Build
+        if: env.SET == 'true' && github.event.action != 'closed'
+        run: pnpm install --frozen-lockfile && pnpm build
+      - name: Upload
+        if: env.SET == 'true' && github.event.action != 'closed'
+        uses: Azure/static-web-apps-deploy@v1
+        with:
+          azure_static_web_apps_api_token: ${{ secrets.AZURE_STATIC_WEB_APPS_API_TOKEN }}
+          repo_token: ${{ secrets.GITHUB_TOKEN }}
+          action: upload
+          app_location: app/dist
+          output_location: ''
+          skip_app_build: true
+          skip_api_build: true
+      # a closed pull request gives its preview place back
+      - name: Remove the preview
+        if: env.SET == 'true' && github.event.action == 'closed'
+        uses: Azure/static-web-apps-deploy@v1
+        with:
+          azure_static_web_apps_api_token: ${{ secrets.AZURE_STATIC_WEB_APPS_API_TOKEN }}
+          action: close
