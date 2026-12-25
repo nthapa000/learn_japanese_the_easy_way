@@ -449,3 +449,21 @@ Measured on a slowed phone and slow 4G, on a test server (not a real phone).
 - Review round 1 found: a second miss ended the shift early and saved nothing, a 10,000 yen total showed "undefined", and a right total without です was marked wrong. All fixed, with tests. The umbrella and boxed lunch now cost 400 yen.
 
 <img src="img/w43-konbini.png" width="220" alt="The konbini counter game">
+
+## 25 December: public pages
+
+- Seven pages that open without the app: welcome, privacy, credits, sources, delete account, kana chart and a sample scene.
+- Settings now links to About, Privacy and Credits.
+- The privacy page says only what the code does today.
+- Not done: nothing is online yet, the privacy page names no owner or contact, and there is no preview picture until there is a web address.
+- Review round 1 found: the heading font had no credit or licence, the stroke data named the wrong licence version, and two word-list sources were not credited. All fixed, with a test.
+
+<img src="img/w34-welcome.png" width="220" alt="The welcome page">
+
+## 25 December: safety headers and release check
+
+- The build now tells the host to let the app load only its own files and to ask for no permission but the microphone.
+- A release list is in docs/release.md, with the way back if a release is bad.
+- Eleven browser tests changed, as the new rules refuse the style tags they added.
+- Not done: nothing is on a real host yet, so going back in under five minutes is not proven. No screen changed.
+

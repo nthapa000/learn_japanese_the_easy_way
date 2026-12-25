@@ -153,6 +153,15 @@ export function Component() {
         />
       </div>
       <Radios title="Theme" name="theme" opts={THEME} value={p.theme} onPick={(theme) => setPrefs({ theme })} />
+
+      {/* plain files outside the app, so a full page load and not a route */}
+      <nav aria-label="About this app" className="flex flex-wrap justify-center gap-x-6">
+        {['welcome', 'privacy', 'credits'].map((u) => (
+          <a key={u} className="btn-bare min-h-12 underline" href={`/${u}`}>
+            {u === 'welcome' ? 'About' : u === 'privacy' ? 'Privacy' : 'Credits'}
+          </a>
+        ))}
+      </nav>
     </main>
   )
 }

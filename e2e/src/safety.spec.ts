@@ -35,6 +35,12 @@ test('the app runs under its own rules: screens, sound, scene and offline', asyn
     await expect(page.locator('#root > *').first(), at).toBeVisible()
     await page.waitForLoadState('networkidle')
   }
+  // the plain pages live under the same rules
+  for (const at of ['/welcome', '/privacy', '/credits', '/sources', '/delete-account', '/kana', '/sample']) {
+    await page.goto(at)
+    await expect(page.locator('h1'), at).toBeVisible()
+    await page.waitForLoadState('networkidle')
+  }
   // the service worker installed under the same rules, and sound held in memory may be played
   await page.goto('/')
   await page.waitForFunction(() => !!navigator.serviceWorker.controller)

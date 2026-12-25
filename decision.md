@@ -780,6 +780,41 @@ Each entry gives what was weighed, what was picked and why, and what it costs. E
 | Game engine | own state; the lesson player's | the lesson player's | retries, score and focus come ready, as in the forge | pack step is dressed as a pick step |
 | Moving on | by itself as lessons do; Continue | Continue | the answer stays while the shelf is checked | one more press |
 
+### Public pages (W-34)
+
+| Choice | Weighed | Picked | Why | Cost |
+|---|---|---|---|---|
+| How pages are made | React routes; hand-written HTML in public/; a build plugin | Plugin `app/pages.ts` writes plain HTML | Reads without the app, no script, text taken from the pack so it cannot drift | Not served by `pnpm dev`, only by build and preview. pages.ts is linted but not type-checked (same as first.ts) |
+| Where "Home" lives | Replace `/`; `/welcome` | `/welcome`, plus preview tags on `/` | `/` is the app | A shared `/` link shows the app's tags, not the welcome text |
+| Theme on these pages | Copy the app's theme script; follow the device | Follow the device, no script | Simple, and no inline script for W-35's policy | A theme chosen in the app is not used here |
+| Way in from the app | None; Home; Settings | Three links in Settings (About, Privacy, Credits) | Attribution and privacy should be reachable | Not on the first screen. `/about` stub left as it was |
+| Offline | Leave to the worker | Pages are precached; `/fonts/` kept off the app fallback | Licence links would otherwise open the app | 7 more files saved (about 57 KB unpacked) |
+| Delete account page | Wait for B-05; say what is true now | "No accounts yet", how to clear site data | No account exists in the code | Must be rewritten with B-02/B-05 |
+| Privacy text | Legal-style policy; plain list of behaviour | Only what the code does | Told not to invent name or contact | Not a full legal policy |
+| Extra credit lines | Pack bullets only; add more | Added: Hindi voice made with Sarvam AI (bulbul); word, verb form, kanji and stroke data treated as CC BY-SA; font names and licence links | From CREDITS.md and content/pack/CREDITS.md tables | These lines are typed in pages.ts, not read from the files |
+| Sources page | REFERENCES.md; references.json | references.json | Structured | Intro sentence is a shortened form of REFERENCES.md's first lines |
+| Kana chart | Basic only; all | Basic, dakuten, handakuten, pairs, both scripts; loanword sounds and marks left out | A beginner's chart | Kana glyph size is capped by screen width so five columns fit at 200% |
+| Scene sample | A kana mini scene; c_s01 | c_s01 (first app conversation), speakers shown by English name | Same built text the app plays | Text only, no sound. If c_s01 changes id the build fails |
+| Preview image | Make one with a guessed address; none | No og:image, canonical or og:url | They need the real domain | Link previews have no picture |
+
+### Safety headers and release check (W-35)
+
+| Choice | Weighed | Picked | Why | Cost |
+|---|---|---|---|---|
+| Where the headers live | `_headers` file, a Pages or Worker function, meta tags | `_headers` in `app/dist` | Static hosting reads it (Pages and Workers assets); a meta tag cannot set frame-ancestors or permissions | Tied to Cloudflare's file format |
+| How the file is made | Hand-written in `public/`, or written at build | Build writes it (`app/headers.ts`) | The first-load inline script changes with every build, so its hash does too | One more build plugin |
+| Inline scripts | `unsafe-inline`, move to files, nonce, hashes | Hashes | Keeps no extra request before first paint; a static host cannot make nonces | Hashes are worked out each build |
+| Policy shape | Every directive listed, or `default-src 'self'` with few extras | `default-src 'self'` plus script-src, media-src blob:, object/base/form/frame | Styles, fonts, images, fetch and the service worker are all our own | A future outside address must be added by hand (in the release list) |
+| Permissions | Deny a long list, or the ones that matter | Microphone for our own pages; camera, location, payment, USB, serial, MIDI, screen capture off | Speaking practice needs the microphone, nothing else needs a permission | Features not listed keep the browser default |
+| Other headers | Add X-Frame-Options, COOP; or not | nosniff, Referrer-Policy no-referrer, HSTS 1 year without subdomains | frame-ancestors already covers framing; COOP protects nothing here | Browsers insist on HTTPS for a year; outside source links get no referrer |
+| Outside scripts | Trust the policy, or also stop the build | Both | A page tag pointing outside fails the build, not the learner | Only checks `index.html`; the policy covers the rest |
+| Testing the policy | Headers only on the real host, `bypassCSP` in tests, or preview sends them | `vite preview` sends the same headers; all browser tests run under them | A rule that breaks a screen shows before release | Test helpers may not add style tags |
+| Tests that added style tags | Loosen style-src, bypass the policy in Playwright, change the tests | Change them: set font size on the element (11 spec files) | Keeps the policy tight and the whole suite honest | Diff touches tests outside this task's feature |
+| New browser spec | None, or `safety.spec` | `safety.spec`, 4 tests | Checks headers, a walk through screens with no refusal, outside script blocked, inline scripts run | It joins the GitHub run (about 15 s). No setting, trigger or time limit changed |
+| Which version is live | Nothing, in-app label, `version.txt` | `version.txt` with the commit | Shows that going back worked | One small public file |
+| Release list | A script, or a page | `docs/release.md` | The task asks for a list; the host steps are clicks | Followed by hand |
+| Way back | Redeploy old commit only, or host rollback first | Host rollback, rebuild as the fallback | No build needed, so fastest | Needs the dashboard; not tried |
+
 ### Reply, repeat aloud, say why (W-20)
 
 - "Hear it and reply" uses the unit's own conversation: the answer is the next line, the other two choices are other lines of it. It sits in the unit check, two at most. Weighed: writing new reply lines, which would be Japanese with no source. Cost: now and then a wrong line could pass as a reply.
