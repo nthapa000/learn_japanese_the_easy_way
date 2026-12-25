@@ -603,6 +603,19 @@ Each entry gives what was weighed, what was picked and why, and what it costs. E
 | Browser test: miss all, or three | Miss three, retry stops at four questions | Suite is near its limit (spec now about 25 s with one worker) | Retry is compared on its first questions only |
 | Where Continue goes after a far test-out is passed | After the last unit passed, not at the first unit never passed. The units before it stay open and not marked done | Passing the test says the learner is past them | One test of 10 questions can jump most of the course. Cheap to change |
 
+### Mascot and small sounds (W-32)
+
+| Choice | Weighed | Picked and why | Cost |
+|---|---|---|---|
+| What calm mode does to sound | Motion only, or motion and effects | Both, so one switch meets "sounds and motion can be switched off together". Voices stay | Right and wrong chimes, on main before this, now also go quiet in calm mode. No chimes without motion. The Sound effects box stays ticked while calm is on |
+| Where calm mutes | A check in `say()` (first commit), or the existing `tune` call | `tune`: one gate in `platform` for both settings | None seen |
+| When the lantern shows | Every question, or only moments | Only where there is something to do or a miss, so it stays an event. "Listen" is picked by the question having only sound, or "hear" in its wording | A reworded question could lose the pose |
+| Large text | Shrink the lantern, hide it, or wrap it | Wraps under the heading; words are not broken | Takes a row of height at 200% |
+| Tap sound | Always, or only in silence | Skipped while anything is sounding, so a voice is never cut off | No tap during a voice |
+| Sounds at the end | Lesson and streak both, or one | One: streak replaces lesson | None |
+| Streak moment | Every day, or only when a run grows | Only when a run grows, on a passed ending | Nothing on day one. A failed lesson still counts for the streak but says nothing about it |
+| Summary tests | Browser lessons by trial, or a component test | Component test (`app/src/summary.test.tsx`); browser spec is 4 tests, about 5 s | The wiring from a finished lesson to the streak moment has no browser test (review has one) |
+
 ### Reply, repeat aloud, say why (W-20)
 
 - "Hear it and reply" uses the unit's own conversation: the answer is the next line, the other two choices are other lines of it. It sits in the unit check, two at most. Weighed: writing new reply lines, which would be Japanese with no source. Cost: now and then a wrong line could pass as a reply.
