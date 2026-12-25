@@ -72,7 +72,7 @@ describe('the score report', () => {
     const by = Object.fromEntries(r.wrong.map((w) => [w.id, w]))
     expect(by.g!.line).toBe('Blank (2)')
     expect(by.s!.line).toContain('(   ) (   ) ★ (   )')
-    expect(by.s!.full).toContain('本をよんで')
+    expect(by.s!.full).toContain('本を よんで')
     expect(by.h!.script[0]).toBe('きっさてんで')
   })
 

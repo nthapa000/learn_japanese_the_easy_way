@@ -146,7 +146,7 @@ test('the report shows both sections, the misses with reasons, and sends words t
   await expect(page.getByText('Pass mark 38.')).toBeVisible()
   await expect(page.getByText('Pass mark 19.')).toBeVisible()
   await expect(page.getByText('This is an estimate')).toBeVisible()
-  await expect(page.getByText(/words? you missed come back in your reviews/)).toBeVisible()
+  await expect(page.getByText(/words? you missed will come back in your reviews/)).toBeVisible()
   const miss = page.locator('[data-miss]').first()
   await miss.locator('summary').click()
   await expect(miss.getByText('Right answer:')).toBeVisible()
