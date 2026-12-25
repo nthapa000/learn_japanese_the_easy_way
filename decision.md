@@ -525,6 +525,28 @@ Each entry gives what was weighed, what was picked and why, and what it costs. E
 | First screen with no sound | Skip the step, or swap it | Swap: the learner still gets a first right answer | One more link on the first screen |
 | Latin letters under a sentence whose words can be tapped | Under each word, or once | Once for the sentence: under each word it broke the line apart | None seen |
 
+### All 43 scenes and the job track (W-27)
+
+| Choice | Weighed | Picked | Why | Cost |
+|---|---|---|---|---|
+| Which six survival scenes (plan and pack name none) | d01 neighbour, d11 lost bag, d16 taxi | c_d02 way to station, d03 convenience store, d04 dinner, d05 train, d06 clinic, d15 not understanding | getting around, buying, eating, being ill, being lost for words | **My judgement, owner should confirm.** One list: content/survival.json |
+| "Reached unit N" | lessons finished in unit N | unit of the next lesson | a scene opens as the unit starts; works with the kana test-out | none found |
+| The five scenes open to all since W-11 | keep them open | follow the unit gate | the task says so | a newcomer loses "First day on the team" (unit 9) and the other four until their units, except the convenience store in 2 takes |
+| Scene already played through | gate it anyway | stays open | replay days must stay reachable | none found |
+| Short play | count as a play | saved with `short: true`: no replay days, not a "play" | replays are for the full scene | points() still treats it as the first play of the scene (20, the later full play 5); streak counts it |
+| Encore in short play | include it | left out | task says takes 1 and 2 | key phrases wait for the unit; also phrases have no word spaces, so particle romaji would be wrong there |
+| Romaji | hand-written in the pack; wanakana on the whole line | derived from kana; particle は/へ read wa/e only when it ends a word group and is outside a reading mark; を always o; はは alone stays | no new Japanese content | relies on the pack's word spacing; long vowels read as typed (ou, ei) |
+| Romaji after the unit | keep a toggle | only in the short play | a romaji setting is W-29 | a learner at the unit who cannot read kana has no romaji |
+| Three sets | three headed sections | toggle buttons | 43 cards is a long scroll at 200% text | one tap to see another set |
+| Survival list location | constant in code | content/survival.json, checked by shape (exactly six) | content is data | a mistyped id is caught only by the unit test |
+| Stage drawings | draw new | prototype's, unchanged, plus its two signs (3番線, 日本語; given lang="ja") | already sourced in the repo | the station is also used for the taxi and lost bag scenes |
+| Puppets for new names | all identical | skin and shirt by stage place, long hair from cast.json voice | tells speakers apart | simple looks |
+| Robot test | Playwright clicks (minutes for 43) | robot inside the page, four tests of 10 or 11 scenes | CI cap | it uses DOM clicks, so it does not check that a button is visible or unobstructed |
+| Chosen set is all locked | A line pointing to Daily life, or opening it | Open Daily life | A newcomer should see something to play | The choice does not show until a scene in it opens |
+| Short play points | First play, or repeat | Repeat (5); the full play still gets 20 | The full scene is the real first play | A short play alone never earns 20 |
+| Log cannot be read on a scene | Treat as empty, or say so | Say the scene did not load | An empty log would wrongly lock scenes | Scenes do not open while storage is broken |
+| Romaji on in settings, in a scene | Both lines of letters, or one | One, and the scene's Romaji button is hidden | Two were the same letters twice | None seen |
+
 ### Reply, repeat aloud, say why (W-20)
 
 - "Hear it and reply" uses the unit's own conversation: the answer is the next line, the other two choices are other lines of it. It sits in the unit check, two at most. Weighed: writing new reply lines, which would be Japanese with no source. Cost: now and then a wrong line could pass as a reply.

@@ -293,3 +293,12 @@ Checks: 213 unit tests and 32 browser tests pass. Review of [#8](https://github.
 - Not done: writing does not come back in reviews yet. Nobody has listened to the speeds.
 
 <img src="img/w29-settings-light.png" width="220" alt="Settings"> <img src="img/w29-settings-dark.png" width="220" alt="Settings in the dark theme">
+
+## 25 December: all 43 scenes
+
+- Scenes in three sets (daily life, software team, other jobs) with search. A scene opens when you reach its unit.
+- Six survival scenes are open from the first day in two of their four takes, with romaji. I chose the six; please confirm them.
+- Review found four failing tests and a list where a newcomer saw only locked cards. Fixed. One offline test had never really waited for the sound.
+- Not done: the 43 stages have not been looked at one by one by a person.
+
+<img src="img/w27-scenes.png" width="220" alt="The scene list">
