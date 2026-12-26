@@ -92,7 +92,7 @@ Updated with every pull request. The task details are in `plan.md`, the reasons 
 | W-25 | Units 25 to 32 checked in the app | Done. Review screen not played; some right word orders are still marked wrong; a Japanese speaker should confirm |
 | W-29 | Settings | Done. Speed and effects not heard by a person |
 | W-30 | Access for everyone | Done except the screen reader pass, which a person has to do |
-| W-31 | Speed | Partly: a lesson opened with no saved copy still takes 4 to 6 s on a slow network |
+| W-31 | Speed | Done, but for one case: a lesson opened with no saved copy takes about 4 to 5 s on a slow network |
 | W-47 | Why, and My doubts | Done. No "Why?" for exam questions or talk replies |
 | W-22 | Tap to look up, and search | Done. Speed not tried on a phone |
 | W-45 | Meaning in Hindi, English or both | Some conversation word lists have no Hindi |

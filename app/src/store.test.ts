@@ -106,6 +106,16 @@ describe('finishing a lesson', () => {
     expect(await s.get('play:x', 'gone')).toBeNull()
     s.close()
   })
+  it('writes several saved values with the lines, or none of it', async () => {
+    const s = await openStore('commit')
+    const line = { kind: 'exam' as const, item: 'x1', data: {} }
+    await s.commit([line], { 'exam-x1': 1, 'done-x1': 2 }, Date.now(), 'v')
+    expect([await s.get('exam-x1', 0), await s.get('done-x1', 0)]).toEqual([1, 2])
+    // a value that cannot be stored undoes the lines too
+    await expect(s.commit([line], { 'done-x1': () => 0 }, Date.now(), 'v')).rejects.toThrow()
+    expect((await s.all()).length).toBe(1)
+    s.close()
+  })
 })
 
 describe('the choices in the file', () => {

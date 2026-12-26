@@ -591,3 +591,14 @@ Measured on a slowed phone and slow 4G, on a test server (not a real phone).
 ![Save all sound](img/download.png)
 
 - Review: an old recording that failed to update could be reported as saved. Fixed, and round 2 was clean. Checks run here: 602 unit tests, all 295 browser tests.
+
+## 26 December: small fixes, second batch
+
+- "Save all sound" now goes on while other screens are open.
+- Near unit 35, the listening paper is saved before the older units.
+- The end of a mock exam is saved in one step.
+- The exam notice now reads 土 and 日 as ど and にち.
+- Lesson loading was measured again as real hosting would serve it: 3.8 to 4.8 s on a slow network with nothing saved. Left as it is.
+- Not done: not tried on a real phone.
+- Review round 1: changing the meaning language just after tapping Save could report Hindi as saved when it was not. Fixed, with a test that failed first.
+- Review round 2: clean. Checks run here: 603 unit tests, 296 browser tests in three parts, and the download tests again after the fix.

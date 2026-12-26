@@ -1,12 +1,12 @@
 // each choice works at once, and the sample line at the top shows what it does
 import type { Talk } from '@n5/content'
 import { dailyCap } from '@n5/core'
-import { useEffect, useState } from 'react'
+import { useEffect, useState, useSyncExternalStore } from 'react'
 import { Link } from 'react-router'
 import { index } from '../data.ts'
 import { Hear } from '../lesson/Hear.tsx'
 import { getMeaning, LANGS, setMeaning } from '../meaning.ts'
-import { saveAll } from '../offline.ts'
+import { getRun, startSaveAll, watchRun } from '../offline.ts'
 import { Ja } from '../parts/Ja.tsx'
 import { Meaning } from '../parts/Meaning.tsx'
 import { setPrefs, usePrefs, type Prefs } from '../prefs.ts'
@@ -130,7 +130,7 @@ export function Component() {
       </div>
 
       <h2>Without internet</h2>
-      <Download mb={__MB__.ja + (lang === 'en' ? 0 : __MB__.hi)} key={lang === 'en' ? 'ja' : 'both'} />
+      <Download mb={__MB__.ja + (lang === 'en' ? 0 : __MB__.hi)} hi={lang !== 'en'} />
 
       <h2>Study and screen</h2>
       {/* nothing is picked until the saved value is read. With no choice, the limit is the ten minute one */}
@@ -171,20 +171,23 @@ export function Component() {
 }
 
 // the units near the learner are saved by themselves. This is for the rest
-function Download({ mb }: { mb: number }) {
-  const [at, setAt] = useState<[number, number] | 'idle' | 'done' | 'failed'>('idle')
-  const busy = Array.isArray(at)
-  const go = async () => {
-    setAt([0, 0])
-    setAt((await saveAll((n, of) => setAt([n, of]))) ? 'done' : 'failed')
+function Download({ mb, hi }: { mb: number; hi: boolean }) {
+  const run = useSyncExternalStore(watchRun, getRun)
+  const busy = Array.isArray(run.at)
+  // 'done' says nothing about Hindi asked for since. A failure is still worth saying
+  const at = run.at === 'done' && hi && !run.hi ? 'idle' : run.at
+  const go = () => {
+    // a large download is worth asking the browser to keep
+    void store().then((d) => d?.keep())
+    void startSaveAll()
   }
   return (
     <div className="card flex flex-col gap-2">
       <p>Lessons near yours are saved as you go. You can also save the sound of every unit now.</p>
-      <button type="button" className="btn w-full" disabled={busy} onClick={() => void go()}>
+      <button type="button" className="btn w-full" disabled={busy} onClick={go}>
         Save all sound, about {mb} MB
       </button>
-      {busy && <progress className="w-full" aria-label="Saving sound" value={at[0]} max={at[1] || 1} />}
+      {Array.isArray(at) && <progress className="w-full" aria-label="Saving sound" value={at[0]} max={at[1] || 1} />}
       <p role="status">
         {at === 'done' && 'All the sound is saved on this device.'}
         {at === 'failed' && 'Some sound did not save. Check the connection and free space, then try again.'}

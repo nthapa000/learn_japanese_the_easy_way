@@ -1028,3 +1028,13 @@ Each entry gives what was weighed, what was picked and why, and what it costs. E
 | The size shown | Counted on the device, or at build time | At build time, from the clip files | Shown before anything is loaded | Effect sounds and the few unused clips make it approximate |
 | Hindi | Always, or only if meanings show Hindi | Only if Hindi is shown | It is the larger half | Turning Hindi on later needs a second tap on the button |
 
+### Small fixes, second batch (26 December)
+
+| Choice | Weighed | Picked | Why | Cost |
+|---|---|---|---|---|
+| Cold lesson loading (W-31) | One bundled file of earlier units; preload tags; leave | Leave | Measured again over HTTP/2, as real hosting serves: 3.8 s at unit 1, 4.3 s at unit 10, 4.8 s at unit 30. The test server is HTTP/1.1, which queued the files | A first visit straight to a late lesson waits about a second more than to the first |
+| Save all sound when the screen is left | Stop it; keep it running | Keep it running, and ask the browser to keep the files | A 55 MB wait should not tie the learner to one screen | It cannot be cancelled; closing the tab stops it |
+| Order of saving near unit 35 | As before; paper before old units | Paper first | The listening paper is wanted next | Old units for review arrive later |
+| End of a mock exam | Several writes; one | One | A closed tab cannot keep half of it | None known |
+| Day names 土 and 日 in the exam notice | つち and ひ; ど and にち | ど and にち | As the same notice gives 火・木 as か・もく, and 土日 is read どにち (jisho.org, 土日) | Not checked by a Japanese speaker |
+| A failed save, then a new language | Clear the message; keep it | Keep it | It never claims a save that did not happen, and another tap clears it | It can be a little out of date |

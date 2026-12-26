@@ -77,9 +77,12 @@ export async function openStore(name = 'n5') {
     },
     // all or nothing, so a closed tab cannot keep half a lesson
     async finish(es: NewEv[], key: string, ms: number, cv: string): Promise<void> {
+      await this.commit(es, { [key]: null }, ms, cv)
+    },
+    async commit(es: NewEv[], sets: Record<string, unknown>, ms: number, cv: string): Promise<void> {
       await db.transaction('rw', db.evs, db.set, async () => {
         await db.evs.bulkAdd(es.map((e, i) => stamp(e, ms + i, cv)))
-        await db.set.put({ k: key, v: null })
+        await db.set.bulkPut(Object.entries(sets).map(([k, v]) => ({ k, v })))
       })
     },
     async get<T>(k: string, or: T): Promise<T> {

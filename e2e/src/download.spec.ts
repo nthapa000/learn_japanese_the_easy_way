@@ -40,3 +40,62 @@ test('a lost network is said, and it can be tried again', async ({ page }) => {
   await page.evaluate(() => (document.documentElement.style.fontSize = '200%'))
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(360)
 })
+
+test('saving goes on while another screen is open', async ({ page }) => {
+  // the first clip is held back, so the run cannot end before we come back
+  let open = () => {}
+  const gate = new Promise<void>((r) => (open = r))
+  await page.route('**/a/fx/**', async (r) => {
+    await gate
+    await r.abort()
+  })
+  await page.goto('/settings')
+  await button(page).click()
+  await page.getByRole('link', { name: 'Home' }).click()
+  await page.getByRole('link', { name: 'Settings' }).click()
+  await expect(page.getByRole('progressbar', { name: 'Saving sound' })).toBeVisible()
+  await expect(button(page)).toBeDisabled()
+  open()
+  await expect(page.getByRole('status').filter({ hasText: 'did not save' })).toBeVisible()
+})
+
+test('near the listening unit, its paper is saved before the old units', async ({ page }) => {
+  const asked: string[] = []
+  page.on('request', (r) => {
+    const m = /\/a\/ja\/(.+)\.mp3/.exec(r.url())
+    if (m) asked.push(m[1]!)
+  })
+  test.slow()
+  await page.goto('/about')
+  // the first word of an old unit that has words
+  const old = await page.evaluate(async () => {
+    const ix = await (await fetch('/c/index.json')).json()
+    const u = await (await fetch(`/c/${ix.files['unit-30']}`)).json()
+    return u.words[0].id as string
+  })
+  await page.goto('/lesson/u34l01')
+  await expect.poll(() => asked.includes(old), { timeout: 150_000 }).toBe(true)
+  const paper = asked.findIndex((id) => id.startsWith('x0_'))
+  expect(paper).toBeGreaterThan(-1)
+  expect(paper).toBeLessThan(asked.indexOf(old))
+})
+
+test('the language picked at the tap is the one that is saved', async ({ page }) => {
+  test.slow()
+  let open = () => {}
+  const gate = new Promise<void>((r) => (open = r))
+  await page.route('**/c/unit-36.*', async (r) => {
+    await gate
+    await r.continue()
+  })
+  await page.goto('/settings')
+  await page.getByRole('radio', { name: 'Hindi and English' }).check()
+  await button(page).click()
+  // the learner changes their mind before the course has arrived
+  await page.getByRole('radio', { name: 'English', exact: true }).check()
+  open()
+  await expect(page.getByRole('progressbar', { name: 'Saving sound' })).toBeHidden({ timeout: 150_000 })
+  await page.getByRole('radio', { name: 'Hindi and English' }).check()
+  await expect(page.getByRole('status').filter({ hasText: 'All the sound is saved' })).toBeVisible()
+  expect(await saved(page, '/a/hi/v0001.mp3'), 'the Hindi of the first word').toBe(true)
+})
