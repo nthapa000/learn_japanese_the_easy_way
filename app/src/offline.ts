@@ -3,6 +3,7 @@ import type { ExamFile, Talk, UnitFile } from '@n5/content'
 import { clipsOf, clipsOfCourse, clipsOfExam, clipsOfTalk } from '@n5/core'
 import { index } from './data.ts'
 import { getMeaning } from './meaning.ts'
+import { inApp } from './platform.ts'
 
 // a few at a time, so a lesson that is being played is not held up
 const AT_ONCE = 6
@@ -27,6 +28,7 @@ const batches = async (cache: Cache, urls: string[]) => {
 
 // all the sound of one mock exam, so that it can be sat with no network. True if it is all there
 export async function saveExam(qs: ExamFile['qs']): Promise<boolean> {
+  if (inApp()) return true // already on the phone
   if (!('caches' in window)) return false
   const cache = await caches.open('sound')
   const urls = clipsOfExam(qs).map((id) => `/a/ja/${id}.mp3`)
@@ -36,6 +38,7 @@ export async function saveExam(qs: ExamFile['qs']): Promise<boolean> {
 
 // this unit first, then the next, then the earlier ones for reviews and checks
 export async function saveUnits(n: number) {
+  if (inApp()) return
   if (!('caches' in window)) return
   const ix = await index()
   const cache = await caches.open('sound')

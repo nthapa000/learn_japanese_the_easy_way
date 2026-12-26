@@ -7,6 +7,7 @@ import { index } from '../data.ts'
 import { Hear } from '../lesson/Hear.tsx'
 import { getMeaning, LANGS, setMeaning } from '../meaning.ts'
 import { getRun, startSaveAll, watchRun } from '../offline.ts'
+import { inApp } from '../platform.ts'
 import { Ja } from '../parts/Ja.tsx'
 import { Meaning } from '../parts/Meaning.tsx'
 import { setPrefs, usePrefs, type Prefs } from '../prefs.ts'
@@ -129,8 +130,12 @@ export function Component() {
         />
       </div>
 
-      <h2>Without internet</h2>
-      <Download mb={__MB__.ja + (lang === 'en' ? 0 : __MB__.hi)} hi={lang !== 'en'} />
+      {!inApp() && (
+        <>
+          <h2>Without internet</h2>
+          <Download mb={__MB__.ja + (lang === 'en' ? 0 : __MB__.hi)} hi={lang !== 'en'} />
+        </>
+      )}
 
       <h2>Study and screen</h2>
       {/* nothing is picked until the saved value is read. With no choice, the limit is the ten minute one */}
@@ -161,7 +166,7 @@ export function Component() {
       {/* plain files outside the app, so a full page load and not a route */}
       <nav aria-label="About this app" className="flex flex-wrap justify-center gap-x-6">
         {['welcome', 'privacy', 'credits'].map((u) => (
-          <a key={u} className="btn-bare min-h-12 underline" href={`/${u}`}>
+          <a key={u} className="btn-bare min-h-12 underline" href={inApp() ? `/${u}.html` : `/${u}`}>
             {u === 'welcome' ? 'About' : u === 'privacy' ? 'Privacy' : 'Credits'}
           </a>
         ))}

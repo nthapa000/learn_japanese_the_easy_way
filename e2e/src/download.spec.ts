@@ -99,3 +99,19 @@ test('the language picked at the tap is the one that is saved', async ({ page })
   await expect(page.getByRole('status').filter({ hasText: 'All the sound is saved' })).toBeVisible()
   expect(await saved(page, '/a/hi/v0001.mp3'), 'the Hindi of the first word').toBe(true)
 })
+
+test('inside the Android app nothing is copied, and the pages open', async ({ page }) => {
+  await page.addInitScript(() => Object.assign(window, { Capacitor: { isNativePlatform: () => true } }))
+  const copied: string[] = []
+  page.on('request', (r) => r.url().includes('/a/') && r.url().includes('?v=') && copied.push(r.url()))
+  await page.goto('/settings')
+  await expect(page.getByRole('heading', { name: 'Study and screen' })).toBeVisible()
+  await expect(button(page)).toHaveCount(0)
+  // the app's own web server knows files by their full names only
+  for (const [name, path] of [['About', '/welcome.html'], ['Privacy', '/privacy.html'], ['Credits', '/credits.html']] as const)
+    await expect(page.getByRole('link', { name, exact: true })).toHaveAttribute('href', path)
+  await page.goto('/lesson/u01l01')
+  await expect(page.getByRole('button', { name: 'Continue' })).toBeVisible()
+  await page.waitForTimeout(2000)
+  expect(copied).toEqual([])
+})
