@@ -1037,4 +1037,4 @@ Each entry gives what was weighed, what was picked and why, and what it costs. E
 | Order of saving near unit 35 | As before; paper before old units | Paper first | The listening paper is wanted next | Old units for review arrive later |
 | End of a mock exam | Several writes; one | One | A closed tab cannot keep half of it | None known |
 | Day names 土 and 日 in the exam notice | つち and ひ; ど and にち | ど and にち | As the same notice gives 火・木 as か・もく, and 土日 is read どにち (jisho.org, 土日) | Not checked by a Japanese speaker |
-
+| A failed save, then a new language | Clear the message; keep it | Keep it | It never claims a save that did not happen, and another tap clears it | It can be a little out of date |

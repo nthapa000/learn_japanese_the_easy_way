@@ -601,3 +601,4 @@ Measured on a slowed phone and slow 4G, on a test server (not a real phone).
 - Lesson loading was measured again as real hosting would serve it: 3.8 to 4.8 s on a slow network with nothing saved. Left as it is.
 - Not done: not tried on a real phone.
 - Review round 1: changing the meaning language just after tapping Save could report Hindi as saved when it was not. Fixed, with a test that failed first.
+- Review round 2: clean. Checks run here: 603 unit tests, 296 browser tests in three parts, and the download tests again after the fix.
