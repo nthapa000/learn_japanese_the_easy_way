@@ -85,13 +85,14 @@ export function watchRun(f: () => void) {
 }
 export async function startSaveAll() {
   if (Array.isArray(run.at)) return
+  // read once, so that what is saved is what the screen says was saved
   run = { at: [0, 0], hi: getMeaning() !== 'en' }
   set([0, 0])
-  set((await saveAll((n, of) => set([n, of]))) ? 'done' : 'failed')
+  set((await saveAll(run.hi, (n, of) => set([n, of]))) ? 'done' : 'failed')
 }
 
 // every sound of the course, on request. True once all of it is on the device
-async function saveAll(told: (done: number, of: number) => void): Promise<boolean> {
+async function saveAll(hi: boolean, told: (done: number, of: number) => void): Promise<boolean> {
   if (!('caches' in window)) return false
   try {
     const ix = await index()
@@ -100,7 +101,7 @@ async function saveAll(told: (done: number, of: number) => void): Promise<boolea
     const talks = await Promise.all(ix.scenes.map((s) => read<Talk>(s.id)))
     const exams = await Promise.all(ix.exams.map(async (e) => (await read<ExamFile>(e.id)).qs))
     const ids = clipsOfCourse(units, talks, exams)
-    const hindi = getMeaning() !== 'en' && (await import('./hindiIds.ts')).default
+    const hindi = hi && (await import('./hindiIds.ts')).default
     const urls = [
       ...FX.map((f) => `/a/fx/${f}.mp3`),
       ...ids.map((id) => `/a/ja/${id}.mp3`),

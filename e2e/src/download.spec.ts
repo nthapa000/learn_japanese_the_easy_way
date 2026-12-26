@@ -79,3 +79,23 @@ test('near the listening unit, its paper is saved before the old units', async (
   expect(paper).toBeGreaterThan(-1)
   expect(paper).toBeLessThan(asked.indexOf(old))
 })
+
+test('the language picked at the tap is the one that is saved', async ({ page }) => {
+  test.slow()
+  let open = () => {}
+  const gate = new Promise<void>((r) => (open = r))
+  await page.route('**/c/unit-36.*', async (r) => {
+    await gate
+    await r.continue()
+  })
+  await page.goto('/settings')
+  await page.getByRole('radio', { name: 'Hindi and English' }).check()
+  await button(page).click()
+  // the learner changes their mind before the course has arrived
+  await page.getByRole('radio', { name: 'English', exact: true }).check()
+  open()
+  await expect(page.getByRole('progressbar', { name: 'Saving sound' })).toBeHidden({ timeout: 150_000 })
+  await page.getByRole('radio', { name: 'Hindi and English' }).check()
+  await expect(page.getByRole('status').filter({ hasText: 'All the sound is saved' })).toBeVisible()
+  expect(await saved(page, '/a/hi/v0001.mp3'), 'the Hindi of the first word').toBe(true)
+})

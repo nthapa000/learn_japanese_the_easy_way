@@ -1036,5 +1036,5 @@ Each entry gives what was weighed, what was picked and why, and what it costs. E
 | Save all sound when the screen is left | Stop it; keep it running | Keep it running, and ask the browser to keep the files | A 55 MB wait should not tie the learner to one screen | It cannot be cancelled; closing the tab stops it |
 | Order of saving near unit 35 | As before; paper before old units | Paper first | The listening paper is wanted next | Old units for review arrive later |
 | End of a mock exam | Several writes; one | One | A closed tab cannot keep half of it | None known |
-| Day names 土 and 日 in the exam notice | つち and ひ; ど and にち | ど and にち | As the same notice gives 火・木 as か・もく | Not checked by a Japanese speaker |
+| Day names 土 and 日 in the exam notice | つち and ひ; ど and にち | ど and にち | As the same notice gives 火・木 as か・もく, and 土日 is read どにち (jisho.org, 土日) | Not checked by a Japanese speaker |
 

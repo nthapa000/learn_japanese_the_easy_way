@@ -600,3 +600,4 @@ Measured on a slowed phone and slow 4G, on a test server (not a real phone).
 - The exam notice now reads 土 and 日 as ど and にち.
 - Lesson loading was measured again as real hosting would serve it: 3.8 to 4.8 s on a slow network with nothing saved. Left as it is.
 - Not done: not tried on a real phone.
+- Review round 1: changing the meaning language just after tapping Save could report Hindi as saved when it was not. Fixed, with a test that failed first.

@@ -174,8 +174,8 @@ export function Component() {
 function Download({ mb, hi }: { mb: number; hi: boolean }) {
   const run = useSyncExternalStore(watchRun, getRun)
   const busy = Array.isArray(run.at)
-  // a finished run says nothing about a language added since
-  const at = !busy && run.hi !== hi ? 'idle' : run.at
+  // 'done' says nothing about Hindi asked for since. A failure is still worth saying
+  const at = run.at === 'done' && hi && !run.hi ? 'idle' : run.at
   const go = () => {
     // a large download is worth asking the browser to keep
     void store().then((d) => d?.keep())
