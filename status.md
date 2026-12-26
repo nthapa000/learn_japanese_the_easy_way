@@ -102,3 +102,5 @@ Updated with every pull request. The task details are in `plan.md`, the reasons 
 | W-12 | Review screen | Done. "I know this" cannot be undone yet |
 | W-13 | Home and map | Done, not yet tried with three new people |
 | W-14 | First ten minutes | Done. Not yet timed with a new person |
+
+Android: the app is in its own repository, learn_japanese_android. This one only behaves differently inside it: no second copy of sound, no service worker, page links by file name.

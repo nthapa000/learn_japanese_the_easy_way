@@ -100,7 +100,7 @@ test('the language picked at the tap is the one that is saved', async ({ page })
   expect(await saved(page, '/a/hi/v0001.mp3'), 'the Hindi of the first word').toBe(true)
 })
 
-test('inside the Android app nothing is copied, and the pages open', async ({ page }) => {
+test('inside the Android app no sound is fetched for saving, and page links name the files', async ({ page }) => {
   await page.addInitScript(() => Object.assign(window, { Capacitor: { isNativePlatform: () => true } }))
   const copied: string[] = []
   page.on('request', (r) => r.url().includes('/a/') && r.url().includes('?v=') && copied.push(r.url()))
