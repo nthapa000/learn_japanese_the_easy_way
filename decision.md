@@ -1038,3 +1038,11 @@ Each entry gives what was weighed, what was picked and why, and what it costs. E
 | End of a mock exam | Several writes; one | One | A closed tab cannot keep half of it | None known |
 | Day names 土 and 日 in the exam notice | つち and ひ; ど and にち | ど and にち | As the same notice gives 火・木 as か・もく, and 土日 is read どにち (jisho.org, 土日) | Not checked by a Japanese speaker |
 | A failed save, then a new language | Clear the message; keep it | Keep it | It never claims a save that did not happen, and another tap clears it | It can be a little out of date |
+
+### Inside the Android app (26 December)
+
+| Choice | Weighed | Picked | Why | Cost |
+|---|---|---|---|---|
+| Sound the APK already holds | Copy it as the web does; skip | Skip, and hide the download section | A second copy wastes space and can stop Android's backup | None |
+| About, Privacy, Credits | Map paths in the shell; link to the file names | File names, only inside the app | The app's server knows files by full name | The check reads the Capacitor global |
+

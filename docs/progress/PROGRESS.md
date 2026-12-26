@@ -602,3 +602,10 @@ Measured on a slowed phone and slow 4G, on a test server (not a real phone).
 - Not done: not tried on a real phone.
 - Review round 1: changing the meaning language just after tapping Save could report Hindi as saved when it was not. Fixed, with a test that failed first.
 - Review round 2: clean. Checks run here: 603 unit tests, 296 browser tests in three parts, and the download tests again after the fix.
+
+## 26 December: ready for the Android app
+
+- Inside the app, sound is no longer copied a second time, and About, Privacy and Credits open.
+- Nothing changes in the browser.
+- Not done: not run on a phone.
+
