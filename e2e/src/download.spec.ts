@@ -108,7 +108,11 @@ test('inside the Android app nothing is copied, and the pages open', async ({ pa
   await expect(page.getByRole('heading', { name: 'Study and screen' })).toBeVisible()
   await expect(button(page)).toHaveCount(0)
   // the app's own web server knows files by their full names only
-  for (const [name, path] of [['About', '/welcome.html'], ['Privacy', '/privacy.html'], ['Credits', '/credits.html']] as const)
+  for (const [name, path] of [
+    ['About', '/welcome.html'],
+    ['Privacy', '/privacy.html'],
+    ['Credits', '/credits.html'],
+  ] as const)
     await expect(page.getByRole('link', { name, exact: true })).toHaveAttribute('href', path)
   await page.goto('/lesson/u01l01')
   await expect(page.getByRole('button', { name: 'Continue' })).toBeVisible()
